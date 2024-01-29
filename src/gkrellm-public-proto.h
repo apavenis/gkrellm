@@ -476,8 +476,8 @@ GKRELLM_API GdkBitmap* gkrellm_decal_misc_mask(void);
 
   /* Accessing other data from the GK struct
   */
-GKRELLM_API GdkGC* gkrellm_draw_GC(gint);
-GKRELLM_API GdkGC* gkrellm_bit_GC(gint);
+GKRELLM_API cairo_t* gkrellm_draw_GC(gint);
+GKRELLM_API cairo_t* gkrellm_bit_GC(gint);
 GKRELLM_API PangoFontDescription *gkrellm_default_font(gint);
 GKRELLM_API GdkColor* gkrellm_white_color(void);
 GKRELLM_API GdkColor* gkrellm_black_color(void);
@@ -504,6 +504,10 @@ GKRELLM_API gchar* gkrellm_plugin_get_exported_label(GkrellmMonitor *mon,
   /* Wrappers around gtk widget functions to provide a convenience higher level
   |  interface for creating the config pages.
   */
+GKRELLM_API void gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
+						gint xdest, gint ydest, gint width, gint height);
+GKRELLM_API void gkrellm_draw_drawable_ev(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
+						gint xdest, gint ydest, const GdkRectangle *area);
 GKRELLM_API GtkWidget* gkrellm_gtk_notebook_page(GtkWidget *, gchar *);
 GKRELLM_API GtkWidget* gkrellm_gtk_framed_notebook_page(GtkWidget *, char *);
 GKRELLM_API GtkWidget* gkrellm_gtk_launcher_table_new(GtkWidget *, gint);
@@ -621,16 +625,16 @@ GKRELLM_API gint gkrellm_gdk_text_markup_width(PangoFontDescription *font_desc,
 					const gchar *string, gint len);
 GKRELLM_API void gkrellm_gdk_draw_string(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string);
+					cairo_t *gc, gint x, gint y, gchar *string);
 GKRELLM_API void gkrellm_gdk_draw_string_markup(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string);
+					cairo_t *gc, gint x, gint y, gchar *string);
 GKRELLM_API void gkrellm_gdk_draw_text(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string, gint len);
+					cairo_t *gc, gint x, gint y, gchar *string, gint len);
 GKRELLM_API void gkrellm_gdk_draw_text_markup(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string, gint len);
+					cairo_t *gc, gint x, gint y, gchar *string, gint len);
 
 G_END_DECLS
 
