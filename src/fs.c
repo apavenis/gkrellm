@@ -115,7 +115,7 @@ static GList	*fstab_list;
 static gint		uid;
 
 void			(*get_mounts_list)(),
-				(*get_fsusage)(),
+				(*get_fsusage)(gpointer mon, gchar *dir),
 				(*get_fstab_list)();
 gboolean		(*get_fstab_modified)();
 
@@ -123,8 +123,8 @@ gboolean		(*get_fstab_modified)();
 /* If ejecting is available via an ioctl() or if there is an eject command,
 |  set these up in gkrellm_sys_fs_init() by calling gkrellm_fs_setup_eject().
 */
-void			(*eject_cdrom_func)(),
-				(*close_cdrom_func)();
+void			(*eject_cdrom_func)(gchar *dev),
+				(*close_cdrom_func)(gchar *dev);
 static gchar	*eject_cdrom_command,
 				*close_cdrom_command;
 static gboolean	cdrom_thread_busy;		/* for the cdrom_funcs */
@@ -1536,7 +1536,7 @@ static GtkWidget	*alert_button;
 
 static GtkWidget	*data_format_combo_box;
 
-static gboolean	(*original_row_drop_possible)();
+static gboolean	(*original_row_drop_possible)(GtkTreeDragDest *dest, GtkTreePath *path, GtkSelectionData *selection_data);
 
 
 static void

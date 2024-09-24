@@ -36,7 +36,8 @@
 #include "gkrellm-sysdeps.h"
 #include "inet.h"
 
-typedef struct
+typedef struct InetMon InetMon;
+struct InetMon
 	{
 	GtkWidget	*vbox;
 	gchar		*name;
@@ -87,8 +88,7 @@ typedef struct
 						port1_1;
 
 	gulong				krell_hits;
-	}
-	InetMon;
+	};
 
 static GkrellmMonitor *mon_inet;
 
@@ -824,9 +824,10 @@ cb_panel_press(GtkWidget *widget, GdkEventButton *ev)
   /* Lock the hour and minute heights together.
   */
 static void
-cb_inet_height(GkrellmChartconfig *cf, InetMon *in)
+cb_inet_height(GkrellmChartconfig *cf, gpointer data)
 	{
 	gint	h;
+	InetMon	*in = (InetMon*) data;
 
 	h = gkrellm_get_chartconfig_height(cf);
 	if (in->chart_minute->h != h)

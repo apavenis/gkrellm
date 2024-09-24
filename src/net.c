@@ -1165,8 +1165,9 @@ grid_resolution_default(NetMon *net)
 	}
 
 static void
-setup_net_scaling(GkrellmChartconfig *cf, NetMon *net)
+setup_net_scaling(GkrellmChartconfig *cf, gpointer data)
 	{
+	NetMon *net = (NetMon*)data;
 	GkrellmChart	*cp  = net->chart;
 	gint	grids, res;
 

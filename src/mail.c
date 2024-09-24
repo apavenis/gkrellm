@@ -255,12 +255,13 @@ typedef struct
 	}
 	MailAccount;
 
-typedef struct
+typedef struct Mailbox Mailbox;
+struct Mailbox
 	{
 	MailAccount	*account;
 	gboolean	busy;
 	GString		*tcp_in;
-	gboolean	(*check_func)();
+	gboolean	(*check_func)(Mailbox *mbox);
 	gpointer	data;			/* For external mailboxes (in plugins) */
 	GThread*	thread;
 	gint		mail_count;
@@ -277,8 +278,7 @@ typedef struct
 	gchar		*uidl;
 	gboolean	warned;
 	void		*private;
-	}
-	Mailbox;
+	};
 
 static GList	*mailbox_list;
 
@@ -2309,9 +2309,8 @@ reset_mail_fetch(void)
 	}
 
 static gboolean
-run_fetch_program(void)
+run_fetch_program(Mailbox *mbox)
 	{
-	Mailbox		*mbox;
 	Mailproc	*mp	= (Mailproc *) mail_fetch->private;
 	GList		*list;
 

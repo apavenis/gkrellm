@@ -104,8 +104,8 @@ static gboolean	sys_handles_composite_reset;
 static gboolean	units_are_blocks;
 
 static void		(*read_disk_data)();
-static gchar	*(*name_from_device)();
-static gint		(*order_from_name)();
+static gchar	*(*name_from_device)(gint device_number, gint uint_number, gint *order);
+static gint		(*order_from_name)(const gchar *name);
 
 
 
@@ -703,9 +703,10 @@ cb_disk_extra(GtkWidget *widget, GdkEventButton *ev)
 	}
 
 static void
-setup_disk_scaling(GkrellmChartconfig *cf, GkrellmChart *cp)
+setup_disk_scaling(GkrellmChartconfig *cf, gpointer data)
 	{
 	gint	grids, res;
+	GkrellmChart *cp = (GkrellmChart*)data;
 
 	grids = gkrellm_get_chartconfig_fixed_grids(cf);
 	if (!grids)

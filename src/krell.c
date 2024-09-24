@@ -1483,7 +1483,7 @@ gkrellm_show_button(GkrellmDecalbutton *b)
 	}
 
 gboolean
-gkrellm_in_button(GkrellmDecalbutton *b, GdkEventButton *ev)
+gkrellm_in_button(GkrellmDecalbutton *b, GdkEventButton *ev, gpointer data)
 	{
 	return gkrellm_in_decal(b->decal, ev);
 	}

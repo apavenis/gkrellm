@@ -116,8 +116,8 @@ void		gkrellm_chartconfig_grid_resolution_adjustment(
 void		gkrellm_set_chartconfig_grid_resolution(GkrellmChartconfig *,
 						gint);
 gint		gkrellm_get_chartconfig_grid_resolution(GkrellmChartconfig *);
-void		gkrellm_chartconfig_grid_resolution_connect(
-						GkrellmChartconfig *, void (*fn)(), gpointer);
+void		gkrellm_chartconfig_grid_resolution_connect(GkrellmChartconfig* cf,
+						void (*fn)(GkrellmChartconfig*, gpointer), gpointer);
 void		gkrellm_set_chartconfig_flags(GkrellmChartconfig *, gint);
 
 void		gkrellm_chartconfig_grid_resolution_label(
@@ -131,10 +131,10 @@ void		gkrellm_set_chartconfig_sequence_125(GkrellmChartconfig *,
 void		gkrellm_set_chartconfig_fixed_grids(GkrellmChartconfig *, gint);
 gint		gkrellm_get_chartconfig_fixed_grids(GkrellmChartconfig *);
 void		gkrellm_chartconfig_fixed_grids_connect(GkrellmChartconfig *,
-						void (*fn)(), gpointer);
+						void (*fn)(GkrellmChartconfig*, gpointer), gpointer);
 gint		gkrellm_get_chartconfig_height(GkrellmChartconfig *);
-void		gkrellm_chartconfig_height_connect(GkrellmChartconfig *,
-						void (*fn)(), gpointer);
+void		gkrellm_chartconfig_height_connect(GkrellmChartconfig* cf,
+						void (*fn)(GkrellmChartconfig*, gpointer), gpointer);
 void		gkrellm_chartconfig_callback_block(GkrellmChartconfig *, gboolean);
 void		gkrellm_save_chartconfig(FILE *, GkrellmChartconfig *,
 						gchar *, gchar *);
@@ -274,7 +274,7 @@ GkrellmDecalbutton *gkrellm_make_scaled_button(GkrellmPanel *p,
 GkrellmDecalbutton *gkrellm_decal_is_button(GkrellmDecal *);
 void		gkrellm_set_in_button_callback(GkrellmDecalbutton *,
 						gint (*func)(), gpointer data);
-gboolean	gkrellm_in_button(GkrellmDecalbutton *button, GdkEventButton *);
+gboolean	gkrellm_in_button(GkrellmDecalbutton *button, GdkEventButton *, gpointer data);
 gboolean	gkrellm_in_decal(GkrellmDecal *, GdkEventButton *);
 void		gkrellm_decal_button_connect(GkrellmDecalbutton *, void (*func)(),
 						void *);
@@ -415,7 +415,7 @@ GkrellmAlertPlugin	*gkrellm_alert_plugin_add(GkrellmMonitor *mon,
 						gchar *name);
 void		gkrellm_alert_plugin_alert_connect(GkrellmAlertPlugin *gap,
             			void (*alarm_func)(), void (*warn_func)(),
-						void (*update_func)(), void (*check_func)(),
+						void (*update_func)(), void (*check_func)(GkrellmAlert* alert, gpointer data, gfloat value),
 						void (*destroy_func)());
 void		gkrellm_alert_plugin_config_connect(GkrellmAlertPlugin *gap,
 						gchar *tab_name,

@@ -107,7 +107,7 @@ typedef struct
 						    gint);
     gint		(*gkrellm_get_chartconfig_grid_resolution)(GkrellmChartconfig *);
     void		(*gkrellm_chartconfig_grid_resolution_connect)(
-						    GkrellmChartconfig *, void (*fn)(), gpointer);
+						    GkrellmChartconfig *, void (*fn)(GkrellmChartconfig *, gpointer), gpointer);
     void		(*gkrellm_set_chartconfig_flags)(GkrellmChartconfig *, gint);
 
     void		(*gkrellm_chartconfig_grid_resolution_label)(
@@ -217,7 +217,7 @@ typedef struct
     GkrellmDecalbutton *(*gkrellm_decal_is_button)(GkrellmDecal *);
     void        (*gkrellm_set_in_button_callback)(GkrellmDecalbutton *,
                             gint (*func)(), gpointer data);
-    gboolean	(*gkrellm_in_button)(GkrellmDecalbutton *button, GdkEventButton *);
+    gboolean	(*gkrellm_in_button)(GkrellmDecalbutton *button, GdkEventButton *, gpointer data);
     gboolean	(*gkrellm_in_decal)(GkrellmDecal *, GdkEventButton *);
     void		(*gkrellm_decal_button_connect)(GkrellmDecalbutton *, void (*func)(),
 						    void *);
@@ -501,7 +501,7 @@ typedef struct
 						gchar *name);
 	void		(*gkrellm_alert_plugin_alert_connect)(GkrellmAlertPlugin *gap,
             			void (*alarm_func)(), void (*warn_func)(),
-						void (*update_func)(), void (*check_func)(),
+						void (*update_func)(), void (*check_func)(GkrellmAlert* alert, gpointer data, gfloat value),
 						void (*destroy_func)());
 	void		(*gkrellm_alert_plugin_config_connect)(GkrellmAlertPlugin *gap,
 						gchar *tab_name,

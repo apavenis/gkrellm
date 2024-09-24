@@ -275,7 +275,7 @@ gint		gkrellm_get_chartconfig_grid_resolution(GkrellmChartconfig *a)
     return (*(callbacks->gkrellm_get_chartconfig_grid_resolution))(a);
 }
 void		gkrellm_chartconfig_grid_resolution_connect(
-						GkrellmChartconfig *a, void (*fn)(), gpointer b)
+						GkrellmChartconfig *a, void (*fn)(GkrellmChartconfig *, gpointer), gpointer b)
 {
     (*(callbacks->gkrellm_chartconfig_grid_resolution_connect))(a, fn, b);
 }
@@ -601,9 +601,9 @@ void		gkrellm_set_in_button_callback(GkrellmDecalbutton *a,
 {
     (*(callbacks->gkrellm_set_in_button_callback))(a, func, data);
 }
-gboolean	gkrellm_in_button(GkrellmDecalbutton *button, GdkEventButton *a)
+gboolean	gkrellm_in_button(GkrellmDecalbutton *button, GdkEventButton *a, gpointer data)
 {
-    return (*(callbacks->gkrellm_in_button))(button, a);
+    return (*(callbacks->gkrellm_in_button))(button, a, data);
 }
 gboolean	gkrellm_in_decal(GkrellmDecal *a, GdkEventButton *b)
 {
@@ -1408,7 +1408,7 @@ GkrellmAlertPlugin	*gkrellm_alert_plugin_add(GkrellmMonitor *mon,
 }
 void		gkrellm_alert_plugin_alert_connect(GkrellmAlertPlugin *gap,
             		void (*alarm_func)(), void (*warn_func)(),
-					void (*update_func)(), void (*check_func)(),
+					void (*update_func)(), void (*check_func)(GkrellmAlert* alert, gpointer data, gfloat value),
 					void (*destroy_func)())
 {
     (*(callbacks->gkrellm_alert_plugin_alert_connect))(gap, alarm_func, warn_func, update_func, check_func, destroy_func);

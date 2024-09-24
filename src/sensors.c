@@ -1985,7 +1985,7 @@ static Sensor		*dragged_sensor;
 
 static gint			sensor_last_group;
 
-static gboolean		(*original_row_drop_possible)();
+static gboolean		(*original_row_drop_possible)(GtkTreeDragDest *drag_dest, GtkTreePath *path, GtkSelectionData *selection_data);
 
 
 
