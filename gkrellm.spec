@@ -9,7 +9,7 @@ Version:	%{version}
 Release:	%{release}
 License:	GPL
 Group:	X11/Utilities
-URL:	http://gkrellm.net
+URL:	https://gkrellm.srcbox.net
 Source:	http://members.dslextreme.com/users/billw/gkrellm/%{name}-%{version}.tar.bz2
 Vendor:	Bill Wilson <billw--at--gkrellm.net>
 Packager:	Bill Wilson <billw--at--gkrellm.net>

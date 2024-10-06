@@ -2,7 +2,7 @@
 |  Copyright (C) 2006-2019 Stefan Gehn
 |
 |  Authors:  Stefan Gehn    stefan+gkrellm@srcbox.net
-|  Latest versions might be found at:  http://gkrellm.net
+|  Latest versions might be found at:  https://gkrellm.srcbox.net
 |
 |
 |  GKrellM is free software: you can redistribute it and/or modify it

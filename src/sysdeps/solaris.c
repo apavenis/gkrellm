@@ -2,7 +2,7 @@
 |  Copyright (C) 1999-2019 Bill Wilson
 |
 |  Author:  Bill Wilson    billw@gkrellm.net
-|  Latest versions might be found at:  http://gkrellm.net
+|  Latest versions might be found at:  https://gkrellm.srcbox.net
 |
 |  solaris.c code is Copyright (C) Daisuke Yabuki <dxy@acm.org>
 |

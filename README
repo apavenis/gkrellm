@@ -3,7 +3,7 @@ GKrellM - GNU (or Gtk) Krell Monitors (or Meters)
 
 Author:	Bill Wilson
 Email:  billw--at--gkrellm.net
-Homepage: http://gkrellm.net
+Homepage: https://gkrellm.srcbox.net
 
 Copyright (c) 1999-2019 by Bill Wilson.  This program is free software
 which I release under the GNU General Public License.
@@ -816,7 +816,7 @@ have to be compiled before installation.  There should be instructions
 for doing this with each plugin that comes in source form.
 
 If you are interested in writing a plugin, go to the Plugins page
-at http://gkrellm.net and there you will find a Plugin programmers
+at https://gkrellm.srcbox.net and there you will find a Plugin programmers
 reference and Plugins-changelog.
 
 

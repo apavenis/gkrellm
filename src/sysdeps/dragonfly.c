@@ -2,7 +2,7 @@
 |  Copyright (C) 1999-2019 Bill Wilson
 |
 |  Author:  Bill Wilson    bill@gkrellm.net
-|  Latest versions might be found at:  http://gkrellm.net
+|  Latest versions might be found at:  https://gkrellm.srcbox.net
 |
 |  DragonFly code: Joerg Sonnenberger <joerg@bec.de>
 |  Derived from FreeBSD code: Hajimu UMEMOTO <ume@FreeBSD.org>

@@ -2,7 +2,7 @@
 |  Copyright (C) 1999-2019 Bill Wilson
 |
 |  Author:  Bill Wilson    billw@gkrellm.net
-|  Latest versions might be found at:  http://gkrellm.net
+|  Latest versions might be found at:  https://gkrellm.srcbox.net
 |
 |
 |  GKrellM is free software: you can redistribute it and/or modify it
@@ -760,7 +760,7 @@ create_about_tab(GtkWidget *vbox)
 	buf = g_strdup_printf(_("GKrellM %d.%d.%d%s\nGNU Krell Monitors\n\n"
 				"Copyright (c) %s by Bill Wilson\n"
 				"billw@gkrellm.net\n"
-				"http://gkrellm.net\n\n"
+				"https://gkrellm.srcbox.net\n\n"
 				"Released under the GNU General Public License"),
 				GKRELLM_VERSION_MAJOR, GKRELLM_VERSION_MINOR,
 				GKRELLM_VERSION_REV, GKRELLM_EXTRAVERSION,
