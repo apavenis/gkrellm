@@ -1016,7 +1016,6 @@ create_inet(GtkWidget *vbox, gint first_create)
 	{
 	GList		*list;
 	gint		new_data	= FALSE;
-	gint		i;
 	static gint	last_chart_width;
 
 	inet_vbox = vbox;
@@ -1032,7 +1031,7 @@ create_inet(GtkWidget *vbox, gint first_create)
 		new_data = TRUE;
 		last_chart_width = gkrellm_chart_width();
 		}
-	for (i = 0, list = inet_mon_list; list; ++i, list = list->next)
+	for (list = inet_mon_list; list; list = list->next)
 		create_inet_monitor(inet_vbox, (InetMon *)list->data, first_create);
 	if (first_create || new_data)
 		gkrellm_inet_load_data();
