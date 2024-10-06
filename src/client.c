@@ -581,7 +581,7 @@ client_inet_line_from_server(gchar *line)
 	gchar		*ap, *aap;
 #if defined(INET6) && defined(HAVE_GETADDRINFO)
 	struct addrinfo	hints, *res;
-	gchar		buf[NI_MAXHOST];
+	gchar		buf[NI_MAXHOST+1];
 #else
 	gchar		buf[128];
 #endif
@@ -600,9 +600,7 @@ client_inet_line_from_server(gchar *line)
 #if defined(INET6) && defined(HAVE_GETADDRINFO)
 	else if (*(line + 1) == '6')
 		{
-#define STR(x)	#x
-#define XSTR(x)	STR(x)
-		n = sscanf(line + 3, "%x [%" XSTR(NI_MAXHOST) "[^]]]:%x",
+		n = sscanf(line + 3, "%x [%" G_STRINGIFY(NI_MAXHOST) "[^]]]:%x",
 			   &tcp.local_port, buf, &tcp.remote_port);
 		if (n != 3)
 			return;
