@@ -2728,7 +2728,7 @@ msgstr ""
 "Använt och ledigt minne här beräknas från det använda och lediga som kärnan\n"
 "rapporterar genom att dra ifrån eller lägga till buffer och cacheminne. Se\n"
 "README-filen och jämför med raden \"-/+ buffers/cache:\" från kommandot\n"
-"\free\". Om du visar tre minneskreller är kärnans \"råa lediga\" utrymmet\n"
+"\"free\". Om du visar tre minneskreller är kärnans \"råa lediga\" utrymmet\n"
 "efter krellen längst till höger.\n"
 
 # src/meminfo.c:1651
