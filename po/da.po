@@ -14,13 +14,13 @@ msgstr ""
 "Language-Team: n/a\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=iso-8859-1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "PO-Creation-Date: 2003-07-26 12:00+0200\n"
 
 #: ../src/alerts.c:1165
 msgid "GKrellM Set Alerts"
-msgstr "GKrellM Sæt Alarm"
+msgstr "GKrellM SÃ¦t Alarm"
 
 #: ../src/alerts.c:1177 ../src/battery.c:1134 ../src/gui.c:567
 #: ../src/sensors.c:2820
@@ -29,31 +29,31 @@ msgstr "Alarmer"
 
 #: ../src/alerts.c:1200
 msgid "High Limits"
-msgstr "Øvre Grænser"
+msgstr "Ã˜vre GrÃ¦nser"
 
 #: ../src/alerts.c:1207
 msgid "High alarm limit"
-msgstr "Øvre alarm grænse"
+msgstr "Ã˜vre alarm grÃ¦nse"
 
 #: ../src/alerts.c:1213
 msgid "High warn limit"
-msgstr "Øvre advarsels grænse"
+msgstr "Ã˜vre advarsels grÃ¦nse"
 
 #: ../src/alerts.c:1220
 msgid "Low Limits"
-msgstr "Nedre grænse"
+msgstr "Nedre grÃ¦nse"
 
 #: ../src/alerts.c:1226
 msgid "Low warn limit"
-msgstr "Nedre advarsels grænse"
+msgstr "Nedre advarsels grÃ¦nse"
 
 #: ../src/alerts.c:1231
 msgid "Low alarm limit"
-msgstr "Nedre alarm grænse"
+msgstr "Nedre alarm grÃ¦nse"
 
 #: ../src/alerts.c:1241
 msgid "Seconds limit conditions must exist to have an alert"
-msgstr "Begrænsnig på sekunder skal forefindes for at have en alarm"
+msgstr "BegrÃ¦nsnig pÃ¥ sekunder skal forefindes for at have en alarm"
 
 #: ../src/alerts.c:1253
 msgid "Commands - with repeat intervals in seconds"
@@ -69,7 +69,7 @@ msgstr "Advarsels kommando:"
 
 #: ../src/alerts.c:1307
 msgid "A repeat of zero seconds executes the command once per alert."
-msgstr "En gentagelse af nul sekunder udfører kommandoen en gang per alarm."
+msgstr "En gentagelse af nul sekunder udfÃ¸rer kommandoen en gang per alarm."
 
 #: ../src/battery.c:578 ../src/battery.c:976 ../src/battery.c:1009
 msgid "GKrellM Battery"
@@ -80,8 +80,8 @@ msgid ""
 "Battery times are unavailable.  You\n"
 "could select the Estimated Time option."
 msgstr ""
-"Batteri tider er ikke tilgængelige. Du\n"
-"kan vælge at bruge estimeret tid."
+"Batteri tider er ikke tilgÃ¦ngelige. Du\n"
+"kan vÃ¦lge at bruge estimeret tid."
 
 #: ../src/battery.c:812 ../src/battery.c:818 ../src/battery.c:1229
 #: ../src/battery.c:1260
@@ -90,23 +90,23 @@ msgstr "Batteri"
 
 #: ../src/battery.c:813
 msgid "Battery Percent Limits"
-msgstr "Batteri procent grænser"
+msgstr "Batteri procent grÃ¦nser"
 
 #: ../src/battery.c:819
 msgid "Battery Minutes Remaining Limits"
-msgstr "Batteri minutter tilbage grænser"
+msgstr "Batteri minutter tilbage grÃ¦nser"
 
 #: ../src/battery.c:977 ../src/battery.c:1010
 msgid ""
 "The Battery alert units are changed\n"
 "and the alert must be reconfigured."
 msgstr ""
-"Batteriets alarm enheder er ændret\n"
+"Batteriets alarm enheder er Ã¦ndret\n"
 "og alarm skal omkonfigureres"
 
 #: ../src/battery.c:1117 ../src/mail.c:3848 ../src/sensors.c:2688
 msgid "<h>Setup\n"
-msgstr "<h>Opsætning\n"
+msgstr "<h>OpsÃ¦tning\n"
 
 #: ../src/battery.c:1118
 msgid "<b>Display Estimated Time\n"
@@ -120,10 +120,10 @@ msgid ""
 "level, user supplied total battery times, and a linear extrapolation model.\n"
 msgstr ""
 "Hvis batteri tid ikke bliver rapporteret af BIOS eller hvis de raportede\n"
-"tider er unøjagtige, så vælg denne mulighed for at vise resterende batteri\n"
-"tid, batteri opladnings tid som er beregnet på grundlag af den aktuelle\n"
+"tider er unÃ¸jagtige, sÃ¥ vÃ¦lg denne mulighed for at vise resterende batteri\n"
+"tid, batteri opladnings tid som er beregnet pÃ¥ grundlag af den aktuelle\n"
 "batteri opladnings procent, brugerens indtastede totale batteri levetid\n"
-"og en linær ekstrapolations model.\n"
+"og en linÃ¦r ekstrapolations model.\n"
 
 #: ../src/battery.c:1124
 msgid "<b>Total Battery Times\n"
@@ -134,7 +134,7 @@ msgid ""
 "Enter the typical total run time and total charge time in hours for your\n"
 "battery.\n"
 msgstr ""
-"Indtast den typiske total køre tid og total opladnings tid i timer for dit\n"
+"Indtast den typiske total kÃ¸re tid og total opladnings tid i timer for dit\n"
 "batteri.\n"
 
 #: ../src/battery.c:1128
@@ -149,14 +149,14 @@ msgid ""
 "Select the exponential model for more accuracy in this case.\n"
 msgstr ""
 "For nogle opladnins systemer stiger batteriets kapacitet eksponentielt, som\n"
-"følge af dette vil den simple linære model fejlagtigt beregne levetid til "
+"fÃ¸lge af dette vil den simple linÃ¦re model fejlagtigt beregne levetid til "
 "100%.\n"
-"Hvis dette er tilfældet, Vælg da den eksponentielle opladnings model.\n"
+"Hvis dette er tilfÃ¦ldet, VÃ¦lg da den eksponentielle opladnings model.\n"
 
 #: ../src/battery.c:1136 ../src/cpu.c:1284 ../src/disk.c:1360 ../src/fs.c:2494
 #: ../src/mem.c:1281 ../src/net.c:2934 ../src/proc.c:904 ../src/sensors.c:2698
 msgid "Substitution variables may be used in alert commands.\n"
-msgstr "Erstatninger for variable må bruges i alarm kommandoer.\n"
+msgstr "Erstatninger for variable mÃ¥ bruges i alarm kommandoer.\n"
 
 #: ../src/battery.c:1137
 msgid "\t$p    battery percent level.\n"
@@ -192,7 +192,7 @@ msgid ""
 " click on the charging state decal to toggle the display mode\n"
 "\t\tbetween a minutes, percentage, or charging rate display.\n"
 msgstr ""
-" klik på opladnings tilstand dekorationen for at skifte visning\n"
+" klik pÃ¥ opladnings tilstand dekorationen for at skifte visning\n"
 "\t\tmellem minutter, procent eller opladnings rate.\n"
 
 #: ../src/battery.c:1147 ../src/inet.c:1827 ../src/mail.c:3895
@@ -202,7 +202,7 @@ msgstr "<b>\tMellem "
 #: ../src/battery.c:1148
 msgid ""
 " clicking anywhere on the Battery panel also toggles the display mode.\n"
-msgstr " klik på et vilkårligt sted på Batteri panelet skifter visningen.\n"
+msgstr " klik pÃ¥ et vilkÃ¥rligt sted pÃ¥ Batteri panelet skifter visningen.\n"
 
 #: ../src/battery.c:1164 ../src/clock.c:714 ../src/cpu.c:1307
 #: ../src/disk.c:1385 ../src/fs.c:2532 ../src/gui.c:1063 ../src/gui.c:1926
@@ -234,7 +234,7 @@ msgstr "Vis estimeret tid tilbage og tid til opladning"
 
 #: ../src/battery.c:1201
 msgid "Total battery run time in hours"
-msgstr "Total batteri køre tid i timer"
+msgstr "Total batteri kÃ¸re tid i timer"
 
 #: ../src/battery.c:1205
 msgid "Total battery charge time in hours"
@@ -253,13 +253,13 @@ msgstr "Sekunder mellem opdatering"
 #: ../src/mem.c:1346 ../src/net.c:3075 ../src/proc.c:958 ../src/sensors.c:2737
 #: ../src/uptime.c:274
 msgid "Setup"
-msgstr "Opsætning"
+msgstr "OpsÃ¦tning"
 
 #: ../src/battery.c:1225 ../src/clock.c:782 ../src/cpu.c:1389
 #: ../src/disk.c:1453 ../src/inet.c:2041 ../src/mem.c:1418 ../src/net.c:3063
 #: ../src/proc.c:977 ../src/uptime.c:285
 msgid "Launch Commands"
-msgstr "Kør kommandoer"
+msgstr "KÃ¸r kommandoer"
 
 #: ../src/battery.c:1246
 msgid "Alerts check for percent capacity remaining."
@@ -278,7 +278,7 @@ msgstr "Ag8"
 
 #: ../src/chart.c:2310 ../src/chart.c:2467
 msgid "/Control/Auto mode sticks at peak value"
-msgstr "/Kontrol/Auto tilstand hænger i maximum værdi"
+msgstr "/Kontrol/Auto tilstand hÃ¦nger i maximum vÃ¦rdi"
 
 #: ../src/chart.c:2314 ../src/chart.c:2465
 msgid "/Control/Auto mode recalibrate"
@@ -322,7 +322,7 @@ msgstr "Gem"
 
 #: ../src/chart.c:2601
 msgid "Resolution per Grid"
-msgstr "Opløsning per indeling"
+msgstr "OplÃ¸sning per indeling"
 
 #: ../src/chart.c:2621
 msgid "Auto"
@@ -338,7 +338,7 @@ msgstr "0: Auto    1-5: Konstant"
 
 #: ../src/chart.c:2647
 msgid "Chart height"
-msgstr "Graf højde"
+msgstr "Graf hÃ¸jde"
 
 #: ../src/clock.c:49
 msgid "%l:%M <span foreground=\"$A\"><small>%S</small></span>"
@@ -397,12 +397,12 @@ msgstr "Kvarter"
 
 #: ../src/clock.c:780
 msgid "Loop hour chime command"
-msgstr "Kør klokkelsag kommand uendeligt"
+msgstr "KÃ¸r klokkelsag kommand uendeligt"
 
 #: ../src/config.c:272
 #, c-format
 msgid "Bad textcolor line %s\n"
-msgstr "Dårlig tekst farve linie %s\n"
+msgstr "DÃ¥rlig tekst farve linie %s\n"
 
 #: ../src/config.c:1052 ../src/config.c:1083
 #, c-format
@@ -424,13 +424,13 @@ msgid ""
 "Incomplete config line:\n"
 "    %s\n"
 msgstr ""
-"Ufuldstændig konfigurations linie:\n"
+"UfuldstÃ¦ndig konfigurations linie:\n"
 "    %s\n"
 
 #: ../src/config.c:2438
 #, c-format
 msgid "Cannot open config file %s for writing.\n"
-msgstr "Kan ikke åbne konfigurations fil %s for skrivning.\n"
+msgstr "Kan ikke Ã¥bne konfigurations fil %s for skrivning.\n"
 
 #: ../src/cpu.c:187
 #, c-format
@@ -489,24 +489,24 @@ msgstr "\t$n    nice tid i procent\n"
 
 #: ../src/cpu.c:1311
 msgid "Enable CPU"
-msgstr "Aktivér CPU"
+msgstr "AktivÃ©r CPU"
 
 #: ../src/cpu.c:1316
 msgid "Exclude nice CPU time from krell even if nice is shown on chart"
-msgstr "Eksluder nice CPU tid fra krell selvom nice ikke er vist på grafen"
+msgstr "Eksluder nice CPU tid fra krell selvom nice ikke er vist pÃ¥ grafen"
 
 #: ../src/cpu.c:1321 ../src/proc.c:928
 msgid "Draw fan and temperature values separately (not alternating)."
-msgstr "Plot blæser og temperatur værdier seperat (ikke skiftende)."
+msgstr "Plot blÃ¦ser og temperatur vÃ¦rdier seperat (ikke skiftende)."
 
 #: ../src/cpu.c:1328
 msgid "Apply any CPU chart config height change to all CPU charts"
 msgstr ""
-"Tildel højde ændringer fra hvilken som helst CPU graf, til alle CPU grafer"
+"Tildel hÃ¸jde Ã¦ndringer fra hvilken som helst CPU graf, til alle CPU grafer"
 
 #: ../src/cpu.c:1331
 msgid "SMP Charts Select"
-msgstr "Vælg SMP Graf"
+msgstr "VÃ¦lg SMP Graf"
 
 #: ../src/cpu.c:1334
 msgid "Real CPUs."
@@ -553,7 +553,7 @@ msgstr "Skrivning bytes"
 
 #: ../src/disk.c:767 ../src/disk.c:1225
 msgid "Read bytes"
-msgstr "Læsning bytes"
+msgstr "LÃ¦sning bytes"
 
 #: ../src/disk.c:778
 msgid "Disk I/O blocks per sec"
@@ -577,15 +577,15 @@ msgstr ""
 
 #: ../src/disk.c:1355 ../src/inet.c:1814 ../src/mem.c:1256 ../src/net.c:2920
 msgid "\t$M    maximum chart value\n"
-msgstr "\t$M    maximum graf værdi\n"
+msgstr "\t$M    maximum graf vÃ¦rdi\n"
 
 #: ../src/disk.c:1356
 msgid "\t$T    total read bytes + write bytes\n"
-msgstr "\t$T    total læste bytes + skrevne bytes\n"
+msgstr "\t$T    total lÃ¦ste bytes + skrevne bytes\n"
 
 #: ../src/disk.c:1357
 msgid "\t$r    read bytes\n"
-msgstr "\t$r    læste bytes\n"
+msgstr "\t$r    lÃ¦ste bytes\n"
 
 #: ../src/disk.c:1358
 msgid "\t$w    write bytes\n"
@@ -613,11 +613,11 @@ msgstr "GkrellM monterings fejl"
 
 #: ../src/fs.c:1570
 msgid "Primary"
-msgstr "Primær"
+msgstr "PrimÃ¦r"
 
 #: ../src/fs.c:1584 ../src/fs.c:2309
 msgid "Secondary"
-msgstr "Sekundær"
+msgstr "SekundÃ¦r"
 
 #: ../src/fs.c:1926 ../src/fs.c:2023 ../src/fs.c:2035 ../src/fs.c:2043
 msgid "Entry Error"
@@ -628,16 +628,16 @@ msgid ""
 "At least one primary fs monitor must exist to click on in order to show\n"
 "secondary ones.\n"
 msgstr ""
-"Mindst en primær filsystem overvågning skal eksistere for at man kan få vist "
-"de sekundære.\n"
+"Mindst en primÃ¦r filsystem overvÃ¥gning skal eksistere for at man kan fÃ¥ vist "
+"de sekundÃ¦re.\n"
 
 #: ../src/fs.c:2025
 msgid "Both a label and a mount point must be entered."
-msgstr "Både en beskrivelse og et monteringspunkt skal indtastes"
+msgstr "BÃ¥de en beskrivelse og et monteringspunkt skal indtastes"
 
 #: ../src/fs.c:2036
 msgid "Both mount and umount commands must be entered."
-msgstr "Både 'mount' og 'umount' kommandoerne skal indtastes."
+msgstr "BÃ¥de 'mount' og 'umount' kommandoerne skal indtastes."
 
 #: ../src/fs.c:2044
 msgid "Missing ejectable device entry."
@@ -688,12 +688,12 @@ msgid ""
 "of two ways:\n"
 "\n"
 msgstr ""
-"Indtast fil systemets monterings punkt der skal overvåges og indtast en\n"
+"Indtast fil systemets monterings punkt der skal overvÃ¥ges og indtast en\n"
 "beskrivelse af monterings punktet. Krell viser forskellen mellem antal "
 "blokke\n"
 "brugt i forhold til total antal blokke tilbage. Monterings kommandoen kan "
 "aktiveres\n"
-"på en af følgende måder:\n"
+"pÃ¥ en af fÃ¸lgende mÃ¥der:\n"
 
 #: ../src/fs.c:2431
 msgid "<b>\t1) Mounting using /etc/fstab: "
@@ -711,15 +711,15 @@ msgid ""
 "\tto be able to mount your floppy, your /etc/fstab could have\n"
 "\teither of:\n"
 msgstr ""
-"Såfremt et monterings punkt er i din\n"
-"\t/etc/fstab og du har rettigheder til så kan 'mount' og 'umount'\n"
-"\tkommandoerne aktiveres og køres for dette monterings punkt simpelthen\n"
+"SÃ¥fremt et monterings punkt er i din\n"
+"\t/etc/fstab og du har rettigheder til sÃ¥ kan 'mount' og 'umount'\n"
+"\tkommandoerne aktiveres og kÃ¸res for dette monterings punkt simpelthen\n"
 "\tved at aktivere \"Tillad /etc/fstab montering\" muligheden.\n"
 "\tMonterings tabel linierne i /etc/fstab skal have \"user\" eller \"owner\" "
 "flag\n"
-"\tsat for at tillade rettigheder til GKrellM undtagen hvis den køres som "
+"\tsat for at tillade rettigheder til GKrellM undtagen hvis den kÃ¸res som "
 "root.\n"
-"\tFor eksempel, hvis du kører GKrellM som normal bruger og du vil\n"
+"\tFor eksempel, hvis du kÃ¸rer GKrellM som normal bruger og du vil\n"
 "\thave mulighed for at montere din floppy, din /etc/fstab kunne have\n"
 "\ten linie som enten:\n"
 
@@ -751,11 +751,11 @@ msgid ""
 "\tbox.  A umount command must also be entered if you choose this\n"
 "\tmethod.  Example mount and umount entries using sudo:\n"
 msgstr ""
-"Såfremt GKrellM kører som root eller hvis\n"
-"\tdu har sudo rettigheder til at køre 'mount' kommandoer, så kan en\n"
+"SÃ¥fremt GKrellM kÃ¸rer som root eller hvis\n"
+"\tdu har sudo rettigheder til at kÃ¸re 'mount' kommandoer, sÃ¥ kan en\n"
 "\tbrugertilpasset 'mount' kommando indtastes i \"monterings kommando\"\n"
-"\tfeltet. En 'umount' kommando skal også indtastes, såfremt du vælger\n"
-"\tdenne metode. Eksempler på mount og umount linier ved brug af sudo:\n"
+"\tfeltet. En 'umount' kommando skal ogsÃ¥ indtastes, sÃ¥fremt du vÃ¦lger\n"
+"\tdenne metode. Eksempler pÃ¥ mount og umount linier ved brug af sudo:\n"
 
 #: ../src/fs.c:2454
 msgid "<i>\t\tsudo /bin/mount -t msdos /dev/fd0 /mnt/A\n"
@@ -773,14 +773,14 @@ msgid ""
 "\tin /etc/sudoers if using sudo.\n"
 "\n"
 msgstr ""
-"\tBemærk: monterings punktet anvendt i brugertilpaasset mount kommando\n"
-"\t(/mnt/A i dette eksemepl) skal være det samme som indstastet i\n"
-"\t\"Monterinspunkt\" feltet. Du bør have aktiveret NOPASSWD mulighed\n"
-"\ti /etc/sudoers såfremt du anvender sudo.\n"
+"\tBemÃ¦rk: monterings punktet anvendt i brugertilpaasset mount kommando\n"
+"\t(/mnt/A i dette eksemepl) skal vÃ¦re det samme som indstastet i\n"
+"\t\"Monterinspunkt\" feltet. Du bÃ¸r have aktiveret NOPASSWD mulighed\n"
+"\ti /etc/sudoers sÃ¥fremt du anvender sudo.\n"
 
 #: ../src/fs.c:2462
 msgid "<h>Primary and Secondary Monitors\n"
-msgstr "<h>Primære og Sekundære overvågninger\n"
+msgstr "<h>PrimÃ¦re og SekundÃ¦re overvÃ¥gninger\n"
 
 #: ../src/fs.c:2463
 #, no-c-format
@@ -800,18 +800,18 @@ msgid ""
 "mount/umount convenience.\n"
 "\n"
 msgstr ""
-"Fil system overvågninger kan laves som enten primære (altid vist)\n"
-"eller sekundære, som kan skjules og kun vises såfremt det er interresant.\n"
-"For eksemepl, du vil lave en primær fil system overvågning af root, home,\n"
-"eller user så de altid er vist, medens mindre brugte fil systemer som\n"
+"Fil system overvÃ¥gninger kan laves som enten primÃ¦re (altid vist)\n"
+"eller sekundÃ¦re, som kan skjules og kun vises sÃ¥fremt det er interresant.\n"
+"For eksemepl, du vil lave en primÃ¦r fil system overvÃ¥gning af root, home,\n"
+"eller user sÃ¥ de altid er vist, medens mindre brugte fil systemer som\n"
 "floppy,zip, backup partitioner, eksterne fil system type, etc.\n"
-"oprettes som sekundære fil system overvågning.\n"
-"Sekundære FS overvåning kan også konfigureres til at være synlige, såfremt\n"
+"oprettes som sekundÃ¦re fil system overvÃ¥gning.\n"
+"SekundÃ¦re FS overvÃ¥ning kan ogsÃ¥ konfigureres til at vÃ¦re synlige, sÃ¥fremt\n"
 "de er monterede, ved at aktivere \"Vis hvis monteret\". Ved at anvende\n"
-"denne mulighed, kan du vise den sekundære gruppe, montere et fil system,\n"
-"og have den FS overvågning synlig, selvom den sekundære grupper er skjult.\n"
+"denne mulighed, kan du vise den sekundÃ¦re gruppe, montere et fil system,\n"
+"og have den FS overvÃ¥gning synlig, selvom den sekundÃ¦re grupper er skjult.\n"
 "Et standard cdrom monterings punkt vil vises som 100% fyldt, men en "
-"overvågning\n"
+"overvÃ¥gning\n"
 "kunne oprettes blot for at have monterings muligeden tilstede.\n"
 "\n"
 
@@ -857,7 +857,7 @@ msgstr "\t$D    disken\n"
 
 #: ../src/fs.c:2498
 msgid "click on a panel to scroll a programmable display\n"
-msgstr "klik på panelet for at rulle den programmerbare visning\n"
+msgstr "klik pÃ¥ panelet for at rulle den programmerbare visning\n"
 
 #: ../src/fs.c:2499
 msgid "\t\tof file system capacities (default is total and free space).\n"
@@ -869,7 +869,7 @@ msgstr "<b>\tHjul "
 
 #: ../src/fs.c:2501
 msgid "Shows and hides the secondary file system monitors.\n"
-msgstr "Vis og skjul de sekundære fil system overvågninger.\n"
+msgstr "Vis og skjul de sekundÃ¦re fil system overvÃ¥gninger.\n"
 
 #: ../src/fs.c:2519
 msgid "Panels"
@@ -877,11 +877,11 @@ msgstr "Paneler"
 
 #: ../src/fs.c:2537
 msgid "Use binary units (MiB, GiG) for reporting disk capacities."
-msgstr "Anvend binære enheder (MiB, GiG) for raportering af disk kapaciteter."
+msgstr "Anvend binÃ¦re enheder (MiB, GiG) for raportering af disk kapaciteter."
 
 #: ../src/fs.c:2543
 msgid "Auto eject when ejectable devices are unmounted"
-msgstr "Auto udskyd når udskydbare enheder bliver afmonteret"
+msgstr "Auto udskyd nÃ¥r udskydbare enheder bliver afmonteret"
 
 #: ../src/fs.c:2552
 msgid "Seconds between data updates for local mounted file systems"
@@ -946,7 +946,7 @@ msgid ""
 "FreeBSD system dependent code was contributed by:\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
 msgstr ""
-"FreeBSD system afhængig kode bidraget af:\n"
+"FreeBSD system afhÃ¦ngig kode bidraget af:\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
 
 #: ../src/gui.c:804
@@ -960,7 +960,7 @@ msgid ""
 "NetBSD system dependent code was contributed by:\n"
 "Anthony Mallet <anthony.mallet@useless-ficus.net>"
 msgstr ""
-"NetBSD system afhængig kode bidraget af:\n"
+"NetBSD system afhÃ¦ngig kode bidraget af:\n"
 "Anthony Mallet <anthony.mallet@useless-ficus.net>"
 
 #: ../src/gui.c:820
@@ -968,7 +968,7 @@ msgid ""
 "Solaris system dependent code was contributed by:\n"
 "Daisuke Yabuki <dxy@acm.org>"
 msgstr ""
-"Solaris system afhængig kode bidraget af:\n"
+"Solaris system afhÃ¦ngig kode bidraget af:\n"
 "Daisuke Yabuki <dxy@acm.org>"
 
 #: ../src/gui.c:828
@@ -988,8 +988,8 @@ msgid ""
 "on meter style monitors.  Depending on the monitor, they show fast\n"
 "response data rates, a percentage of some capacity, or something else.\n"
 msgstr ""
-"Krells er de horisontale indikatorer under hver graf og på\n"
-"måler stil grafer. Afhængig af overvågnigen, viser disse hurtige\n"
+"Krells er de horisontale indikatorer under hver graf og pÃ¥\n"
+"mÃ¥ler stil grafer. AfhÃ¦ngig af overvÃ¥gnigen, viser disse hurtige\n"
 "data rater, en procentdel af en kapacitet, eller noget lignende.\n"
 
 #: ../src/gui.c:1001
@@ -1005,25 +1005,25 @@ msgid ""
 "some combination of the auto scaling modes may give best results.\n"
 msgstr ""
 "Standarden for de fleste grafer er at automatisk at justere antallet\n"
-"af indelinger og oplæsningen per indeling er vist således at data\n"
-"altid presenteres bedst muligt. Du kan ændre dette til fikserede indelinger\n"
-"af 1-5 og/eller fikserede indelings opløsning i grafens konfigurations\n"
-"vindue. I de fleste tilfælde vil auto skalering dog give de bedste "
+"af indelinger og oplÃ¦sningen per indeling er vist sÃ¥ledes at data\n"
+"altid presenteres bedst muligt. Du kan Ã¦ndre dette til fikserede indelinger\n"
+"af 1-5 og/eller fikserede indelings oplÃ¸sning i grafens konfigurations\n"
+"vindue. I de fleste tilfÃ¦lde vil auto skalering dog give de bedste "
 "resultater.\n"
 
 #: ../src/gui.c:1008 ../src/gui.c:1034 ../src/sensors.c:2908
 msgid "See the README or do a \"man gkrellm\" for more information.\n"
-msgstr "See README file eller udfør \"man gkrellm\" for mere information.\n"
+msgstr "See README file eller udfÃ¸r \"man gkrellm\" for mere information.\n"
 
 #: ../src/gui.c:1011
 msgid "Chart label format strings place text on charts using position codes:\n"
 msgstr ""
-"Graf beskrivelses format strenge placerer tekst på grafer ved at bruge\n"
-"følgende positions koder:\n"
+"Graf beskrivelses format strenge placerer tekst pÃ¥ grafer ved at bruge\n"
+"fÃ¸lgende positions koder:\n"
 
 #: ../src/gui.c:1012
 msgid "\t\\t    top left\n"
-msgstr "\t\\t    øverst venstre\n"
+msgstr "\t\\t    Ã¸verst venstre\n"
 
 #: ../src/gui.c:1013
 msgid "\t\\b    bottom left\n"
@@ -1031,12 +1031,12 @@ msgstr "\t\\b    nederst venstre\n"
 
 #: ../src/gui.c:1014
 msgid "\t\\n    next line\n"
-msgstr "\t\\n    næste linie\n"
+msgstr "\t\\n    nÃ¦ste linie\n"
 
 #: ../src/gui.c:1015
 msgid "\t\\N    next line only if last string had visible characters\n"
 msgstr ""
-"\t\\N    næste linie kun hvis den forrige streng havde synlige bogstaver\n"
+"\t\\N    nÃ¦ste linie kun hvis den forrige streng havde synlige bogstaver\n"
 
 #: ../src/gui.c:1016
 msgid "\t\\p    previous line\n"
@@ -1052,15 +1052,15 @@ msgstr "\t\\C    start teksten i center\n"
 
 #: ../src/gui.c:1019
 msgid "\t\\r    right justify\n"
-msgstr "\t\\r    højrestillet\n"
+msgstr "\t\\r    hÃ¸jrestillet\n"
 
 #: ../src/gui.c:1020
 msgid "\t\\f    use alternate font for the next string\n"
-msgstr "\t\\f    anvend alternativ skrifttype for den efterfølgende streng\n"
+msgstr "\t\\f    anvend alternativ skrifttype for den efterfÃ¸lgende streng\n"
 
 #: ../src/gui.c:1021
 msgid "\t\\w    use the following string to define a field width\n"
-msgstr "\t\\w    anvend den efterfølgende streng til at angive felt bredde\n"
+msgstr "\t\\w    anvend den efterfÃ¸lgende streng til at angive felt bredde\n"
 
 #: ../src/gui.c:1022
 msgid "\t\\a    draw left justified in the defined field width\n"
@@ -1068,7 +1068,7 @@ msgstr "\t\\a    tegn venstrestillet i den definered felt bredde\n"
 
 #: ../src/gui.c:1023
 msgid "\t\\e    draw right justified in the defined field width\n"
-msgstr "\t\\e    tegn højrestillet i den definerede felt bredde\n"
+msgstr "\t\\e    tegn hÃ¸jrestillet i den definerede felt bredde\n"
 
 #: ../src/gui.c:1024
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
@@ -1078,13 +1078,13 @@ msgstr "\t\\.     no-op.  Anvendes til at bryde en streng i to stykker\n"
 msgid ""
 "\t\\D0   bottom of charts first data view (D2 for second data view ...)\n"
 msgstr ""
-"\t\\D0   bunden af grafens første data vindue (D2 for anden data "
+"\t\\D0   bunden af grafens fÃ¸rste data vindue (D2 for anden data "
 "visning ...)\n"
 
 #: ../src/gui.c:1026
 msgid "\t\\D1   top of charts first data view (D3 for second data view ...)\n"
 msgstr ""
-"\t\\D1   toppen af grafens første data vindue (D3 for andet data "
+"\t\\D1   toppen af grafens fÃ¸rste data vindue (D3 for andet data "
 "vindue ...)\n"
 
 #: ../src/gui.c:1028
@@ -1102,13 +1102,13 @@ msgid ""
 "\tmove the mouse into the panel area of the monitor.\n"
 "\n"
 msgstr ""
-"\tMange overvågninger kan konfigureres til at starte programmer. Indtast "
+"\tMange overvÃ¥gninger kan konfigureres til at starte programmer. Indtast "
 "den\n"
-"\tønskede kommando hvor du kan se et \"kommando\" felt og en kommentar\n"
-"\tsåfremt du ønsker et tool-tip vist for kommandoen. Efter kommandoer er\n"
-"\tindtastet for en overvågning vil en knap blive vist når muse pilen "
+"\tÃ¸nskede kommando hvor du kan se et \"kommando\" felt og en kommentar\n"
+"\tsÃ¥fremt du Ã¸nsker et tool-tip vist for kommandoen. Efter kommandoer er\n"
+"\tindtastet for en overvÃ¥gning vil en knap blive vist nÃ¥r muse pilen "
 "flyttes\n"
-"\tind i panelet på overvågeren.\n"
+"\tind i panelet pÃ¥ overvÃ¥geren.\n"
 "\n"
 
 #: ../src/gui.c:1037 ../src/mail.c:3888
@@ -1119,28 +1119,28 @@ msgstr "Muse knap funktioner:\n"
 
 #: ../src/gui.c:1039
 msgid "clicking on charts will toggle a display of some extra info.\n"
-msgstr "klik på en graf will skifte til visgning af ekstra information.\n"
+msgstr "klik pÃ¥ en graf will skifte til visgning af ekstra information.\n"
 
 #: ../src/gui.c:1040 ../src/gui.c:1042
 msgid "<b>\tRight "
-msgstr "<b>\tHøjre "
+msgstr "<b>\tHÃ¸jre "
 
 #: ../src/gui.c:1041
 msgid "clicking on charts brings up a chart configuration window.\n"
-msgstr "klik på en graf viser grafens konfigurations vindue.\n"
+msgstr "klik pÃ¥ en graf viser grafens konfigurations vindue.\n"
 
 #: ../src/gui.c:1043
 msgid "clicking on many panels opens its monitor configuration window.\n"
 msgstr ""
-"klik på mange af panelerne åbner overvågnings konfigurations vinduet.\n"
+"klik pÃ¥ mange af panelerne Ã¥bner overvÃ¥gnings konfigurations vinduet.\n"
 
 #: ../src/gui.c:1072
 msgid "Hostname display"
-msgstr "Værtsnavn visning"
+msgstr "VÃ¦rtsnavn visning"
 
 #: ../src/gui.c:1078
 msgid "Short hostname"
-msgstr "Kort værtsnavn"
+msgstr "Kort vÃ¦rtsnavn"
 
 #: ../src/gui.c:1083
 msgid "System name display"
@@ -1158,7 +1158,7 @@ msgstr "Tillad flere instanser"
 msgid ""
 "Make gkrellm a topmost window (restart gkrellm for this to take effect)."
 msgstr ""
-"Gør gkrellm til et top vindue (genstart gkrellm for at dette skal tage "
+"GÃ¸r gkrellm til et top vindue (genstart gkrellm for at dette skal tage "
 "effekt)."
 
 #: ../src/gui.c:1110 ../src/hostname.c:400
@@ -1179,23 +1179,23 @@ msgstr "Egenskaber"
 
 #: ../src/gui.c:1131
 msgid "Set sticky state"
-msgstr "Aktivér klæbrig tilstand"
+msgstr "AktivÃ©r klÃ¦brig tilstand"
 
 #: ../src/gui.c:1134
 msgid "Set on top of other windows of the same type"
-msgstr "Aktivér at sætte top over vinduer af samme type"
+msgstr "AktivÃ©r at sÃ¦tte top over vinduer af samme type"
 
 #: ../src/gui.c:1137
 msgid "Set below other windows of the same type"
-msgstr "Aktivér at sætte under vinduer af samme type"
+msgstr "AktivÃ©r at sÃ¦tte under vinduer af samme type"
 
 #: ../src/gui.c:1144
 msgid "Set window type to be a dock or panel"
-msgstr "Aktivér at sætte vindue type til dock eller panel"
+msgstr "AktivÃ©r at sÃ¦tte vindue type til dock eller panel"
 
 #: ../src/gui.c:1149
 msgid "Use window manager decorations"
-msgstr "Anvend vindueshåndtering dekorationer"
+msgstr "Anvend vindueshÃ¥ndtering dekorationer"
 
 #: ../src/gui.c:1153
 msgid "Do not include on a taskbar"
@@ -1210,9 +1210,9 @@ msgid ""
 "Some of these properties require a standards compliant window manager.\n"
 "You may have to restart gkrellm for them to take effect.\n"
 msgstr ""
-"Nogle af disse egenskaber kræver en vindues håndtering der overholder visse "
+"Nogle af disse egenskaber krÃ¦ver en vindues hÃ¥ndtering der overholder visse "
 "standarder.\n"
-"Nogle gange er det nødvendigt at genstarte gkrellm for at ændringer træder i "
+"Nogle gange er det nÃ¸dvendigt at genstarte gkrellm for at Ã¦ndringer trÃ¦der i "
 "kraft.\n"
 
 #: ../src/gui.c:1575
@@ -1234,7 +1234,7 @@ msgstr "Forfatter:"
 
 #: ../src/gui.c:1934
 msgid "Track Gtk theme changes for similarly named themes"
-msgstr "Følg Gtk tema ændringer for temaer med lignende navne"
+msgstr "FÃ¸lg Gtk tema Ã¦ndringer for temaer med lignende navne"
 
 #: ../src/gui.c:1941
 msgid "Default"
@@ -1299,7 +1299,7 @@ msgstr "Om"
 
 #: ../src/gui.c:2399
 msgid "Monitors"
-msgstr "Overvågninger"
+msgstr "OvervÃ¥gninger"
 
 #: ../src/gui.c:2471 ../src/gui.c:2482
 msgid "/Quit"
@@ -1315,7 +1315,7 @@ msgstr "/Tema/Forrige"
 
 #: ../src/gui.c:2480
 msgid "/Theme/Next"
-msgstr "/Tema/Næste"
+msgstr "/Tema/NÃ¦ste"
 
 #: ../src/gui.c:2489
 msgid "/Theme prev"
@@ -1323,7 +1323,7 @@ msgstr "/Tema forrige"
 
 #: ../src/gui.c:2490
 msgid "/Theme next"
-msgstr "/Tema næste"
+msgstr "/Tema nÃ¦ste"
 
 #: ../src/inet.c:628
 #, c-format
@@ -1365,18 +1365,18 @@ msgstr ""
 "Inet grafer viser historiske TCP port forbindelser per minut eller time.\n"
 "Under grafen er der en stribe hvor der vises markering for port "
 "forbindelser\n"
-"i sekund intervaller. Inet krell har en full skala værdi af 5 og opsamling "
+"i sekund intervaller. Inet krell har en full skala vÃ¦rdi af 5 og opsamling "
 "en gang\n"
 "per sekund. Extraf information der vises er de aktuelle TCP port "
 "forbindelser.\n"
 "\n"
-"For hver enkelt internet overvågning, kan du specificere two data sæt with\n"
+"For hver enkelt internet overvÃ¥gning, kan du specificere two data sÃ¦t with\n"
 "enten en eller two port numre (som ikke er nul). To porte er tilladt\n"
-"fordi nogle internet porte er beslægtede og du ønsker måske at gruppere "
+"fordi nogle internet porte er beslÃ¦gtede og du Ã¸nsker mÃ¥ske at gruppere "
 "dem.\n"
 "Se i /etc/services for de enkelte port numres funktion og beskrivelse.\n"
 "\n"
-"For eksempel hvis du opretter en inet overvågning:\n"
+"For eksempel hvis du opretter en inet overvÃ¥gning:\n"
 
 #: ../src/inet.c:1803
 msgid "<i>\thttp 80 8080   ftp 21\n"
@@ -1389,9 +1389,9 @@ msgid ""
 "on the single ftp port 21 are plotted in another color.\n"
 "\n"
 msgstr ""
-"Http forbindelser på standard http port 80 og www web cache service\n"
-"på port 8080 bliver kombineret og vist i en farve. Ftp forbindelser\n"
-"på den enkelte ftp port 21 bliver vist i en anden farve.\n"
+"Http forbindelser pÃ¥ standard http port 80 og www web cache service\n"
+"pÃ¥ port 8080 bliver kombineret og vist i en farve. Ftp forbindelser\n"
+"pÃ¥ den enkelte ftp port 21 bliver vist i en anden farve.\n"
 
 #: ../src/inet.c:1809
 msgid ""
@@ -1399,8 +1399,8 @@ msgid ""
 "Port1 are monitored and included in the plot.\n"
 "\n"
 msgstr ""
-"Hvis interval knappen er aktiv, så vil alle port numre mellem Port0 og\n"
-"Port1 bliver overvåget og inkluderet i grafen.\n"
+"Hvis interval knappen er aktiv, sÃ¥ vil alle port numre mellem Port0 og\n"
+"Port1 bliver overvÃ¥get og inkluderet i grafen.\n"
 "\n"
 
 #: ../src/inet.c:1815
@@ -1436,12 +1436,12 @@ msgid ""
 "click on an inet chart to toggle the extra info display of\n"
 "\t\tcurrent TCP port connections.\n"
 msgstr ""
-"klik på en inet graf for at aktivere den ekstra information\n"
+"klik pÃ¥ en inet graf for at aktivere den ekstra information\n"
 "\t\tvisning af aktuell TCP port forbindelser.\n"
 
 #: ../src/inet.c:1828
 msgid "click on an inet chart to toggle hour/minute charts.\n"
-msgstr "klik på en inet graf for skifte mellem timer/minutter grafer.\n"
+msgstr "klik pÃ¥ en inet graf for skifte mellem timer/minutter grafer.\n"
 
 #: ../src/inet.c:1855
 msgid "Ports"
@@ -1518,11 +1518,11 @@ msgstr "Kan ikke initialisere SSL metode."
 
 #: ../src/mail.c:823
 msgid "Cannot initialize SSL server certificate handler."
-msgstr "Kan ikke initialisere SSL server certifikat håndtering."
+msgstr "Kan ikke initialisere SSL server certifikat hÃ¥ndtering."
 
 #: ../src/mail.c:829
 msgid "Cannot initialize SSL handler."
-msgstr "Kan ikke initialisere SSL håndtering."
+msgstr "Kan ikke initialisere SSL hÃ¥ndtering."
 
 #: ../src/mail.c:955 ../src/mail.c:1027
 msgid "could not decode BASE64 challenge\n"
@@ -1569,7 +1569,7 @@ msgstr "<h>Mail konti\n"
 #: ../src/mail.c:3840
 msgid "Mailboxes to monitor can be local or remote mailbox types.\n"
 msgstr ""
-"Mail kontoer der overvåges kan enten være lokale eller fjerne mail konto "
+"Mail kontoer der overvÃ¥ges kan enten vÃ¦re lokale eller fjerne mail konto "
 "typer.\n"
 
 #: ../src/mail.c:3841
@@ -1577,7 +1577,7 @@ msgid ""
 "For local mailboxes, the path name may be a mbox file or it may be\n"
 "a Maildir or MH mail style directory.\n"
 msgstr ""
-"For lokale mail konti, kan stien pege på en mbox fil eller\n"
+"For lokale mail konti, kan stien pege pÃ¥ en mbox fil eller\n"
 "en Maildir eller MH mail type folder.\n"
 
 #: ../src/mail.c:3849
@@ -1590,7 +1590,7 @@ msgid ""
 "it can be launched by clicking on the mail monitor message count button.\n"
 msgstr ""
 "Hvis du indtaster et mail program (mail agent eller MUA)\n"
-"kan det startes ved at klikke på mail overvågningens besked tæller knap.\n"
+"kan det startes ved at klikke pÃ¥ mail overvÃ¥gningens besked tÃ¦ller knap.\n"
 
 #: ../src/mail.c:3853
 msgid "<b>Sound notify program\n"
@@ -1601,7 +1601,7 @@ msgid ""
 "If you enter a notify (sound) command, it will be run when new mail\n"
 "is detected.\n"
 msgstr ""
-"Såfremt du indtaster en besked kommando, vil dette køre når ny post\n"
+"SÃ¥fremt du indtaster en besked kommando, vil dette kÃ¸re nÃ¥r ny post\n"
 "er fundet\n"
 
 #: ../src/mail.c:3861
@@ -1613,7 +1613,7 @@ msgid ""
 "If you want to download remote mail or check for remote mail without\n"
 "using the builtin POP3 or IMAP mail checking which is set up in the\n"
 msgstr ""
-"Såfremt du anvender et program til at hente eller checke ekstern post\n"
+"SÃ¥fremt du anvender et program til at hente eller checke ekstern post\n"
 "uden at anvende de indbyggede POP3 eller IMAP protokoller som er sat op i\n"
 
 #: ../src/mail.c:3864 ../src/mail.c:3882
@@ -1633,25 +1633,25 @@ msgid ""
 "must tell GKrellM this is the expected behaviour by selecting in the\n"
 "Options tab:\n"
 msgstr ""
-" fanebladet, så indtast din hent/tjekke kommando.\n"
-"F.eks., fetchmail kan køres periodisk for at hente post\n"
+" fanebladet, sÃ¥ indtast din hent/tjekke kommando.\n"
+"F.eks., fetchmail kan kÃ¸res periodisk for at hente post\n"
 "fra en server til din lokale mail konto hvor GKrellM\n"
-"så kan tælle beskederne.\n"
+"sÃ¥ kan tÃ¦lle beskederne.\n"
 "\n"
-"Eller GKrellM can læse udskriften fra et program der tæller antallet\n"
-"af beskeder lokalt eller på en server. Såfremt du anvender en kommando\n"
-"der gøre dette, skal du aktivere dette i fanebladet for Egenskaber:\n"
+"Eller GKrellM can lÃ¦se udskriften fra et program der tÃ¦ller antallet\n"
+"af beskeder lokalt eller pÃ¥ en server. SÃ¥fremt du anvender en kommando\n"
+"der gÃ¸re dette, skal du aktivere dette i fanebladet for Egenskaber:\n"
 
 #: ../src/mail.c:3875
 msgid "<i>\tFetch/check program checks messages only\n"
-msgstr "<i>\tHent/tjek program tæller kun beskeder\n"
+msgstr "<i>\tHent/tjek program tÃ¦ller kun beskeder\n"
 
 #: ../src/mail.c:3876
 msgid ""
 "For checking messages on a remote server, GKrellM can read the\n"
 "output of the program "
 msgstr ""
-"For at tjekke beskeder på en server kan GKrellM læse udskriften\n"
+"For at tjekke beskeder pÃ¥ en server kan GKrellM lÃ¦se udskriften\n"
 "programmet "
 
 #: ../src/mail.c:3878
@@ -1660,37 +1660,37 @@ msgstr "<i>fetchmail -c"
 
 #: ../src/mail.c:3879
 msgid " (you must append the -c).\n"
-msgstr " (du skal tilføje -c).\n"
+msgstr " (du skal tilfÃ¸je -c).\n"
 
 #: ../src/mail.c:3880
 msgid ""
 "But, do not combine these methods for the same mailbox!  If you enter a\n"
 "POP3 mailbox in the "
 msgstr ""
-"NB. Du må ikke anvende denne metode for den samme mail konto. Hvis du "
+"NB. Du mÃ¥ ikke anvende denne metode for den samme mail konto. Hvis du "
 "bruger\n"
 "POP3 til at tjekke en mailbox"
 
 #: ../src/mail.c:3883
 msgid " tab, then don't check it again with fetchmail.\n"
-msgstr " må du ikke tjekke den igen med fetchmail\n"
+msgstr " mÃ¥ du ikke tjekke den igen med fetchmail\n"
 
 #: ../src/mail.c:3890
 msgid "click the mail count button to launch the mail reading program.\n"
-msgstr "klikker man på mail tæller knappen starter dette mail programmet.\n"
+msgstr "klikker man pÃ¥ mail tÃ¦ller knappen starter dette mail programmet.\n"
 
 #: ../src/mail.c:3891
 msgid "\t\tIf options permit, also stop animations and reset remote counts.\n"
 msgstr ""
 "\t\tHvis egenskaberne tillader det, stop animationer og nulstil eksterne "
-"tællere.\n"
+"tÃ¦llere.\n"
 
 #: ../src/mail.c:3893
 msgid ""
 "click the envelope decal to force a mail check regardless of\n"
 "\t\tany mute mode or inhibit mail checking option settings.\n"
 msgstr ""
-"click på konvelut ikonet for at tvinge et tjek af mail, uanset\n"
+"click pÃ¥ konvelut ikonet for at tvinge et tjek af mail, uanset\n"
 "\t\tindstilleng af Stille eller Forbyd mail tjek egenskaberne.\n"
 
 #: ../src/mail.c:3896
@@ -1699,7 +1699,7 @@ msgid ""
 "\t\tthe sound notify program and optionally inhibits all mail\n"
 "\t\tchecking.\n"
 msgstr ""
-"click på mail panelet for at skifte til Stille indstilling\n"
+"click pÃ¥ mail panelet for at skifte til Stille indstilling\n"
 "\t\tsom bevirker at lyd besked programmet og valgfrit stopper\n"
 "\t\talt mail tjek\n"
 
@@ -1733,7 +1733,7 @@ msgstr "sekunder"
 
 #: ../src/mail.c:4023
 msgid "Do remote checks every"
-msgstr "Udfør server tjek hver"
+msgstr "UdfÃ¸r server tjek hver"
 
 #: ../src/mail.c:4025
 msgid "Check mail every"
@@ -1801,7 +1801,7 @@ msgstr "Animation"
 
 #: ../src/mail.c:4207
 msgid "Animation Select"
-msgstr "Vælg animation"
+msgstr "VÃ¦lg animation"
 
 #: ../src/mail.c:4212
 msgid "None"
@@ -1813,7 +1813,7 @@ msgstr "Konvolut"
 
 #: ../src/mail.c:4220
 msgid "Daemon"
-msgstr "Dæmon"
+msgstr "DÃ¦mon"
 
 #: ../src/mail.c:4222
 msgid "Penguin"
@@ -1825,11 +1825,11 @@ msgstr "Begge"
 
 #: ../src/mail.c:4239
 msgid "Run animation continuously as long as there is a new mail count"
-msgstr "Kør animationen så længe der er ny post"
+msgstr "KÃ¸r animationen sÃ¥ lÃ¦nge der er ny post"
 
 #: ../src/mail.c:4246
 msgid "Message Counting"
-msgstr "Tæl beskeder"
+msgstr "TÃ¦l beskeder"
 
 #: ../src/mail.c:4251
 msgid "new/total"
@@ -1841,21 +1841,21 @@ msgstr "nye"
 
 #: ../src/mail.c:4259
 msgid "do not count"
-msgstr "tæl ikke"
+msgstr "tÃ¦l ikke"
 
 #: ../src/mail.c:4272
 msgid "Fetch/check program checks messages only (see Mail Info tab)"
-msgstr "Hent/tjek program tæller kun beskeder (see Mail Info faneblad)"
+msgstr "Hent/tjek program tÃ¦ller kun beskeder (see Mail Info faneblad)"
 
 #: ../src/mail.c:4277
 msgid "Reset remote message counts when message count button is pressed."
-msgstr "Nulstil server besked tæller når besked tæller knap bliv aktiveret"
+msgstr "Nulstil server besked tÃ¦ller nÃ¥r besked tÃ¦ller knap bliv aktiveret"
 
 #: ../src/mail.c:4282
 msgid "Count accessed but unseen mail as new (if this status is available)"
 msgstr ""
-"Tæl antallet af tilgåede beskeder som ikke er læst som ny (såfremt denne "
-"status er tilgængelig)"
+"TÃ¦l antallet af tilgÃ¥ede beskeder som ikke er lÃ¦st som ny (sÃ¥fremt denne "
+"status er tilgÃ¦ngelig)"
 
 #: ../src/mail.c:4287
 msgid "Mute mode inhibits all mail checking, not just notify (sound) program"
@@ -1864,7 +1864,7 @@ msgstr ""
 
 #: ../src/mail.c:4292
 msgid "Inhibit all mail checking while the mail reader is running"
-msgstr "Stop mail tjek medens mail program kører"
+msgstr "Stop mail tjek medens mail program kÃ¸rer"
 
 #: ../src/mail.c:4297
 msgid "Allow multiple launches of the mail reader program"
@@ -1876,7 +1876,7 @@ msgstr "Vis mail konti der indeholder ny post i et tool-tip"
 
 #: ../src/mail.c:4308
 msgid "Ignore .mh_sequences when checking MH mail."
-msgstr "Ignorer .mg_sequences når der tjekkes MH post."
+msgstr "Ignorer .mg_sequences nÃ¥r der tjekkes MH post."
 
 #: ../src/mail.c:4331
 msgid "Mail"
@@ -1890,14 +1890,14 @@ msgid ""
 "\n"
 "Read the Info pages in the config for setup help."
 msgstr ""
-"Du kan konfigurere dine overvågere ved at højre klikke\n"
-"på top rammen af GKrellM eller ved at trykke på F1 tasten\n"
+"Du kan konfigurere dine overvÃ¥gere ved at hÃ¸jre klikke\n"
+"pÃ¥ top rammen af GKrellM eller ved at trykke pÃ¥ F1 tasten\n"
 "\n"
-"Læs info sider i konfigurationen for at få hjælp til opsætningen."
+"LÃ¦s info sider i konfigurationen for at fÃ¥ hjÃ¦lp til opsÃ¦tningen."
 
 #: ../src/main.c:174
 msgid "Error: Could not load all fonts.\n"
-msgstr "Fejl: Kunne ikke indlæse alle skrifttyperne.\n"
+msgstr "Fejl: Kunne ikke indlÃ¦se alle skrifttyperne.\n"
 
 #: ../src/main.c:1704
 msgid "GKrellM Introduction"
@@ -2075,15 +2075,15 @@ msgid ""
 "command.  If you show three memory krells, the kernel \"raw free\" is\n"
 "the space after the rightmost krell.\n"
 msgstr ""
-"Brugt og fri hukommelse bliver beregnet fra kernens værdier for brugt og "
+"Brugt og fri hukommelse bliver beregnet fra kernens vÃ¦rdier for brugt og "
 "fri\n"
-"ved at addere eller subtrahere værdierne for buffere og cache hukommelse. "
+"ved at addere eller subtrahere vÃ¦rdierne for buffere og cache hukommelse. "
 "Se\n"
 "i README filen og sammenlign \"-/+ buffers/cache:\" linien fra kommandoen "
 "'free'\n"
-"Vis du viser 3 hukommelses krells, så er kernenes \"raw free\" området "
+"Vis du viser 3 hukommelses krells, sÃ¥ er kernenes \"raw free\" omrÃ¥det "
 "efter\n"
-"den krell længst til højre.\n"
+"den krell lÃ¦ngst til hÃ¸jre.\n"
 
 #: ../src/mem.c:1257
 msgid "\t$T    total swap in blocks + swap out blocks\n"
@@ -2103,7 +2103,7 @@ msgid ""
 "panels (a MiB is a binary megabyte - 2^20):\n"
 msgstr ""
 "Erstatnings variabler til format strengen for Mem og Swap\n"
-"panelern (en MiB er en binær megabyte - 2^20):\n"
+"panelern (en MiB er en binÃ¦r megabyte - 2^20):\n"
 
 #: ../src/mem.c:1265
 msgid "For memory and swap:\n"
@@ -2156,20 +2156,20 @@ msgid ""
 "click on a panel to scroll a programmable display of\n"
 "\t\tof memory or swap usage.\n"
 msgstr ""
-"klik på et panel for at rulle den programmerbare visning\n"
+"klik pÃ¥ et panel for at rulle den programmerbare visning\n"
 "\t\taf hukommelse og swap forbrug.\n"
 
 #: ../src/mem.c:1315
 msgid "Enable swap pages in/out chart"
-msgstr "Aktivér swap sider ind/ud graf"
+msgstr "AktivÃ©r swap sider ind/ud graf"
 
 #: ../src/mem.c:1321
 msgid "Enable swap meter"
-msgstr "Aktivér swap måler"
+msgstr "AktivÃ©r swap mÃ¥ler"
 
 #: ../src/mem.c:1335
 msgid "Enable memory meter"
-msgstr "Aktivér hukommelses måler"
+msgstr "AktivÃ©r hukommelses mÃ¥ler"
 
 #: ../src/mem.c:1343
 msgid "Show three memory krells:   [used | buffers | cache | raw free]"
@@ -2222,12 +2222,12 @@ msgstr ""
 
 #: ../src/net.c:749
 msgid "Month"
-msgstr "Måned"
+msgstr "MÃ¥ned"
 
 #: ../src/net.c:806
 #, c-format
 msgid "get_connect_state changed from %d to %d  (check=%d)\n"
-msgstr "get_connect_state ændret fra %d til %d (tjek=%d)\n"
+msgstr "get_connect_state Ã¦ndret fra %d til %d (tjek=%d)\n"
 
 #: ../src/net.c:849
 #, c-format
@@ -2284,11 +2284,11 @@ msgid ""
 "\tlock file /var/lock/LCK..modem.  If your pppd setup does not\n"
 "\tuse /dev/modem, then you can configure an alternative with:\n"
 msgstr ""
-"Standby er den status modem linien er sålænge ppp er igang\n"
-"\tmed at forbinde. Tændt status er når ppp forbindelsen er oprettet.\n"
-"\tLåsningen af telefon linien er afgjort på baggrund modem låse filen\n"
-"\t/var/lock/LCK..modem. Såfremt din pppd konfiguration ikke anvender\n"
-"\t/dev/modem, så kan du konfigurere et alternativ med:\n"
+"Standby er den status modem linien er sÃ¥lÃ¦nge ppp er igang\n"
+"\tmed at forbinde. TÃ¦ndt status er nÃ¥r ppp forbindelsen er oprettet.\n"
+"\tLÃ¥sningen af telefon linien er afgjort pÃ¥ baggrund modem lÃ¥se filen\n"
+"\t/var/lock/LCK..modem. SÃ¥fremt din pppd konfiguration ikke anvender\n"
+"\t/dev/modem, sÃ¥ kan du konfigurere et alternativ med:\n"
 
 #: ../src/net.c:2899
 msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"
@@ -2301,8 +2301,8 @@ msgid ""
 "\tthe time stamp of this file is the base for the on line time.\n"
 msgstr ""
 "\thvor ttySx er den tty enhed dit modem anvender. Ppp tilkoblet status\n"
-"\ter afgjort af tilstedeværelsen af filen /var/run/pppX.pid og\n"
-"\ttidskoden på denne file anvendes for det tidspunkt du gik online.\n"
+"\ter afgjort af tilstedevÃ¦relsen af filen /var/run/pppX.pid og\n"
+"\ttidskoden pÃ¥ denne file anvendes for det tidspunkt du gik online.\n"
 
 #: ../src/net.c:2906
 msgid ""
@@ -2313,9 +2313,9 @@ msgid ""
 "\tstate\n"
 msgstr ""
 "Time knappes standby status virker ikke med isdn\n"
-"\tenheder der altid er ruted. Forbindelses tilstanden så længe\n"
+"\tenheder der altid er ruted. Forbindelses tilstanden sÃ¥ lÃ¦nge\n"
 "\tippp enheden er ruted. Online timeren bliver nulstillet\n"
-"\tnår isdn enheden går fra offline til online status\n"
+"\tnÃ¥r isdn enheden gÃ¥r fra offline til online status\n"
 
 #: ../src/net.c:2921
 msgid "\t$T    receive + transmit bytes\n"
@@ -2347,7 +2347,7 @@ msgstr "\t$L    valgfri graf beksrivelse\n"
 
 #: ../src/net.c:2928
 msgid "\t$I    the net interface name\n"
-msgstr "\t$I    netværks enhedens navn\n"
+msgstr "\t$I    netvÃ¦rks enhedens navn\n"
 
 #: ../src/net.c:2930
 msgid ""
@@ -2356,7 +2356,7 @@ msgid ""
 "cumulative weekly receive + transmit bytes.\n"
 msgstr ""
 "De akkumulerede variable kan anvende 'd', 'w' eller 'm' for daglig,\n"
-"ugentlig eller månedlige totaler. F. eks. : $Ow for en\n"
+"ugentlig eller mÃ¥nedlige totaler. F. eks. : $Ow for en\n"
 "akkumuleret ugentlig modtaget + sendt bytes.\n"
 
 #: ../src/net.c:2956
@@ -2365,7 +2365,7 @@ msgstr "Timer Knap"
 
 #: ../src/net.c:2962
 msgid "Enable timer button"
-msgstr "Aktivér timer knap"
+msgstr "AktivÃ©r timer knap"
 
 #: ../src/net.c:2967
 msgid "Show seconds"
@@ -2386,7 +2386,7 @@ msgstr "Stop kommando"
 #: ../src/net.c:3027
 #, c-format
 msgid "Enable %s"
-msgstr "Aktivér %s"
+msgstr "AktivÃ©r %s"
 
 #: ../src/net.c:3044
 msgid "Force chart to be always shown even if interface is not routed."
@@ -2410,7 +2410,7 @@ msgstr "\\f\\ww\\c\\f$M\\D2\\f\\ar\\.$r\\D1\\f\\at\\.$t\\b\\c\\f$L"
 
 #: ../src/net.c:3102
 msgid "Start day for cumulative monthly transmit and receive bytes"
-msgstr "Start dag for de akkumulerede månedelige sendte og modtagne bytes"
+msgstr "Start dag for de akkumulerede mÃ¥nedelige sendte og modtagne bytes"
 
 #: ../src/net.c:3121
 msgid "Net"
@@ -2431,7 +2431,7 @@ msgstr "efter"
 
 #: ../src/plugins.c:836
 msgid "before"
-msgstr "før"
+msgstr "fÃ¸r"
 
 #: ../src/plugins.c:896 ../src/plugins.c:903 ../src/plugins.c:919
 #, c-format
@@ -2472,7 +2472,7 @@ msgstr "GKrellM Placering Modul"
 
 #: ../src/plugins.c:1537
 msgid "Builtin Monitors"
-msgstr "Indbyggede overvågere"
+msgstr "Indbyggede overvÃ¥gere"
 
 #: ../src/plugins.c:1567
 msgid "Place Plugin"
@@ -2480,7 +2480,7 @@ msgstr "Placer Modul"
 
 #: ../src/plugins.c:1573
 msgid "Before selected builtin monitor"
-msgstr "Før valgt indbygger overvåger"
+msgstr "FÃ¸r valgt indbygger overvÃ¥ger"
 
 #: ../src/plugins.c:1580
 msgid "With gravity"
@@ -2488,7 +2488,7 @@ msgstr "Med tyngdekraft"
 
 #: ../src/plugins.c:1585
 msgid "After selected builtin monitor"
-msgstr "Efter valgt indbygget overvåger"
+msgstr "Efter valgt indbygget overvÃ¥ger"
 
 #: ../src/plugins.c:1593
 msgid "Plugin Defaults"
@@ -2541,7 +2541,7 @@ msgstr "<h>Proc Graf"
 #: ../src/proc.c:889
 msgid "The krell shows process forks with a full scale value of 10 forks.\n"
 msgstr ""
-"krellen viser proces forgreninger med en fuld skala værdi af 10 "
+"krellen viser proces forgreninger med en fuld skala vÃ¦rdi af 10 "
 "forgreninger.\n"
 
 #: ../src/proc.c:890
@@ -2551,21 +2551,21 @@ msgid ""
 "fixed at 10 when using the auto number of grids mode, and at 50 divided by\n"
 "the number of grids when using a fixed number of grids mode.\n"
 msgstr ""
-"Medens både belastning og forgrenings data bliver afbildet på grafen,\n"
-"kan indelings opløsningen sættes for belastning alene. Indelings "
-"opløsningen\n"
-"for forgreninger er låst på 10 når indelinger står til auto, og den bliver\n"
-"sat til 50 divideret med antalet af indeling når et konstant antal "
+"Medens bÃ¥de belastning og forgrenings data bliver afbildet pÃ¥ grafen,\n"
+"kan indelings oplÃ¸sningen sÃ¦ttes for belastning alene. Indelings "
+"oplÃ¸sningen\n"
+"for forgreninger er lÃ¥st pÃ¥ 10 nÃ¥r indelinger stÃ¥r til auto, og den bliver\n"
+"sat til 50 divideret med antalet af indeling nÃ¥r et konstant antal "
 "indelingen\n"
 "anvendes.\n"
 
 #: ../src/proc.c:897
 msgid "\t$L    maximum chart value (load)\n"
-msgstr "\t$L    maximum graf værdi (belastning)\n"
+msgstr "\t$L    maximum graf vÃ¦rdi (belastning)\n"
 
 #: ../src/proc.c:898
 msgid "\t$F    maximum chart value (forks)\n"
-msgstr "\t$F    maximum graf værdi (forgreninger)\n"
+msgstr "\t$F    maximum graf vÃ¦rdi (forgreninger)\n"
 
 #: ../src/proc.c:899
 msgid "\t$l    load\n"
@@ -2585,7 +2585,7 @@ msgstr "\t$u    brugere\n"
 
 #: ../src/proc.c:922
 msgid "Enable Proc chart"
-msgstr "Aktivér Proc graf"
+msgstr "AktivÃ©r Proc graf"
 
 #: ../src/proc.c:971
 msgid "\\f$L\\r\\f$F \\w88\\b\\p\\a$p\\f procs\\n\\e$u\\f users"
@@ -2606,15 +2606,15 @@ msgstr "Sensorer"
 
 #: ../src/sensors.c:1692
 msgid "Sensor Volt Limits"
-msgstr "Sensorer Volt grænser"
+msgstr "Sensorer Volt grÃ¦nser"
 
 #: ../src/sensors.c:1696
 msgid "Sensor Temperature Limits (in displayed degree units)"
-msgstr "Sensorer Temparatur gærnse (i viste grad enheder)"
+msgstr "Sensorer Temparatur gÃ¦rnse (i viste grad enheder)"
 
 #: ../src/sensors.c:1700
 msgid "Sensor Fan RPM Limits"
-msgstr "Sensorer Blæser RPM grænser"
+msgstr "Sensorer BlÃ¦ser RPM grÃ¦nser"
 
 #: ../src/sensors.c:2036 ../src/sensors.c:2838
 msgid "Temperatures"
@@ -2622,7 +2622,7 @@ msgstr "Temperatur"
 
 #: ../src/sensors.c:2043
 msgid "Fans"
-msgstr "Blæser"
+msgstr "BlÃ¦ser"
 
 #: ../src/sensors.c:2050 ../src/sensors.c:2851
 msgid "Voltages"
@@ -2646,7 +2646,7 @@ msgid ""
 "see the GKrellM README for more information.\n"
 msgstr ""
 "Indtast data skalerings faktorer and justering for sensorerne hvis\n"
-"standard værdier ikke er korrekte for dit motherboard. Konsulter man "
+"standard vÃ¦rdier ikke er korrekte for dit motherboard. Konsulter man "
 "gkrellm\n"
 "eller GKrellM README filen.\n"
 
@@ -2658,15 +2658,15 @@ msgstr ""
 
 #: ../src/sensors.c:2694
 msgid "Drag and drop sensor rows to change the displayed order.\n"
-msgstr "Træk og slip sensor rækker for at ændre visnings rækkefølgen.\n"
+msgstr "TrÃ¦k og slip sensor rÃ¦kker for at Ã¦ndre visnings rÃ¦kkefÃ¸lgen.\n"
 
 #: ../src/sensors.c:2696
 msgid "Temperature offset values must be in centigrade units.\n"
-msgstr "Temperatur justering værdier skal være i celsius grader.\n"
+msgstr "Temperatur justering vÃ¦rdier skal vÃ¦re i celsius grader.\n"
 
 #: ../src/sensors.c:2699
 msgid "\t$s    current sensor value.\n"
-msgstr "\t$s    aktuelle sensor værdig\n"
+msgstr "\t$s    aktuelle sensor vÃ¦rdig\n"
 
 #: ../src/sensors.c:2700
 msgid "\t$l    sensor label.\n"
@@ -2716,7 +2716,7 @@ msgstr ""
 
 #: ../src/uptime.c:282
 msgid "Enable Uptime"
-msgstr "Aktivér oppetid"
+msgstr "AktivÃ©r oppetid"
 
 #: ../src/uptime.c:289 ../src/uptime.c:299
 msgid "Uptime"
@@ -2737,7 +2737,7 @@ msgstr "Afslutter fordi flere instanser ikke er tilladt.\n"
 
 #: ../src/winops-x11.c:458
 msgid "Warning: -w flag is ignored when the window dock type is set"
-msgstr "Advaserl: -w flag bliver ignoreret når vinduets dock type er sat"
+msgstr "Advaserl: -w flag bliver ignoreret nÃ¥r vinduets dock type er sat"
 
 #: ../src/sysdeps/linux.c:3877
 msgid "Use nvclock for NVIDIA GPU temperatures"
@@ -2748,7 +2748,7 @@ msgstr ""
 #~ "Unseen: %d\n"
 #~ msgstr ""
 #~ "Beskeder: %d\n"
-#~ "Ulæste: %d\n"
+#~ "UlÃ¦ste: %d\n"
 
 #~ msgid "Display 24 hour instead of 12 hour time"
 #~ msgstr "Vis 24 timer istedet for 12 timers ur"
@@ -2813,43 +2813,43 @@ msgstr ""
 #~ "\n"
 #~ msgstr ""
 #~ "anvendelse: gkrellm [flag]\n"
-#~ "   -t, --theme theme_dir    Vælg tema folder.\n"
-#~ "   -g, --geometry +x+y      Set position af vinduet på skærmen.\n"
-#~ "       --wm                 Tillad vindue håndterings dekorationer.\n"
+#~ "   -t, --theme theme_dir    VÃ¦lg tema folder.\n"
+#~ "   -g, --geometry +x+y      Set position af vinduet pÃ¥ skÃ¦rmen.\n"
+#~ "       --wm                 Tillad vindue hÃ¥ndterings dekorationer.\n"
 #~ "       --m2                 Venstre knap oprullning (for 2 knaps mus)\n"
 #~ "       --nt                 Ingen transparens\n"
 #~ "   -w, --withdrawn          Vis GKrellM tilbagetrukken.\n"
 #~ "   -c, --config suffix      Anvend alternativ konfigurations fil ved\n"
-#~ "                            at tilføje \"suffix\" til konfigurations "
+#~ "                            at tilfÃ¸je \"suffix\" til konfigurations "
 #~ "filens navn.\n"
-#~ "   -f, --force-host-config  Opret konfigurations filter ved at tilføje\n"
-#~ "                            værtsnavnet til konfigurations filens navn. "
-#~ "Efterfølgende\n"
-#~ "                            kørsler vil automatisk anvende disse, "
+#~ "   -f, --force-host-config  Opret konfigurations filter ved at tilfÃ¸je\n"
+#~ "                            vÃ¦rtsnavnet til konfigurations filens navn. "
+#~ "EfterfÃ¸lgende\n"
+#~ "                            kÃ¸rsler vil automatisk anvende disse, "
 #~ "undtagen hvis\n"
 #~ "                            en specifik konfigurationsfil angives med --"
 #~ "config.\n"
-#~ "                            Dette er til for at hjælpe hvis man anveder "
+#~ "                            Dette er til for at hjÃ¦lpe hvis man anveder "
 #~ "fjern\n"
-#~ "                            overvågning med uafhængige konfiguration i en "
+#~ "                            overvÃ¥gning med uafhÃ¦ngige konfiguration i en "
 #~ "delt\n"
 #~ "                            hjemme folder\n"
 #~ "                            Dette flag har ingen effekt i klient "
 #~ "indstilling.\n"
-#~ "   -s, --server hostname    Kør i klient indstilling: Forbind til "
+#~ "   -s, --server hostname    KÃ¸r i klient indstilling: Forbind til "
 #~ "\"hostname\" og\n"
-#~ "                            læs overvågnings data fra en gkrellmd "
+#~ "                            lÃ¦s overvÃ¥gnings data fra en gkrellmd "
 #~ "server.\n"
 #~ "   -P, --port server_port   Anvend \"server_port\" for server "
 #~ "forbindelsen.\n"
 #~ "       --nc                 Ingen konfiguration. Forhindrer "
-#~ "konfigurations ændringer.\n"
-#~ "   -p, --plugin plugin.so   Til udvikling, læser dit modul under test.\n"
-#~ "       --demo               Tving aktivering af mange overvågere så "
+#~ "konfigurations Ã¦ndringer.\n"
+#~ "   -p, --plugin plugin.so   Til udvikling, lÃ¦ser dit modul under test.\n"
+#~ "       --demo               Tving aktivering af mange overvÃ¥gere sÃ¥ "
 #~ "temaer kan se alt.\n"
-#~ "                            Konfigurations ændringer gemmes ikke.\n"
+#~ "                            Konfigurations Ã¦ndringer gemmes ikke.\n"
 #~ "   -v, --version            Vis GKrellM version nummer og afslut.\n"
-#~ "   -d, --debug-level n      Slå fejlfinding til for udvalgte kode "
+#~ "   -d, --debug-level n      SlÃ¥ fejlfinding til for udvalgte kode "
 #~ "sektioner.\n"
 #~ "\n"
 #~ "debug-level identikatorer er (bitwise OR for at fejlfinde flere samtidige "
@@ -2864,7 +2864,7 @@ msgstr ""
 #~ "Windows system dependent code was contributed by:\n"
 #~ "Bill Nalen <bill@nalens.com>"
 #~ msgstr ""
-#~ "Windows system afhængig kode bidraget af:\n"
+#~ "Windows system afhÃ¦ngig kode bidraget af:\n"
 #~ "Bill Nalen <bill@nalens.com>"
 
 #~ msgid ""
@@ -2899,7 +2899,7 @@ msgstr ""
 #~ msgstr "Uge"
 
 #~ msgid "Use above alternate fonts instead of theme specified fonts"
-#~ msgstr "Anvend ovenstående skrifttyper istedet for tema skrifttyper"
+#~ msgstr "Anvend ovenstÃ¥ende skrifttyper istedet for tema skrifttyper"
 
 #~ msgid "mdir %s total=%d old=%d new=%d\n"
 #~ msgstr "mdir %s total=%d gamle=%d nye=%d\n"
@@ -2911,22 +2911,22 @@ msgstr ""
 #~ msgstr "streng=<%s>\n"
 
 #~ msgid "mail pipe_command: old command <%s> still running.\n"
-#~ msgstr "mail videreled_kommando: gammel kommando <%s> kører stadig.\n"
+#~ msgstr "mail videreled_kommando: gammel kommando <%s> kÃ¸rer stadig.\n"
 
 #~ msgid "mail launching pipe_command <%s>\n"
 #~ msgstr "mail starter videreled_kommando <%s>\n"
 
 #~ msgid "Mail user agent is already running.\n"
-#~ msgstr "Mail program kører allerede.\n"
+#~ msgstr "Mail program kÃ¸rer allerede.\n"
 
 #~ msgid "Ay8"
 #~ msgstr "Ay8"
 
 #~ msgid "Load fonts as fontsets"
-#~ msgstr "Indlæs skrifttyper som skrifttype sæt"
+#~ msgstr "IndlÃ¦s skrifttyper som skrifttype sÃ¦t"
 
 #~ msgid "mail could not run pipe_command <%s>\n"
-#~ msgstr "mail kunne ikke køre videreled_kommando <%s>\n"
+#~ msgstr "mail kunne ikke kÃ¸re videreled_kommando <%s>\n"
 
 #~ msgid "Show seconds in timer button"
 #~ msgstr "Vis sekunder i timer knappen"
@@ -2935,4 +2935,4 @@ msgstr ""
 #~ msgstr "Stemme streng:"
 
 #~ msgid "\t$r    read blocks\n"
-#~ msgstr "\t$r    læste blokke\n"
+#~ msgstr "\t$r    lÃ¦ste blokke\n"

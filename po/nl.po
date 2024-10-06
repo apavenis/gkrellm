@@ -25,7 +25,7 @@ msgstr ""
 "Language-Team: none <none>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=iso-8859-15\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../src/alerts.c:1165
@@ -165,7 +165,7 @@ msgid ""
 msgstr ""
 "Voor sommige oplaad systemen loopt de batterij capaciteit exponentieel op,\n"
 "wat betekent dat het simpele lineare model de oplaadtijd zal onderschatten.\n"
-"Selecteer het exponentiële model voor meer nauwkeurigheid.\n"
+"Selecteer het exponentiÃ«le model voor meer nauwkeurigheid.\n"
 
 #: ../src/battery.c:1136 ../src/cpu.c:1284 ../src/disk.c:1360 ../src/fs.c:2494
 #: ../src/mem.c:1281 ../src/net.c:2934 ../src/proc.c:904 ../src/sensors.c:2698
@@ -903,7 +903,7 @@ msgstr ""
 
 #: ../src/fs.c:2543
 msgid "Auto eject when ejectable devices are unmounted"
-msgstr "Automatisch uitwerpen wanneer uitwerpbare apparaten geünmount worden"
+msgstr "Automatisch uitwerpen wanneer uitwerpbare apparaten geÃ¼nmount worden"
 
 #: ../src/fs.c:2552
 msgid "Seconds between data updates for local mounted file systems"
@@ -1100,7 +1100,7 @@ msgstr "\t\\e    teken rechts uitgelijnd in de gedefinieerde veld breedte\n"
 
 #: ../src/gui.c:1024
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
-msgstr "\t\\.     geen optie. Gebruikt om een tekst in tweeën te breken.\n"
+msgstr "\t\\.     geen optie. Gebruikt om een tekst in tweeÃ«n te breken.\n"
 
 #: ../src/gui.c:1025
 msgid ""
@@ -2747,7 +2747,7 @@ msgstr "Niet getermineerde quote\n"
 #: ../src/utils.c:233
 #, c-format
 msgid "Cannot create directory: %s\n"
-msgstr "Kan directory niet creëren: %s\n"
+msgstr "Kan directory niet creÃ«ren: %s\n"
 
 #: ../src/winops-gtk-mac.c:133 ../src/winops-x11.c:387
 msgid "Exiting because multiple instances option is off.\n"

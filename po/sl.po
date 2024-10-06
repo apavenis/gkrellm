@@ -1,7 +1,7 @@
 # translation of sl-1.po to 
 # translation of sl.po to slovenscina
 # Copyright (C) 2002,2003, 2004 Free Software Foundation, Inc.
-# Simon Èahuk <simon.cahuk@uni-mb.si>, 2002.
+# Simon ÄŒahuk <simon.cahuk@uni-mb.si>, 2002.
 # Simon Cahuk <simon.cahuk@uni-mb.si>, 2003, 2004.
 #
 msgid ""
@@ -14,7 +14,7 @@ msgstr ""
 "Language-Team:  <en@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ISO-8859-2\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: KBabel 1.0.2\n"
 
@@ -93,7 +93,7 @@ msgstr "Ukaz za opozorilo:"
 # src/alerts.c:812
 #: ../src/alerts.c:1307
 msgid "A repeat of zero seconds executes the command once per alert."
-msgstr "Ponovitev nièelnih sekund izvede ukaz enkrat na alarm."
+msgstr "Ponovitev niÄelnih sekund izvede ukaz enkrat na alarm."
 
 # src/alerts.c:695
 # src/alerts.c:695
@@ -108,8 +108,8 @@ msgid ""
 "Battery times are unavailable.  You\n"
 "could select the Estimated Time option."
 msgstr ""
-"Èas baterije ni na voljo.  Izberi\n"
-"mo¾nost Ocena Èasa."
+"ÄŒas baterije ni na voljo.  Izberi\n"
+"moÅ¾nost Ocena ÄŒasa."
 
 # src/plugins.c:722
 # src/plugins.c:722
@@ -150,7 +150,7 @@ msgstr "<h>Nastavitev\n"
 # src/apm.c:767
 #: ../src/battery.c:1118
 msgid "<b>Display Estimated Time\n"
-msgstr "<b>Prika¾i Ocena èasa\n"
+msgstr "<b>PrikaÅ¾i Ocena Äasa\n"
 
 # src/apm.c:767
 # src/apm.c:768
@@ -161,17 +161,17 @@ msgid ""
 "time to charge which is calculated based on the current battery percentage\n"
 "level, user supplied total battery times, and a linear extrapolation model.\n"
 msgstr ""
-"Èe èasi baterije niso posredovani iz BIOS-a ali so posredovani èasi\n"
-"netoèni, izberi to mo¾nost za prikaz preostanka èasa baterije ali èasa\n"
-"polnjenja, ki temelji na izraèunu trenutnega odstotnega stanja baterije,\n"
-"skupnega èasa baterije, posredovanega od uporabnika, in linearnem\n"
+"ÄŒe Äasi baterije niso posredovani iz BIOS-a ali so posredovani Äasi\n"
+"netoÄni, izberi to moÅ¾nost za prikaz preostanka Äasa baterije ali Äasa\n"
+"polnjenja, ki temelji na izraÄunu trenutnega odstotnega stanja baterije,\n"
+"skupnega Äasa baterije, posredovanega od uporabnika, in linearnem\n"
 "ekstrapolacijskem modelu.\n"
 
 # src/apm.c:772
 # src/apm.c:773
 #: ../src/battery.c:1124
 msgid "<b>Total Battery Times\n"
-msgstr "<b>Skupni èas baterije\n"
+msgstr "<b>Skupni Äas baterije\n"
 
 # src/apm.c:773
 # src/apm.c:774
@@ -179,7 +179,7 @@ msgstr "<b>Skupni èas baterije\n"
 msgid ""
 "Enter the typical total run time and total charge time in hours for your\n"
 "battery.\n"
-msgstr "Za baterijo vnesite skupni èas teka in polnjenja (v urah).\n"
+msgstr "Za baterijo vnesite skupni Äas teka in polnjenja (v urah).\n"
 
 # src/apm.c:776
 # src/apm.c:777
@@ -197,8 +197,8 @@ msgid ""
 "Select the exponential model for more accuracy in this case.\n"
 msgstr ""
 "Kapaciteta baterij raste pri nekaterih sistemih polnjenja eksponentno, kar\n"
-"pomeni, da enostavni linearni model grobo podcenjuje èas do 100%.\n"
-"Za veèjo natanènost zato izberite eksponentni model.\n"
+"pomeni, da enostavni linearni model grobo podcenjuje Äas do 100%.\n"
+"Za veÄjo natanÄnost zato izberite eksponentni model.\n"
 
 # src/cpu.c:961 src/disk.c:718 src/inet.c:1701 src/mem.c:1052 src/net.c:1694
 # src/proc.c:655
@@ -219,25 +219,25 @@ msgstr "\t$s    stopnja baterije v odstotkih\n"
 # src/gui.c:777
 #: ../src/battery.c:1138
 msgid "\t$t    battery time left.\n"
-msgstr "\t\\b     preostali èas baterije\n"
+msgstr "\t\\b     preostali Äas baterije\n"
 
 #: ../src/battery.c:1139
 msgid "\t$n    battery number.\n"
-msgstr "\t$n    ¹tevilka baterije.\n"
+msgstr "\t$n    Å¡tevilka baterije.\n"
 
 #: ../src/battery.c:1140
 msgid "\t$o    online state (boolean).\n"
-msgstr "\t$o    stanje na zvezi (logièno).\n"
+msgstr "\t$o    stanje na zvezi (logiÄno).\n"
 
 #: ../src/battery.c:1141
 msgid "\t$c    charging state (boolean).\n"
-msgstr "\t$c    stanje polnjenja (logièno).\n"
+msgstr "\t$c    stanje polnjenja (logiÄno).\n"
 
 # src/apm.c:781 src/fs.c:2157 src/inet.c:1709 src/mem.c:1075
 # src/apm.c:782 src/fs.c:2157 src/inet.c:1709 src/mem.c:1075
 #: ../src/battery.c:1143 ../src/fs.c:2496 ../src/inet.c:1823 ../src/mem.c:1284
 msgid "<h>Mouse Button Actions:\n"
-msgstr "<h>Dejanje tipke na mi¹ki:\n"
+msgstr "<h>Dejanje tipke na miÅ¡ki:\n"
 
 # src/apm.c:782 src/fs.c:2158 src/gui.c:791 src/inet.c:1710 src/mail.c:3084
 # src/mail.c:3087 src/mem.c:1076
@@ -255,8 +255,8 @@ msgid ""
 " click on the charging state decal to toggle the display mode\n"
 "\t\tbetween a minutes, percentage, or charging rate display.\n"
 msgstr ""
-" klik na stanje polnjenja spreminja naèin prikaza\n"
-"\t\tv minutah, odstotih ali dele¾u polnjenja.\n"
+" klik na stanje polnjenja spreminja naÄin prikaza\n"
+"\t\tv minutah, odstotih ali deleÅ¾u polnjenja.\n"
 
 # src/apm.c:785 src/inet.c:1713 src/mail.c:3090
 # src/apm.c:786 src/inet.c:1713 src/mail.c:3090
@@ -269,7 +269,7 @@ msgstr "<b>\tSrednja "
 #: ../src/battery.c:1148
 msgid ""
 " clicking anywhere on the Battery panel also toggles the display mode.\n"
-msgstr " s klikom kjerkoli na plo¹èi Baterija se spremeni prikazni naèin.\n"
+msgstr " s klikom kjerkoli na ploÅ¡Äi Baterija se spremeni prikazni naÄin.\n"
 
 # src/apm.c:801 src/clock.c:544 src/cpu.c:989 src/disk.c:745 src/fs.c:2195
 # src/gui.c:813 src/mail.c:3376 src/mem.c:1099 src/proc.c:678
@@ -282,46 +282,46 @@ msgstr " s klikom kjerkoli na plo¹èi Baterija se spremeni prikazni naèin.\n"
 #: ../src/mail.c:4243 ../src/mem.c:1307 ../src/proc.c:918
 #: ../src/sensors.c:2836 ../src/sensors.c:2871 ../src/uptime.c:277
 msgid "Options"
-msgstr "Mo¾nosti"
+msgstr "MoÅ¾nosti"
 
 # src/clock.c:548 src/clock.c:553 src/plugins.c:1495
 # src/clock.c:548 src/clock.c:553 src/plugins.c:1495 src/sensors.c:2221
 #: ../src/battery.c:1169 ../src/clock.c:720 ../src/clock.c:739
 #: ../src/disk.c:1398 ../src/plugins.c:1746 ../src/sensors.c:2768
 msgid "Enable"
-msgstr "Omogoèi"
+msgstr "OmogoÄi"
 
 #: ../src/battery.c:1174
 msgid "Composite Battery"
-msgstr "Baterija zdru¾eno"
+msgstr "Baterija zdruÅ¾eno"
 
 #: ../src/battery.c:1178
 msgid "Real Batteries"
-msgstr "Resniène baterije"
+msgstr "ResniÄne baterije"
 
 # src/mem.c:1107
 # src/mem.c:1107
 #: ../src/battery.c:1184
 msgid "Enable Battery"
-msgstr "Omogoèi baterijo"
+msgstr "OmogoÄi baterijo"
 
 # src/apm.c:810
 # src/apm.c:811
 #: ../src/battery.c:1193
 msgid "Display estimated time remaining and time to charge"
-msgstr "Prika¾i ocenjeni preostali èas in èas polnjenja"
+msgstr "PrikaÅ¾i ocenjeni preostali Äas in Äas polnjenja"
 
 # src/apm.c:817
 # src/apm.c:818
 #: ../src/battery.c:1201
 msgid "Total battery run time in hours"
-msgstr "Skupni èas teka baterije v urah"
+msgstr "Skupni Äas teka baterije v urah"
 
 # src/apm.c:823
 # src/apm.c:824
 #: ../src/battery.c:1205
 msgid "Total battery charge time in hours"
-msgstr "Skupni èas polnjenja baterije v urah"
+msgstr "Skupni Äas polnjenja baterije v urah"
 
 # src/apm.c:827
 # src/apm.c:828
@@ -333,7 +333,7 @@ msgstr "Eksponentni model polnjenja"
 # src/apm.c:834
 #: ../src/battery.c:1218 ../src/inet.c:2017
 msgid "Seconds between updates"
-msgstr "Sekunde med osve¾itvami"
+msgstr "Sekunde med osveÅ¾itvami"
 
 # src/apm.c:836 src/clock.c:574 src/cpu.c:1031 src/disk.c:764 src/fs.c:2193
 # src/inet.c:1898 src/mail.c:3125 src/mem.c:1118 src/net.c:1817
@@ -383,7 +383,7 @@ msgstr ""
 # src/chart.c:1969 src/chart.c:2135
 #: ../src/chart.c:2310 ../src/chart.c:2467
 msgid "/Control/Auto mode sticks at peak value"
-msgstr "/Upravljanje/Samodejni naèin se prilepi na najvi¹jo vrednost"
+msgstr "/Upravljanje/Samodejni naÄin se prilepi na najviÅ¡jo vrednost"
 
 # src/chart.c:1983 src/chart.c:2133
 # src/chart.c:1983 src/chart.c:2133
@@ -425,7 +425,7 @@ msgstr "Konfiguracija diagrama"
 # src/chart.c:2225
 #: ../src/chart.c:2559
 msgid "Line style"
-msgstr "Slog èrte"
+msgstr "Slog Ärte"
 
 # src/chart.c:2232
 # src/chart.c:2232
@@ -449,7 +449,7 @@ msgstr "Skrij"
 # src/chart.c:2267
 #: ../src/chart.c:2601
 msgid "Resolution per Grid"
-msgstr "Loèljivost na mre¾o"
+msgstr "LoÄljivost na mreÅ¾o"
 
 # src/chart.c:2287
 # src/chart.c:2287
@@ -461,7 +461,7 @@ msgstr "Samodejno"
 # src/chart.c:2299
 #: ../src/chart.c:2633
 msgid "Number of Grids"
-msgstr "©tevilo mre¾"
+msgstr "Å tevilo mreÅ¾"
 
 # src/chart.c:2304
 # src/chart.c:2304
@@ -473,7 +473,7 @@ msgstr "0: Samodejno    1-5: Konstantno"
 # src/chart.c:2313
 #: ../src/chart.c:2647
 msgid "Chart height"
-msgstr "Vi¹ina diagrama"
+msgstr "ViÅ¡ina diagrama"
 
 #: ../src/clock.c:49
 msgid "%l:%M <span foreground=\"$A\"><small>%S</small></span>"
@@ -538,7 +538,7 @@ msgstr "Ura"
 # src/clock.c:585
 #: ../src/clock.c:770
 msgid "Quarter hour"
-msgstr "Èetrt ure"
+msgstr "ÄŒetrt ure"
 
 # src/clock.c:589
 # src/clock.c:589
@@ -551,20 +551,20 @@ msgstr "Zavij ukaz zvonjenja za polno uro"
 #: ../src/config.c:272
 #, c-format
 msgid "Bad textcolor line %s\n"
-msgstr "Napaèna barva besedila v %s vrstici\n"
+msgstr "NapaÄna barva besedila v %s vrstici\n"
 
 # src/config.c:918
 # src/config.c:918
 #: ../src/config.c:1052 ../src/config.c:1083
 #, c-format
 msgid "  Cannot load file image: %s\n"
-msgstr "  Ne morem nalo¾iti datoteke: %s\n"
+msgstr "  Ne morem naloÅ¾iti datoteke: %s\n"
 
 # src/config.c:918
 # src/config.c:918
 #: ../src/config.c:1058
 msgid "  Cannot load GdkPixbuf inline data.\n"
-msgstr "  Ne morem nalo¾iti GdkOixbuf serijskih podatkov.\n"
+msgstr "  Ne morem naloÅ¾iti GdkOixbuf serijskih podatkov.\n"
 
 # src/config.c:924
 # src/config.c:924
@@ -602,19 +602,19 @@ msgstr "CPE%s"
 # src/cpu.c:781
 #: ../src/cpu.c:855
 msgid "sys time"
-msgstr "sys èas"
+msgstr "sys Äas"
 
 # src/cpu.c:741
 # src/cpu.c:782
 #: ../src/cpu.c:856
 msgid "user time"
-msgstr "user èas"
+msgstr "user Äas"
 
 # src/cpu.c:750 src/cpu.c:754
 # src/cpu.c:791 src/cpu.c:795
 #: ../src/cpu.c:865 ../src/cpu.c:869 ../src/cpu.c:1117
 msgid "nice time"
-msgstr "nice èas"
+msgstr "nice Äas"
 
 # src/cpu.c:1085
 # src/cpu.c:1162
@@ -654,49 +654,49 @@ msgstr "\t$L    oznaka za CPE\n"
 # src/cpu.c:1028
 #: ../src/cpu.c:1279
 msgid "\t$T    total CPU time percent usage\n"
-msgstr "\t$T    skupni CPE èas uporabe v odstotkih\n"
+msgstr "\t$T    skupni CPE Äas uporabe v odstotkih\n"
 
 # src/cpu.c:964
 # src/cpu.c:1029
 #: ../src/cpu.c:1280
 msgid "\t$s    sys time percent usage\n"
-msgstr "\t$s    sys èas uporabe v odstotkih\n"
+msgstr "\t$s    sys Äas uporabe v odstotkih\n"
 
 # src/cpu.c:965
 # src/cpu.c:1030
 #: ../src/cpu.c:1281
 msgid "\t$u    user time percent usage\n"
-msgstr "\t$u    user èas uporabe v odstotkih\n"
+msgstr "\t$u    user Äas uporabe v odstotkih\n"
 
 # src/cpu.c:966
 # src/cpu.c:1031
 #: ../src/cpu.c:1282
 msgid "\t$n    nice time percent usage\n"
-msgstr "\t$n    nice èas uporabe v odstotkih\n"
+msgstr "\t$n    nice Äas uporabe v odstotkih\n"
 
 # src/cpu.c:991
 # src/cpu.c:1056
 #: ../src/cpu.c:1311
 msgid "Enable CPU"
-msgstr "Omogoèi CPE"
+msgstr "OmogoÄi CPE"
 
 # src/cpu.c:995
 # src/cpu.c:1060
 #: ../src/cpu.c:1316
 msgid "Exclude nice CPU time from krell even if nice is shown on chart"
-msgstr "Izkljuèi nice CPE èas na krel-u, èetudi je prikazan na diagramu"
+msgstr "IzkljuÄi nice CPE Äas na krel-u, Äetudi je prikazan na diagramu"
 
 # src/cpu.c:999 src/proc.c:686
 # src/cpu.c:1064 src/proc.c:718
 #: ../src/cpu.c:1321 ../src/proc.c:928
 msgid "Draw fan and temperature values separately (not alternating)."
-msgstr "Prika¾i vrednosti ventilatorja in temperature loèeno (ne izmenièno)"
+msgstr "PrikaÅ¾i vrednosti ventilatorja in temperature loÄeno (ne izmeniÄno)"
 
 # src/cpu.c:1004
 # src/cpu.c:1069
 #: ../src/cpu.c:1328
 msgid "Apply any CPU chart config height change to all CPU charts"
-msgstr "Uporabi spremembo vi¹ine diagrama za CPE pri vseh diagramih za CPE"
+msgstr "Uporabi spremembo viÅ¡ine diagrama za CPE pri vseh diagramih za CPE"
 
 # src/cpu.c:1006
 # src/cpu.c:1071
@@ -708,19 +708,19 @@ msgstr "Izberi diagram SMP"
 # src/cpu.c:1074
 #: ../src/cpu.c:1334
 msgid "Real CPUs."
-msgstr "Resnièni CPE-ji"
+msgstr "ResniÄni CPE-ji"
 
 # src/cpu.c:1016
 # src/cpu.c:1079
 #: ../src/cpu.c:1339
 msgid "Composite CPU."
-msgstr "Zdru¾eni CPE-ji"
+msgstr "ZdruÅ¾eni CPE-ji"
 
 # src/cpu.c:1022
 # src/cpu.c:1085
 #: ../src/cpu.c:1345
 msgid "Composite and real"
-msgstr "Zdru¾eni in resnièni"
+msgstr "ZdruÅ¾eni in resniÄni"
 
 # src/cpu.c:1032 src/disk.c:765 src/inet.c:1900 src/mem.c:1120 src/net.c:1818
 # src/proc.c:688
@@ -807,7 +807,7 @@ msgstr ""
 # src/disk.c:719 src/inet.c:1702 src/mem.c:1053 src/net.c:1688
 #: ../src/disk.c:1355 ../src/inet.c:1814 ../src/mem.c:1256 ../src/net.c:2920
 msgid "\t$M    maximum chart value\n"
-msgstr "\t$M    najvi¹ja vrednost diagrama\n"
+msgstr "\t$M    najviÅ¡ja vrednost diagrama\n"
 
 # src/disk.c:720
 # src/disk.c:720
@@ -887,7 +887,7 @@ msgstr "Obstajati mora vsaj en prikaz primarnega ds za prikaz sekundarnega.\n"
 # src/fs.c:1699
 #: ../src/fs.c:2025
 msgid "Both a label and a mount point must be entered."
-msgstr "Vnesite ime in toèko priklopa."
+msgstr "Vnesite ime in toÄko priklopa."
 
 # src/fs.c:1710
 # src/fs.c:1710
@@ -899,7 +899,7 @@ msgstr "Vnesite ukaza za priklop in odklop."
 # src/fs.c:1718
 #: ../src/fs.c:2044
 msgid "Missing ejectable device entry."
-msgstr "Pogre¹am vnos za napravo, sposobne za izmet."
+msgstr "PogreÅ¡am vnos za napravo, sposobne za izmet."
 
 # src/fs.c:1950 src/fs.c:2072 src/inet.c:1760 src/inet.c:1766 src/inet.c:1851
 # src/inet.c:1871 src/sensors.c:1822
@@ -914,19 +914,19 @@ msgstr "Oznaka"
 # src/fs.c:1959 src/fs.c:2076
 #: ../src/fs.c:2285 ../src/fs.c:2402
 msgid "Mount Point"
-msgstr "Toèka priklopa"
+msgstr "ToÄka priklopa"
 
 # src/fs.c:1990
 # src/fs.c:1990
 #: ../src/fs.c:2316
 msgid "Show if mounted"
-msgstr "Prika¾i, èe priklopljeno"
+msgstr "PrikaÅ¾i, Äe priklopljeno"
 
 # src/fs.c:1996
 # src/fs.c:1996
 #: ../src/fs.c:2322
 msgid "Enable /etc/fstab mounting"
-msgstr "Omogoèi /etc/fstab priklapljanje"
+msgstr "OmogoÄi /etc/fstab priklapljanje"
 
 # src/fs.c:2010
 # src/fs.c:2010
@@ -968,11 +968,11 @@ msgid ""
 "of two ways:\n"
 "\n"
 msgstr ""
-"Za prikaz vnesite  toèke priklopov datoteènega sistema in vnesite  oznako "
+"Za prikaz vnesite  toÄke priklopov datoteÄnega sistema in vnesite  oznako "
 "za\n"
-"opis toèke priklopa. Krel prikazuje razmerje med uporabljenimi in\n"
-"in skupnimi bloki. Ukazi za priklop toèk priklopov se lahko uporabijo\n"
-"na en izmed dveh naèinov:\n"
+"opis toÄke priklopa. Krel prikazuje razmerje med uporabljenimi in\n"
+"in skupnimi bloki. Ukazi za priklop toÄk priklopov se lahko uporabijo\n"
+"na en izmed dveh naÄinov:\n"
 
 # src/fs.c:2099
 # src/fs.c:2099
@@ -994,14 +994,14 @@ msgid ""
 "\tto be able to mount your floppy, your /etc/fstab could have\n"
 "\teither of:\n"
 msgstr ""
-"Èe je toèka priklopa v\n"
+"ÄŒe je toÄka priklopa v\n"
 "\t/etc/fstab in imate dovoljenje za priklop, potem se ukazi za priklop\n"
-"\tin odklop omogoèijo in za¾enejo z omogoèitvijo mo¾nosti\n"
-"\t\"Omogoèi /etc/fstab priklop\". Èe GKrellM-a ni zagnal korenski\n"
-"\tuporabnik, potem vnosi v /etc/fstab potrebujejo mo¾nost \"user\" ali "
+"\tin odklop omogoÄijo in zaÅ¾enejo z omogoÄitvijo moÅ¾nosti\n"
+"\t\"OmogoÄi /etc/fstab priklop\". ÄŒe GKrellM-a ni zagnal korenski\n"
+"\tuporabnik, potem vnosi v /etc/fstab potrebujejo moÅ¾nost \"user\" ali "
 "\"owner\"\n"
-"\tza podelitev dovoljenja. Èe npr. za¾enete GKrellM kot\n"
-"\tnavaden uporabnik in hoèete priklopiti disketno enoto, potem\n"
+"\tza podelitev dovoljenja. ÄŒe npr. zaÅ¾enete GKrellM kot\n"
+"\tnavaden uporabnik in hoÄete priklopiti disketno enoto, potem\n"
 "\t/etc/fstab mora vsebovati ali:\n"
 
 # src/fs.c:2111
@@ -1042,7 +1042,7 @@ msgid ""
 "\tbox.  A umount command must also be entered if you choose this\n"
 "\tmethod.  Example mount and umount entries using sudo:\n"
 msgstr ""
-"Èe je GKrellM zagnal korenski uporabnik ali\n"
+"ÄŒe je GKrellM zagnal korenski uporabnik ali\n"
 "\timate dovoljenje sudo za ukaz za priklop, potem vnesite ukaz za priklop po "
 "meri\n"
 "\tv polje \"ukaz za priklop\". Ukaz za priklop se vnese tudi pri\n"
@@ -1070,9 +1070,9 @@ msgid ""
 "\tin /etc/sudoers if using sudo.\n"
 "\n"
 msgstr ""
-"\tOpomba:  toèka priklopa, doloèena z ukazom za priklop po meri\n"
-"\t(/mnt/A v tem primeru), mora biti enaka vnosu v \"Toèka priklopa\".\n"
-"\tZa¾elena je doloèitev mo¾nosti NOPASSWD v /etc/sudoers, èe se uporablja "
+"\tOpomba:  toÄka priklopa, doloÄena z ukazom za priklop po meri\n"
+"\t(/mnt/A v tem primeru), mora biti enaka vnosu v \"ToÄka priklopa\".\n"
+"\tZaÅ¾elena je doloÄitev moÅ¾nosti NOPASSWD v /etc/sudoers, Äe se uporablja "
 "sudo.\n"
 "\n"
 
@@ -1102,31 +1102,31 @@ msgid ""
 "mount/umount convenience.\n"
 "\n"
 msgstr ""
-"Prikazi za datoteèni sistem se lahko naredijo kot primarni (vedno vidni)\n"
+"Prikazi za datoteÄni sistem se lahko naredijo kot primarni (vedno vidni)\n"
 "ali sekundarni, ki so lahko skriti in so prikazani po potrebi. Npr.\n"
-"lahko ustvarite primarni prikaz datoteènega sistema za root, home ali\n"
+"lahko ustvarite primarni prikaz datoteÄnega sistema za root, home ali\n"
 "user tako, da so vedno vidni, sekundarne prikaze pa za manj uporabljene\n"
-"toèke priklopov, kot so disketni pogoni, zip, arhivski razdelki, tuje \n"
-"oblike datoteènih sistemov itd. Prikazi sekundarnih datoteènih sistemov\n"
-"se lahko konfigurirajo kot vedno vidni, èe so priklopljeni z mo¾nostjo\n"
-"\"Prika¾i èe je priklopljeno\". Uporabljajoè to mo¾nost, lahko prika¾ete\n"
-"sekundarno skupino, priklopite datoteèni sistem in je ta prikaz datoteènega\n"
-"sistema viden, èetudi je sekundarna skupina skrita. Standardni priklop\n"
+"toÄke priklopov, kot so disketni pogoni, zip, arhivski razdelki, tuje \n"
+"oblike datoteÄnih sistemov itd. Prikazi sekundarnih datoteÄnih sistemov\n"
+"se lahko konfigurirajo kot vedno vidni, Äe so priklopljeni z moÅ¾nostjo\n"
+"\"PrikaÅ¾i Äe je priklopljeno\". UporabljajoÄ to moÅ¾nost, lahko prikaÅ¾ete\n"
+"sekundarno skupino, priklopite datoteÄni sistem in je ta prikaz datoteÄnega\n"
+"sistema viden, Äetudi je sekundarna skupina skrita. Standardni priklop\n"
 "CD-ROM-a bo prikazan kot 100% poln, vendar se lahko zanj ustvari prikaz\n"
-"z omogoèitvijo ustreznega priklopa/odklopa.\n"
+"z omogoÄitvijo ustreznega priklopa/odklopa.\n"
 
 # src/fs.c:2148 src/mem.c:1058
 # src/fs.c:2148 src/mem.c:1058
 #: ../src/fs.c:2480 ../src/mem.c:1261
 msgid "<h>Panel Labels\n"
-msgstr "<h>Oznake za plo¹èo\n"
+msgstr "<h>Oznake za ploÅ¡Äo\n"
 
 # src/fs.c:2149
 # src/fs.c:2149
 #: ../src/fs.c:2481
 msgid "Substitution variables for the format string for file system panels:\n"
 msgstr ""
-"Nadomestna spremenljivka za obliko oznake plo¹èe datoteènega sistema:\n"
+"Nadomestna spremenljivka za obliko oznake ploÅ¡Äe datoteÄnega sistema:\n"
 
 # src/fs.c:2150
 # src/fs.c:2150
@@ -1162,13 +1162,13 @@ msgstr "\t$F    prosto %\n"
 # src/fs.c:2155
 #: ../src/fs.c:2487
 msgid "\t$l    the panel label\n"
-msgstr "\t$l    oznaka za plo¹èo\n"
+msgstr "\t$l    oznaka za ploÅ¡Äo\n"
 
 # src/fs.c:2150
 # src/fs.c:2150
 #: ../src/fs.c:2489
 msgid "\t$D    the mount point\n"
-msgstr "\t$O    toèka priklopa\n"
+msgstr "\t$O    toÄka priklopa\n"
 
 # src/mem.c:1071
 # src/mem.c:1071
@@ -1181,37 +1181,37 @@ msgstr "\t$O    disk\n"
 #: ../src/fs.c:2498
 msgid "click on a panel to scroll a programmable display\n"
 msgstr ""
-"klik na oznaki plo¹èe prika¾e/skrije kapaciteto programiranega prikaza\n"
+"klik na oznaki ploÅ¡Äe prikaÅ¾e/skrije kapaciteto programiranega prikaza\n"
 
 # src/fs.c:2160
 # src/fs.c:2160
 #: ../src/fs.c:2499
 msgid "\t\tof file system capacities (default is total and free space).\n"
-msgstr "\t\tdatoteènega sistema (privzeto je skupen in uporabljen prostor).\n"
+msgstr "\t\tdatoteÄnega sistema (privzeto je skupen in uporabljen prostor).\n"
 
 # src/fs.c:2161
 # src/fs.c:2161
 #: ../src/fs.c:2500
 msgid "<b>\tWheel "
-msgstr "<h>\tKro¾eèe "
+msgstr "<h>\tKroÅ¾eÄe "
 
 # src/fs.c:2162
 # src/fs.c:2162
 #: ../src/fs.c:2501
 msgid "Shows and hides the secondary file system monitors.\n"
-msgstr "Prika¾e in skrije prikaze sekundarnega datoteènega sistema.\n"
+msgstr "PrikaÅ¾e in skrije prikaze sekundarnega datoteÄnega sistema.\n"
 
 # src/fs.c:2183
 # src/fs.c:2183
 #: ../src/fs.c:2519
 msgid "Panels"
-msgstr "Plo¹èe"
+msgstr "PloÅ¡Äe"
 
 # src/fs.c:2198
 # src/fs.c:2198
 #: ../src/fs.c:2537
 msgid "Use binary units (MiB, GiG) for reporting disk capacities."
-msgstr "Uporabi binarne enote (MiB, GiG) za poroèanje o kapaciteti diska."
+msgstr "Uporabi binarne enote (MiB, GiG) za poroÄanje o kapaciteti diska."
 
 # src/fs.c:2203
 # src/fs.c:2203
@@ -1224,26 +1224,26 @@ msgstr "Samodejno izvrzi odklopljene izvrzljive naprave"
 #: ../src/fs.c:2552
 msgid "Seconds between data updates for local mounted file systems"
 msgstr ""
-"Sekunde med osve¾itvami podatkov lokalno priklopljenih datoteènih sistemov"
+"Sekunde med osveÅ¾itvami podatkov lokalno priklopljenih datoteÄnih sistemov"
 
 # src/fs.c:2217
 # src/fs.c:2217
 #: ../src/fs.c:2557
 msgid "Seconds between data updates for remote mounted file systems"
 msgstr ""
-"Sekunde med osve¾itvami podatkov na daljavo priklopljenih datoteènih sistemov"
+"Sekunde med osveÅ¾itvami podatkov na daljavo priklopljenih datoteÄnih sistemov"
 
 # src/fs.c:2220 src/mem.c:1139
 # src/fs.c:2220 src/mem.c:1139
 #: ../src/fs.c:2561 ../src/mem.c:1371
 msgid "Format String for Panel Labels"
-msgstr "Oblika oznake plo¹èe"
+msgstr "Oblika oznake ploÅ¡Äe"
 
 # src/fs.c:2250
 # src/fs.c:2250
 #: ../src/fs.c:2588
 msgid "File System"
-msgstr "Datoteèni sistem"
+msgstr "DatoteÄni sistem"
 
 # src/gui.c:311
 # src/gui.c:310
@@ -1350,9 +1350,9 @@ msgid ""
 "on meter style monitors.  Depending on the monitor, they show fast\n"
 "response data rates, a percentage of some capacity, or something else.\n"
 msgstr ""
-"Kreli so horizontalno premikajoèi se kazalci pod posameznimi diagrami\n"
+"Kreli so horizontalno premikajoÄi se kazalci pod posameznimi diagrami\n"
 "in na merilcu prikazov. Odvisno od prikazov, le-ti prikazujejo hitro\n"
-"spreminjajoèe vrednosti, odstotek kapacitete ali drugo.\n"
+"spreminjajoÄe vrednosti, odstotek kapacitete ali drugo.\n"
 
 # src/gui.c:743
 # src/gui.c:752
@@ -1370,21 +1370,21 @@ msgid ""
 "fixed grid resolutions in the chart config windows.  However,\n"
 "some combination of the auto scaling modes may give best results.\n"
 msgstr ""
-"Za veèino diagramov je privzeto, da samodejno prilagodijo ¹tevilo\n"
-"mre¾nih èrt in loèljivost po mre¾i, tako da so narisani podatki\n"
-"lepo vidni. To se lahko spremeni na fiksne mre¾e 1-5 in/ali\n"
-"fiksne resolucije mre¾ v oknu za nastavitev diagrama. Nekatere\n"
-"kombinacije samodejnega naèina merjenja lahko dajo najbolj¹e rezultate.\n"
+"Za veÄino diagramov je privzeto, da samodejno prilagodijo Å¡tevilo\n"
+"mreÅ¾nih Ärt in loÄljivost po mreÅ¾i, tako da so narisani podatki\n"
+"lepo vidni. To se lahko spremeni na fiksne mreÅ¾e 1-5 in/ali\n"
+"fiksne resolucije mreÅ¾ v oknu za nastavitev diagrama. Nekatere\n"
+"kombinacije samodejnega naÄina merjenja lahko dajo najboljÅ¡e rezultate.\n"
 
 #: ../src/gui.c:1008 ../src/gui.c:1034 ../src/sensors.c:2908
 msgid "See the README or do a \"man gkrellm\" for more information.\n"
-msgstr "Glejte README ali za veè informacij izvedi \"man gkrellm\".\n"
+msgstr "Glejte README ali za veÄ informacij izvedi \"man gkrellm\".\n"
 
 # src/gui.c:766
 # src/gui.c:775
 #: ../src/gui.c:1011
 msgid "Chart label format strings place text on charts using position codes:\n"
-msgstr "Postavitev oblike oznake na diagramu na polo¾aju:\n"
+msgstr "Postavitev oblike oznake na diagramu na poloÅ¾aju:\n"
 
 # src/gui.c:767
 # src/gui.c:776
@@ -1408,13 +1408,13 @@ msgstr "\t\\n    naslednja vrstica\n"
 # src/gui.c:779
 #: ../src/gui.c:1015
 msgid "\t\\N    next line only if last string had visible characters\n"
-msgstr "\t\\N    naslednja vrstica le, èe ima zadnja zveza vidne znake\n"
+msgstr "\t\\N    naslednja vrstica le, Äe ima zadnja zveza vidne znake\n"
 
 # src/gui.c:771
 # src/gui.c:780
 #: ../src/gui.c:1016
 msgid "\t\\p    previous line\n"
-msgstr "\t\\p    prej¹nja vrstica\n"
+msgstr "\t\\p    prejÅ¡nja vrstica\n"
 
 # src/gui.c:772
 # src/gui.c:781
@@ -1426,7 +1426,7 @@ msgstr "\t\\c    besedilo postavi na sredino\n"
 # src/gui.c:782
 #: ../src/gui.c:1018
 msgid "\t\\C    begin drawing text at the center\n"
-msgstr "\t\\C    besedilo zaèni pisati na sredini\n"
+msgstr "\t\\C    besedilo zaÄni pisati na sredini\n"
 
 # src/gui.c:774
 # src/gui.c:783
@@ -1444,25 +1444,25 @@ msgstr "\t\\f    uporabi alternativno pisavo za naslednjo zvezo\n"
 # src/gui.c:785
 #: ../src/gui.c:1021
 msgid "\t\\w    use the following string to define a field width\n"
-msgstr "\t\\w    za definicijo ¹irine polja uporabi naslednjo zvezo\n"
+msgstr "\t\\w    za definicijo Å¡irine polja uporabi naslednjo zvezo\n"
 
 # src/gui.c:777
 # src/gui.c:786
 #: ../src/gui.c:1022
 msgid "\t\\a    draw left justified in the defined field width\n"
-msgstr "\t\\a    pi¹i levo poravnano v definirani ¹irini polja\n"
+msgstr "\t\\a    piÅ¡i levo poravnano v definirani Å¡irini polja\n"
 
 # src/gui.c:778
 # src/gui.c:787
 #: ../src/gui.c:1023
 msgid "\t\\e    draw right justified in the defined field width\n"
-msgstr "\t\\e    pi¹i desno poravnano v definirani ¹irini polja\n"
+msgstr "\t\\e    piÅ¡i desno poravnano v definirani Å¡irini polja\n"
 
 # src/gui.c:779
 # src/gui.c:788
 #: ../src/gui.c:1024
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
-msgstr "\t\\.     nièta operacija.  Razdeli zvezo na dva dela.\n"
+msgstr "\t\\.     niÄta operacija.  Razdeli zvezo na dva dela.\n"
 
 # src/gui.c:780
 # src/gui.c:789
@@ -1504,8 +1504,8 @@ msgid ""
 msgstr ""
 "\tVeliko prikazov se lahko konfigurira za zaganjanje ukazov. Vnesite ukaz, "
 "kjer\n"
-"\tje vnos \"ukaz\" in tudi komentar, èe se naj pojavi nasvet za ukaz.\n"
-"\tPotem ko je ukaz vne¹en, se po premikanju mi¹ke po polju plo¹èe prikaza "
+"\tje vnos \"ukaz\" in tudi komentar, Äe se naj pojavi nasvet za ukaz.\n"
+"\tPotem ko je ukaz vneÅ¡en, se po premikanju miÅ¡ke po polju ploÅ¡Äe prikaza "
 "pojavi tipka\n"
 "\tza zagon.\n"
 "\n"
@@ -1518,7 +1518,7 @@ msgid ""
 "Mouse Button Actions:\n"
 msgstr ""
 "<h>\n"
-"Dejanja tipke na mi¹ki:\n"
+"Dejanja tipke na miÅ¡ki:\n"
 
 # src/gui.c:792
 # src/gui.c:801
@@ -1543,19 +1543,19 @@ msgstr "s klikom na diagramih se pojavi konfiguracijsko okno diagrama.\n"
 #: ../src/gui.c:1043
 msgid "clicking on many panels opens its monitor configuration window.\n"
 msgstr ""
-"s klikom na veè plo¹èah se odpre njihovo konfiguracijsko okno prikaza.\n"
+"s klikom na veÄ ploÅ¡Äah se odpre njihovo konfiguracijsko okno prikaza.\n"
 
 # src/gui.c:821
 # src/gui.c:830
 #: ../src/gui.c:1072
 msgid "Hostname display"
-msgstr "Prikaz imena raèunalnika"
+msgstr "Prikaz imena raÄunalnika"
 
 # src/gui.c:825
 # src/gui.c:834
 #: ../src/gui.c:1078
 msgid "Short hostname"
-msgstr "Kratko ime raèunalnika"
+msgstr "Kratko ime raÄunalnika"
 
 # src/gui.c:829
 # src/gui.c:838
@@ -1567,11 +1567,11 @@ msgstr "Prikaz imena sistema"
 # src/gui.c:842
 #: ../src/gui.c:1088
 msgid "Remember screen location at exit and move to it at next startup"
-msgstr "Zapomni polo¾aj pri izhodu in pri naslednjem zagonu"
+msgstr "Zapomni poloÅ¾aj pri izhodu in pri naslednjem zagonu"
 
 #: ../src/gui.c:1094
 msgid "Allow multiple instances"
-msgstr "Dovoli veè zahtev"
+msgstr "Dovoli veÄ zahtev"
 
 # src/gui.c:844
 # src/gui.c:853
@@ -1579,23 +1579,23 @@ msgstr "Dovoli veè zahtev"
 msgid ""
 "Make gkrellm a topmost window (restart gkrellm for this to take effect)."
 msgstr ""
-"Naredi gkrellm kot najgornje okno (za ta uèinek znova za¾enite gkrellm)."
+"Naredi gkrellm kot najgornje okno (za ta uÄinek znova zaÅ¾enite gkrellm)."
 
 #: ../src/gui.c:1110 ../src/hostname.c:400
 msgid "gkrellmd server disconnect"
-msgstr "prekini stre¾nik gkrellmd"
+msgstr "prekini streÅ¾nik gkrellmd"
 
 # src/gui.c:851
 # src/gui.c:860
 #: ../src/gui.c:1118
 msgid "Krell and LED updates per second."
-msgstr "Osve¾evanje krel-a in LED-a na sekundo"
+msgstr "OsveÅ¾evanje krel-a in LED-a na sekundo"
 
 # src/gui.c:856
 # src/gui.c:865
 #: ../src/gui.c:1124
 msgid "GKrellM width"
-msgstr "©irina GKrellM-a"
+msgstr "Å irina GKrellM-a"
 
 # src/gui.c:860
 # src/gui.c:869
@@ -1607,7 +1607,7 @@ msgstr "Lastnosti"
 # src/gui.c:872
 #: ../src/gui.c:1131
 msgid "Set sticky state"
-msgstr "Nastavi lepljivi polo¾aj"
+msgstr "Nastavi lepljivi poloÅ¾aj"
 
 #: ../src/gui.c:1134
 msgid "Set on top of other windows of the same type"
@@ -1619,7 +1619,7 @@ msgstr "Postavi pod druga okna enakega tipa"
 
 #: ../src/gui.c:1144
 msgid "Set window type to be a dock or panel"
-msgstr "Nastavi tip okna kot sidro ali plo¹èo"
+msgstr "Nastavi tip okna kot sidro ali ploÅ¡Äo"
 
 # src/gui.c:867
 # src/gui.c:876
@@ -1629,11 +1629,11 @@ msgstr "Uporabi okrase upravljalca oken"
 
 #: ../src/gui.c:1153
 msgid "Do not include on a taskbar"
-msgstr "Ne vkljuèi v opravilno vrstico"
+msgstr "Ne vkljuÄi v opravilno vrstico"
 
 #: ../src/gui.c:1157
 msgid "Do not include on a pager"
-msgstr "Ne vkljuèi v oknu"
+msgstr "Ne vkljuÄi v oknu"
 
 # src/gui.c:876
 # src/gui.c:885
@@ -1642,8 +1642,8 @@ msgid ""
 "Some of these properties require a standards compliant window manager.\n"
 "You may have to restart gkrellm for them to take effect.\n"
 msgstr ""
-"Nekatere lastnosti potrebujejo s standardi zdru¾ljivega upravljalca oken.\n"
-"Za uveljavitev uèinka znova za¾enite gkrellm.\n"
+"Nekatere lastnosti potrebujejo s standardi zdruÅ¾ljivega upravljalca oken.\n"
+"Za uveljavitev uÄinka znova zaÅ¾enite gkrellm.\n"
 
 # src/gui.c:1189
 # src/gui.c:1198
@@ -1700,13 +1700,13 @@ msgstr "Velika pisava"
 # src/gui.c:1656 src/gui.c:1670 src/gui.c:1683
 #: ../src/gui.c:1977 ../src/gui.c:1991 ../src/gui.c:2004
 msgid "Browse"
-msgstr "I¹èi"
+msgstr "IÅ¡Äi"
 
 # src/gui.c:1649
 # src/gui.c:1658
 #: ../src/gui.c:1979
 msgid "Normal font"
-msgstr "Obièajna pisava"
+msgstr "ObiÄajna pisava"
 
 # src/gui.c:1663
 # src/gui.c:1672
@@ -1737,7 +1737,7 @@ msgstr "Konfiguracija"
 # src/gui.c:1988
 #: ../src/gui.c:2339
 msgid "General"
-msgstr "Splo¹no"
+msgstr "SploÅ¡no"
 
 # src/gui.c:1981
 # src/gui.c:1993
@@ -1856,19 +1856,19 @@ msgid ""
 msgstr ""
 "Inet diagrami prikazujejo zgodovinske zadetke vrat TCP  v minutnem ali "
 "urnem\n"
-"diagramu. Pod diagramom se nahaja trak, na katerem so oznaèbe za zadetke "
+"diagramu. Pod diagramom se nahaja trak, na katerem so oznaÄbe za zadetke "
 "vrat\n"
 "v sekundnih intervalih. Krel internet ima polno lestvico 5 zadetkov in "
 "primerja enkrat\n"
 "na sekundo. Dodatni prikaz informacij prikazuje trenutne povezave vrat TCP.\n"
 "\n"
-"Za vsak internetni prikaz lahko doloèite dvoje nizov oznak za podatke z\n"
-"enim ali dvema nenièelnima ¹tevilkama vrat za vsak niz posebej. Dvoje vrat\n"
+"Za vsak internetni prikaz lahko doloÄite dvoje nizov oznak za podatke z\n"
+"enim ali dvema neniÄelnima Å¡tevilkama vrat za vsak niz posebej. Dvoje vrat\n"
 "sta dovoljena, ker nekatera internetna vrata so v odvisnosti in jih lahko "
 "grupirate.\n"
-"Za ¹tevilke vrat preverite /etc/services.\n"
+"Za Å¡tevilke vrat preverite /etc/services.\n"
 "\n"
-"Npr., èe ste ustvarili prikaz inet:\n"
+"Npr., Äe ste ustvarili prikaz inet:\n"
 
 # src/inet.c:1691
 # src/inet.c:1691
@@ -1898,8 +1898,8 @@ msgid ""
 "Port1 are monitored and included in the plot.\n"
 "\n"
 msgstr ""
-"Èe je vklopljena tipka za obmoèje, potem so vse ¹tevilke vrat med Vrata0 in\n"
-"Vrata11 prikazani in vkljuèeno narisani.\n"
+"ÄŒe je vklopljena tipka za obmoÄje, potem so vse Å¡tevilke vrat med Vrata0 in\n"
+"Vrata11 prikazani in vkljuÄeno narisani.\n"
 "\n"
 
 # src/inet.c:1703
@@ -1952,7 +1952,7 @@ msgstr ""
 # src/inet.c:1714
 #: ../src/inet.c:1828
 msgid "click on an inet chart to toggle hour/minute charts.\n"
-msgstr "klik na diagram inet prika¾e urne/minutne diagrame.\n"
+msgstr "klik na diagram inet prikaÅ¾e urne/minutne diagrame.\n"
 
 # src/inet.c:1742
 # src/inet.c:1742
@@ -1988,7 +1988,7 @@ msgstr "Vrata1"
 # src/inet.c:1802 src/inet.c:1807
 #: ../src/inet.c:1915 ../src/inet.c:1920
 msgid "Port0 - Port1 is a range"
-msgstr "Vrata0 - Vrata1 je obmoèje"
+msgstr "Vrata0 - Vrata1 je obmoÄje"
 
 # src/inet.c:1942
 # src/inet.c:1942
@@ -2000,62 +2000,62 @@ msgstr "Internet"
 # src/krell.c:363
 #: ../src/krell.c:961
 msgid "create_krell: NULL image or style\n"
-msgstr "create_krell: nièta slika ali stil\n"
+msgstr "create_krell: niÄta slika ali stil\n"
 
 # src/client.c:1223 src/client.c:1241 src/client.c:1262 src/mail.c:588
 # src/client.c:1268 src/client.c:1286 src/client.c:1307 src/mail.c:588
 #: ../src/mail.c:733
 msgid "Unable to connect."
-msgstr "Povezava ni mo¾na."
+msgstr "Povezava ni moÅ¾na."
 
 # src/mail.c:589
 # src/mail.c:589
 #: ../src/mail.c:734
 msgid "Bad response after connect."
-msgstr "Napaèen odgovor po povezavi."
+msgstr "NapaÄen odgovor po povezavi."
 
 # src/mail.c:590
 # src/mail.c:590
 #: ../src/mail.c:735
 msgid "Bad response after username."
-msgstr "Napaèen odgovor po uporabni¹kem imenu."
+msgstr "NapaÄen odgovor po uporabniÅ¡kem imenu."
 
 # src/mail.c:591
 # src/mail.c:591
 #: ../src/mail.c:736
 msgid "Bad response after password."
-msgstr "Napaèen odgovor po geslu."
+msgstr "NapaÄen odgovor po geslu."
 
 # src/mail.c:592
 # src/mail.c:592
 #: ../src/mail.c:737
 msgid "Bad response after STAT or STATUS."
-msgstr "Napaèen odgovor po STAT ali STATUS."
+msgstr "NapaÄen odgovor po STAT ali STATUS."
 
 # src/mail.c:593
 # src/mail.c:593
 #: ../src/mail.c:738
 msgid "Bad response after UIDL."
-msgstr "Napaèen odgovor po UIDL."
+msgstr "NapaÄen odgovor po UIDL."
 
 # src/mail.c:594
 # src/mail.c:594
 #: ../src/mail.c:739
 msgid "Bad APOP response after connect."
-msgstr "Napaèen APOP odgovor po povezavi."
+msgstr "NapaÄen APOP odgovor po povezavi."
 
 # src/mail.c:595
 # src/mail.c:595
 #: ../src/mail.c:740
 msgid "Bad CRAM_MD5 response after connect."
-msgstr "Napèen CRAM_MD5 odgovor po povezavi."
+msgstr "NapÄen CRAM_MD5 odgovor po povezavi."
 
 # src/mail.c:606
 # src/mail.c:606
 #: ../src/mail.c:788
 #, c-format
 msgid "Mail TCP Error: %s - %s\n"
-msgstr "Napaka TCP za po¹to: %s - %s\n"
+msgstr "Napaka TCP za poÅ¡to: %s - %s\n"
 
 #: ../src/mail.c:819
 msgid "Cannot initialize SSL method."
@@ -2063,7 +2063,7 @@ msgstr "Ne morem inicializirati metode SSL"
 
 #: ../src/mail.c:823
 msgid "Cannot initialize SSL server certificate handler."
-msgstr "Ne morem inicializirati obravnalnika certifikata za stre¾nik SSL"
+msgstr "Ne morem inicializirati obravnalnika certifikata za streÅ¾nik SSL"
 
 #: ../src/mail.c:829
 msgid "Cannot initialize SSL handler."
@@ -2073,7 +2073,7 @@ msgstr "Ne morem inicializirati obravnalnika SSL"
 # src/mail.c:707
 #: ../src/mail.c:955 ../src/mail.c:1027
 msgid "could not decode BASE64 challenge\n"
-msgstr "zahteve BASE64 ni mo¾no dekodirati\n"
+msgstr "zahteve BASE64 ni moÅ¾no dekodirati\n"
 
 # src/mail.c:720
 # src/mail.c:720
@@ -2084,11 +2084,11 @@ msgstr "dekodirano kot %s\n"
 
 #: ../src/mail.c:1079
 msgid "Bad response after STLS."
-msgstr "Napaèen odgovor po STLS."
+msgstr "NapaÄen odgovor po STLS."
 
 #: ../src/mail.c:1254
 msgid "Bad response after STARTTLS."
-msgstr "Napaèen odgovor po STARTTLS."
+msgstr "NapaÄen odgovor po STARTTLS."
 
 #: ../src/mail.c:1272
 msgid "Bad response after CAPABILITY."
@@ -2115,20 +2115,20 @@ msgstr "Napaka pri konfiguraciji"
 # src/mail.c:2841
 #: ../src/mail.c:3574
 msgid "Incomplete mailbox entries"
-msgstr "Nepopolni vnosi za po¹tni predal"
+msgstr "Nepopolni vnosi za poÅ¡tni predal"
 
 # src/mail.c:3033
 # src/mail.c:3033
 #: ../src/mail.c:3838
 msgid "<h>Mailboxes\n"
-msgstr "<h>Po¹tni predali\n"
+msgstr "<h>PoÅ¡tni predali\n"
 
 # src/mail.c:3035
 # src/mail.c:3035
 #: ../src/mail.c:3840
 msgid "Mailboxes to monitor can be local or remote mailbox types.\n"
 msgstr ""
-"Nadzorovani po¹tni predali so lahko tipa lokalnega ali oddaljenega predala.\n"
+"Nadzorovani poÅ¡tni predali so lahko tipa lokalnega ali oddaljenega predala.\n"
 
 # src/mail.c:3036
 # src/mail.c:3036
@@ -2137,14 +2137,14 @@ msgid ""
 "For local mailboxes, the path name may be a mbox file or it may be\n"
 "a Maildir or MH mail style directory.\n"
 msgstr ""
-"Za lokalne po¹tne predale je lahko ime poti mbox datoteka ali Maildir ali\n"
-"MH po¹tna mapa.\n"
+"Za lokalne poÅ¡tne predale je lahko ime poti mbox datoteka ali Maildir ali\n"
+"MH poÅ¡tna mapa.\n"
 
 # src/mail.c:3044
 # src/mail.c:3044
 #: ../src/mail.c:3849
 msgid "<b>Mail reading program\n"
-msgstr "<h>Program za branje po¹te\n"
+msgstr "<h>Program za branje poÅ¡te\n"
 
 # src/mail.c:3045
 # src/mail.c:3045
@@ -2153,14 +2153,14 @@ msgid ""
 "If you enter a mail reading program (your mail user agent or MUA)\n"
 "it can be launched by clicking on the mail monitor message count button.\n"
 msgstr ""
-"Èe vnesete program za branje po¹te (angl. MUA),\n"
-"se le-ta lahko za¾ene s klikom na tipko ¹tetja sporoèil na prikazu po¹te.\n"
+"ÄŒe vnesete program za branje poÅ¡te (angl. MUA),\n"
+"se le-ta lahko zaÅ¾ene s klikom na tipko Å¡tetja sporoÄil na prikazu poÅ¡te.\n"
 
 # src/mail.c:3048
 # src/mail.c:3048
 #: ../src/mail.c:3853
 msgid "<b>Sound notify program\n"
-msgstr "<b>Program za naznanitev po¹te\n"
+msgstr "<b>Program za naznanitev poÅ¡te\n"
 
 # src/mail.c:3049
 # src/mail.c:3049
@@ -2169,8 +2169,8 @@ msgid ""
 "If you enter a notify (sound) command, it will be run when new mail\n"
 "is detected.\n"
 msgstr ""
-"Èe vnesete ukaz za naznanitev (zvok), se ta za¾ene, ko se pojavi nova "
-"po¹ta.\n"
+"ÄŒe vnesete ukaz za naznanitev (zvok), se ta zaÅ¾ene, ko se pojavi nova "
+"poÅ¡ta.\n"
 
 # src/mail.c:3056
 # src/mail.c:3056
@@ -2185,7 +2185,7 @@ msgid ""
 "If you want to download remote mail or check for remote mail without\n"
 "using the builtin POP3 or IMAP mail checking which is set up in the\n"
 msgstr ""
-"Èe hoèete prenesti oddaljeno po¹to ali preveriti oddaljeno po¹to\n"
+"ÄŒe hoÄete prenesti oddaljeno poÅ¡to ali preveriti oddaljeno poÅ¡to\n"
 "brez uporabe vgrajenega POP3 ali IMAP preverjanja, ki je nastavljeno v "
 "sekciji\n"
 
@@ -2193,7 +2193,7 @@ msgstr ""
 # src/mail.c:3059 src/mail.c:3077
 #: ../src/mail.c:3864 ../src/mail.c:3882
 msgid "<i>Mailboxes"
-msgstr "<i>Po¹tni predali"
+msgstr "<i>PoÅ¡tni predali"
 
 # src/mail.c:3060
 # src/mail.c:3060
@@ -2210,23 +2210,23 @@ msgid ""
 "must tell GKrellM this is the expected behaviour by selecting in the\n"
 "Options tab:\n"
 msgstr ""
-", potem to storite z vnosom ukaza za poteg/preverjanje po¹te.\n"
-"Npr. fetchmail se lahko za¾ene periodièno, da prenese po¹tna sporoèila\n"
-"z oddaljenega stre¾nika v va¹ lokalni po¹tni predal, kjer jih lahko GKrellM\n"
-"¹teje.\n"
+", potem to storite z vnosom ukaza za poteg/preverjanje poÅ¡te.\n"
+"Npr. fetchmail se lahko zaÅ¾ene periodiÄno, da prenese poÅ¡tna sporoÄila\n"
+"z oddaljenega streÅ¾nika v vaÅ¡ lokalni poÅ¡tni predal, kjer jih lahko GKrellM\n"
+"Å¡teje.\n"
 "\n"
 "Ali pa GKrellM prebere izpis in posreduje rezultat nekega programa za "
 "preverjanje\n"
-"po¹te, ki ¹teje oddaljena ali lokalna sporoèila. Èe vnesete tak ukaz ne da "
+"poÅ¡te, ki Å¡teje oddaljena ali lokalna sporoÄila. ÄŒe vnesete tak ukaz ne da "
 "bi\n"
-"prenesli po¹to, morate GKrellM-u povedati, da je to prièakovano\n"
-"obna¹anje; to storite v sekciji Mo¾nosti z izbiro:\n"
+"prenesli poÅ¡to, morate GKrellM-u povedati, da je to priÄakovano\n"
+"obnaÅ¡anje; to storite v sekciji MoÅ¾nosti z izbiro:\n"
 
 # src/mail.c:3070
 # src/mail.c:3070
 #: ../src/mail.c:3875
 msgid "<i>\tFetch/check program checks messages only\n"
-msgstr "<i>\tProgram za prenos/preverjanje le preverja sporoèila\n"
+msgstr "<i>\tProgram za prenos/preverjanje le preverja sporoÄila\n"
 
 # src/mail.c:3071
 # src/mail.c:3071
@@ -2235,7 +2235,7 @@ msgid ""
 "For checking messages on a remote server, GKrellM can read the\n"
 "output of the program "
 msgstr ""
-"Pri preverjanju sporoèil na oddaljenem stre¾niku GKrellM lahko prebere\n"
+"Pri preverjanju sporoÄil na oddaljenem streÅ¾niku GKrellM lahko prebere\n"
 "izpis programa "
 
 # src/mail.c:3073
@@ -2257,27 +2257,27 @@ msgid ""
 "But, do not combine these methods for the same mailbox!  If you enter a\n"
 "POP3 mailbox in the "
 msgstr ""
-"Toda ne kombinirajte teh metod za isti po¹tni predal! Èe vnesete POP3\n"
-"po¹tni predal v sekciji "
+"Toda ne kombinirajte teh metod za isti poÅ¡tni predal! ÄŒe vnesete POP3\n"
+"poÅ¡tni predal v sekciji "
 
 # src/mail.c:3078
 # src/mail.c:3078
 #: ../src/mail.c:3883
 msgid " tab, then don't check it again with fetchmail.\n"
-msgstr ", potem ga ne preverjajte ¹e s fetchmail.\n"
+msgstr ", potem ga ne preverjajte Å¡e s fetchmail.\n"
 
 # src/mail.c:3085
 # src/mail.c:3085
 #: ../src/mail.c:3890
 msgid "click the mail count button to launch the mail reading program.\n"
-msgstr "kliknite na tipko za ¹tetje po¹te za zagon programa za branje po¹te.\n"
+msgstr "kliknite na tipko za Å¡tetje poÅ¡te za zagon programa za branje poÅ¡te.\n"
 
 # src/mail.c:3086
 # src/mail.c:3086
 #: ../src/mail.c:3891
 msgid "\t\tIf options permit, also stop animations and reset remote counts.\n"
 msgstr ""
-"\t\tÈe mo¾nosti dopu¹èajo, ustavite animacije in znova nastavite oddaljeno\n"
+"\t\tÄŒe moÅ¾nosti dopuÅ¡Äajo, ustavite animacije in znova nastavite oddaljeno\n"
 
 # src/mail.c:3088
 # src/mail.c:3088
@@ -2286,8 +2286,8 @@ msgid ""
 "click the envelope decal to force a mail check regardless of\n"
 "\t\tany mute mode or inhibit mail checking option settings.\n"
 msgstr ""
-"klik na kuverto povzroèi, da se preveri po¹ta ne glede to,\n"
-"\t\tali je preverjanje po¹te nastavljeno na nemo ali izklopljeno.\n"
+"klik na kuverto povzroÄi, da se preveri poÅ¡ta ne glede to,\n"
+"\t\tali je preverjanje poÅ¡te nastavljeno na nemo ali izklopljeno.\n"
 
 # src/mail.c:3091
 # src/mail.c:3091
@@ -2297,20 +2297,20 @@ msgid ""
 "\t\tthe sound notify program and optionally inhibits all mail\n"
 "\t\tchecking.\n"
 msgstr ""
-"klik na plo¹èo po¹te onemogoèi zvoèno naznanitev in po mo¾nosti tudi\n"
-"\t\tvsa preverjanja po¹te.\n"
+"klik na ploÅ¡Äo poÅ¡te onemogoÄi zvoÄno naznanitev in po moÅ¾nosti tudi\n"
+"\t\tvsa preverjanja poÅ¡te.\n"
 
 # src/mail.c:3128
 # src/mail.c:3128
 #: ../src/mail.c:3937
 msgid "Enable Mailcheck"
-msgstr "Omogoèi preverjanje po¹te"
+msgstr "OmogoÄi preverjanje poÅ¡te"
 
 # src/mail.c:3139
 # src/mail.c:3139
 #: ../src/mail.c:3949
 msgid "Mail reading program:"
-msgstr "Program za branje po¹te"
+msgstr "Program za branje poÅ¡te"
 
 # src/mail.c:3152
 # src/mail.c:3152
@@ -2322,7 +2322,7 @@ msgstr "Program za naznanitev:"
 # src/mail.c:3165
 #: ../src/mail.c:3981
 msgid "Mail fetch/check program:"
-msgstr "Program za prenos/preverjanje po¹te:"
+msgstr "Program za prenos/preverjanje poÅ¡te:"
 
 #: ../src/mail.c:4000
 msgid "Run fetch/check program at local interval"
@@ -2332,7 +2332,7 @@ msgstr ""
 # src/mail.c:3178
 #: ../src/mail.c:4010
 msgid "Check local mailboxes every"
-msgstr "Preveri lokalne po¹tne predale vsakih"
+msgstr "Preveri lokalne poÅ¡tne predale vsakih"
 
 # src/mail.c:3185
 # src/mail.c:3185
@@ -2344,13 +2344,13 @@ msgstr "sekund"
 # src/mail.c:3191
 #: ../src/mail.c:4023
 msgid "Do remote checks every"
-msgstr "Preveri oddaljene po¹tne predale vsakih"
+msgstr "Preveri oddaljene poÅ¡tne predale vsakih"
 
 # src/mail.c:3193
 # src/mail.c:3193
 #: ../src/mail.c:4025
 msgid "Check mail every"
-msgstr "Preveri po¹to vsakih"
+msgstr "Preveri poÅ¡to vsakih"
 
 # src/mail.c:3200
 # src/mail.c:3200
@@ -2362,7 +2362,7 @@ msgstr "minut"
 # src/mail.c:3203
 #: ../src/mail.c:4035
 msgid "Mailboxes"
-msgstr "Po¹tni predali"
+msgstr "PoÅ¡tni predali"
 
 # src/mail.c:3216
 # src/mail.c:3216
@@ -2374,13 +2374,13 @@ msgstr "Ime poti:"
 # src/mail.c:3234
 #: ../src/mail.c:4069
 msgid "Server"
-msgstr "Stre¾nik"
+msgstr "StreÅ¾nik"
 
 # src/mail.c:3241
 # src/mail.c:3241
 #: ../src/mail.c:4076
 msgid "User name"
-msgstr "Uporabni¹ko ime"
+msgstr "UporabniÅ¡ko ime"
 
 # src/mail.c:3248
 # src/mail.c:3248
@@ -2412,25 +2412,25 @@ msgstr "Imenik IMAP"
 # src/mail.c:3279
 #: ../src/mail.c:4132
 msgid "Specify port"
-msgstr "Doloèite vrata"
+msgstr "DoloÄite vrata"
 
 # src/mail.c:3297
 # src/mail.c:3297
 #: ../src/mail.c:4151
 msgid "Local mailbox"
-msgstr "Lokalni po¹tni predal"
+msgstr "Lokalni poÅ¡tni predal"
 
 # src/mail.c:3303
 # src/mail.c:3303
 #: ../src/mail.c:4157
 msgid "Remote mailbox"
-msgstr "Oddaljeni po¹tni predal"
+msgstr "Oddaljeni poÅ¡tni predal"
 
 # src/mail.c:3330
 # src/mail.c:3330
 #: ../src/mail.c:4193
 msgid "Mailbox"
-msgstr "Po¹tni predal"
+msgstr "PoÅ¡tni predal"
 
 # src/mail.c:3341
 # src/mail.c:3341
@@ -2478,13 +2478,13 @@ msgstr "Oboje"
 # src/mail.c:3372
 #: ../src/mail.c:4239
 msgid "Run animation continuously as long as there is a new mail count"
-msgstr "Animiraj animacijo ponavljajoèe, dokler se ¹teje nova po¹ta"
+msgstr "Animiraj animacijo ponavljajoÄe, dokler se Å¡teje nova poÅ¡ta"
 
 # src/mail.c:3378
 # src/mail.c:3378
 #: ../src/mail.c:4246
 msgid "Message Counting"
-msgstr "©tetje sporoèil"
+msgstr "Å tetje sporoÄil"
 
 # src/mail.c:3383
 # src/mail.c:3383
@@ -2502,65 +2502,65 @@ msgstr "nova"
 # src/mail.c:3391
 #: ../src/mail.c:4259
 msgid "do not count"
-msgstr "ne ¹tej"
+msgstr "ne Å¡tej"
 
 # src/mail.c:3400
 # src/mail.c:3400
 #: ../src/mail.c:4272
 msgid "Fetch/check program checks messages only (see Mail Info tab)"
 msgstr ""
-"Program za prenos/preverjanje preverja le sporoèila (glej sekcijo Info o "
-"po¹ti)"
+"Program za prenos/preverjanje preverja le sporoÄila (glej sekcijo Info o "
+"poÅ¡ti)"
 
 # src/mail.c:3404
 # src/mail.c:3404
 #: ../src/mail.c:4277
 msgid "Reset remote message counts when message count button is pressed."
-msgstr "Po pritisku tipke za ¹tetje znova nastavi ¹tetje oddaljenih sporoèil."
+msgstr "Po pritisku tipke za Å¡tetje znova nastavi Å¡tetje oddaljenih sporoÄil."
 
 # src/mail.c:3408
 # src/mail.c:3408
 #: ../src/mail.c:4282
 msgid "Count accessed but unseen mail as new (if this status is available)"
 msgstr ""
-"©tej dostopano, a neprebrano po¹to kot novo (èe to stanje na razpolago)"
+"Å tej dostopano, a neprebrano poÅ¡to kot novo (Äe to stanje na razpolago)"
 
 # src/mail.c:3412
 # src/mail.c:3412
 #: ../src/mail.c:4287
 msgid "Mute mode inhibits all mail checking, not just notify (sound) program"
 msgstr ""
-"Mo¾nost nemo onemogoèi tudi preverjanje po¹te in ne le zvoène obvestitve"
+"MoÅ¾nost nemo onemogoÄi tudi preverjanje poÅ¡te in ne le zvoÄne obvestitve"
 
 # src/mail.c:3416
 # src/mail.c:3416
 #: ../src/mail.c:4292
 msgid "Inhibit all mail checking while the mail reader is running"
-msgstr "Dokler teèe program za branje po¹te, onemogoèi vsa preverjanja po¹te"
+msgstr "Dokler teÄe program za branje poÅ¡te, onemogoÄi vsa preverjanja poÅ¡te"
 
 # src/mail.c:3419
 # src/mail.c:3419
 #: ../src/mail.c:4297
 msgid "Allow multiple launches of the mail reader program"
-msgstr "Dovoli veèkratni zagon programa za branje po¹te"
+msgstr "Dovoli veÄkratni zagon programa za branje poÅ¡te"
 
 # src/mail.c:3423
 # src/mail.c:3423
 #: ../src/mail.c:4302
 msgid "List mailboxes containing new mail in a tooltip"
-msgstr "V nasvetu prika¾i vse po¹tne predale, ki vsebujejo novo po¹to"
+msgstr "V nasvetu prikaÅ¾i vse poÅ¡tne predale, ki vsebujejo novo poÅ¡to"
 
 # src/mail.c:3427
 # src/mail.c:3427
 #: ../src/mail.c:4308
 msgid "Ignore .mh_sequences when checking MH mail."
-msgstr "Ignoriraj .mh_sequences pri preverjanju MH po¹te"
+msgstr "Ignoriraj .mh_sequences pri preverjanju MH poÅ¡te"
 
 # src/mail.c:3450
 # src/mail.c:3450
 #: ../src/mail.c:4331
 msgid "Mail"
-msgstr "Po¹ta"
+msgstr "PoÅ¡ta"
 
 # src/main.c:116
 # src/main.c:116
@@ -2572,16 +2572,16 @@ msgid ""
 "\n"
 "Read the Info pages in the config for setup help."
 msgstr ""
-"Prikaze lahko konfigurirate z desnim mi¹kinim klikom\n"
-"na vrhu povr¹ine GKrellM-a ali pa s pritiskom tipke F1, ko\n"
-"se mi¹ka nahaja v oknu GKrellM-a.\n"
-"Za pomoè pri nastavitvi preberite info strani v konfiguraciji."
+"Prikaze lahko konfigurirate z desnim miÅ¡kinim klikom\n"
+"na vrhu povrÅ¡ine GKrellM-a ali pa s pritiskom tipke F1, ko\n"
+"se miÅ¡ka nahaja v oknu GKrellM-a.\n"
+"Za pomoÄ pri nastavitvi preberite info strani v konfiguraciji."
 
 # src/main.c:160
 # src/main.c:160
 #: ../src/main.c:174
 msgid "Error: Could not load all fonts.\n"
-msgstr "Napaka: Ni mo¾no nalo¾iti vseh pisav.\n"
+msgstr "Napaka: Ni moÅ¾no naloÅ¾iti vseh pisav.\n"
 
 # src/main.c:1193
 # src/main.c:1198
@@ -2709,7 +2709,7 @@ msgstr "segmentacijska napaka"
 
 #: ../src/main.c:2027
 msgid "floating point exception"
-msgstr "izjema plavajoèe vejice"
+msgstr "izjema plavajoÄe vejice"
 
 #: ../src/main.c:2029
 msgid "aborted"
@@ -2724,7 +2724,7 @@ msgstr "inicializiram"
 #: ../src/main.c:2217
 #, c-format
 msgid "Bad arg: %s\n"
-msgstr "Napaèen arg: %s\n"
+msgstr "NapaÄen arg: %s\n"
 
 # src/mem.c:664
 # src/mem.c:664
@@ -2779,12 +2779,12 @@ msgid ""
 "command.  If you show three memory krells, the kernel \"raw free\" is\n"
 "the space after the rightmost krell.\n"
 msgstr ""
-"Uporabljeni in prosti spomin sta tukaj kalkulirana s pomoèjo od jedra\n"
-"sporoèenega uporabljenega in prostega spomina, ki se jima odvzemata ali "
+"Uporabljeni in prosti spomin sta tukaj kalkulirana s pomoÄjo od jedra\n"
+"sporoÄenega uporabljenega in prostega spomina, ki se jima odvzemata ali "
 "dodajata\n"
 "medpomnilnik in predpomnilnik. Glej README in z ukazom free primerjaj "
 "vrstico\n"
-"\"-/+medpomnilnik/predpomnilnik:\". Èe so prikazani trije spominski krel-i, "
+"\"-/+medpomnilnik/predpomnilnik:\". ÄŒe so prikazani trije spominski krel-i, "
 "je \"surovo prosti spomin\"\n"
 "jedra prostor po najbolj desnem krel-u.\n"
 
@@ -2813,7 +2813,7 @@ msgid ""
 "Substitution variables for the format string for the Mem and Swap\n"
 "panels (a MiB is a binary megabyte - 2^20):\n"
 msgstr ""
-"Nadomestne spremenljivke za obliko Spom in Swap plo¹èo\n"
+"Nadomestne spremenljivke za obliko Spom in Swap ploÅ¡Äo\n"
 "(MiB je binarni megabajt - 2^20):\n"
 
 # src/mem.c:1062
@@ -2850,7 +2850,7 @@ msgstr "\t$U    uporabljeno %\n"
 # src/mem.c:1068
 #: ../src/mem.c:1271
 msgid "\t$l    the panel label"
-msgstr "\t$l    oznaka za plo¹èo"
+msgstr "\t$l    oznaka za ploÅ¡Äo"
 
 # src/mem.c:1070
 # src/mem.c:1070
@@ -2889,33 +2889,33 @@ msgid ""
 "click on a panel to scroll a programmable display of\n"
 "\t\tof memory or swap usage.\n"
 msgstr ""
-"klik na plo¹èo prika¾e premikajoèi se prikaz\n"
+"klik na ploÅ¡Äo prikaÅ¾e premikajoÄi se prikaz\n"
 "\t\tuporabe spomina ali swap-a.\n"
 
 # src/mem.c:1104
 # src/mem.c:1104
 #: ../src/mem.c:1315
 msgid "Enable swap pages in/out chart"
-msgstr "Omogoèi diagram swap strani v/iz"
+msgstr "OmogoÄi diagram swap strani v/iz"
 
 # src/mem.c:1107
 # src/mem.c:1107
 #: ../src/mem.c:1321
 msgid "Enable swap meter"
-msgstr "Omogoèi merilec izmenjalnega podroèja (swap)"
+msgstr "OmogoÄi merilec izmenjalnega podroÄja (swap)"
 
 # src/mem.c:1112
 # src/mem.c:1112
 #: ../src/mem.c:1335
 msgid "Enable memory meter"
-msgstr "Omogoèi merilec spomina"
+msgstr "OmogoÄi merilec spomina"
 
 # src/mem.c:1115
 # src/mem.c:1115
 #: ../src/mem.c:1343
 msgid "Show three memory krells:   [used | buffers | cache | raw free]"
 msgstr ""
-"Prika¾i tri krel-e spomina:   [uporabljeni | medpomnilni | predpmnilni | "
+"PrikaÅ¾i tri krel-e spomina:   [uporabljeni | medpomnilni | predpmnilni | "
 "surovo prosti]"
 
 # src/mem.c:1149
@@ -3026,7 +3026,7 @@ msgstr "nobeno"
 # src/net.c:1651
 #: ../src/net.c:2883
 msgid "<h>Timer Button\n"
-msgstr "<h>Tipka ¹tevca\n"
+msgstr "<h>Tipka Å¡tevca\n"
 
 # src/net.c:1659
 # src/net.c:1652
@@ -3037,10 +3037,10 @@ msgid ""
 "\twhere the commands can control the interface and different timer\n"
 "\tbutton colors can show connect states:\n"
 msgstr ""
-"\tTipka ¹tevca se lahko uporablja kot samostojni ¹tevec z ukazi za zagon in\n"
-"\tustavitev ukazov, toda ponavadi je povezan z vmesnikom za omre¾je na "
+"\tTipka Å¡tevca se lahko uporablja kot samostojni Å¡tevec z ukazi za zagon in\n"
+"\tustavitev ukazov, toda ponavadi je povezan z vmesnikom za omreÅ¾je na "
 "klic,\n"
-"\tkjer ukazi lahko nadzirajo vmesnik in razliène barve tipke ¹tevca lahko\n"
+"\tkjer ukazi lahko nadzirajo vmesnik in razliÄne barve tipke Å¡tevca lahko\n"
 "\tprikazujejo stanje povezave:\n"
 
 # src/net.c:1669
@@ -3053,11 +3053,11 @@ msgid ""
 "\tlock file /var/lock/LCK..modem.  If your pppd setup does not\n"
 "\tuse /dev/modem, then you can configure an alternative with:\n"
 msgstr ""
-"Stanje v mirovanju je med tistim èasom, ko je telefonska linija modema "
+"Stanje v mirovanju je med tistim Äasom, ko je telefonska linija modema "
 "zaprta,\n"
 "\tmedtem ko se povezuje, vklopljeno stanje pa, ko je modem povezan.\n"
 "\tZapora telefonske linije se ravna po obstoju zaklepne datoteke modema\n"
-"\t/var/lock/LCK..modem. Èe va¹a nastavitev ne uporablja /dev/modem,\n"
+"\t/var/lock/LCK..modem. ÄŒe vaÅ¡a nastavitev ne uporablja /dev/modem,\n"
 "\tlahko alternativno kofigurirate takole:\n"
 
 # src/net.c:1674
@@ -3074,9 +3074,9 @@ msgid ""
 "\tstate is detected by the existence of /var/run/pppX.pid and\n"
 "\tthe time stamp of this file is the base for the on line time.\n"
 msgstr ""
-"\tkjer ttySx je tty naprava, ki jo va¹ modem uporablja. Stanje\n"
+"\tkjer ttySx je tty naprava, ki jo vaÅ¡ modem uporablja. Stanje\n"
 "\tvklopljeno je prepoznano z obstojom /var/run/pppX.pid in\n"
-"\t¾ig èasa datoteke je osnova za èas povezave.\n"
+"\tÅ¾ig Äasa datoteke je osnova za Äas povezave.\n"
 
 # src/net.c:1681
 # src/net.c:1674
@@ -3088,10 +3088,10 @@ msgid ""
 "\twhen the isdn interface transitions from a hangup to an on line\n"
 "\tstate\n"
 msgstr ""
-"Stanje v mirovanju tipke ¹tevca ni uporaben pri \n"
-"\tvmesnikih isdn, ki so ves èas priklopljeni. Stanje vklopljeno pomeni\n"
-"\tpovezan isdn, medtem ko je  vmesnik ippp povezan. ©tevec na liniji\n"
-"\tse znova nastavi, ko stanje  vmesnika isdn preide z odlo¾eno na\n"
+"Stanje v mirovanju tipke Å¡tevca ni uporaben pri \n"
+"\tvmesnikih isdn, ki so ves Äas priklopljeni. Stanje vklopljeno pomeni\n"
+"\tpovezan isdn, medtem ko je  vmesnik ippp povezan. Å tevec na liniji\n"
+"\tse znova nastavi, ko stanje  vmesnika isdn preide z odloÅ¾eno na\n"
 "\tna liniji.\n"
 
 # src/net.c:1696
@@ -3140,7 +3140,7 @@ msgstr "\t$L    opcijska oznaka za diagram\n"
 # src/net.c:1695
 #: ../src/net.c:2928
 msgid "\t$I    the net interface name\n"
-msgstr "\t$T    ime za omre¾ni vmesnik\n"
+msgstr "\t$T    ime za omreÅ¾ni vmesnik\n"
 
 #: ../src/net.c:2930
 msgid ""
@@ -3149,30 +3149,30 @@ msgid ""
 "cumulative weekly receive + transmit bytes.\n"
 msgstr ""
 "Kumulativne spremenljivke so lahko opredeljene z 'd', 'w',\n"
-"ali 'm' za skupaj dnevno, tedensko ali meseèno. Npr.:  $Ow za\n"
+"ali 'm' za skupaj dnevno, tedensko ali meseÄno. Npr.:  $Ow za\n"
 "kumulativno tedensko prejete in posredovane bajte.\n"
 
 # src/net.c:1725
 # src/net.c:1718
 #: ../src/net.c:2956
 msgid "Timer Button"
-msgstr "Tipka ¹tevca"
+msgstr "Tipka Å¡tevca"
 
 # src/net.c:1728
 # src/net.c:1721
 #: ../src/net.c:2962
 msgid "Enable timer button"
-msgstr "Omogoèi tipko ¹tevca"
+msgstr "OmogoÄi tipko Å¡tevca"
 
 #: ../src/net.c:2967
 msgid "Show seconds"
-msgstr "Prika¾i sekunde"
+msgstr "PrikaÅ¾i sekunde"
 
 # src/net.c:1752
 # src/net.c:1745
 #: ../src/net.c:2991
 msgid "Interface to link to the timer button"
-msgstr "Vmesnik, ki naj bo povezan s tipko ¹tevca"
+msgstr "Vmesnik, ki naj bo povezan s tipko Å¡tevca"
 
 # src/net.c:1763
 # src/net.c:1756
@@ -3191,13 +3191,13 @@ msgstr "Ukaz za ustavitev"
 #: ../src/net.c:3027
 #, c-format
 msgid "Enable %s"
-msgstr "Omogoèi %s"
+msgstr "OmogoÄi %s"
 
 # src/net.c:1793
 # src/net.c:1786
 #: ../src/net.c:3044
 msgid "Force chart to be always shown even if interface is not routed."
-msgstr "Diagram je vedno prikazan, èetudi vmesnik ni povezan."
+msgstr "Diagram je vedno prikazan, Äetudi vmesnik ni povezan."
 
 # src/net.c:1806
 # src/net.c:1799
@@ -3227,17 +3227,17 @@ msgstr "\\f\\ww\\c\\f$M\\D2\\f\\ar\\.$r\\D1\\f\\at\\.$t\\b\\c\\f$L"
 # src/net.c:1694
 #: ../src/net.c:3102
 msgid "Start day for cumulative monthly transmit and receive bytes"
-msgstr "Zaèetni dan za meseèno kumulaticno posredovane in prejete bajte"
+msgstr "ZaÄetni dan za meseÄno kumulaticno posredovane in prejete bajte"
 
 # src/net.c:1958
 # src/net.c:1953
 #: ../src/net.c:3121
 msgid "Net"
-msgstr "Omre¾je"
+msgstr "OmreÅ¾je"
 
 #: ../src/net.c:3182
 msgid "Net Timer"
-msgstr "©tevec omre¾ja"
+msgstr "Å tevec omreÅ¾ja"
 
 # src/plugins.c:720
 # src/plugins.c:720
@@ -3284,14 +3284,14 @@ msgid ""
 "\" already used by:\n"
 "\t\t"
 msgstr ""
-"\" ¾e uporablja:\n"
+"\" Å¾e uporablja:\n"
 "\t\t"
 
 # src/plugins.c:824
 # src/plugins.c:824
 #: ../src/plugins.c:960
 msgid "\tWarning: config keyword \""
-msgstr "tOpozorilo: kljuèna beseda konfiguracije \""
+msgstr "tOpozorilo: kljuÄna beseda konfiguracije \""
 
 # src/plugins.c:1050
 # src/plugins.c:1050
@@ -3333,7 +3333,7 @@ msgstr "Pred izbranim vgrajenim prikazom"
 # src/plugins.c:1324
 #: ../src/plugins.c:1580
 msgid "With gravity"
-msgstr "S privlaènostjo"
+msgstr "S privlaÄnostjo"
 
 # src/plugins.c:1329
 # src/plugins.c:1329
@@ -3393,7 +3393,7 @@ msgstr "Vejitve"
 # src/proc.c:526
 #: ../src/proc.c:568
 msgid "Average process load per minute"
-msgstr "Povpreèno nalaganje procesa na minuto"
+msgstr "PovpreÄno nalaganje procesa na minuto"
 
 #: ../src/proc.c:670 ../src/proc.c:941
 msgid "Users"
@@ -3428,21 +3428,21 @@ msgid ""
 "the number of grids when using a fixed number of grids mode.\n"
 msgstr ""
 "Medtem ko so v diagramu prikazani podatki za nalaganje in vejitve, je lahko\n"
-"loèljivost mre¾e doloèena le za nalaganje. Loèljivost na mre¾o za vejitev\n"
-"je fiksen pri 10, èe se uporablja samodejni naèin ¹tevila mre¾, in pri 50,\n"
-"deljeno s ¹tevilom mre¾, èe se uporablja konstantni naèin ¹tevila mre¾.\n"
+"loÄljivost mreÅ¾e doloÄena le za nalaganje. LoÄljivost na mreÅ¾o za vejitev\n"
+"je fiksen pri 10, Äe se uporablja samodejni naÄin Å¡tevila mreÅ¾, in pri 50,\n"
+"deljeno s Å¡tevilom mreÅ¾, Äe se uporablja konstantni naÄin Å¡tevila mreÅ¾.\n"
 
 # src/proc.c:656
 # src/proc.c:688
 #: ../src/proc.c:897
 msgid "\t$L    maximum chart value (load)\n"
-msgstr "\t$L    najvi¹ja vrednost diagrama (nalaganje)\n"
+msgstr "\t$L    najviÅ¡ja vrednost diagrama (nalaganje)\n"
 
 # src/proc.c:657
 # src/proc.c:689
 #: ../src/proc.c:898
 msgid "\t$F    maximum chart value (forks)\n"
-msgstr "\t$F    najvi¹ja vrednost diagrama (vejitve)\n"
+msgstr "\t$F    najviÅ¡ja vrednost diagrama (vejitve)\n"
 
 # src/proc.c:658
 # src/proc.c:690
@@ -3472,7 +3472,7 @@ msgstr "\t$u    uporabniki\n"
 # src/proc.c:713
 #: ../src/proc.c:922
 msgid "Enable Proc chart"
-msgstr "Omogoèi diagram Proc"
+msgstr "OmogoÄi diagram Proc"
 
 # src/proc.c:698
 # src/proc.c:730
@@ -3551,8 +3551,8 @@ msgid ""
 "values are not correct for your motherboard.  Do a man gkrellm or\n"
 "see the GKrellM README for more information.\n"
 msgstr ""
-"Vnesite faktorje za razvr¹èanje in izravnavo senzorjev, èe privzete\n"
-"vrednosti za matièno plo¹èo niso pravilne. Za veè informacij za¾enite man "
+"Vnesite faktorje za razvrÅ¡Äanje in izravnavo senzorjev, Äe privzete\n"
+"vrednosti za matiÄno ploÅ¡Äo niso pravilne. Za veÄ informacij zaÅ¾enite man "
 "gkrellm ali\n"
 "glejte GKrellM-ov README.\n"
 
@@ -3560,7 +3560,7 @@ msgstr ""
 #: ../src/sensors.c:2692
 msgid "Enter a zero factor and a blank label to restore default values.\n"
 msgstr ""
-"Vnesite nièelni faktor in prazno oznako za obnovitev privzetih vrednosti.\n"
+"Vnesite niÄelni faktor in prazno oznako za obnovitev privzetih vrednosti.\n"
 
 # src/sensors.c:2155
 #: ../src/sensors.c:2694
@@ -3572,7 +3572,7 @@ msgstr ""
 # src/sensors.c:2157
 #: ../src/sensors.c:2696
 msgid "Temperature offset values must be in centigrade units.\n"
-msgstr "Vrednosti izravnave temeperature morajo biti v deseti¹kih enotah.\n"
+msgstr "Vrednosti izravnave temeperature morajo biti v desetiÅ¡kih enotah.\n"
 
 # src/inet.c:1705
 # src/inet.c:1705
@@ -3613,7 +3613,7 @@ msgstr "Mesto"
 # src/sensors.c:2301
 #: ../src/sensors.c:2842
 msgid "Display fahrenheit"
-msgstr "Prika¾i v fahrenheitih"
+msgstr "PrikaÅ¾i v fahrenheitih"
 
 #: ../src/sensors.c:2846
 msgid "Show units"
@@ -3629,7 +3629,7 @@ msgstr "Z oznako"
 # src/sensors.c:2313
 #: ../src/sensors.c:2863
 msgid "Compact with no labels"
-msgstr "V zgo¹èeni obliki brez oznake"
+msgstr "V zgoÅ¡Äeni obliki brez oznake"
 
 #: ../src/sensors.c:2888
 msgid "MBmon Daemon Port"
@@ -3645,13 +3645,13 @@ msgstr ""
 # src/uptime.c:251
 #: ../src/uptime.c:282
 msgid "Enable Uptime"
-msgstr "Omogoèi èas delovanja"
+msgstr "OmogoÄi Äas delovanja"
 
 # src/uptime.c:257 src/uptime.c:263
 # src/uptime.c:257 src/uptime.c:263
 #: ../src/uptime.c:289 ../src/uptime.c:299
 msgid "Uptime"
-msgstr "Èas delovanja"
+msgstr "ÄŒas delovanja"
 
 # src/utils.c:82
 # src/utils.c:82
@@ -3668,7 +3668,7 @@ msgstr "Ne morem ustvariti imenika: %s\n"
 
 #: ../src/winops-gtk-mac.c:133 ../src/winops-x11.c:387
 msgid "Exiting because multiple instances option is off.\n"
-msgstr "Zapiram, ker ni omogoèena mo¾nost za veèkratne zahteve.\n"
+msgstr "Zapiram, ker ni omogoÄena moÅ¾nost za veÄkratne zahteve.\n"
 
 #: ../src/winops-x11.c:458
 msgid "Warning: -w flag is ignored when the window dock type is set"
@@ -3684,28 +3684,28 @@ msgstr ""
 #~ "Messages: %d\n"
 #~ "Unseen: %d\n"
 #~ msgstr ""
-#~ "Sporoèila: %d\n"
+#~ "SporoÄila: %d\n"
 #~ "Nepregledana: %d\n"
 
 # src/clock.c:557
 # src/clock.c:557
 #~ msgid "Display 24 hour instead of 12 hour time"
-#~ msgstr "Prika¾i 24-urni naèin namesto 12-urnega"
+#~ msgstr "PrikaÅ¾i 24-urni naÄin namesto 12-urnega"
 
 # src/clock.c:563
 # src/clock.c:563
 #~ msgid "Show seconds instead of am/pm in 12 hour time mode"
-#~ msgstr "Prika¾i sekunde namesto am/pm v 12-urnem naèinu"
+#~ msgstr "PrikaÅ¾i sekunde namesto am/pm v 12-urnem naÄinu"
 
 # src/clock.c:569
 # src/clock.c:569
 #~ msgid "Show seconds in 24 hour time mode"
-#~ msgstr "Prika¾i sekunde v 24-urnem naèinu"
+#~ msgstr "PrikaÅ¾i sekunde v 24-urnem naÄinu"
 
 # src/fs.c:2232
 # src/fs.c:2232
 #~ msgid "Format string for FS data display"
-#~ msgstr "Oblika za prikaz podatkov datoteènega sistema"
+#~ msgstr "Oblika za prikaz podatkov datoteÄnega sistema"
 
 # src/main.c:1263
 # src/main.c:1268
@@ -3759,49 +3759,49 @@ msgstr ""
 #~ "     0x80  sensors\n"
 #~ "\n"
 #~ msgstr ""
-#~ "uporaba: gkrellm [mo¾nosti]\n"
+#~ "uporaba: gkrellm [moÅ¾nosti]\n"
 #~ "options:\n"
 #~ "   -t, --theme theme_dir    Izberi mapo s temami.\n"
 #~ "   -g, --geometry +x+y      Postavitev okna na zaslonu.\n"
 #~ "       --wm                 Okrasi upravljalca okna.\n"
-#~ "       --m2                 Klik z levo tipko na rob povzroèi skrèenje "
-#~ "(pri mi¹kah z 2 tipkama).\n"
+#~ "       --m2                 Klik z levo tipko na rob povzroÄi skrÄenje "
+#~ "(pri miÅ¡kah z 2 tipkama).\n"
 #~ "       --nt                 Brez transparetnosti.\n"
-#~ "   -w, --withdrawn          Prika¾i GKrellM v ozadju\n"
+#~ "   -w, --withdrawn          PrikaÅ¾i GKrellM v ozadju\n"
 #~ "   -c, --config suffix      Uporabi alternativno konfiguracijsko "
 #~ "datoteteko,\n"
 #~ "                            generirane z dodatkom \"pripone\" imenu "
 #~ "konfiguracijske datoteke.\n"
 #~ "   -f, --force-host-config  Ustvari konfiguracijske datoteke, generirane "
 #~ "z\n"
-#~ "                            dodajanjem imena raèunalnika k imenu "
+#~ "                            dodajanjem imena raÄunalnika k imenu "
 #~ "konfiguracijske datoteke.\n"
-#~ "                            Bodoèi zagoni programa bodo uporabljali te "
+#~ "                            BodoÄi zagoni programa bodo uporabljali te "
 #~ "konfiguracije,\n"
-#~ "                            razen èe bo doloèena specifièna konfuguracija "
+#~ "                            razen Äe bo doloÄena specifiÄna konfuguracija "
 #~ "s --config.\n"
 #~ "                            To je primerno za oddaljeno zaganjanje z "
 #~ "neodvisnimi konfiguracijami\n"
-#~ "                            v domaèi mapi v skupni rabi ter za pojavo "
-#~ "imena raèunalnika v naslovu X.\n"
-#~ "   -s, --server hostname    Za¾eni v odjemalskem naèinu: pove¾i se s "
-#~ "\"hostname\" in beri podatke prikazov s stre¾nika gkrellmd.\n"
+#~ "                            v domaÄi mapi v skupni rabi ter za pojavo "
+#~ "imena raÄunalnika v naslovu X.\n"
+#~ "   -s, --server hostname    ZaÅ¾eni v odjemalskem naÄinu: poveÅ¾i se s "
+#~ "\"hostname\" in beri podatke prikazov s streÅ¾nika gkrellmd.\n"
 #~ "   -P, --port server_port   Uporabi \"server_port\" za povezavo s "
-#~ "stre¾nikom.\n"
-#~ "--nc                 Noben konfiguracijski naèin ne prepreèi spremembe "
+#~ "streÅ¾nikom.\n"
+#~ "--nc                 Noben konfiguracijski naÄin ne prepreÄi spremembe "
 #~ "nastavitve.\n"
-#~ "   -p, --plugin plugin.so   Med razvijanjem za¾ene dodatek v testnem "
-#~ "naèinu.\n"
-#~ "       --demo               Omogoèi veè prikazov, da bodo vidni za "
-#~ "razvijalce. Shranjevanje konfiguracije je onemogoèeno.\n"
-#~ "   -v, --version            Izpis razlièice GKrellM-a in izhod.\n"
+#~ "   -p, --plugin plugin.so   Med razvijanjem zaÅ¾ene dodatek v testnem "
+#~ "naÄinu.\n"
+#~ "       --demo               OmogoÄi veÄ prikazov, da bodo vidni za "
+#~ "razvijalce. Shranjevanje konfiguracije je onemogoÄeno.\n"
+#~ "   -v, --version            Izpis razliÄice GKrellM-a in izhod.\n"
 #~ "   -d, --debug-level n      Vklopi odkrivanje napak za izbrano kodo.\n"
 #~ "\n"
-#~ "©tevilke za raven odkrivanja napaka so (posamezno ALI za preverjanje veè "
+#~ "Å tevilke za raven odkrivanja napaka so (posamezno ALI za preverjanje veÄ "
 #~ "delov programa):\n"
-#~ "     0x10  po¹ta\n"
-#~ "     0x20  omre¾je\n"
-#~ "     0x40  tipka ¹tevca\n"
+#~ "     0x10  poÅ¡ta\n"
+#~ "     0x20  omreÅ¾je\n"
+#~ "     0x40  tipka Å¡tevca\n"
 #~ "     0x80  senzorji\n"
 #~ "\n"
 
@@ -3818,7 +3818,7 @@ msgstr ""
 #~ msgstr "Prejmi"
 
 #~ msgid "Transmit"
-#~ msgstr "Po¹lji"
+#~ msgstr "PoÅ¡lji"
 
 #~ msgid "Today"
 #~ msgstr "Danes"
@@ -3829,7 +3829,7 @@ msgstr ""
 # src/gui.c:1682
 # src/gui.c:1691
 #~ msgid "Use above alternate fonts instead of theme specified fonts"
-#~ msgstr "Uporabi zgoraj na¹tete pisave namesto pri temah doloèenih pisav"
+#~ msgstr "Uporabi zgoraj naÅ¡tete pisave namesto pri temah doloÄenih pisav"
 
 # src/mail.c:1148
 # src/mail.c:1148
@@ -3839,7 +3839,7 @@ msgstr ""
 # src/mail.c:1355
 # src/mail.c:1355
 #~ msgid "Draw mail: new=%d count=%d "
-#~ msgstr "Prika¾i po¹to: nova=%d ¹tej=%d "
+#~ msgstr "PrikaÅ¾i poÅ¡to: nova=%d Å¡tej=%d "
 
 # src/mail.c:1390
 # src/mail.c:1390
@@ -3849,7 +3849,7 @@ msgstr ""
 # src/mail.c:1454
 # src/mail.c:1454
 #~ msgid "mail pipe_command: old command <%s> still running.\n"
-#~ msgstr "mail pipe_command: stari ukaz <%s> ¹e teèe.\n"
+#~ msgstr "mail pipe_command: stari ukaz <%s> Å¡e teÄe.\n"
 
 # src/mail.c:1462
 # src/mail.c:1462
@@ -3859,7 +3859,7 @@ msgstr ""
 # src/mail.c:2064
 # src/mail.c:2064
 #~ msgid "Mail user agent is already running.\n"
-#~ msgstr "Program za po¹to ¾e teèe.\n"
+#~ msgstr "Program za poÅ¡to Å¾e teÄe.\n"
 
 # src/chart.c:915
 # src/chart.c:915
@@ -3869,7 +3869,7 @@ msgstr ""
 # src/gui.c:1687
 # src/gui.c:1696
 #~ msgid "Load fonts as fontsets"
-#~ msgstr "Nalo¾i pisave kot zbirko"
+#~ msgstr "NaloÅ¾i pisave kot zbirko"
 
 # src/mail.c:1466
 # src/mail.c:1466
@@ -3879,7 +3879,7 @@ msgstr ""
 # src/net.c:1730
 # src/net.c:1723
 #~ msgid "Show seconds in timer button"
-#~ msgstr "Prika¾i sekunde v tipki ¹tevca"
+#~ msgstr "PrikaÅ¾i sekunde v tipki Å¡tevca"
 
 # src/alerts.c:786
 # src/alerts.c:786

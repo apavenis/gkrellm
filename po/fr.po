@@ -1,16 +1,16 @@
-# Traduction française de gkrellm
-# Jérôme UZEL <jerome.uzel@wanadoo.fr> 2002
+# Traduction franÃ§aise de gkrellm
+# JÃ©rÃ´me UZEL <jerome.uzel@wanadoo.fr> 2002
 msgid ""
 msgstr ""
 "Project-Id-Version: GKrellM 2.3.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2020-05-01 12:08+0200\n"
 "PO-Revision-Date: 2014-10-16 21:40+0200\n"
-"Last-Translator: Jérôme UZEL <jerome.uzel@wanadoo.fr>\n"
+"Last-Translator: JÃ©rÃ´me UZEL <jerome.uzel@wanadoo.fr>\n"
 "Language-Team: French <jerome.uzel@wanadoo.fr>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=iso-8859-15\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../src/alerts.c:1165
@@ -50,24 +50,24 @@ msgstr "Alarme de limite basse"
 msgid "Seconds limit conditions must exist to have an alert"
 msgstr ""
 "Nombre de secondes pendant lesquelles les conditions limites\n"
-"doivent être atteintes avant de déclencher une alarme"
+"doivent Ãªtre atteintes avant de dÃ©clencher une alarme"
 
 #: ../src/alerts.c:1253
 msgid "Commands - with repeat intervals in seconds"
-msgstr "Commandes - avec intervalle de répétition en secondes"
+msgstr "Commandes - avec intervalle de rÃ©pÃ©tition en secondes"
 
 #: ../src/alerts.c:1263
 msgid "Alarm command:"
-msgstr "Commande d'alarme :"
+msgstr "Commande d'alarmeÂ :"
 
 #: ../src/alerts.c:1283
 msgid "Warn command:"
-msgstr "Commande d'avertissement :"
+msgstr "Commande d'avertissementÂ :"
 
 #: ../src/alerts.c:1307
 msgid "A repeat of zero seconds executes the command once per alert."
 msgstr ""
-"Une valeur de répétition de zéro seconde exécute la commande une fois par "
+"Une valeur de rÃ©pÃ©tition de zÃ©ro seconde exÃ©cute la commande une fois par "
 "alerte."
 
 #: ../src/battery.c:578 ../src/battery.c:976 ../src/battery.c:1009
@@ -79,8 +79,8 @@ msgid ""
 "Battery times are unavailable.  You\n"
 "could select the Estimated Time option."
 msgstr ""
-"Durée des batteries non disponibles.\n"
-"Choisissez l'option Durée Estimée."
+"DurÃ©e des batteries non disponibles.\n"
+"Choisissez l'option DurÃ©e EstimÃ©e."
 
 #: ../src/battery.c:812 ../src/battery.c:818 ../src/battery.c:1229
 #: ../src/battery.c:1260
@@ -100,8 +100,8 @@ msgid ""
 "The Battery alert units are changed\n"
 "and the alert must be reconfigured."
 msgstr ""
-"Les unités d'alerte des batteries ont changé :\n"
-"les alertes doivent être reconfigurées."
+"Les unitÃ©s d'alerte des batteries ont changÃ©Â :\n"
+"les alertes doivent Ãªtre reconfigurÃ©es."
 
 #: ../src/battery.c:1117 ../src/mail.c:3860 ../src/sensors.c:2674
 msgid "<h>Setup\n"
@@ -109,7 +109,7 @@ msgstr "<h>Configuration\n"
 
 #: ../src/battery.c:1118
 msgid "<b>Display Estimated Time\n"
-msgstr "<b>Affichage du Temps Estimé\n"
+msgstr "<b>Affichage du Temps EstimÃ©\n"
 
 #: ../src/battery.c:1119
 msgid ""
@@ -118,19 +118,19 @@ msgid ""
 "time to charge which is calculated based on the current battery percentage\n"
 "level, user supplied total battery times, and a linear extrapolation model.\n"
 msgstr ""
-"Si les durées d'autonomie ou le temps de charge des batteries ne sont pas "
+"Si les durÃ©es d'autonomie ou le temps de charge des batteries ne sont pas "
 "fournis\n"
-"par le BIOS ou si les valeurs retournées sont imprécises, choisissez cette "
+"par le BIOS ou si les valeurs retournÃ©es sont imprÃ©cises, choisissez cette "
 "option\n"
-"pour afficher la durée restante ou le temps nécessaire à la charge en les "
+"pour afficher la durÃ©e restante ou le temps nÃ©cessaire Ã  la charge en les "
 "calculant\n"
-"par une extrapolation linéaire à partir du pourcentage de charge des "
+"par une extrapolation linÃ©aire Ã  partir du pourcentage de charge des "
 "batteries et\n"
-"des durées maximales d'autonomie et de charge fournies par l'utilisateur.\n"
+"des durÃ©es maximales d'autonomie et de charge fournies par l'utilisateur.\n"
 
 #: ../src/battery.c:1124
 msgid "<b>Total Battery Times\n"
-msgstr "<b>Durées Maximales des batteries\n"
+msgstr "<b>DurÃ©es Maximales des batteries\n"
 
 #: ../src/battery.c:1125
 msgid ""
@@ -138,13 +138,13 @@ msgid ""
 "battery.\n"
 msgstr ""
 "Entrez l'autonomie maximale en heure de votre batterie (batterie "
-"initialement chargée)\n"
-"et le temps maximal nécessaire à la charge (batteries initialement "
-"déchargées).\n"
+"initialement chargÃ©e)\n"
+"et le temps maximal nÃ©cessaire Ã  la charge (batteries initialement "
+"dÃ©chargÃ©es).\n"
 
 #: ../src/battery.c:1128
 msgid "<b>Exponential Charge Model\n"
-msgstr "<b>Modèle de Charge Exponentiel\n"
+msgstr "<b>ModÃ¨le de Charge Exponentiel\n"
 
 #: ../src/battery.c:1129
 #, no-c-format
@@ -153,17 +153,17 @@ msgid ""
 "means the simple linear model will grossly underestimate the time to 100%.\n"
 "Select the exponential model for more accuracy in this case.\n"
 msgstr ""
-"Sur certains systèmes, la capacité des batteries augmente "
+"Sur certains systÃ¨mes, la capacitÃ© des batteries augmente "
 "exponentiellement,\n"
-"ce qui signifie que le modèle linéaire simple sous-estime leur durée de "
+"ce qui signifie que le modÃ¨le linÃ©aire simple sous-estime leur durÃ©e de "
 "100%.\n"
-"Choisissez dans ce cas le modèle exponentiel pour accroître la précision.\n"
+"Choisissez dans ce cas le modÃ¨le exponentiel pour accroÃ®tre la prÃ©cision.\n"
 
 #: ../src/battery.c:1136 ../src/cpu.c:1352 ../src/disk.c:1419 ../src/fs.c:2503
 #: ../src/mem.c:1281 ../src/net.c:3052 ../src/proc.c:903 ../src/sensors.c:2688
 msgid "Substitution variables may be used in alert commands.\n"
 msgstr ""
-"Les variables de substitution peuvent être utilisées dans les commandes "
+"Les variables de substitution peuvent Ãªtre utilisÃ©es dans les commandes "
 "d'alerte.\n"
 
 #: ../src/battery.c:1137
@@ -176,15 +176,15 @@ msgstr "\t$t\tTemps de batterie restant.\n"
 
 #: ../src/battery.c:1139
 msgid "\t$n    battery number.\n"
-msgstr "\t$n\tNuméro de batterie.\n"
+msgstr "\t$n\tNumÃ©ro de batterie.\n"
 
 #: ../src/battery.c:1140
 msgid "\t$o    online state (boolean).\n"
-msgstr "\t$o\tÉtat online (booléen).\n"
+msgstr "\t$o\tÃ‰tat online (boolÃ©en).\n"
 
 #: ../src/battery.c:1141
 msgid "\t$c    charging state (boolean).\n"
-msgstr "\t$c\tÉtat en charge (booléen).\n"
+msgstr "\t$c\tÃ‰tat en charge (boolÃ©en).\n"
 
 #: ../src/battery.c:1143 ../src/fs.c:2505 ../src/inet.c:1823 ../src/mem.c:1284
 msgid "<h>Mouse Button Actions:\n"
@@ -200,7 +200,7 @@ msgid ""
 " click on the charging state decal to toggle the display mode\n"
 "\t\tbetween a minutes, percentage, or charging rate display.\n"
 msgstr ""
-"Cliquez sur l'état de charge pour basculer l'affichage\n"
+"Cliquez sur l'Ã©tat de charge pour basculer l'affichage\n"
 "\t    entre les modes minutes, pourcentage ou taux de charge.\n"
 
 #: ../src/battery.c:1147 ../src/inet.c:1827 ../src/mail.c:3907
@@ -211,7 +211,7 @@ msgstr "<b>\tClic Milieu "
 msgid ""
 " clicking anywhere on the Battery panel also toggles the display mode.\n"
 msgstr ""
-"Cliquer n'importe où sur le panneau des batteries bascule également le\n"
+"Cliquer n'importe oÃ¹ sur le panneau des batteries bascule Ã©galement le\n"
 "mode d'affichage.\n"
 
 #: ../src/battery.c:1164 ../src/clock.c:719 ../src/cpu.c:1374
@@ -224,7 +224,7 @@ msgstr "Options"
 #: ../src/battery.c:1169 ../src/clock.c:725 ../src/clock.c:744
 #: ../src/disk.c:1458 ../src/plugins.c:1734 ../src/sensors.c:2758
 msgid "Enable"
-msgstr "Activé"
+msgstr "ActivÃ©"
 
 #: ../src/battery.c:1174
 msgid "Composite Battery"
@@ -232,7 +232,7 @@ msgstr "Batterie composite"
 
 #: ../src/battery.c:1178
 msgid "Real Batteries"
-msgstr "Batteries réelles"
+msgstr "Batteries rÃ©elles"
 
 #: ../src/battery.c:1184
 msgid "Enable Battery"
@@ -240,7 +240,7 @@ msgstr "Activer l'afficheur des batteries"
 
 #: ../src/battery.c:1193
 msgid "Display estimated time remaining and time to charge"
-msgstr "Affichage du temps estimé d'autonomie et de charge"
+msgstr "Affichage du temps estimÃ© d'autonomie et de charge"
 
 #: ../src/battery.c:1201
 msgid "Total battery run time in hours"
@@ -252,11 +252,11 @@ msgstr "Temps total en heures de charge des batteries"
 
 #: ../src/battery.c:1210
 msgid "Exponential charge model"
-msgstr "Modèle de charge exponentiel"
+msgstr "ModÃ¨le de charge exponentiel"
 
 #: ../src/battery.c:1218 ../src/inet.c:2017
 msgid "Seconds between updates"
-msgstr "Nombre de secondes entre deux mises à jour"
+msgstr "Nombre de secondes entre deux mises Ã  jour"
 
 #: ../src/battery.c:1222 ../src/clock.c:760 ../src/cpu.c:1430
 #: ../src/disk.c:1500 ../src/fs.c:2538 ../src/inet.c:2011 ../src/mail.c:3940
@@ -269,11 +269,11 @@ msgstr "Configuration"
 #: ../src/disk.c:1522 ../src/inet.c:2041 ../src/mem.c:1418 ../src/net.c:3186
 #: ../src/proc.c:976 ../src/uptime.c:285
 msgid "Launch Commands"
-msgstr "Exécution de commandes"
+msgstr "ExÃ©cution de commandes"
 
 #: ../src/battery.c:1246
 msgid "Alerts check for percent capacity remaining."
-msgstr "Alerte vérification du pourcentage de charge restant"
+msgstr "Alerte vÃ©rification du pourcentage de charge restant"
 
 #: ../src/battery.c:1251 ../src/clock.c:795 ../src/cpu.c:1493
 #: ../src/disk.c:1536 ../src/fs.c:2583 ../src/gui.c:1176 ../src/gui.c:1992
@@ -288,7 +288,7 @@ msgstr "Ag8"
 
 #: ../src/chart.c:2484
 msgid "Control"
-msgstr "Contrôle"
+msgstr "ContrÃ´le"
 
 #: ../src/chart.c:2486
 msgid "Sequence..."
@@ -300,7 +300,7 @@ msgstr "Mode calibrage automatique"
 
 #: ../src/chart.c:2495
 msgid "Auto mode sticks at peak value"
-msgstr "Mode automatique: rester à la valeur maximale"
+msgstr "Mode automatique: rester Ã  la valeur maximale"
 
 #: ../src/chart.c:2502
 msgid "1 2 5"
@@ -320,19 +320,19 @@ msgstr "Style \"ligne\""
 
 #: ../src/chart.c:2601
 msgid "Inverted"
-msgstr "Inversé"
+msgstr "InversÃ©"
 
 #: ../src/chart.c:2609
 msgid "Split view"
-msgstr "Vue partagée"
+msgstr "Vue partagÃ©e"
 
 #: ../src/chart.c:2621
 msgid "Hide"
-msgstr "Caché"
+msgstr "CachÃ©"
 
 #: ../src/chart.c:2636
 msgid "Resolution per Grid"
-msgstr "Résolution de la Grille"
+msgstr "RÃ©solution de la Grille"
 
 #: ../src/chart.c:2656
 msgid "Auto"
@@ -360,15 +360,15 @@ msgstr "%a <span foreground=\"$A\"><big><big>%e</big></big></span> %b"
 
 #: ../src/clock.c:693
 msgid "<h>Clock/Calendar Format Strings\n"
-msgstr "<h>Chaîne de format Horloge/Calendrier\n"
+msgstr "<h>ChaÃ®ne de format Horloge/Calendrier\n"
 
 #: ../src/clock.c:694
 msgid ""
 "The display format strings should contain strftime conversion\n"
 "characters and Pango text attribute markup strings.\n"
 msgstr ""
-"La chaîne de format peut contenir des caractères strftime\n"
-"et des paramètres Pango.\n"
+"La chaÃ®ne de format peut contenir des caractÃ¨res strftime\n"
+"et des paramÃ¨tres Pango.\n"
 
 #: ../src/clock.c:697
 msgid ""
@@ -376,7 +376,7 @@ msgid ""
 "clock with seconds, a 12 hour clock with AM/PM indicator, or a 24 hour\n"
 "clock with seconds.\n"
 msgstr ""
-"Pour l'horloge, les chaînes de format fournies par défaut\n"
+"Pour l'horloge, les chaÃ®nes de format fournies par dÃ©faut\n"
 "affichent l'heure au format 12h avec les secondes, l'heure\n"
 "au format 12h avec un indicateur AM/PM ou l'heure au format\n"
 "24h avec les secondes.\n"
@@ -386,9 +386,9 @@ msgid ""
 "The special $A substitution variable expands to the current theme\n"
 "alternate color and is for use with the Pango \"foreground\" attribute.\n"
 msgstr ""
-"La variable spéciale de substitution $A est convertie dans la couleur "
+"La variable spÃ©ciale de substitution $A est convertie dans la couleur "
 "alternative\n"
-"du thème courant et doit être utilisée avec l'attribut Pango \"foreground"
+"du thÃ¨me courant et doit Ãªtre utilisÃ©e avec l'attribut Pango \"foreground"
 "\".\n"
 
 #: ../src/clock.c:721 ../src/clock.c:792 ../src/clock.c:855
@@ -397,7 +397,7 @@ msgstr "Calendrier"
 
 #: ../src/clock.c:728 ../src/clock.c:747
 msgid "Display format string:"
-msgstr "Chaîne d'affichage du format:"
+msgstr "ChaÃ®ne d'affichage du format:"
 
 #: ../src/clock.c:740 ../src/clock.c:806 ../src/clock.c:816
 msgid "Clock"
@@ -405,7 +405,7 @@ msgstr "Horloge"
 
 #: ../src/clock.c:762
 msgid "Clock Chime Commands"
-msgstr "Commandes Périodiques"
+msgstr "Commandes PÃ©riodiques"
 
 #: ../src/clock.c:767
 msgid "Hour"
@@ -418,8 +418,8 @@ msgstr "chaque quart d'heure"
 #: ../src/clock.c:785
 msgid "Loop hour chime command"
 msgstr ""
-"Répétition de la commande un nombre de fois égal\n"
-"à la valeur du nombre de l'heure"
+"RÃ©pÃ©tition de la commande un nombre de fois Ã©gal\n"
+"Ã  la valeur du nombre de l'heure"
 
 #: ../src/config.c:272
 #, c-format
@@ -429,16 +429,16 @@ msgstr "Mauvaise couleur de texte pour la ligne %s\n"
 #: ../src/config.c:1052 ../src/config.c:1083
 #, c-format
 msgid "  Cannot load file image: %s\n"
-msgstr "  Impossible de charger l'image : %s\n"
+msgstr "  Impossible de charger l'imageÂ : %s\n"
 
 #: ../src/config.c:1058
 msgid "  Cannot load GdkPixbuf inline data.\n"
-msgstr "  Impossible de charger les données de l'image \"inline\".\n"
+msgstr "  Impossible de charger les donnÃ©es de l'image \"inline\".\n"
 
 #: ../src/config.c:1089
 #, c-format
 msgid "  Cannot load xpm: %s\n"
-msgstr "  Impossible de charger le xpm : %s\n"
+msgstr "  Impossible de charger le xpmÂ : %s\n"
 
 #: ../src/config.c:1753
 #, c-format
@@ -446,13 +446,13 @@ msgid ""
 "Incomplete config line:\n"
 "    %s\n"
 msgstr ""
-"Ligne de configuration incomplète :\n"
+"Ligne de configuration incomplÃ¨teÂ :\n"
 "    %s\n"
 
 #: ../src/config.c:2438
 #, c-format
 msgid "Cannot open config file %s for writing.\n"
-msgstr "Impossible d'ouvrir le fichier de configuration %s en écriture.\n"
+msgstr "Impossible d'ouvrir le fichier de configuration %s en Ã©criture.\n"
 
 #: ../src/cpu.c:196
 #, c-format
@@ -461,7 +461,7 @@ msgstr "CPU%s"
 
 #: ../src/cpu.c:854
 msgid "sys time"
-msgstr "Temps système"
+msgstr "Temps systÃ¨me"
 
 #: ../src/cpu.c:855
 msgid "user time"
@@ -482,38 +482,38 @@ msgstr "Taux d'utilisation"
 #: ../src/cpu.c:1343 ../src/disk.c:1411 ../src/gui.c:1001 ../src/inet.c:1812
 #: ../src/mem.c:1254 ../src/net.c:3036 ../src/proc.c:894
 msgid "<h>Chart Labels\n"
-msgstr "<h>Étiquettes des Graphiques\n"
+msgstr "<h>Ã‰tiquettes des Graphiques\n"
 
 #: ../src/cpu.c:1344 ../src/disk.c:1412 ../src/inet.c:1813 ../src/mem.c:1255
 #: ../src/net.c:3037 ../src/proc.c:895
 msgid "Substitution variables for the format string for chart labels:\n"
 msgstr ""
-"Variables de substitution des chaînes de formatage des étiquettes de "
-"graphique :\n"
+"Variables de substitution des chaÃ®nes de formatage des Ã©tiquettes de "
+"graphiqueÂ :\n"
 
 #: ../src/cpu.c:1345
 msgid "\t$L    the CPU label\n"
-msgstr "\t$L\tÉtiquette CPU\n"
+msgstr "\t$L\tÃ‰tiquette CPU\n"
 
 #: ../src/cpu.c:1346
 msgid "\t$N    the CPU number\n"
-msgstr "\t$N\tNuméro de CPU\n"
+msgstr "\t$N\tNumÃ©ro de CPU\n"
 
 #: ../src/cpu.c:1347
 msgid "\t$T    total CPU time percent usage\n"
-msgstr "\t$T\tPourcentage du temps Total utilisé\n"
+msgstr "\t$T\tPourcentage du temps Total utilisÃ©\n"
 
 #: ../src/cpu.c:1348
 msgid "\t$s    sys time percent usage\n"
-msgstr "\t$s\tPourcentage du temps Système utilisé\n"
+msgstr "\t$s\tPourcentage du temps SystÃ¨me utilisÃ©\n"
 
 #: ../src/cpu.c:1349
 msgid "\t$u    user time percent usage\n"
-msgstr "\t$u\tPourcentage du temps Utilisateur utilisé\n"
+msgstr "\t$u\tPourcentage du temps Utilisateur utilisÃ©\n"
 
 #: ../src/cpu.c:1350
 msgid "\t$n    nice time percent usage\n"
-msgstr "\t$n\tPourcentage du temps Nice utilisé\n"
+msgstr "\t$n\tPourcentage du temps Nice utilisÃ©\n"
 
 #: ../src/cpu.c:1381
 msgid "Enable CPU"
@@ -522,30 +522,30 @@ msgstr "Activer CPU"
 #: ../src/cpu.c:1389
 msgid "Exclude nice CPU time from krell even if nice is shown on chart"
 msgstr ""
-"Exclure le temps CPU nice de krell même si nice est affiché dans les "
+"Exclure le temps CPU nice de krell mÃªme si nice est affichÃ© dans les "
 "graphiques."
 
 #: ../src/cpu.c:1394 ../src/proc.c:927
 msgid "Draw fan and temperature values separately (not alternating)."
 msgstr ""
-"Afficher séparément les valeurs de température et de vitesse du ventilateur "
+"Afficher sÃ©parÃ©ment les valeurs de tempÃ©rature et de vitesse du ventilateur "
 "(pas alternativement)."
 
 #: ../src/cpu.c:1401
 msgid "Apply any CPU chart config height change to all CPU charts"
 msgstr ""
-"Appliquer les modifications de hauteur d'un graphique à tous les autres "
+"Appliquer les modifications de hauteur d'un graphique Ã  tous les autres "
 "graphiques CPU."
 
 #: ../src/cpu.c:1406
 msgid "Show labels in panels (no labels reduces vertical space)"
 msgstr ""
-"Afficher les étiquettes dans les panneaux (pas d'étiquette réduit l'espace "
+"Afficher les Ã©tiquettes dans les panneaux (pas d'Ã©tiquette rÃ©duit l'espace "
 "vertical)."
 
 #: ../src/cpu.c:1409
 msgid "SMP Charts Select"
-msgstr "Sélection de graphique SMP"
+msgstr "SÃ©lection de graphique SMP"
 
 #: ../src/cpu.c:1419
 #, c-format
@@ -560,7 +560,7 @@ msgstr "%s"
 #: ../src/cpu.c:1433 ../src/disk.c:1503 ../src/inet.c:2023 ../src/mem.c:1349
 #: ../src/net.c:3201 ../src/proc.c:960
 msgid "Format String for Chart Labels"
-msgstr "Chaîne de formatage des étiquettes de graphique"
+msgstr "ChaÃ®ne de formatage des Ã©tiquettes de graphique"
 
 #: ../src/cpu.c:1446
 msgid "\\f$L\\n$T"
@@ -593,19 +593,19 @@ msgstr "Disque"
 
 #: ../src/disk.c:769 ../src/disk.c:1244
 msgid "Write bytes"
-msgstr "Octets reçus"
+msgstr "Octets reÃ§us"
 
 #: ../src/disk.c:770 ../src/disk.c:1241
 msgid "Read bytes"
-msgstr "Octets reçus"
+msgstr "Octets reÃ§us"
 
 #: ../src/disk.c:781
 msgid "Disk I/O blocks per sec"
-msgstr "Blocs en Entrée/Sortie disque par seconde"
+msgstr "Blocs en EntrÃ©e/Sortie disque par seconde"
 
 #: ../src/disk.c:781
 msgid "Disk I/O bytes per sec"
-msgstr "Octets en Entrée/Sortie disque par seconde"
+msgstr "Octets en EntrÃ©e/Sortie disque par seconde"
 
 #: ../src/disk.c:897 ../src/net.c:2473
 msgid "Bytes per second"
@@ -617,7 +617,7 @@ msgstr "Graphique composite"
 
 #: ../src/disk.c:1413
 msgid "\t$L    the Disk label\n"
-msgstr "\\t$L    l'étiquette du disque\n"
+msgstr "\\t$L    l'Ã©tiquette du disque\n"
 
 #: ../src/disk.c:1414 ../src/inet.c:1814 ../src/mem.c:1256 ../src/net.c:3038
 msgid "\t$M    maximum chart value\n"
@@ -625,7 +625,7 @@ msgstr "\t$M\tValeur maximale des graphiques\n"
 
 #: ../src/disk.c:1415
 msgid "\t$T    total read bytes + write bytes\n"
-msgstr "\t$T\tTotal des octets lus et écrits\n"
+msgstr "\t$T\tTotal des octets lus et Ã©crits\n"
 
 #: ../src/disk.c:1416
 msgid "\t$r    read bytes\n"
@@ -633,13 +633,13 @@ msgstr "\t$r\tOctets lus\n"
 
 #: ../src/disk.c:1417
 msgid "\t$w    write bytes\n"
-msgstr "\t$w\tOctets écrits\n"
+msgstr "\t$w\tOctets Ã©crits\n"
 
 #: ../src/disk.c:1471 ../src/fs.c:2285 ../src/fs.c:2407 ../src/inet.c:1873
 #: ../src/inet.c:1879 ../src/inet.c:1964 ../src/inet.c:1984
 #: ../src/sensors.c:2767
 msgid "Label"
-msgstr "Étiquette"
+msgstr "Ã‰tiquette"
 
 #: ../src/disk.c:1516
 msgid "\\f\\ww\\r\\f$M\\D2\\f\\ar\\. $r\\D1\\f\\aw\\. $w"
@@ -651,7 +651,7 @@ msgstr "$t - $f libre"
 
 #: ../src/fs.c:40 ../src/mem.c:1382 ../src/mem.c:1405
 msgid "$t - $u used"
-msgstr "$t - $u utilisés"
+msgstr "$t - $u utilisÃ©s"
 
 #: ../src/fs.c:41 ../src/mem.c:1384 ../src/mem.c:1407
 msgid "$t - $U"
@@ -671,28 +671,28 @@ msgstr "Secondaire"
 
 #: ../src/fs.c:1940 ../src/fs.c:2037 ../src/fs.c:2049 ../src/fs.c:2057
 msgid "Entry Error"
-msgstr "Erreur d'entrée"
+msgstr "Erreur d'entrÃ©e"
 
 #: ../src/fs.c:1941
 msgid ""
 "At least one primary fs monitor must exist to click on in order to show\n"
 "secondary ones.\n"
 msgstr ""
-"Il doit exister au moins un moniteur principal de système de fichiers pour "
+"Il doit exister au moins un moniteur principal de systÃ¨me de fichiers pour "
 "pouvoir\n"
 "montrer les secondaires.\n"
 
 #: ../src/fs.c:2039
 msgid "Both a label and a mount point must be entered."
-msgstr "A la fois une étiquette et un point de montage doivent être saisis."
+msgstr "A la fois une Ã©tiquette et un point de montage doivent Ãªtre saisis."
 
 #: ../src/fs.c:2050
 msgid "Both mount and umount commands must be entered."
-msgstr "Les deux commandes de montage et démontage doivent être entrées."
+msgstr "Les deux commandes de montage et dÃ©montage doivent Ãªtre entrÃ©es."
 
 #: ../src/fs.c:2058
 msgid "Missing ejectable device entry."
-msgstr "Entrée de périphérique amovible manquante"
+msgstr "EntrÃ©e de pÃ©riphÃ©rique amovible manquante"
 
 #: ../src/fs.c:2294 ../src/fs.c:2411
 msgid "Mount Point"
@@ -700,7 +700,7 @@ msgstr "Point de Montage"
 
 #: ../src/fs.c:2325
 msgid "Show if mounted"
-msgstr "Afficher si monté"
+msgstr "Afficher si montÃ©"
 
 #: ../src/fs.c:2331
 msgid "Enable /etc/fstab mounting"
@@ -708,11 +708,11 @@ msgstr "Utiliser /etc/fstab pour le montage"
 
 #: ../src/fs.c:2345
 msgid "Ejectable"
-msgstr "Éjectable"
+msgstr "Ã‰jectable"
 
 #: ../src/fs.c:2351
 msgid "Device"
-msgstr "Périphérique"
+msgstr "PÃ©riphÃ©rique"
 
 #: ../src/fs.c:2366
 msgid "mount"
@@ -720,7 +720,7 @@ msgstr "montage"
 
 #: ../src/fs.c:2368
 msgid "umount"
-msgstr "démontage"
+msgstr "dÃ©montage"
 
 #: ../src/fs.c:2434
 msgid "<h>Mounting\n"
@@ -734,11 +734,11 @@ msgid ""
 "of two ways:\n"
 "\n"
 msgstr ""
-"Entrez les points de montage des systèmes de fichiers à surveiller\n"
-"et une étiquette pour décrire chaque point de montage. Le krell\n"
-"montre le rapport des blocs utilisés sur le nombre total de blocs\n"
-"disponibles. Les commandes de montage peuvent être utilisées\n"
-"de l'une des deux façons suivantes :\n"
+"Entrez les points de montage des systÃ¨mes de fichiers Ã  surveiller\n"
+"et une Ã©tiquette pour dÃ©crire chaque point de montage. Le krell\n"
+"montre le rapport des blocs utilisÃ©s sur le nombre total de blocs\n"
+"disponibles. Les commandes de montage peuvent Ãªtre utilisÃ©es\n"
+"de l'une des deux faÃ§ons suivantesÂ :\n"
 "\n"
 
 #: ../src/fs.c:2440
@@ -760,15 +760,15 @@ msgstr ""
 " \n"
 "\tSi un point de montage est dans votre /etc/fstab et que\n"
 "\tvous avez la permission de le monter alors les commandes\n"
-"\tde montage/démontage peuvent être validées et exécutées\n"
-"\tsimplement en cochant l'option :\n"
+"\tde montage/dÃ©montage peuvent Ãªtre validÃ©es et exÃ©cutÃ©es\n"
+"\tsimplement en cochant l'optionÂ :\n"
 "\t\t\"Utiliser /etc/fstab pour le montage\".\n"
-"\tLes entrées dans la table de montage doivent avoir l'option\n"
-"\t\"user\" ou \"owner\" afin que la permission soit accordée\n"
-"\tà moins que GKrellM ne soit utilisé par l'utilisateur \"root\".\n"
+"\tLes entrÃ©es dans la table de montage doivent avoir l'option\n"
+"\t\"user\" ou \"owner\" afin que la permission soit accordÃ©e\n"
+"\tÃ  moins que GKrellM ne soit utilisÃ© par l'utilisateur \"root\".\n"
 "\tPar exemple, si vous utilisez GKrellM en temps qu'utilisateur\n"
 "\tnormal et que vous voulez pouvoir monter une disquette,\n"
-"\tvotre fichier /etc/fstab doit contenir :\n"
+"\tvotre fichier /etc/fstab doit contenirÂ :\n"
 "\n"
 
 #: ../src/fs.c:2452
@@ -789,7 +789,7 @@ msgstr ""
 
 #: ../src/fs.c:2456
 msgid "<b>\t2) Mounting using custom commands: "
-msgstr "<b>\t2) Montage utilisant des commandes personnalisées :"
+msgstr "<b>\t2) Montage utilisant des commandes personnalisÃ©esÂ :"
 
 #: ../src/fs.c:2457
 msgid ""
@@ -800,13 +800,13 @@ msgid ""
 "\tmethod.  Example mount and umount entries using sudo:\n"
 msgstr ""
 " \n"
-"\tSi GKrellM est lancé par l'utilisateur \"root\" ou si la permission\n"
-"\tde lancer des commandes de montage vous est octroyée\n"
+"\tSi GKrellM est lancÃ© par l'utilisateur \"root\" ou si la permission\n"
+"\tde lancer des commandes de montage vous est octroyÃ©e\n"
 "\tpar \"sudo\", vous pouvez entrer une commande de montage\n"
-"\tdans la boîte de saisie \"Commande de montage\". Si vous\n"
-"\tchoisissez cette méthode, vous devez aussi entrer une\n"
-"\tcommande de démontage.\n"
-"\tExemples d'entrée avec sudo:\n"
+"\tdans la boÃ®te de saisie \"Commande de montage\". Si vous\n"
+"\tchoisissez cette mÃ©thode, vous devez aussi entrer une\n"
+"\tcommande de dÃ©montage.\n"
+"\tExemples d'entrÃ©e avec sudo:\n"
 
 #: ../src/fs.c:2463
 msgid "<i>\t\tsudo /bin/mount -t msdos /dev/fd0 /mnt/A\n"
@@ -824,9 +824,9 @@ msgid ""
 "\tin /etc/sudoers if using sudo.\n"
 "\n"
 msgstr ""
-"\tNote : le point de montage spécifié dans une commande\n"
-"\tde montage personnalisée (/mnt/A dans cet exemple)\n"
-"\tdoit être le même que celui de la boîte de saisie\n"
+"\tNoteÂ : le point de montage spÃ©cifiÃ© dans une commande\n"
+"\tde montage personnalisÃ©e (/mnt/A dans cet exemple)\n"
+"\tdoit Ãªtre le mÃªme que celui de la boÃ®te de saisie\n"
 "\t\"Point de Montage\". Le fichier /etc/sudoers doit de plus\n"
 "\tcontenir l'option NOPASSWD.\n"
 "\n"
@@ -853,45 +853,45 @@ msgid ""
 "mount/umount convenience.\n"
 "\n"
 msgstr ""
-"Les moniteurs des systèmes de fichiers peuvent être créés\n"
+"Les moniteurs des systÃ¨mes de fichiers peuvent Ãªtre crÃ©Ã©s\n"
 "comme principaux (toujours visibles) ou secondaires.\n"
-"Dans ce second cas, ils peuvent être cachés ou affichés\n"
-"à la demande. Par exemple, vous pouvez créer des moniteurs\n"
-"primaires pour les systèmes de fichiers root, home et user\n"
-"de façon à ce qu'ils soient toujours visibles et vous\n"
+"Dans ce second cas, ils peuvent Ãªtre cachÃ©s ou affichÃ©s\n"
+"Ã  la demande. Par exemple, vous pouvez crÃ©er des moniteurs\n"
+"primaires pour les systÃ¨mes de fichiers root, home et user\n"
+"de faÃ§on Ã  ce qu'ils soient toujours visibles et vous\n"
 "pouvez utiliser des moniteurs secondaires pour des points\n"
-"de montage moins fréquemment utilisés comme les disquettes,\n"
-"zip, partitions de sauvegarde, systèmes de fichiers étrangers,\n"
-"etc. Les moniteurs secondaires de systèmes de fichiers\n"
-"peuvent également être configurés de sorte qu'ils soient\n"
-"visibles quand ils sont montés en cochant l'option \"Affiché\n"
-"si monté\". En utilisant cette fonctionnalité, il est\n"
+"de montage moins frÃ©quemment utilisÃ©s comme les disquettes,\n"
+"zip, partitions de sauvegarde, systÃ¨mes de fichiers Ã©trangers,\n"
+"etc. Les moniteurs secondaires de systÃ¨mes de fichiers\n"
+"peuvent Ã©galement Ãªtre configurÃ©s de sorte qu'ils soient\n"
+"visibles quand ils sont montÃ©s en cochant l'option \"AffichÃ©\n"
+"si montÃ©\". En utilisant cette fonctionnalitÃ©, il est\n"
 "possible d'afficher le groupe secondaire, de monter un\n"
-"système de fichiers et de faire en sorte que ce système de\n"
-"fichiers soit visible même quand le groupe secondaire est\n"
-"caché. Un montage classique de CD-Rom sera indiqué comme\n"
-"plein à 100% mais un moniteur peut être créé pour lui\n"
-"avec le montage activé pour utiliser la facilité de\n"
-"montage/démontage.\n"
+"systÃ¨me de fichiers et de faire en sorte que ce systÃ¨me de\n"
+"fichiers soit visible mÃªme quand le groupe secondaire est\n"
+"cachÃ©. Un montage classique de CD-Rom sera indiquÃ© comme\n"
+"plein Ã  100% mais un moniteur peut Ãªtre crÃ©Ã© pour lui\n"
+"avec le montage activÃ© pour utiliser la facilitÃ© de\n"
+"montage/dÃ©montage.\n"
 "\n"
 
 #: ../src/fs.c:2489 ../src/gui.c:1023 ../src/mem.c:1261
 msgid "<h>Panel Labels\n"
-msgstr "<h>Étiquettes du panneau\n"
+msgstr "<h>Ã‰tiquettes du panneau\n"
 
 #: ../src/fs.c:2490
 msgid "Substitution variables for the format string for file system panels:\n"
 msgstr ""
-"Variables de substitution des chaînes de formatage\n"
-"du panneau des systèmes de fichiers :\n"
+"Variables de substitution des chaÃ®nes de formatage\n"
+"du panneau des systÃ¨mes de fichiersÂ :\n"
 
 #: ../src/fs.c:2491
 msgid "\t$t    total capacity\n"
-msgstr "\t$t\tcapacité totale\n"
+msgstr "\t$t\tcapacitÃ© totale\n"
 
 #: ../src/fs.c:2492
 msgid "\t$u    used space\n"
-msgstr "\t$u\tespace utilisé\n"
+msgstr "\t$u\tespace utilisÃ©\n"
 
 #: ../src/fs.c:2493
 msgid "\t$f    free space\n"
@@ -899,7 +899,7 @@ msgstr "\t$f\tespace libre\n"
 
 #: ../src/fs.c:2494
 msgid "\t$U    used %,\n"
-msgstr "\t$U\t% utilisé\n"
+msgstr "\t$U\t% utilisÃ©\n"
 
 #: ../src/fs.c:2495 ../src/mem.c:1270
 msgid "\t$F    free %\n"
@@ -907,7 +907,7 @@ msgstr "\t$F\t% libre\n"
 
 #: ../src/fs.c:2496
 msgid "\t$l    the panel label\n"
-msgstr "\t$l\tétiquette du panneau\n"
+msgstr "\t$l\tÃ©tiquette du panneau\n"
 
 #: ../src/fs.c:2498
 msgid "\t$D    the mount point\n"
@@ -919,13 +919,13 @@ msgstr "\t$D\tdisque\n"
 
 #: ../src/fs.c:2507
 msgid "click on a panel to scroll a programmable display\n"
-msgstr "sur un panneau de système de fichiers pour faire défiler\n"
+msgstr "sur un panneau de systÃ¨me de fichiers pour faire dÃ©filer\n"
 
 #: ../src/fs.c:2508
 msgid "\t\tof file system capacities (default is total and free space).\n"
 msgstr ""
-"\tun affichage programmable des capacités du système de fichiers\n"
-"\t(par défaut : espace total et libre)\n"
+"\tun affichage programmable des capacitÃ©s du systÃ¨me de fichiers\n"
+"\t(par dÃ©fautÂ : espace total et libre)\n"
 
 #: ../src/fs.c:2509
 msgid "<b>\tWheel "
@@ -935,7 +935,7 @@ msgstr "<b>\tActionner la roulette "
 msgid "Shows and hides the secondary file system monitors.\n"
 msgstr ""
 "vers le bas ou le haut pour montrer ou cacher\n"
-"     les moniteurs secondaires de système de fichiers.\n"
+"     les moniteurs secondaires de systÃ¨me de fichiers.\n"
 
 #: ../src/fs.c:2528
 msgid "Panels"
@@ -943,31 +943,31 @@ msgstr "Panneaux"
 
 #: ../src/fs.c:2546
 msgid "Use binary units (MiB, GiG) for reporting disk capacities."
-msgstr "Utiliser les unités binaires (Mo, Go) pour les capacités des disques"
+msgstr "Utiliser les unitÃ©s binaires (Mo, Go) pour les capacitÃ©s des disques"
 
 #: ../src/fs.c:2552
 msgid "Auto eject when ejectable devices are unmounted"
-msgstr "Autoriser l'éjection au démontage des CD-Roms"
+msgstr "Autoriser l'Ã©jection au dÃ©montage des CD-Roms"
 
 #: ../src/fs.c:2561
 msgid "Seconds between data updates for local mounted file systems"
 msgstr ""
-"Secondes entre deux mises à jour\n"
-"pour les systèmes de fichiers locaux montés"
+"Secondes entre deux mises Ã  jour\n"
+"pour les systÃ¨mes de fichiers locaux montÃ©s"
 
 #: ../src/fs.c:2566
 msgid "Seconds between data updates for remote mounted file systems"
 msgstr ""
-"Secondes entre deux mises à jour\n"
-"pour les systèmes de fichiers NFS montés"
+"Secondes entre deux mises Ã  jour\n"
+"pour les systÃ¨mes de fichiers NFS montÃ©s"
 
 #: ../src/fs.c:2570 ../src/mem.c:1371
 msgid "Format String for Panel Labels"
-msgstr "Chaîne de formatage pour les étiquettes du panneau"
+msgstr "ChaÃ®ne de formatage pour les Ã©tiquettes du panneau"
 
 #: ../src/fs.c:2597
 msgid "File System"
-msgstr "Système de fichiers"
+msgstr "SystÃ¨me de fichiers"
 
 #: ../src/gui.c:391
 #, c-format
@@ -997,7 +997,7 @@ msgstr ""
 "billw@gkrellm.net\n"
 "https://gkrellm.srcbox.net\n"
 "\n"
-"Publié selon les terme de la GNU General Public License"
+"PubliÃ© selon les terme de la GNU General Public License"
 
 #: ../src/gui.c:777
 msgid ""
@@ -1006,7 +1006,7 @@ msgid ""
 "and\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
 msgstr ""
-"Le code Max OS X est une contribution de :\n"
+"Le code Max OS X est une contribution deÂ :\n"
 "Ben Hines <bhines@alumni.ucsd.edu>\n"
 "et\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
@@ -1016,7 +1016,7 @@ msgid ""
 "FreeBSD system dependent code was contributed by:\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
 msgstr ""
-"Le code FreeBSD est une contribution de :\n"
+"Le code FreeBSD est une contribution deÂ :\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
 
 #: ../src/gui.c:795
@@ -1032,7 +1032,7 @@ msgid ""
 "NetBSD system dependent code was contributed by:\n"
 "Anthony Mallet <anthony.mallet@useless-ficus.net>"
 msgstr ""
-"Le code NetBSD est une contribution de :\n"
+"Le code NetBSD est une contribution deÂ :\n"
 "Anthony Mallet <anthony.mallet@useless-ficus.net>"
 
 #: ../src/gui.c:811
@@ -1040,7 +1040,7 @@ msgid ""
 "Solaris system dependent code was contributed by:\n"
 "Daisuke Yabuki <dxy@acm.org>"
 msgstr ""
-"Le code Solaris est une contribution de :\n"
+"Le code Solaris est une contribution deÂ :\n"
 "Daisuke Yabuki <dxy@acm.org>"
 
 #: ../src/gui.c:819
@@ -1063,10 +1063,10 @@ msgid ""
 "on meter style monitors.  Depending on the monitor, they show fast\n"
 "response data rates, a percentage of some capacity, or something else.\n"
 msgstr ""
-"Les Krells (NDT: néologisme de l'auteur) sont les indicateurs à\n"
+"Les Krells (NDT: nÃ©ologisme de l'auteur) sont les indicateurs Ã \n"
 "mouvement horizontal sous chaque graphique et sur les moniteurs\n"
 "de style compteur. Selon le moniteur, ils peuvent montrer des\n"
-"informations mises à jour rapidement, un pourcentage de capacité,\n"
+"informations mises Ã  jour rapidement, un pourcentage de capacitÃ©,\n"
 "ou autre chose.\n"
 
 #: ../src/gui.c:992
@@ -1081,12 +1081,12 @@ msgid ""
 "fixed grid resolutions in the chart config windows.  However,\n"
 "some combination of the auto scaling modes may give best results.\n"
 msgstr ""
-"Le comportement par défaut de la plupart des graphiques est d'ajuster\n"
-"automatiquement le nombre de lignes de la grille et sa résolution de\n"
-"telle sorte que les données soient affichées agréablement. Vous pouvez\n"
-"changer cela dans la fenêtre de configuration des graphiques pour un\n"
-"nombre fixé de grilles de 1 à 5 et/ou une résolution de grille fixée.\n"
-"En général, les meilleurs résultats sont obtenus par une combinaison\n"
+"Le comportement par dÃ©faut de la plupart des graphiques est d'ajuster\n"
+"automatiquement le nombre de lignes de la grille et sa rÃ©solution de\n"
+"telle sorte que les donnÃ©es soient affichÃ©es agrÃ©ablement. Vous pouvez\n"
+"changer cela dans la fenÃªtre de configuration des graphiques pour un\n"
+"nombre fixÃ© de grilles de 1 Ã  5 et/ou une rÃ©solution de grille fixÃ©e.\n"
+"En gÃ©nÃ©ral, les meilleurs rÃ©sultats sont obtenus par une combinaison\n"
 "des modes automatiques.\n"
 
 #: ../src/gui.c:999 ../src/gui.c:1037 ../src/sensors.c:2897
@@ -1098,16 +1098,16 @@ msgstr ""
 #: ../src/gui.c:1002
 msgid "Chart label format strings place text on charts using position codes:\n"
 msgstr ""
-"Les chaînes de formatage des étiquettes de graphique placent du\n"
-"texte sur les graphiques grâce à des codes de position :\n"
+"Les chaÃ®nes de formatage des Ã©tiquettes de graphique placent du\n"
+"texte sur les graphiques grÃ¢ce Ã  des codes de positionÂ :\n"
 
 #: ../src/gui.c:1003
 msgid "\t\\t    top left\n"
-msgstr "\t\\t\ten haut à gauche\n"
+msgstr "\t\\t\ten haut Ã  gauche\n"
 
 #: ../src/gui.c:1004
 msgid "\t\\b    bottom left\n"
-msgstr "\t\\b\ten bas à gauche\n"
+msgstr "\t\\b\ten bas Ã  gauche\n"
 
 #: ../src/gui.c:1005
 msgid "\t\\n    next line\n"
@@ -1116,70 +1116,70 @@ msgstr "\t\\n\tligne suivante\n"
 #: ../src/gui.c:1006
 msgid "\t\\N    next line only if last string had visible characters\n"
 msgstr ""
-"\t\\N\tligne suivante uniquement si la dernière chaîne\n"
-"\t\tde caractère contient des caractères affichables\n"
+"\t\\N\tligne suivante uniquement si la derniÃ¨re chaÃ®ne\n"
+"\t\tde caractÃ¨re contient des caractÃ¨res affichables\n"
 
 #: ../src/gui.c:1007
 msgid "\t\\p    previous line\n"
-msgstr "\t\\p\tligne précédente\n"
+msgstr "\t\\p\tligne prÃ©cÃ©dente\n"
 
 #: ../src/gui.c:1008
 msgid "\t\\c    center the text\n"
-msgstr "\t\\c\ttexte centré\n"
+msgstr "\t\\c\ttexte centrÃ©\n"
 
 #: ../src/gui.c:1009
 msgid "\t\\C    begin drawing text at the center\n"
-msgstr "\t\\C\tcommencer à afficher le texte au milieu\n"
+msgstr "\t\\C\tcommencer Ã  afficher le texte au milieu\n"
 
 #: ../src/gui.c:1010
 msgid "\t\\r    right justify\n"
-msgstr "\t\\r\tjustification à droite\n"
+msgstr "\t\\r\tjustification Ã  droite\n"
 
 #: ../src/gui.c:1011
 msgid "\t\\f    use alternate font for the next string\n"
 msgstr ""
-"\t\\f\tutiliser une autre police pour la chaîne de caractère suivante\n"
+"\t\\f\tutiliser une autre police pour la chaÃ®ne de caractÃ¨re suivante\n"
 
 #: ../src/gui.c:1012
 msgid "\t\\w    use the following string to define a field width\n"
 msgstr ""
-"\t\\w\tutiliser la chaîne de caractère suivante\n"
-"\t\tpour définir la largeur du champ\n"
+"\t\\w\tutiliser la chaÃ®ne de caractÃ¨re suivante\n"
+"\t\tpour dÃ©finir la largeur du champ\n"
 
 #: ../src/gui.c:1013
 msgid "\t\\a    draw left justified in the defined field width\n"
-msgstr "\t\\a\tjustification à gauche dans un champ de largeur fixé\n"
+msgstr "\t\\a\tjustification Ã  gauche dans un champ de largeur fixÃ©\n"
 
 #: ../src/gui.c:1014
 msgid "\t\\e    draw right justified in the defined field width\n"
-msgstr "\t\\e\tjustifier à droite dans un champ de largeur fixé\n"
+msgstr "\t\\e\tjustifier Ã  droite dans un champ de largeur fixÃ©\n"
 
 #: ../src/gui.c:1015
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
-msgstr "\t\\.\tno-op. Utilisé pour séparer une chaîne de caractère en deux.\n"
+msgstr "\t\\.\tno-op. UtilisÃ© pour sÃ©parer une chaÃ®ne de caractÃ¨re en deux.\n"
 
 #: ../src/gui.c:1016
 msgid ""
 "\t\\D0   bottom of charts first data view (D2 for second data view ...)\n"
 msgstr ""
-"\t\\D0\tPartie inférieure des graphiques, première donnée affichée\n"
+"\t\\D0\tPartie infÃ©rieure des graphiques, premiÃ¨re donnÃ©e affichÃ©e\n"
 "\t\t(D2 pour la seconde, etc.)\n"
 
 #: ../src/gui.c:1017
 msgid "\t\\D1   top of charts first data view (D3 for second data view ...)\n"
 msgstr ""
-"\t\\D1\tPartie supérieure des graphiques, première donnée affichée\n"
+"\t\\D1\tPartie supÃ©rieure des graphiques, premiÃ¨re donnÃ©e affichÃ©e\n"
 "\t\t(D3 pour la seconde, etc.)\n"
 
 #: ../src/gui.c:1019
 msgid "\tText drawn on charts cannot use Pango markup and changing the color\n"
-msgstr "\tLe texte affiché dans les graphiques ne peut pas utiliser les balises Pango.\n"
+msgstr "\tLe texte affichÃ© dans les graphiques ne peut pas utiliser les balises Pango.\n"
 
 #: ../src/gui.c:1020
 msgid ""
 "\tused for a chart default or alternate font requires editing the theme.\n"
 msgstr ""
-"\tModifier la couleur d'un graphique ou la police utilisée nécessite de modifier le thème.\n"
+"\tModifier la couleur d'un graphique ou la police utilisÃ©e nÃ©cessite de modifier le thÃ¨me.\n"
 
 #: ../src/gui.c:1024
 msgid ""
@@ -1188,10 +1188,10 @@ msgid ""
 "\tmonitors (eg Sensors) require using single quotes instead of double\n"
 "\tquotes.  For example, to set a big colored CPU label, use markup:\n"
 msgstr ""
-"\tLa plupart des étiquettes de panneau peuvent utiliser les balises Pango\n"
+"\tLa plupart des Ã©tiquettes de panneau peuvent utiliser les balises Pango\n"
 "\tpour configurer la police ou la couleur du texte. Si les balises contiennent\n"
 "\tdes guillements, certains moniteurs (ex: Capteurs) doivent utiliser\n"
-"\tdes guillements simples plutôt que doubles.\n"
+"\tdes guillements simples plutÃ´t que doubles.\n"
 "\tPar exemple pour un texte de CPU large et en couleur, utilisez :\n"
 
 #: ../src/gui.c:1031
@@ -1211,27 +1211,27 @@ msgid ""
 "\tmove the mouse into the panel area of the monitor.\n"
 "\n"
 msgstr ""
-"\tLa plupart des moniteurs peuvent être configurés pour exécuter\n"
-"\tdes commandes. Saisissez la commande à exécuter dans\n"
+"\tLa plupart des moniteurs peuvent Ãªtre configurÃ©s pour exÃ©cuter\n"
+"\tdes commandes. Saisissez la commande Ã  exÃ©cuter dans\n"
 "\tl'emplacement \"Commande\" ainsi qu'un commentaire si vous\n"
 "\tsouhaitez utiliser une info-bulle pour la commande. Une fois la\n"
 "\tcommande saisie, un bouton pour la lancer deviendra visible si\n"
-"\tvous déplacez la souris à l'intérieur du panneau du moniteur.\n"
+"\tvous dÃ©placez la souris Ã  l'intÃ©rieur du panneau du moniteur.\n"
 "\n"
 
 #: ../src/gui.c:1040 ../src/mail.c:3900
 msgid ""
 "<h>\n"
 "Mouse Button Actions:\n"
-msgstr "<h>Action sur un bouton de la souris :\n"
+msgstr "<h>Action sur un bouton de la sourisÂ :\n"
 
 # src/gui.c:599
 # src/gui.c:745
 #: ../src/gui.c:1042
 msgid "clicking on charts will toggle a display of some extra info.\n"
 msgstr ""
-"Des informations supplémentaires peuvent être\n"
-"\t activées pour chaque graphique à l'aide d'un clic gauche\n"
+"Des informations supplÃ©mentaires peuvent Ãªtre\n"
+"\t activÃ©es pour chaque graphique Ã  l'aide d'un clic gauche\n"
 "\t sur le graphique.\n"
 
 #: ../src/gui.c:1043 ../src/gui.c:1045
@@ -1242,30 +1242,30 @@ msgstr "<b>\tClic Droit "
 #: ../src/gui.c:1044
 msgid "clicking on charts brings up a chart configuration window.\n"
 msgstr ""
-"Cliquer sur les graphiques fait apparaître une fenêtre\n"
+"Cliquer sur les graphiques fait apparaÃ®tre une fenÃªtre\n"
 "\tde configuration des graphiques.\n"
 
 #: ../src/gui.c:1046
 msgid "clicking on many panels opens its monitor configuration window.\n"
 msgstr ""
-"Cliquer sur la plupart des panneaux ouvre leur fenêtre\n"
+"Cliquer sur la plupart des panneaux ouvre leur fenÃªtre\n"
 "\tde configuration.\n"
 
 #: ../src/gui.c:1075
 msgid "Hostname display"
-msgstr "Afficher le nom d'hôte"
+msgstr "Afficher le nom d'hÃ´te"
 
 #: ../src/gui.c:1081
 msgid "Short hostname"
-msgstr "Nom d'hôte raccourci"
+msgstr "Nom d'hÃ´te raccourci"
 
 #: ../src/gui.c:1086
 msgid "System name display"
-msgstr "Affichage du nom du système"
+msgstr "Affichage du nom du systÃ¨me"
 
 #: ../src/gui.c:1091
 msgid "Remember screen location at exit and move to it at next startup"
-msgstr "Mémoriser l'emplacement à l'écran en quittant"
+msgstr "MÃ©moriser l'emplacement Ã  l'Ã©cran en quittant"
 
 #: ../src/gui.c:1097
 msgid "Allow multiple instances"
@@ -1274,15 +1274,15 @@ msgstr "Autoriser le lancement en plusieurs exemplaires"
 #: ../src/gui.c:1104
 msgid ""
 "Make gkrellm a topmost window (restart gkrellm for this to take effect)."
-msgstr "Mettre Gkrellm au premier plan (nécessite de relancer gkrellm)."
+msgstr "Mettre Gkrellm au premier plan (nÃ©cessite de relancer gkrellm)."
 
 #: ../src/gui.c:1113 ../src/hostname.c:400
 msgid "gkrellmd server disconnect"
-msgstr "déconnexion du serveur gkrellmd"
+msgstr "dÃ©connexion du serveur gkrellmd"
 
 #: ../src/gui.c:1121
 msgid "Krell and LED updates per second."
-msgstr "Mises à jour des Krells et des LEDs par seconde"
+msgstr "Mises Ã  jour des Krells et des LEDs par seconde"
 
 #: ../src/gui.c:1127
 msgid "GKrellM width"
@@ -1290,31 +1290,31 @@ msgstr "Largeur de GKrellM"
 
 #: ../src/gui.c:1131
 msgid "Properties"
-msgstr "Propriétés"
+msgstr "PropriÃ©tÃ©s"
 
 #: ../src/gui.c:1134
 msgid "Set sticky state"
-msgstr "Positionner l'état collant"
+msgstr "Positionner l'Ã©tat collant"
 
 #: ../src/gui.c:1137
 msgid "Set on top of other windows of the same type"
-msgstr "Positionner au-dessus des fenêtres du même type"
+msgstr "Positionner au-dessus des fenÃªtres du mÃªme type"
 
 #: ../src/gui.c:1140
 msgid "Set below other windows of the same type"
-msgstr "Positionner au-dessous des fenêtres du même type"
+msgstr "Positionner au-dessous des fenÃªtres du mÃªme type"
 
 #: ../src/gui.c:1147
 msgid "Set window type to be a dock or panel"
-msgstr "Positionner le type de la fenêtre à dock ou panneau"
+msgstr "Positionner le type de la fenÃªtre Ã  dock ou panneau"
 
 #: ../src/gui.c:1152
 msgid "Use window manager decorations"
-msgstr "Utiliser les décorations du gestionnaire de fenêtres"
+msgstr "Utiliser les dÃ©corations du gestionnaire de fenÃªtres"
 
 #: ../src/gui.c:1156
 msgid "Do not include on a taskbar"
-msgstr "Ne pas afficher dans la barre des tâches"
+msgstr "Ne pas afficher dans la barre des tÃ¢ches"
 
 #: ../src/gui.c:1160
 msgid "Do not include on a pager"
@@ -1325,42 +1325,42 @@ msgid ""
 "Some of these properties require a standards compliant window manager.\n"
 "You may have to restart gkrellm for them to take effect.\n"
 msgstr ""
-"Certaines de ces propriétés requièrent un gestionnaire de fenêtres (window "
+"Certaines de ces propriÃ©tÃ©s requiÃ¨rent un gestionnaire de fenÃªtres (window "
 "manager)\n"
 "compatible avec les standards en vigueur.\n"
-"Un redémarrage de gkrellm peut être nécessaire pour que ces modifications\n"
+"Un redÃ©marrage de gkrellm peut Ãªtre nÃ©cessaire pour que ces modifications\n"
 "prennent effet.\n"
 
 #: ../src/gui.c:1560
 #, c-format
 msgid "%d total theme alternatives"
-msgstr "%d alternatives au thème en tout"
+msgstr "%d alternatives au thÃ¨me en tout"
 
 #: ../src/gui.c:1859 ../src/gui.c:1891 ../src/gui.c:2496
 msgid "Theme"
-msgstr "Thème"
+msgstr "ThÃ¨me"
 
 #: ../src/gui.c:1863
 msgid "Theme:"
-msgstr "Thème :"
+msgstr "ThÃ¨meÂ :"
 
 #: ../src/gui.c:1873
 msgid "Author:"
-msgstr "Auteur :"
+msgstr "AuteurÂ :"
 
 #: ../src/gui.c:1919
 msgid "Track Gtk theme changes for similarly named themes"
 msgstr ""
-"Suivre les changements de thèmes Gtk\n"
-"pour des thèmes GKrellM de même nom"
+"Suivre les changements de thÃ¨mes Gtk\n"
+"pour des thÃ¨mes GKrellM de mÃªme nom"
 
 #: ../src/gui.c:1926
 msgid "Default"
-msgstr "Par défaut"
+msgstr "Par dÃ©faut"
 
 #: ../src/gui.c:1941
 msgid "Scale"
-msgstr "Échelle"
+msgstr "Ã‰chelle"
 
 #: ../src/gui.c:1947
 msgid "Fonts"
@@ -1385,11 +1385,11 @@ msgstr "Petite police"
 #: ../src/gui.c:1993
 #, c-format
 msgid "Untar your theme tar files in %s/%s"
-msgstr "Décompressez votre thème sous %s/%s"
+msgstr "DÃ©compressez votre thÃ¨me sous %s/%s"
 
 #: ../src/gui.c:2002
 msgid "Download themes from the GKrellM theme site at www.muhri.net"
-msgstr "Téléchargez de nouveaux thèmes GKrellM sur www.muhri.net"
+msgstr "TÃ©lÃ©chargez de nouveaux thÃ¨mes GKrellM sur www.muhri.net"
 
 #: ../src/gui.c:2296 ../src/gui.c:2494
 msgid "Configuration"
@@ -1397,11 +1397,11 @@ msgstr "Configuration"
 
 #: ../src/gui.c:2324
 msgid "General"
-msgstr "Général"
+msgstr "GÃ©nÃ©ral"
 
 #: ../src/gui.c:2329
 msgid "Builtins"
-msgstr "Intégrés"
+msgstr "IntÃ©grÃ©s"
 
 #: ../src/gui.c:2349 ../src/plugins.c:1721
 msgid "Plugins"
@@ -1409,7 +1409,7 @@ msgstr "Plugins"
 
 #: ../src/gui.c:2354
 msgid "Themes"
-msgstr "Thèmes"
+msgstr "ThÃ¨mes"
 
 #: ../src/gui.c:2359
 msgid "About"
@@ -1429,15 +1429,15 @@ msgstr "Suivant"
 
 #: ../src/gui.c:2500
 msgid "Prev"
-msgstr "Précédent"
+msgstr "PrÃ©cÃ©dent"
 
 #: ../src/gui.c:2502
 msgid "Theme next"
-msgstr "Thème suivant"
+msgstr "ThÃ¨me suivant"
 
 #: ../src/gui.c:2504
 msgid "Theme prev"
-msgstr "Thème précédent"
+msgstr "ThÃ¨me prÃ©cÃ©dent"
 
 #: ../src/gui.c:2506
 msgid "Menu Popup"
@@ -1445,15 +1445,15 @@ msgstr "Menu popup"
 
 #: ../src/gui.c:2508
 msgid "Reload Theme"
-msgstr "Recharger le Thème"
+msgstr "Recharger le ThÃ¨me"
 
 #: ../src/gui.c:2510
 msgid "Scale Theme Up"
-msgstr "Aggrandir le thème"
+msgstr "Aggrandir le thÃ¨me"
 
 #: ../src/gui.c:2512
 msgid "Scale Theme Dn"
-msgstr "Réduire le thème"
+msgstr "RÃ©duire le thÃ¨me"
 
 #: ../src/inet.c:626
 #, c-format
@@ -1471,11 +1471,11 @@ msgstr "inet%d"
 
 #: ../src/inet.c:958
 msgid "TCP hits per minute"
-msgstr "Accès TCP par minute"
+msgstr "AccÃ¨s TCP par minute"
 
 #: ../src/inet.c:961
 msgid "TCP hits per hour"
-msgstr "Accès TCP par heure"
+msgstr "AccÃ¨s TCP par heure"
 
 #: ../src/inet.c:1792
 msgid ""
@@ -1494,19 +1494,19 @@ msgid ""
 msgstr ""
 "Les graphiques Inet montrent l'historique des connexions TCP\n"
 "sur une minute ou une heure. Sous les graphiques il y a une bande\n"
-"où des marques sont dessinées à intervalle d'une seconde.\n"
-"Le krell Internet a une échelle maximale de 5 connexions\n"
-"par seconde et est mis à jour toutes les secondes. Les infos\n"
-"supplémentaires montrent les connexions TCP en cours.\n"
+"oÃ¹ des marques sont dessinÃ©es Ã  intervalle d'une seconde.\n"
+"Le krell Internet a une Ã©chelle maximale de 5 connexions\n"
+"par seconde et est mis Ã  jour toutes les secondes. Les infos\n"
+"supplÃ©mentaires montrent les connexions TCP en cours.\n"
 "\n"
-"Pour chaque moniteur internet, vous pouvez spécifier deux\n"
-"modèles de données étiquetées avec un ou deux numéros\n"
-"de port non nuls pour chaque modèle. Deux ports sont autorisés\n"
+"Pour chaque moniteur internet, vous pouvez spÃ©cifier deux\n"
+"modÃ¨les de donnÃ©es Ã©tiquetÃ©es avec un ou deux numÃ©ros\n"
+"de port non nuls pour chaque modÃ¨le. Deux ports sont autorisÃ©s\n"
 "car certains ports internet sont en relation et vous pouvez\n"
 "souhaiter les grouper. Regardez dans /etc/services\n"
-"pour les numéros des ports.\n"
+"pour les numÃ©ros des ports.\n"
 "\n"
-"Par exemple, si vous créez un moniteur internet :\n"
+"Par exemple, si vous crÃ©ez un moniteur internetÂ :\n"
 
 #: ../src/inet.c:1803
 msgid "<i>\thttp 80 8080   ftp 21\n"
@@ -1520,8 +1520,8 @@ msgid ""
 "\n"
 msgstr ""
 "Les connexions HTTP sur le port HTTP standard 80 et les services\n"
-"de cache du web sur le port 8080 sont combinés et dessinés dans\n"
-"la couleur \"in\". Les connexions du port FTP 21 sont dessinées dans\n"
+"de cache du web sur le port 8080 sont combinÃ©s et dessinÃ©s dans\n"
+"la couleur \"in\". Les connexions du port FTP 21 sont dessinÃ©es dans\n"
 "la couleur \"out\".\n"
 "\n"
 
@@ -1531,7 +1531,7 @@ msgid ""
 "Port1 are monitored and included in the plot.\n"
 "\n"
 msgstr ""
-"Si le bouton intervalle est coché, tous les numéros de port entre\n"
+"Si le bouton intervalle est cochÃ©, tous les numÃ©ros de port entre\n"
 "Port0 et Port1 seront suivis et inclus dans le graphique.\n"
 "\n"
 
@@ -1542,12 +1542,12 @@ msgstr "\t$a\tconnexions actuellement actives pour Data0\n"
 #: ../src/inet.c:1816
 msgid "\t$cN   total connections in last N minutes (or hours) for Data0\n"
 msgstr ""
-"\t$cN\tnombre de connexions durant les N dernières minutes (ou heures) pour "
+"\t$cN\tnombre de connexions durant les N derniÃ¨res minutes (ou heures) pour "
 "Data0\n"
 
 #: ../src/inet.c:1817
 msgid "\t$l    label for Data0\n"
-msgstr "\t$l\tétiquette pour Data0\n"
+msgstr "\t$l\tÃ©tiquette pour Data0\n"
 
 #: ../src/inet.c:1818
 msgid "\t$A    current active connections for Data1\n"
@@ -1556,12 +1556,12 @@ msgstr "\t$A\tconnexions actuellement actives pour Data1\n"
 #: ../src/inet.c:1819
 msgid "\t$CN   total connections in last N minutes (or hours) for Data1\n"
 msgstr ""
-"\t$CN\tNombre de connexions au cours des N dernières minutes (ou heures) "
+"\t$CN\tNombre de connexions au cours des N derniÃ¨res minutes (ou heures) "
 "pour Data1\n"
 
 #: ../src/inet.c:1820
 msgid "\t$L    label for Data1\n"
-msgstr "\t$L\tétiquette pour Data1\n"
+msgstr "\t$L\tÃ©tiquette pour Data1\n"
 
 #: ../src/inet.c:1825
 msgid ""
@@ -1569,7 +1569,7 @@ msgid ""
 "\t\tcurrent TCP port connections.\n"
 msgstr ""
 "Cliquer sur un graphique inet pour faire afficher\n"
-"\tles infos supplémentaires des connexions actuelles des ports TCP.\n"
+"\tles infos supplÃ©mentaires des connexions actuelles des ports TCP.\n"
 
 #: ../src/inet.c:1828
 msgid "click on an inet chart to toggle hour/minute charts.\n"
@@ -1607,7 +1607,7 @@ msgstr "Internet"
 
 #: ../src/krell.c:961
 msgid "create_krell: NULL image or style\n"
-msgstr "create_krell : image ou style NULL\n"
+msgstr "create_krellÂ : image ou style NULL\n"
 
 #: ../src/mail.c:741
 msgid "Unable to connect."
@@ -1615,36 +1615,36 @@ msgstr "Impossible de se connecter."
 
 #: ../src/mail.c:742
 msgid "Bad response after connect."
-msgstr "Mauvaise réponse après connexion."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s connexion."
 
 #: ../src/mail.c:743
 msgid "Bad response after username."
-msgstr "Mauvaise réponse après username."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s username."
 
 #: ../src/mail.c:744
 msgid "Bad response after password."
-msgstr "Mauvaise réponse après password."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s password."
 
 #: ../src/mail.c:745
 msgid "Bad response after STAT or STATUS."
-msgstr "Mauvaise réponse après STAT ou STATUS."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s STAT ou STATUS."
 
 #: ../src/mail.c:746
 msgid "Bad response after UIDL."
-msgstr "Mauvaise réponse après UIDL."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s UIDL."
 
 #: ../src/mail.c:747
 msgid "Bad APOP response after connect."
-msgstr "Mauvaise réponse après connexion."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s connexion."
 
 #: ../src/mail.c:748
 msgid "Bad CRAM_MD5 response after connect."
-msgstr "Mauvaise réponse après connexion."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s connexion."
 
 #: ../src/mail.c:796
 #, c-format
 msgid "Mail TCP Error: %s - %s\n"
-msgstr "Erreur TCP Mail : %s - %s\n"
+msgstr "Erreur TCP MailÂ : %s - %s\n"
 
 #: ../src/mail.c:851
 msgid "Cannot initialize SSL method."
@@ -1660,24 +1660,24 @@ msgstr "Impossible d'initialiser le gestionnaire SSL."
 
 #: ../src/mail.c:987 ../src/mail.c:1059
 msgid "could not decode BASE64 challenge\n"
-msgstr "Impossible de décoder le challenge BASE64\n"
+msgstr "Impossible de dÃ©coder le challenge BASE64\n"
 
 #: ../src/mail.c:994
 #, c-format
 msgid "decoded as %s\n"
-msgstr "décodé comme %s\n"
+msgstr "dÃ©codÃ© comme %s\n"
 
 #: ../src/mail.c:1111
 msgid "Bad response after STLS."
-msgstr "Mauvaise réponse après STLS."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s STLS."
 
 #: ../src/mail.c:1290
 msgid "Bad response after STARTTLS."
-msgstr "Mauvaise réponse après STARTTLS."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s STARTTLS."
 
 #: ../src/mail.c:1312
 msgid "Bad response after CAPABILITY."
-msgstr "Mauvaise réponse après CAPABILITY."
+msgstr "Mauvaise rÃ©ponse aprÃ¨s CAPABILITY."
 
 #: ../src/mail.c:1874
 #, c-format
@@ -1694,24 +1694,24 @@ msgstr "Erreur de Config de GKrellM"
 
 #: ../src/mail.c:3613
 msgid "Incomplete mailbox entries"
-msgstr "Entrée de boîte aux lettres incomplète"
+msgstr "EntrÃ©e de boÃ®te aux lettres incomplÃ¨te"
 
 #: ../src/mail.c:3850
 msgid "<h>Mailboxes\n"
-msgstr "<h>Boîtes aux lettres\n"
+msgstr "<h>BoÃ®tes aux lettres\n"
 
 #: ../src/mail.c:3852
 msgid "Mailboxes to monitor can be local or remote mailbox types.\n"
 msgstr ""
-"Les boîtes aux lettres à surveiller peuvent être locales ou distantes.\n"
+"Les boÃ®tes aux lettres Ã  surveiller peuvent Ãªtre locales ou distantes.\n"
 
 #: ../src/mail.c:3853
 msgid ""
 "For local mailboxes, the path name may be a mbox file or it may be\n"
 "a Maildir or MH mail style directory.\n"
 msgstr ""
-"Pour les boîtes à lettre locales, le chemin peut être un fichier mbox\n"
-"ou un répertoire de courrier de type Maildir ou MH.\n"
+"Pour les boÃ®tes Ã  lettre locales, le chemin peut Ãªtre un fichier mbox\n"
+"ou un rÃ©pertoire de courrier de type Maildir ou MH.\n"
 
 #: ../src/mail.c:3861
 msgid "<b>Mail reading program\n"
@@ -1722,8 +1722,8 @@ msgid ""
 "If you enter a mail reading program (your mail user agent or MUA)\n"
 "it can be launched by clicking on the mail monitor message count button.\n"
 msgstr ""
-"Si vous spécifiez un programme de lecture des courriels (MUA), il peut\n"
-"être lancé en cliquant sur l'étiquette de comptage des courriels.\n"
+"Si vous spÃ©cifiez un programme de lecture des courriels (MUA), il peut\n"
+"Ãªtre lancÃ© en cliquant sur l'Ã©tiquette de comptage des courriels.\n"
 
 #: ../src/mail.c:3865
 msgid "<b>Sound notify program\n"
@@ -1734,26 +1734,26 @@ msgid ""
 "If you enter a notify (sound) command, it will be run when new mail\n"
 "is detected.\n"
 msgstr ""
-"Si vous spécifiez un programme d'avertissement (sonore), il sera\n"
-"lancé quand un nouveau courriel sera détecté.\n"
+"Si vous spÃ©cifiez un programme d'avertissement (sonore), il sera\n"
+"lancÃ© quand un nouveau courriel sera dÃ©tectÃ©.\n"
 
 #: ../src/mail.c:3873
 msgid "<b>fetch/check Program\n"
-msgstr "<b>Programme de vérification/téléchargement\n"
+msgstr "<b>Programme de vÃ©rification/tÃ©lÃ©chargement\n"
 
 #: ../src/mail.c:3874
 msgid ""
 "If you want to download remote mail or check for remote mail without\n"
 "using the builtin POP3 or IMAP mail checking which is set up in the\n"
 msgstr ""
-"Si vous voulez télécharger des courriels depuis une boîte aux lettres "
+"Si vous voulez tÃ©lÃ©charger des courriels depuis une boÃ®te aux lettres "
 "distante\n"
-"sans utiliser les fonctionnalités POP3 ou IMAP de GKrellM configurés dans "
+"sans utiliser les fonctionnalitÃ©s POP3 ou IMAP de GKrellM configurÃ©s dans "
 "l'onglet\n"
 
 #: ../src/mail.c:3876 ../src/mail.c:3894
 msgid "<i>Mailboxes"
-msgstr "<i>Boîtes aux lettres"
+msgstr "<i>BoÃ®tes aux lettres"
 
 #: ../src/mail.c:3877
 msgid ""
@@ -1768,26 +1768,26 @@ msgid ""
 "must tell GKrellM this is the expected behaviour by selecting in the\n"
 "Options tab:\n"
 msgstr ""
-", précisez une commande de recherche/chargement de courriels.\n"
-"Par exemple, fetchmail peut être lancé périodiquement pour télécharger des\n"
-"courriels d'un serveur distant dans votre BAL locale où GKrellM peut les "
+", prÃ©cisez une commande de recherche/chargement de courriels.\n"
+"Par exemple, fetchmail peut Ãªtre lancÃ© pÃ©riodiquement pour tÃ©lÃ©charger des\n"
+"courriels d'un serveur distant dans votre BAL locale oÃ¹ GKrellM peut les "
 "compter.\n"
 "\n"
-"GKrellM peut également lire et reporter les résultats de la sortie de\n"
-"programmes de vérification de courriels qui comptent les courriels locaux\n"
+"GKrellM peut Ã©galement lire et reporter les rÃ©sultats de la sortie de\n"
+"programmes de vÃ©rification de courriels qui comptent les courriels locaux\n"
 "ou distants. Si vous entrez une commande de ce type, vous devez indiquer\n"
-"son comportement à GKrellM en sélectionnant dans l'onglet Options :\n"
+"son comportement Ã  GKrellM en sÃ©lectionnant dans l'onglet OptionsÂ :\n"
 
 #: ../src/mail.c:3887
 msgid "<i>\tFetch/check program checks messages only\n"
-msgstr "<i>\tLe programme de vérification/chargement ne fait que vérifier\n"
+msgstr "<i>\tLe programme de vÃ©rification/chargement ne fait que vÃ©rifier\n"
 
 #: ../src/mail.c:3888
 msgid ""
 "For checking messages on a remote server, GKrellM can read the\n"
 "output of the program "
 msgstr ""
-"Pour vérifier s'il y a des messages sur un serveur distant, GKrellM\n"
+"Pour vÃ©rifier s'il y a des messages sur un serveur distant, GKrellM\n"
 "peut lire la sortie du programme "
 
 #: ../src/mail.c:3890
@@ -1803,12 +1803,12 @@ msgid ""
 "But, do not combine these methods for the same mailbox!  If you enter a\n"
 "POP3 mailbox in the "
 msgstr ""
-"Mais ne combinez pas ces méthodes pour la même boîte aux lettres.\n"
-"Si vous entrez une boîte aux lettres type POP3 dans l'onglet, "
+"Mais ne combinez pas ces mÃ©thodes pour la mÃªme boÃ®te aux lettres.\n"
+"Si vous entrez une boÃ®te aux lettres type POP3 dans l'onglet, "
 
 #: ../src/mail.c:3895
 msgid " tab, then don't check it again with fetchmail.\n"
-msgstr "ne la vérifiez pas une nouvelle fois avec fetchmail.\n"
+msgstr "ne la vÃ©rifiez pas une nouvelle fois avec fetchmail.\n"
 
 #: ../src/mail.c:3902
 msgid "click the mail count button to launch the mail reading program.\n"
@@ -1819,8 +1819,8 @@ msgstr ""
 #: ../src/mail.c:3903
 msgid "\t\tIf options permit, also stop animations and reset remote counts.\n"
 msgstr ""
-"\tSi les options le permettent, stoppe également les animations\n"
-"\tet remet à zéro les compteurs distants.\n"
+"\tSi les options le permettent, stoppe Ã©galement les animations\n"
+"\tet remet Ã  zÃ©ro les compteurs distants.\n"
 
 #: ../src/mail.c:3905
 msgid ""
@@ -1829,7 +1829,7 @@ msgid ""
 msgstr ""
 "Cliquer sur l'enveloppe pour forcer la recherche\n"
 "\tde courriels quelque soit la valeur des options \"silence\"\n"
-"\tou \"vérification de courriels suspendue\".\n"
+"\tou \"vÃ©rification de courriels suspendue\".\n"
 
 #: ../src/mail.c:3908
 msgid ""
@@ -1843,28 +1843,28 @@ msgstr ""
 
 #: ../src/mail.c:3945
 msgid "Enable Mailcheck"
-msgstr "Autoriser la vérification des courriels"
+msgstr "Autoriser la vÃ©rification des courriels"
 
 #: ../src/mail.c:3957
 msgid "Mail reading program:"
-msgstr "Programme de lecture des courriels :"
+msgstr "Programme de lecture des courrielsÂ :"
 
 #: ../src/mail.c:3972
 msgid "Notify (sound) program:"
-msgstr "Programme d'avertissement sonore :"
+msgstr "Programme d'avertissement sonoreÂ :"
 
 #: ../src/mail.c:3989
 msgid "Mail fetch/check program:"
-msgstr "Programme de vérification/chargement des courriels :"
+msgstr "Programme de vÃ©rification/chargement des courrielsÂ :"
 
 #: ../src/mail.c:4008
 msgid "Run fetch/check program at local interval"
 msgstr ""
-"Executer le programme de vérification/chargement à un interval local (court) "
+"Executer le programme de vÃ©rification/chargement Ã  un interval local (court) "
 
 #: ../src/mail.c:4018
 msgid "Check local mailboxes every"
-msgstr "Vérifier les BALs locales toutes les"
+msgstr "VÃ©rifier les BALs locales toutes les"
 
 #: ../src/mail.c:4025
 msgid "seconds"
@@ -1872,11 +1872,11 @@ msgstr "secondes"
 
 #: ../src/mail.c:4031
 msgid "Do remote checks every"
-msgstr "Vérification des BALs distantes toutes les"
+msgstr "VÃ©rification des BALs distantes toutes les"
 
 #: ../src/mail.c:4033
 msgid "Check mail every"
-msgstr "Vérifier le courrier toutes les"
+msgstr "VÃ©rifier le courrier toutes les"
 
 #: ../src/mail.c:4040
 msgid "minutes"
@@ -1884,11 +1884,11 @@ msgstr "minutes"
 
 #: ../src/mail.c:4043
 msgid "Mailboxes"
-msgstr "Boîtes aux lettres"
+msgstr "BoÃ®tes aux lettres"
 
 #: ../src/mail.c:4059
 msgid "Path name:"
-msgstr "Chemin d'accès :"
+msgstr "Chemin d'accÃ¨sÂ :"
 
 #: ../src/mail.c:4077
 msgid "Server"
@@ -1924,15 +1924,15 @@ msgstr "Indiquer le port"
 
 #: ../src/mail.c:4157
 msgid "Local mailbox"
-msgstr "Boîte aux lettres locale"
+msgstr "BoÃ®te aux lettres locale"
 
 #: ../src/mail.c:4163
 msgid "Remote mailbox"
-msgstr "Boîte aux lettres distantes"
+msgstr "BoÃ®te aux lettres distantes"
 
 #: ../src/mail.c:4199
 msgid "Mailbox"
-msgstr "Boîte aux lettres"
+msgstr "BoÃ®te aux lettres"
 
 #: ../src/mail.c:4210
 msgid "Animation"
@@ -1940,7 +1940,7 @@ msgstr "Animation"
 
 #: ../src/mail.c:4213
 msgid "Animation Select"
-msgstr "Sélection de l'animation"
+msgstr "SÃ©lection de l'animation"
 
 #: ../src/mail.c:4218
 msgid "None"
@@ -1968,7 +1968,7 @@ msgstr "Lancer l'animation tant qu'il y a un nouveau message"
 
 #: ../src/mail.c:4252
 msgid "Message Counting"
-msgstr "Décompte des messages"
+msgstr "DÃ©compte des messages"
 
 #: ../src/mail.c:4257
 msgid "new/total"
@@ -1985,30 +1985,30 @@ msgstr "Ne pas compter"
 #: ../src/mail.c:4278
 msgid "Fetch/check program checks messages only (see Mail Info tab)"
 msgstr ""
-"Le programme de vérification/chargement ne fait que vérifier\n"
-"la présence de courriers (voir l'onglet Info Mail)."
+"Le programme de vÃ©rification/chargement ne fait que vÃ©rifier\n"
+"la prÃ©sence de courriers (voir l'onglet Info Mail)."
 
 #: ../src/mail.c:4283
 msgid "Reset remote message counts when message count button is pressed."
 msgstr ""
-"Initialiser les comptages distant quand le lecteur de courriels est lancé."
+"Initialiser les comptages distant quand le lecteur de courriels est lancÃ©."
 
 #: ../src/mail.c:4288
 msgid "Count accessed but unseen mail as new (if this status is available)"
 msgstr ""
-"Comptabiliser les courriels accédés mais non lus commes nouveaux\n"
-"(si cet état existe)."
+"Comptabiliser les courriels accÃ©dÃ©s mais non lus commes nouveaux\n"
+"(si cet Ã©tat existe)."
 
 #: ../src/mail.c:4293
 msgid "Mute mode inhibits all mail checking, not just notify (sound) program"
 msgstr ""
-"Le mode muet inhibe toutes les vérifications de courriels et\n"
+"Le mode muet inhibe toutes les vÃ©rifications de courriels et\n"
 "pas seulement le programme d'avertissement (sonore)."
 
 #: ../src/mail.c:4298
 msgid "Inhibit all mail checking while the mail reader is running"
 msgstr ""
-"Inhiber toute recherche de courriels quand le lecteur de courriels est lancé."
+"Inhiber toute recherche de courriels quand le lecteur de courriels est lancÃ©."
 
 #: ../src/mail.c:4303
 msgid "Allow multiple launches of the mail reader program"
@@ -2017,12 +2017,12 @@ msgstr "Autoriser plusieurs lancements du lecteur de courrier."
 #: ../src/mail.c:4308
 msgid "List mailboxes containing new mail in a tooltip"
 msgstr ""
-"Afficher les boîtes aux lettres contenant du courrier non lu dans une info-"
+"Afficher les boÃ®tes aux lettres contenant du courrier non lu dans une info-"
 "bulle."
 
 #: ../src/mail.c:4314
 msgid "Ignore .mh_sequences when checking MH mail."
-msgstr "Ignorer .mh_sequences pendant les vérifications de courrier MH."
+msgstr "Ignorer .mh_sequences pendant les vÃ©rifications de courrier MH."
 
 #: ../src/mail.c:4337
 msgid "Mail"
@@ -2037,20 +2037,20 @@ msgid ""
 "Read the Info pages in the config for setup help."
 msgstr ""
 "Vous pouvez configurer les moniteurs en cliquant avec le bouton droit\n"
-"de la souris sur la partie supérieure de la fenêtre de GKrellM ou en\n"
-"pressant la touche F1 lorsque la souris est au-dessus de la fenêtre\n"
+"de la souris sur la partie supÃ©rieure de la fenÃªtre de GKrellM ou en\n"
+"pressant la touche F1 lorsque la souris est au-dessus de la fenÃªtre\n"
 "de GKrellM.\n"
 "\n"
-"Lisez les pages d'information dans les écrans de configuration pour\n"
+"Lisez les pages d'information dans les Ã©crans de configuration pour\n"
 "une aide sur la configuration."
 
 #: ../src/main.c:174
 msgid "Error: Could not load all fonts.\n"
-msgstr "Erreur : impossible de charger toutes les polices.\n"
+msgstr "ErreurÂ : impossible de charger toutes les polices.\n"
 
 #: ../src/main.c:1704
 msgid "GKrellM Introduction"
-msgstr "Présentation de GKrellM"
+msgstr "PrÃ©sentation de GKrellM"
 
 #: ../src/main.c:1782
 msgid ""
@@ -2062,25 +2062,25 @@ msgstr ""
 
 #: ../src/main.c:1784
 msgid "   -t, --theme theme_dir    Select a theme directory.\n"
-msgstr "   -t, --theme répertoire  Choix du répertoire des thèmes.\n"
+msgstr "   -t, --theme rÃ©pertoire  Choix du rÃ©pertoire des thÃ¨mes.\n"
 
 #: ../src/main.c:1785
 msgid "   -g, --geometry +x+y      Position the window on the screen.\n"
-msgstr "   -g, --geometry +x+y     Position de la fenêtre à l'écran.\n"
+msgstr "   -g, --geometry +x+y     Position de la fenÃªtre Ã  l'Ã©cran.\n"
 
 #: ../src/main.c:1786
 msgid "       --wm                 Allow window manager decorations.\n"
 msgstr ""
-"       --wm                Autoriser les décorations du gestionnaire de "
-"fenêtres.\n"
+"       --wm                Autoriser les dÃ©corations du gestionnaire de "
+"fenÃªtres.\n"
 
 #: ../src/main.c:1787
 msgid ""
 "       --m2                 Left button side frame shading (for 2 btn "
 "mice).\n"
 msgstr ""
-"       --m2                Click gauche pour le repliement de la fenêtre\n"
-"                           sur le côté (souris à 2 bouttons).\n"
+"       --m2                Click gauche pour le repliement de la fenÃªtre\n"
+"                           sur le cÃ´tÃ© (souris Ã  2 bouttons).\n"
 
 #: ../src/main.c:1788
 msgid "       --nt                 No transparency.\n"
@@ -2096,7 +2096,7 @@ msgid ""
 "                            appending \"suffix\" to config file names.\n"
 msgstr ""
 "   -c, --config suffixe    Utiliser d'autres fichiers de configuration en\n"
-"                           ajoutant \"suffixe\" à leur nom.\n"
+"                           ajoutant \"suffixe\" Ã  leur nom.\n"
 
 #: ../src/main.c:1792
 msgid ""
@@ -2109,28 +2109,28 @@ msgid ""
 "                            and for the hostname to be in the window title.\n"
 "                            This option has no effect in client mode.\n"
 msgstr ""
-"   -f, --force-host-config Ajouter le nom de la machine à celui du fichier "
+"   -f, --force-host-config Ajouter le nom de la machine Ã  celui du fichier "
 "de\n"
-"                           configuration. Lors des exécutions ultérieures, "
+"                           configuration. Lors des exÃ©cutions ultÃ©rieures, "
 "GKrellM\n"
-"                           utilisera automatiquement ces fichiers à moins "
+"                           utilisera automatiquement ces fichiers Ã  moins "
 "que\n"
-"                           l'option --config soit précisée. Il s'agit d'une\n"
-"                           fonctionnalité permettant le lancement sur "
+"                           l'option --config soit prÃ©cisÃ©e. Il s'agit d'une\n"
+"                           fonctionnalitÃ© permettant le lancement sur "
 "plusieurs\n"
-"                           machines avec des configurations indépendantes "
+"                           machines avec des configurations indÃ©pendantes "
 "mais\n"
-"                           résidant dans un répertoire utilisateur partagé.\n"
-"                           Le nom de machine apparaît dans le nom de la "
-"fenêtre.\n"
+"                           rÃ©sidant dans un rÃ©pertoire utilisateur partagÃ©.\n"
+"                           Le nom de machine apparaÃ®t dans le nom de la "
+"fenÃªtre.\n"
 
 #: ../src/main.c:1800
 msgid ""
 "   -s, --server hostname    Run in client mode: connect to \"hostname\" and\n"
 "                            read monitor data from a gkrellmd server.\n"
 msgstr ""
-"   -s, --server hostname   Exécution en mode client : GKrellM se connecte\n"
-"                           à \"hostname\" et lit les données à surveiller "
+"   -s, --server hostname   ExÃ©cution en mode clientÂ : GKrellM se connecte\n"
+"                           Ã  \"hostname\" et lit les donnÃ©es Ã  surveiller "
 "depuis\n"
 "                           un serveur GKrellMd.\n"
 
@@ -2145,16 +2145,16 @@ msgstr ""
 msgid ""
 "       --nc                 No config mode prevents configuration changes.\n"
 msgstr ""
-"       --nc                Éviter des changements non désirés de "
+"       --nc                Ã‰viter des changements non dÃ©sirÃ©s de "
 "configuration\n"
 "                           lors de tests.\n"
 
 #: ../src/main.c:1804
 msgid "       --config-clean       Clean out unused configs on config write.\n"
 msgstr ""
-"       --config-clean      Nettoyer les paramètres de configuration "
-"inutilisés\n"
-"                           lors de l'écriture du fichier de config.\n"
+"       --config-clean      Nettoyer les paramÃ¨tres de configuration "
+"inutilisÃ©s\n"
+"                           lors de l'Ã©criture du fichier de config.\n"
 
 #: ../src/main.c:1805
 msgid "       --nolock             Allow multiple gkrellm instances.\n"
@@ -2164,7 +2164,7 @@ msgstr "       --nolock            Autoriser plusieurs instances de gkrellm.\n"
 msgid ""
 "   -p, --plugin plugin.so   While developing, load your plugin under test.\n"
 msgstr ""
-"   -p, --plugin plugin.so  En phase de développement, charger un plugin à "
+"   -p, --plugin plugin.so  En phase de dÃ©veloppement, charger un plugin Ã  "
 "des\n"
 "                           fins de test.\n"
 
@@ -2174,7 +2174,7 @@ msgid ""
 "                            see everything. All config saving is inhibited.\n"
 msgstr ""
 "       --demo              Activer tous les moniteurs pour les tests de "
-"thèmes\n"
+"thÃ¨mes\n"
 "                           Ce mode inhibe les sauvegardes de configuration.\n"
 
 #: ../src/main.c:1810
@@ -2184,7 +2184,7 @@ msgstr "   -v, --version           Afficher la version de GKrellM.\n"
 #: ../src/main.c:1811
 msgid ""
 "   -d, --debug-level n      Turn debugging on for selective code sections.\n"
-msgstr "   -d, --debug-level n     Activation du mode de déverminage du code\n"
+msgstr "   -d, --debug-level n     Activation du mode de dÃ©verminage du code\n"
 
 #: ../src/main.c:1813
 msgid ""
@@ -2202,13 +2202,13 @@ msgid ""
 "\n"
 msgstr ""
 "\n"
-"Les niveaux n de mise au point sont :\n"
+"Les niveaux n de mise au point sontÂ :\n"
 "        0x10    courrier\n"
-"        0x20    réseau\n"
+"        0x20    rÃ©seau\n"
 "        0x40    boutons du compteur\n"
 "        0x80    capteurs\n"
 "        0x800   inet\n"
-"        0x1000  imprimerles données du serveur gkrellmd\n"
+"        0x1000  imprimerles donnÃ©es du serveur gkrellmd\n"
 "        0x2000  IHM\n"
 "        0x8000  batterie\n"
 "        0x20000 plugin\n"
@@ -2220,7 +2220,7 @@ msgstr "GKrellM"
 
 #: ../src/main.c:2025
 msgid "segmentation fault"
-msgstr "reference mémoire invalide"
+msgstr "reference mÃ©moire invalide"
 
 #: ../src/main.c:2027
 msgid "floating point exception"
@@ -2228,7 +2228,7 @@ msgstr "erreur de calcul en virgule flottante"
 
 #: ../src/main.c:2029
 msgid "aborted"
-msgstr "signal d'arrêt abort"
+msgstr "signal d'arrÃªt abort"
 
 #: ../src/main.c:2032
 msgid "initializing"
@@ -2237,7 +2237,7 @@ msgstr "initialisation"
 #: ../src/main.c:2216
 #, c-format
 msgid "Bad arg: %s\n"
-msgstr "Argument invalide : %s\n"
+msgstr "Argument invalideÂ : %s\n"
 
 #: ../src/mem.c:708
 msgid "Swap Out"
@@ -2245,15 +2245,15 @@ msgstr "Swap Sortie"
 
 #: ../src/mem.c:709
 msgid "Swap In"
-msgstr "Swap Entrée"
+msgstr "Swap EntrÃ©e"
 
 #: ../src/mem.c:718
 msgid "Swap in/out pages per sec"
-msgstr "Swap Entrée/Sortie pages par seconde"
+msgstr "Swap EntrÃ©e/Sortie pages par seconde"
 
 #: ../src/mem.c:827 ../src/mem.c:1391 ../src/mem.c:1422
 msgid "Mem"
-msgstr "Mémoire"
+msgstr "MÃ©moire"
 
 #: ../src/mem.c:903 ../src/mem.c:996 ../src/mem.c:1310 ../src/mem.c:1412
 #: ../src/mem.c:1429
@@ -2262,11 +2262,11 @@ msgstr "Swap"
 
 #: ../src/mem.c:994 ../src/mem.c:1328 ../src/mem.c:1452
 msgid "Memory"
-msgstr "Mémoire"
+msgstr "MÃ©moire"
 
 #: ../src/mem.c:1247
 msgid "<h>Used and Free\n"
-msgstr "<h>Utilisé et Libre\n"
+msgstr "<h>UtilisÃ© et Libre\n"
 
 #: ../src/mem.c:1248
 msgid ""
@@ -2276,22 +2276,22 @@ msgid ""
 "command.  If you show three memory krells, the kernel \"raw free\" is\n"
 "the space after the rightmost krell.\n"
 msgstr ""
-"La mémoire utilisée et libre est calculée à partir des valeurs\n"
-"\"utilisé\" et \"libre\" retournées par le noyau en y retranchant\n"
-"ou ajoutant la mémoire occupée par les buffers et le cache.\n"
+"La mÃ©moire utilisÃ©e et libre est calculÃ©e Ã  partir des valeurs\n"
+"\"utilisÃ©\" et \"libre\" retournÃ©es par le noyau en y retranchant\n"
+"ou ajoutant la mÃ©moire occupÃ©e par les buffers et le cache.\n"
 "Reportez-vous au fichier README et comparez ces informations\n"
-"à la ligne \"-/+ buffers/cache:\" de la commande \"free\".\n"
-"Si vous affichez trois krells pour la mémoire, la valeur libre\n"
-"\"brut\" retournée par le noyau correspond à l'espace après\n"
-"le krell le plus à droite.\n"
+"Ã  la ligne \"-/+ buffers/cache:\" de la commande \"free\".\n"
+"Si vous affichez trois krells pour la mÃ©moire, la valeur libre\n"
+"\"brut\" retournÃ©e par le noyau correspond Ã  l'espace aprÃ¨s\n"
+"le krell le plus Ã  droite.\n"
 
 #: ../src/mem.c:1257
 msgid "\t$T    total swap in blocks + swap out blocks\n"
-msgstr "\t$T\tTotal swap entrée et sortie en blocs\n"
+msgstr "\t$T\tTotal swap entrÃ©e et sortie en blocs\n"
 
 #: ../src/mem.c:1258
 msgid "\t$i    swap in blocks\n"
-msgstr "\t$i\tswap entrée en blocs\n"
+msgstr "\t$i\tswap entrÃ©e en blocs\n"
 
 #: ../src/mem.c:1259
 msgid "\t$o    swap out blocks\n"
@@ -2302,12 +2302,12 @@ msgid ""
 "Substitution variables for the format string for the Mem and Swap\n"
 "panels (a MiB is a binary megabyte - 2^20):\n"
 msgstr ""
-"Variables de substitution des chaînes de formatage\n"
-"des panneaux Mémoire et Swap (1 Mo = 2^20 octets) :\n"
+"Variables de substitution des chaÃ®nes de formatage\n"
+"des panneaux MÃ©moire et Swap (1 Mo = 2^20 octets)Â :\n"
 
 #: ../src/mem.c:1265
 msgid "For memory and swap:\n"
-msgstr "Pour la mémoire et le swap :\n"
+msgstr "Pour la mÃ©moire et le swapÂ :\n"
 
 #: ../src/mem.c:1266
 msgid "\t$t    total MiB\n"
@@ -2315,7 +2315,7 @@ msgstr "\t$t\tMo totaux\n"
 
 #: ../src/mem.c:1267
 msgid "\t$u    used MiB\n"
-msgstr "\t$u\tMo utilisés\n"
+msgstr "\t$u\tMo utilisÃ©s\n"
 
 #: ../src/mem.c:1268
 msgid "\t$f    free MiB\n"
@@ -2323,35 +2323,35 @@ msgstr "\t$f\tMo libres\n"
 
 #: ../src/mem.c:1269
 msgid "\t$U    used %\n"
-msgstr "\t$U\t% utilisé\n"
+msgstr "\t$U\t% utilisÃ©\n"
 
 #: ../src/mem.c:1271
 msgid "\t$l    the panel label"
-msgstr "\t$l\tl'étiquette du panneau"
+msgstr "\t$l\tl'Ã©tiquette du panneau"
 
 #: ../src/mem.c:1273
 msgid "For memory only:\n"
-msgstr "Pour la mémoire :\n"
+msgstr "Pour la mÃ©moireÂ :\n"
 
 #: ../src/mem.c:1274
 msgid "\t$s    shared MiB\n"
-msgstr "\t$s\tMo partagés\n"
+msgstr "\t$s\tMo partagÃ©s\n"
 
 #: ../src/mem.c:1275
 msgid "\t$b    buffered MiB\n"
-msgstr "\t$b\tMo bufférisés\n"
+msgstr "\t$b\tMo buffÃ©risÃ©s\n"
 
 #: ../src/mem.c:1276
 msgid "\t$c    cached MiB\n"
-msgstr "\t$c\tMo cachés\n"
+msgstr "\t$c\tMo cachÃ©s\n"
 
 #: ../src/mem.c:1278
 msgid ""
 "The free and used variables may have a 'r' qualifier for printing\n"
 "raw free and raw used values.  For example: $fr for raw free.\n"
 msgstr ""
-"Les variables 'libre' et 'utilisé' peuvent être suffixées d'un 'r'\n"
-"pour afficher les valeurs 'libre brut' et 'utilisé brut'.\n"
+"Les variables 'libre' et 'utilisÃ©' peuvent Ãªtre suffixÃ©es d'un 'r'\n"
+"pour afficher les valeurs 'libre brut' et 'utilisÃ© brut'.\n"
 "Par exemple : $fr pour libre brut\n"
 
 #: ../src/mem.c:1286
@@ -2359,8 +2359,8 @@ msgid ""
 "click on a panel to scroll a programmable display of\n"
 "\t\tof memory or swap usage.\n"
 msgstr ""
-"Cliquez sur un panneau pour faire défiler un affichage\n"
-"\tprogrammable de l'utilisation de la mémoire et du swap\n"
+"Cliquez sur un panneau pour faire dÃ©filer un affichage\n"
+"\tprogrammable de l'utilisation de la mÃ©moire et du swap\n"
 
 #: ../src/mem.c:1315
 msgid "Enable swap pages in/out chart"
@@ -2372,22 +2372,22 @@ msgstr "Activer l'indicateur du swap"
 
 #: ../src/mem.c:1335
 msgid "Enable memory meter"
-msgstr "Autoriser l'indicateur mémoire"
+msgstr "Autoriser l'indicateur mÃ©moire"
 
 #: ../src/mem.c:1343
 msgid "Show three memory krells:   [used | buffers | cache | raw free]"
 msgstr ""
-"Afficher trois Krells pour la mémoire : [ utilisé | bufférisé | caché | "
+"Afficher trois Krells pour la mÃ©moireÂ : [ utilisÃ© | buffÃ©risÃ© | cachÃ© | "
 "libre ]"
 
 #: ../src/mem.c:1386
 msgid "$t - $u used  $s sh  $b bf  $c ca"
-msgstr "$t - $u utilisés  $s part.  $b buff. $c cach."
+msgstr "$t - $u utilisÃ©s  $s part.  $b buff. $c cach."
 
-# Reçu
+# ReÃ§u
 #: ../src/net.c:736
 msgid "Received"
-msgstr "Reçus"
+msgstr "ReÃ§us"
 
 #: ../src/net.c:740
 msgid "Transmitted"
@@ -2433,12 +2433,12 @@ msgstr "Mois"
 #: ../src/net.c:855
 #, c-format
 msgid "get_connect_state changed from %d to %d  (check=%d)\n"
-msgstr "get_connect_state changé de %d à %d (check=%d)\n"
+msgstr "get_connect_state changÃ© de %d Ã  %d (check=%d)\n"
 
 #: ../src/net.c:898
 #, c-format
 msgid "set_timer_button_state from %d to %d (check=%d)\n"
-msgstr "set_timer_button_state de %d à %d (check=%d)\n"
+msgstr "set_timer_button_state de %d Ã  %d (check=%d)\n"
 
 #: ../src/net.c:911
 #, c-format
@@ -2447,7 +2447,7 @@ msgstr "update_timer_button net_timed old_state=%d new_state=%d\n"
 
 #: ../src/net.c:972
 msgid "  **** Stale pppd pppX.pid file detected!\n"
-msgstr "  **** pppX.pid non à jour détecté!\n"
+msgstr "  **** pppX.pid non Ã  jour dÃ©tectÃ©!\n"
 
 #: ../src/net.c:1572 ../src/net.c:2819
 msgid "tx bytes"
@@ -2455,11 +2455,11 @@ msgstr "octets transmis"
 
 #: ../src/net.c:1573 ../src/net.c:2816
 msgid "rx bytes"
-msgstr "octets reçus"
+msgstr "octets reÃ§us"
 
 #: ../src/net.c:1584
 msgid "rx/tx bytes per sec"
-msgstr "octets reçus/transmis par seconde"
+msgstr "octets reÃ§us/transmis par seconde"
 
 #: ../src/net.c:2857 ../src/net.c:3097
 msgid "none"
@@ -2476,12 +2476,12 @@ msgid ""
 "\twhere the commands can control the interface and different timer\n"
 "\tbutton colors can show connect states:\n"
 msgstr ""
-"Le bouton de minuterie peut être utilisé comme minuterie\n"
-"autonome avec des commandes de démarrage et d'arrêt\n"
-"mais il est habituellement asservi à une interface réseau\n"
-"de type modem où les commandes contrôlent l'interface\n"
+"Le bouton de minuterie peut Ãªtre utilisÃ© comme minuterie\n"
+"autonome avec des commandes de dÃ©marrage et d'arrÃªt\n"
+"mais il est habituellement asservi Ã  une interface rÃ©seau\n"
+"de type modem oÃ¹ les commandes contrÃ´lent l'interface\n"
 "et les couleurs du bouton de la minuterie indiquent\n"
-"l'état de la connexion :\n"
+"l'Ã©tat de la connexionÂ :\n"
 
 #: ../src/net.c:3012
 msgid ""
@@ -2491,12 +2491,12 @@ msgid ""
 "\tlock file /var/lock/LCK..modem.  If your pppd setup does not\n"
 "\tuse /dev/modem, then you can configure an alternative with:\n"
 msgstr ""
-"Le mode standby dure tant que la ligne téléphonique\n"
-"du modem est verrouillée par ppp tentant de se connecter,\n"
-"et le mode actif quand ppp s'est connecté. Le verrouillage\n"
-"de la ligne téléphonique est déterminé par l'existence d'un\n"
-"fichier /var/lock/LCK..modem. Si votre démon pppd\n"
-"n'utilise pas /dev/modem, une alternative est d'utiliser :\n"
+"Le mode standby dure tant que la ligne tÃ©lÃ©phonique\n"
+"du modem est verrouillÃ©e par ppp tentant de se connecter,\n"
+"et le mode actif quand ppp s'est connectÃ©. Le verrouillage\n"
+"de la ligne tÃ©lÃ©phonique est dÃ©terminÃ© par l'existence d'un\n"
+"fichier /var/lock/LCK..modem. Si votre dÃ©mon pppd\n"
+"n'utilise pas /dev/modem, une alternative est d'utiliserÂ :\n"
 
 #: ../src/net.c:3017
 msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"
@@ -2508,9 +2508,9 @@ msgid ""
 "\tstate is detected by the existence of /var/run/pppX.pid and\n"
 "\tthe time stamp of this file is the base for the on line time.\n"
 msgstr ""
-"où ttySx est le port tty qu'utilise votre modem. L'état actif\n"
-"de ppp est détecté par l'existence de /var/run/ppX.pid et\n"
-"l'âge de ce fichier est le même que le temps de connexion.\n"
+"oÃ¹ ttySx est le port tty qu'utilise votre modem. L'Ã©tat actif\n"
+"de ppp est dÃ©tectÃ© par l'existence de /var/run/ppX.pid et\n"
+"l'Ã¢ge de ce fichier est le mÃªme que le temps de connexion.\n"
 
 #: ../src/net.c:3024
 msgid ""
@@ -2520,19 +2520,19 @@ msgid ""
 "\twhen the isdn interface transitions from a hangup to an on line\n"
 "\tstate\n"
 msgstr ""
-"L'état d'attente du bouton de minuterie ne s'applique\n"
-"pas aux interfaces RNIS (Numéris) qui sont toujours routées.\n"
-"Dans ce cas, l'état est actif quand l'interface ippp est routée.\n"
-"Le compteur de temps de connexion est remis à zéro\n"
-"quand l'interface RNIS passe de l'état \"occupé\" à \"en ligne\".\n"
+"L'Ã©tat d'attente du bouton de minuterie ne s'applique\n"
+"pas aux interfaces RNIS (NumÃ©ris) qui sont toujours routÃ©es.\n"
+"Dans ce cas, l'Ã©tat est actif quand l'interface ippp est routÃ©e.\n"
+"Le compteur de temps de connexion est remis Ã  zÃ©ro\n"
+"quand l'interface RNIS passe de l'Ã©tat \"occupÃ©\" Ã  \"en ligne\".\n"
 
 #: ../src/net.c:3039
 msgid "\t$T    receive + transmit bytes\n"
-msgstr "\t$T\tOctets reçus + transmis\n"
+msgstr "\t$T\tOctets reÃ§us + transmis\n"
 
 #: ../src/net.c:3040
 msgid "\t$r    receive bytes\n"
-msgstr "\t$r\tOctets reçus\n"
+msgstr "\t$r\tOctets reÃ§us\n"
 
 #: ../src/net.c:3041
 msgid "\t$t    transmit bytes\n"
@@ -2540,11 +2540,11 @@ msgstr "\t$t\tOctets transmis\n"
 
 #: ../src/net.c:3042
 msgid "\t$O    cumulative receive + transmit bytes\n"
-msgstr "\t$0\tCumul des octets reçus et transmis\n"
+msgstr "\t$0\tCumul des octets reÃ§us et transmis\n"
 
 #: ../src/net.c:3043
 msgid "\t$i    cumulative receive bytes\n"
-msgstr "\t$i\tCumul des octets reçus\n"
+msgstr "\t$i\tCumul des octets reÃ§us\n"
 
 #: ../src/net.c:3044
 msgid "\t$o    cumulative transmit bytes\n"
@@ -2552,11 +2552,11 @@ msgstr "\t$o\tCumul des octets tranmis\n"
 
 #: ../src/net.c:3045
 msgid "\t$L    the optional chart label\n"
-msgstr "\t$L\tétiquette optionnelle du graphique\n"
+msgstr "\t$L\tÃ©tiquette optionnelle du graphique\n"
 
 #: ../src/net.c:3046
 msgid "\t$I    the net interface name\n"
-msgstr "\t$I\tnom de l'interface réseau\n"
+msgstr "\t$I\tnom de l'interface rÃ©seau\n"
 
 #: ../src/net.c:3048
 msgid ""
@@ -2564,10 +2564,10 @@ msgid ""
 "daily, weekly, or monthly totals.  For example:  $Ow for a\n"
 "cumulative weekly receive + transmit bytes.\n"
 msgstr ""
-"les variables cumulatives peuvent être précisées par  'd', 'w' ou 'm'\n"
+"les variables cumulatives peuvent Ãªtre prÃ©cisÃ©es par  'd', 'w' ou 'm'\n"
 "pour des totaux quotidiens (daily), hebdomadaires (weekly), ou mensuels "
 "(monthly)\n"
-"Par exemple : $Ow pour un cumul mensuel des octets reçus et transmis.\n"
+"Par exempleÂ : $Ow pour un cumul mensuel des octets reÃ§us et transmis.\n"
 
 #: ../src/net.c:3074
 msgid "Timer Button"
@@ -2583,15 +2583,15 @@ msgstr "Affichage des secondes"
 
 #: ../src/net.c:3109
 msgid "Interface to link to the timer button"
-msgstr "Interface à lier au bouton du minuteur"
+msgstr "Interface Ã  lier au bouton du minuteur"
 
 #: ../src/net.c:3120
 msgid "Start Command"
-msgstr "Commande de Démarrage"
+msgstr "Commande de DÃ©marrage"
 
 #: ../src/net.c:3131
 msgid "Stop Command"
-msgstr "Commande d'Arrêt"
+msgstr "Commande d'ArrÃªt"
 
 #: ../src/net.c:3150
 #, c-format
@@ -2601,11 +2601,11 @@ msgstr "Activer %s"
 #: ../src/net.c:3167
 msgid "Force chart to be always shown even if interface is not routed."
 msgstr ""
-"Forcer le graphique à être affiché même si l'interface n'est pas routée."
+"Forcer le graphique Ã  Ãªtre affichÃ© mÃªme si l'interface n'est pas routÃ©e."
 
 #: ../src/net.c:3180
 msgid "Optional label for this interface."
-msgstr "Étiquette optionnelle pour cette interface."
+msgstr "Ã‰tiquette optionnelle pour cette interface."
 
 #: ../src/net.c:3212
 msgid "\\f\\ww\\c\\f$M\\n\\f\\at\\.$t\\n\\f\\ar\\.$r\\b\\c\\f$L"
@@ -2621,15 +2621,15 @@ msgstr "\\f\\ww\\c\\f$M\\D2\\f\\ar\\.$r\\D1\\f\\at\\.$t\\b\\c\\f$L"
 
 #: ../src/net.c:3223
 msgid "Ignore Net Interfaces"
-msgstr "Ignorer les Interfaces Réseau"
+msgstr "Ignorer les Interfaces RÃ©seau"
 
 #: ../src/net.c:3225
 msgid "Space separated list of patterns.\n"
-msgstr "Liste de motifs séparés par des espaces.\n"
+msgstr "Liste de motifs sÃ©parÃ©s par des espaces.\n"
 
 #: ../src/net.c:3243
 msgid "Start day for cumulative monthly transmit and receive bytes"
-msgstr "Jour de départ pour le cumul mensuel des octets transmis et reçus"
+msgstr "Jour de dÃ©part pour le cumul mensuel des octets transmis et reÃ§us"
 
 #: ../src/net.c:3248
 msgid "Enable new interfaces"
@@ -2637,20 +2637,20 @@ msgstr "Activer les nouvelles interfaces"
 
 #: ../src/net.c:3267
 msgid "Net"
-msgstr "Réseau"
+msgstr "RÃ©seau"
 
 #: ../src/net.c:3332
 msgid "Net Timer"
-msgstr "Minuteur réseau"
+msgstr "Minuteur rÃ©seau"
 
 #: ../src/plugins.c:834
 #, c-format
 msgid "\t%s: placement is %s %s  G:%d\n"
-msgstr "\t%s : le placement est %s %s  G:%d\n"
+msgstr "\t%sÂ : le placement est %s %s  G:%d\n"
 
 #: ../src/plugins.c:836
 msgid "after"
-msgstr "après"
+msgstr "aprÃ¨s"
 
 #: ../src/plugins.c:836
 msgid "before"
@@ -2659,31 +2659,31 @@ msgstr "avant"
 #: ../src/plugins.c:895 ../src/plugins.c:902 ../src/plugins.c:918
 #, c-format
 msgid "\tError: %s\n"
-msgstr "\tErreur : %s\n"
+msgstr "\tErreurÂ : %s\n"
 
 #: ../src/plugins.c:937
 msgid "\tOoops! plugin returned NULL, aborting\n"
-msgstr "\tOoops ! Le plugin a renvoyé NULL, désinstallation\n"
+msgstr "\tOoopsÂ ! Le plugin a renvoyÃ© NULL, dÃ©sinstallation\n"
 
 #: ../src/plugins.c:949
 msgid "\tWarning: style name \""
-msgstr "\tAttention : nom du style \""
+msgstr "\tAttentionÂ : nom du style \""
 
 #: ../src/plugins.c:950 ../src/plugins.c:960
 msgid ""
 "\" already used by:\n"
 "\t\t"
 msgstr ""
-"\" déjà utilisé par :\n"
+"\" dÃ©jÃ  utilisÃ© parÂ :\n"
 "\t\t"
 
 #: ../src/plugins.c:959
 msgid "\tWarning: config keyword \""
-msgstr "\tAttention : mot-clef de la configuration \""
+msgstr "\tAttentionÂ : mot-clef de la configuration \""
 
 #: ../src/plugins.c:1217
 msgid "Ignoring duplicate plugin "
-msgstr "Plugin dupliqué ignoré"
+msgstr "Plugin dupliquÃ© ignorÃ©"
 
 #: ../src/plugins.c:1249
 msgid "*** Command line plugin:\n"
@@ -2695,7 +2695,7 @@ msgstr "GKrellM Position du Plugin"
 
 #: ../src/plugins.c:1526
 msgid "Builtin Monitors"
-msgstr "Moniteurs intégrés"
+msgstr "Moniteurs intÃ©grÃ©s"
 
 #: ../src/plugins.c:1555
 msgid "Place Plugin"
@@ -2703,23 +2703,23 @@ msgstr "Position du Plugin"
 
 #: ../src/plugins.c:1561
 msgid "Before selected builtin monitor"
-msgstr "Avant le moniteur sélectionné"
+msgstr "Avant le moniteur sÃ©lectionnÃ©"
 
 #: ../src/plugins.c:1568
 msgid "With gravity"
-msgstr "Gravité"
+msgstr "GravitÃ©"
 
 #: ../src/plugins.c:1573
 msgid "After selected builtin monitor"
-msgstr "Après le moniteur sélectionné"
+msgstr "AprÃ¨s le moniteur sÃ©lectionnÃ©"
 
 #: ../src/plugins.c:1581
 msgid "Plugin Defaults"
-msgstr "Valeurs par défaut"
+msgstr "Valeurs par dÃ©faut"
 
 #: ../src/plugins.c:1684
 msgid "from command line"
-msgstr "à partir de la ligne de commande"
+msgstr "Ã  partir de la ligne de commande"
 
 #: ../src/plugins.c:1741
 msgid "Plugin"
@@ -2735,7 +2735,7 @@ msgstr "Logs d'installation"
 
 #: ../src/plugins.c:1777
 msgid "No plugins found."
-msgstr "Aucun plugin trouvé."
+msgstr "Aucun plugin trouvÃ©."
 
 #: ../src/proc.c:555 ../src/proc.c:655 ../src/proc.c:947
 msgid "Load"
@@ -2764,7 +2764,7 @@ msgstr "<h>Graphique des Processus"
 #: ../src/proc.c:888
 msgid "The krell shows process forks with a full scale value of 10 forks.\n"
 msgstr ""
-"Le Krell affiche les forks de processus avec une pleine échelle de 10 "
+"Le Krell affiche les forks de processus avec une pleine Ã©chelle de 10 "
 "forks.\n"
 
 #: ../src/proc.c:889
@@ -2774,11 +2774,11 @@ msgid ""
 "fixed at 10 when using the auto number of grids mode, and at 50 divided by\n"
 "the number of grids when using a fixed number of grids mode.\n"
 msgstr ""
-"Quand à la fois les données de charge et de fork sont affichées sur le\n"
-"graphique, la résolution de la grille peut être configurée en fonction\n"
-"de la charge seule. La résolution de la grille est fixée à 10 dans le\n"
-"mode à nombre de grille automatique et à 50 divisé par le nombre de\n"
-"grilles dans le mode à nombre de grille fixe.\n"
+"Quand Ã  la fois les donnÃ©es de charge et de fork sont affichÃ©es sur le\n"
+"graphique, la rÃ©solution de la grille peut Ãªtre configurÃ©e en fonction\n"
+"de la charge seule. La rÃ©solution de la grille est fixÃ©e Ã  10 dans le\n"
+"mode Ã  nombre de grille automatique et Ã  50 divisÃ© par le nombre de\n"
+"grilles dans le mode Ã  nombre de grille fixe.\n"
 
 #: ../src/proc.c:896
 msgid "\t$L    maximum chart value (load)\n"
@@ -2819,7 +2819,7 @@ msgstr "Processus"
 #: ../src/sensors.c:742
 #, c-format
 msgid "Can't find a %s panel to relocate sensor to."
-msgstr "Impossible de trouver un panneau %s où positionner les capteurs."
+msgstr "Impossible de trouver un panneau %s oÃ¹ positionner les capteurs."
 
 #: ../src/sensors.c:1629 ../src/sensors.c:2930
 msgid "Sensors"
@@ -2831,7 +2831,7 @@ msgstr "Limites en tension du capteur"
 
 #: ../src/sensors.c:1705
 msgid "Sensor Temperature Limits (in displayed degree units)"
-msgstr "Limites en température du capteur (en degré)"
+msgstr "Limites en tempÃ©rature du capteur (en degrÃ©)"
 
 #: ../src/sensors.c:1709
 msgid "Sensor Fan RPM Limits"
@@ -2839,7 +2839,7 @@ msgstr "Limite en Tour/Minute du capteur de vitesse du ventilateur"
 
 #: ../src/sensors.c:2044 ../src/sensors.c:2827
 msgid "Temperatures"
-msgstr "Températures"
+msgstr "TempÃ©ratures"
 
 #: ../src/sensors.c:2051
 msgid "Fans"
@@ -2855,13 +2855,13 @@ msgid ""
 "Check mbmon port number and '-r' option.\n"
 "Run gkrellm -d 0x80 for debug output.\n"
 msgstr ""
-"Impossible de lire les données du demon mbmon.\n"
-"Vérifiez le numéro du port mbmon et l'option 'r'\n"
-"Exécutez gkrellm -d 0x80 pour les informations de déboguage.\n"
+"Impossible de lire les donnÃ©es du demon mbmon.\n"
+"VÃ©rifiez le numÃ©ro du port mbmon et l'option 'r'\n"
+"ExÃ©cutez gkrellm -d 0x80 pour les informations de dÃ©boguage.\n"
 
 #: ../src/sensors.c:2668
 msgid "<b>No sensors detected.\n"
-msgstr "<b>Aucun capteur détecté.\n"
+msgstr "<b>Aucun capteur dÃ©tectÃ©.\n"
 
 #: ../src/sensors.c:2675
 msgid ""
@@ -2869,8 +2869,8 @@ msgid ""
 "values are not correct for your motherboard.  Do a man gkrellm or\n"
 "see the GKrellM README for more information.\n"
 msgstr ""
-"Entrez les valeurs de facteur multiplicatif et décalage pour les capteurs\n"
-"si les valeurs par défaut ne conviennent pas pour votre carte mère.\n"
+"Entrez les valeurs de facteur multiplicatif et dÃ©calage pour les capteurs\n"
+"si les valeurs par dÃ©faut ne conviennent pas pour votre carte mÃ¨re.\n"
 "Pour plus d'informations, tapez man gkrellm ou consultez le fichier README\n"
 "de GKrellM.\n"
 "\n"
@@ -2878,30 +2878,30 @@ msgstr ""
 #: ../src/sensors.c:2678
 msgid "Enter a zero factor and a blank label to restore default values.\n"
 msgstr ""
-"Entrez un facteur nul et une étiquette vide pour rétablir les valeurs par "
-"défaut.\n"
+"Entrez un facteur nul et une Ã©tiquette vide pour rÃ©tablir les valeurs par "
+"dÃ©faut.\n"
 
 #: ../src/sensors.c:2680
 msgid "Drag and drop sensor rows to change the displayed order.\n"
 msgstr ""
-"Faites un \"glisser-déposer\" de la ligne d'un capteur pour modifier l'ordre "
+"Faites un \"glisser-dÃ©poser\" de la ligne d'un capteur pour modifier l'ordre "
 "d'affichage.\n"
 
 #: ../src/sensors.c:2682
 msgid "Temperature offset values must be in centigrade units.\n"
 msgstr ""
-"Les valeurs de décalage des températures doivent être entrées en degrés "
+"Les valeurs de dÃ©calage des tempÃ©ratures doivent Ãªtre entrÃ©es en degrÃ©s "
 "centigrade.\n"
 
 #: ../src/sensors.c:2684
 msgid ""
 "If you use Pango markup for any custom labels, do not use double quotes.\n"
 msgstr ""
-"Si vous utilisez les balises Pango pour des étiquettes personnalisées, n'utilisez pas de guillements doubles.\n"
+"Si vous utilisez les balises Pango pour des Ã©tiquettes personnalisÃ©es, n'utilisez pas de guillements doubles.\n"
 
 #: ../src/sensors.c:2685
 msgid "For example, to set a colored CPU label, use single quotes:\n"
-msgstr "Par exemple, pour une étiquette de CPU en couleur, utilisez des guillements simples:\n"
+msgstr "Par exemple, pour une Ã©tiquette de CPU en couleur, utilisez des guillements simples:\n"
 
 #: ../src/sensors.c:2686
 msgid "    <span foreground='cyan'>CPU</span>\n"
@@ -2913,7 +2913,7 @@ msgstr "\t$s\tvaleur actuelle du capteur.\n"
 
 #: ../src/sensors.c:2690
 msgid "\t$l    sensor label.\n"
-msgstr "\t$l\tétiquette du capteur.\n"
+msgstr "\t$l\tÃ©tiquette du capteur.\n"
 
 #: ../src/sensors.c:2752
 msgid "Sensor"
@@ -2925,7 +2925,7 @@ msgstr "Facteur"
 
 #: ../src/sensors.c:2795
 msgid "Offset"
-msgstr "Décalage"
+msgstr "DÃ©calage"
 
 #: ../src/sensors.c:2800
 msgid "Location"
@@ -2937,15 +2937,15 @@ msgstr "Afficher en fahrenheit"
 
 #: ../src/sensors.c:2835
 msgid "Show units"
-msgstr "Afficher les unités"
+msgstr "Afficher les unitÃ©s"
 
 #: ../src/sensors.c:2842
 msgid "Normal with labels"
-msgstr "Classique avec des étiquettes"
+msgstr "Classique avec des Ã©tiquettes"
 
 #: ../src/sensors.c:2852
 msgid "Compact with no labels"
-msgstr "Compacte sans étiquette"
+msgstr "Compacte sans Ã©tiquette"
 
 #: ../src/sensors.c:2877
 msgid "MBmon Daemon Port"
@@ -2956,8 +2956,8 @@ msgid ""
 "<small>Daemon command must be: <b>mbmon -r -P port</b>\n"
 "where 'port' must match the port number entered here:</small>"
 msgstr ""
-"<small>la commande du demon doit être : <b>mbmon -r -P port</b>\n"
-"où 'port' doit correspondre au numéro du port entré ici :</small>"
+"<small>la commande du demon doit Ãªtre : <b>mbmon -r -P port</b>\n"
+"oÃ¹ 'port' doit correspondre au numÃ©ro du port entrÃ© ici :</small>"
 
 #: ../src/uptime.c:282
 msgid "Enable Uptime"
@@ -2969,12 +2969,12 @@ msgstr "Uptime"
 
 #: ../src/utils.c:117
 msgid "Unterminated quote\n"
-msgstr "Guillemets mal balancés\n"
+msgstr "Guillemets mal balancÃ©s\n"
 
 #: ../src/utils.c:233
 #, c-format
 msgid "Cannot create directory: %s\n"
-msgstr "Impossible de créer le répertoire : %s\n"
+msgstr "Impossible de crÃ©er le rÃ©pertoireÂ : %s\n"
 
 #: ../src/winops-gtk-mac.c:133 ../src/winops-x11.c:393
 msgid "Exiting because multiple instances option is off.\n"
@@ -2985,14 +2985,14 @@ msgstr ""
 #: ../src/winops-x11.c:464
 msgid "Warning: -w flag is ignored when the window dock type is set"
 msgstr ""
-"Attention : le paramètre -w est ignoré quand la fenêtre est de type dock"
+"AttentionÂ : le paramÃ¨tre -w est ignorÃ© quand la fenÃªtre est de type dock"
 
 #: ../src/sysdeps/linux.c:4083
 msgid "Use nvclock for NVIDIA GPU temperatures"
-msgstr "Utiliser nvclock pour les températures du GPU NVIDIA"
+msgstr "Utiliser nvclock pour les tempÃ©ratures du GPU NVIDIA"
 
 #~ msgid "Composite chart combines data for all disks"
-#~ msgstr "Graphique composite combinant les données pour tous les disques"
+#~ msgstr "Graphique composite combinant les donnÃ©es pour tous les disques"
 
 #, c-format
 #~ msgid ""
@@ -3012,7 +3012,7 @@ msgstr "Utiliser nvclock pour les températures du GPU NVIDIA"
 #~ "billw@gkrellm.net\n"
 #~ "https://gkrellm.srcbox.net\n"
 #~ "\n"
-#~ "Traduction française par\n"
-#~ "Jérôme UZEL <jerome.uzel@orange.fr>\n"
+#~ "Traduction franÃ§aise par\n"
+#~ "JÃ©rÃ´me UZEL <jerome.uzel@orange.fr>\n"
 #~ "\n"
 #~ "Sous licence GNU General Public License"
