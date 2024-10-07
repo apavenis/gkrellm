@@ -1746,7 +1746,7 @@ read_server_setup(gint fd)
 		if (rs == 0)
 			{
 			if (--retries)
-				usleep(10000);
+				g_usleep(10000);
 			else
 				return FALSE;
 			}
@@ -1770,7 +1770,7 @@ read_server_setup(gint fd)
             return FALSE;
         if (rs==0){
         	if(--retries)
-        		usleep(10000);
+				g_usleep(10000);
         	else
         		return FALSE;
         }
