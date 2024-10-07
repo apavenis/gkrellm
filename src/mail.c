@@ -1693,7 +1693,7 @@ check_mbox(Mailbox *mbox)
 	{
 	FILE			*f;
 	struct utimbuf	ut;
-	struct stat		s;
+	GStatBuf		s;
 	gchar			buf[1024];
 	gchar			mpart_sep[1024];
 	gint			in_header	= FALSE;

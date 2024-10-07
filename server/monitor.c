@@ -1054,7 +1054,7 @@ update_net(GkrellmdMonitor *mon, gboolean first_update)
 		{
 		if (net_timer_type == TIMER_TYPE_PPP)
 			{
-			struct stat		st;
+			GStatBuf		st;
 			gchar			buf[256];
 
 			if (net_timer->up_event)

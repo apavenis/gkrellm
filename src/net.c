@@ -817,7 +817,7 @@ net_stats_window_show(NetMon *net)
 static gint
 get_connect_state(void)
 	{
-	struct stat	st;
+	GStatBuf	st;
 	gchar		buf[256];
 	gint		state	= TB_NORMAL;
 	static gint	old_state;
@@ -863,7 +863,7 @@ get_connect_state(void)
 static void
 get_connect_time(void)
 	{
-	struct stat	st;
+	GStatBuf	st;
 	gchar		buf[256];
 	time_t		t	= 0;
 
@@ -966,7 +966,7 @@ update_timer_button_monitor(void)
 static void
 stale_pppd_files_debug(void)
 	{
-	struct stat st;
+	GStatBuf st;
 	gchar	buf[256];
 
 	snprintf(buf, sizeof(buf), "/var/run/%s.pid", timer_button_iface);

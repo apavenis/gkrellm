@@ -151,7 +151,7 @@ gkrellm_theme_file_exists(char *name, gchar *subdir)
 	{
 	gint			i;
 	static gchar	*path;
-	struct stat		st;
+	GStatBuf		st;
 
 	if (gkrellm_using_default_theme())
 		return NULL;
