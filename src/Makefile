@@ -44,7 +44,7 @@ endif
 
 GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h $(SHARED_PATH)/log.h
 
-PKG_MODULES := "gtk+-2.0 >= 2.4" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
+PKG_MODULES := "gtk+-2.0 >= 2.24" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
 ifndef PKG_INCLUDE
     $(error One or more package requirements not met)
