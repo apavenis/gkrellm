@@ -117,13 +117,13 @@ endif
 # Darwin target for systems that still have libkvm
 darwin: 
 ifeq ($(HAVE_SSL),1)
-	$(MAKE) STRIP= HAVE_GETADDRINFO=1 \
+	$(MAKE) HAVE_GETADDRINFO=1 \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellm
 else
-	$(MAKE) STRIP= HAVE_GETADDRINFO=1 \
+	$(MAKE) HAVE_GETADDRINFO=1 \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm -lmd5" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -132,7 +132,7 @@ endif
 
 # Mac OS X target with X11-based Gtk+
 darwin9: 
-	$(MAKE) STRIP= HAVE_GETADDRINFO=1 \
+	$(MAKE) HAVE_GETADDRINFO=1 \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -140,7 +140,7 @@ darwin9:
 
 # Mac OS X target with Quartz-based Gtk+ (experimental)
 macosx: 
-	$(MAKE) STRIP= HAVE_GETADDRINFO=1 \
+	$(MAKE) HAVE_GETADDRINFO=1 \
 		EXTRAOBJS="winops-gtk-mac.o" \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -177,6 +177,9 @@ windows: libgkrellm.a
 
 install: install_bin install_inc install_man
 
+install-strip:
+	$(MAKE) STRIP="-s" install
+
 install_bin:
 	$(INSTALL) -d -m $(INSTALLDIRMODE) $(INSTALLDIR)
 	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE)$(BINEXT) $(INSTALLDIR)/$(PACKAGE)$(BINEXT)
@@ -196,7 +199,7 @@ uninstall:
 	$(RM) $(LIBDIR)/libgkrellm.a
 
 install_darwin install_darwin9 install_macosx:
-	$(MAKE) install STRIP=
+	$(MAKE) install
 
 install_freebsd:
 	$(MAKE) install

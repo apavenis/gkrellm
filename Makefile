@@ -144,6 +144,11 @@ install: install_gkrellm.pc
 	(cd src && ${MAKE} install)
 	(cd server && ${MAKE} install)
 
+install-strip: install_gkrellm.pc
+	(cd po && ${MAKE} install)
+	(cd src && ${MAKE} install-strip)
+	(cd server && ${MAKE} install-strip)
+
 uninstall:
 	(cd po && ${MAKE} uninstall)
 	(cd src && ${MAKE} uninstall)
@@ -156,8 +161,8 @@ install_gkrellm.pc: gkrellm.pc
 
 install_darwin install_darwin9 install_macosx: install_gkrellm.pc
 	(cd po && ${MAKE} install)
-	(cd src && ${MAKE} install STRIP="")
-	(cd server && ${MAKE} install STRIP="")
+	(cd src && ${MAKE} install)
+	(cd server && ${MAKE} install)
 
 install_freebsd: install_gkrellm.pc
 	(cd po && ${MAKE} install)

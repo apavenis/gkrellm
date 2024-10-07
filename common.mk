@@ -36,7 +36,7 @@ MANMODE ?= 644
 MANDIRMODE ?= 755
 
 INSTALL ?= install
-STRIP ?= -s
+STRIP ?=
 LINK_FLAGS ?= -Wl,-E
 
 SHARED_PATH = ../shared

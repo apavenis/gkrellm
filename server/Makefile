@@ -89,7 +89,7 @@ freebsd3 freebsd:
 
 # Darwin target for systems that still have libkvm
 darwin: 
-	$(MAKE) STRIP= HAVE_GETADDRINFO=1 \
+	$(MAKE) HAVE_GETADDRINFO=1 \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -97,7 +97,7 @@ darwin:
 
 # Darwin 9.x and newer (OS X > 10.4) do not have libkvm, build without it
 darwin9: 
-	$(MAKE) STRIP= HAVE_GETADDRINFO=1 \
+	$(MAKE) HAVE_GETADDRINFO=1 \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -137,6 +137,9 @@ windows: libgkrellmd.a
 
 install: install_bin install_inc install_man
 
+install-strip:
+	$(MAKE) STRIP="-s" install
+
 install_bin:
 	$(INSTALL) -d -m $(INSTALLDIRMODE) $(SINSTALLDIR)
 	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE_D)$(BINEXT) $(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
@@ -158,7 +161,7 @@ uninstall:
 	rm -f $(SMANDIR)/$(PACKAGE_D).1
 
 install_darwin install_darwin9 install_macosx:
-	$(MAKE) install STRIP=
+	$(MAKE) install
 
 install_freebsd:
 	$(MAKE) install
