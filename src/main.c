@@ -2095,9 +2095,6 @@ main(gint argc, gchar **argv)
 
 	gkrellm_sys_main_init();
 
-#ifdef ENABLE_NLS
-	gtk_set_locale();
-#endif
 	gtk_init(&argc, &argv);		/* Will call gdk_init() */
 	gkrellm_log_init();
 	gtk_widget_push_colormap(gdk_rgb_get_colormap());
