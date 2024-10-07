@@ -159,33 +159,22 @@ for examples.  Also, the install of translation files may be omitted with:
 ==========================================================================
 Custom gkrellmd server installs:
 --------------------------------
-1) The default top level make will compile a gkrellmd server using glib2.
-   However, a gkrellmd server using glib-1.2 can be compiled for systems
-   without the glib2 version with:
+If the target server has glib installed but no gtk or Xlibs, then gkrellmd
+may be built on the target server by working in the gkrellmd server
+directory:
 
-      make glib12=1
+    cd gkrellm-2.x.y/server
+    make
+    make install
 
-2) If the target server has glib installed but no gtk or Xlibs, then gkrellmd
-   may be built on the target server by working in the gkrellmd server
-   directory:
+If not on Linux, remember to specify a make target as for a top level
+make.  That is, use "make freebsd", etc and "make install_freebsd", etc.
+This installs gkrellmd into /usr/local/bin and gkrellmd.1 into
+/usr/local/share/man/man1, but if you want to install somewhere else,
+do for example:
 
-      cd gkrellm-2.x.y/server
-
-      make
-   or
-      make glib12=1
-
-      make install
-
-   If not on Linux, remember to specify a make target as for a top level
-   make.  That is, use "make freebsd", etc and "make install_freebsd", etc.
-   This installs gkrellmd into /usr/local/bin and gkrellmd.1 into
-   /usr/local/share/man/man1, but if you want to install somewhere else,
-   do for example:
-
-      make SMANDIR=/usr/share/man/man1 SINSTALLDIR=/usr/bin install
-or
-      make INSTALLROOT=/usr install
+    make SMANDIR=/usr/share/man/man1 SINSTALLDIR=/usr/bin install
+    make INSTALLROOT=/usr install
 
 
 ==========================================================================
