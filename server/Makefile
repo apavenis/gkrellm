@@ -28,8 +28,12 @@ endif
 
 GKRELLMD_INCLUDES = gkrellmd.h $(SHARED_PATH)/log.h
 
-PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags glib-2.0 gmodule-2.0 gthread-2.0)
-PKG_LIB := $(shell $(PKG_CONFIG) --libs glib-2.0 gmodule-2.0 gthread-2.0)
+PKG_MODULES := "glib-2.0 >= 2.32" gmodule-2.0 gthread-2.0
+PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
+ifndef PKG_INCLUDE
+    $(error One or more package requirements not met)
+endif
+PKG_LIB := $(shell $(PKG_CONFIG) --libs $(PKG_MODULES))
 
 FLAGS = -O2 $(PKG_INCLUDE)
 
@@ -73,11 +77,11 @@ OBJS = main.o monitor.o mail.o plugins.o utils.o sysdeps-unix.o log.o
 
 all:	gkrellmd$(BINEXT)
 
-gkrellmd$(BINEXT): check_env $(OBJS) $(EXTRAOBJS)
+gkrellmd$(BINEXT): $(OBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(EXTRAOBJS) -o $@ \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
-static: check_env $(OBJS) $(EXTRAOBJS)
+static: $(OBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(EXTRAOBJS) -o gkrellmd.static -static \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
@@ -213,7 +217,3 @@ win32-resource.o:	win32-resource.rc win32-resource.h
 win32-libgkrellmd.o:	win32-libgkrellmd.c win32-plugin.h $(GKRELLMD_H)
 libgkrellmd.a:	win32-libgkrellmd.o
 	$(AR) -cr libgkrellmd.a win32-libgkrellmd.o
-
-# Checks if the build environment is ok
-check_env:
-	$(PKG_CONFIG) --atleast-version=2.32 glib-2.0

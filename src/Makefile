@@ -44,8 +44,12 @@ endif
 
 GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h $(SHARED_PATH)/log.h
 
-PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags gtk+-2.0 gmodule-2.0 gthread-2.0)
-PKG_LIB := $(shell $(PKG_CONFIG) --libs gtk+-2.0 gmodule-2.0 gthread-2.0)
+PKG_MODULES := "gtk+-2.0 >= 2.4" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
+PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
+ifndef PKG_INCLUDE
+    $(error One or more package requirements not met)
+endif
+PKG_LIB := $(shell $(PKG_CONFIG) --libs $(PKG_MODULES))
 
 FLAGS = -O2 -I.. -I$(SHARED_PATH) $(PKG_INCLUDE) $(GTOP_INCLUDE) $(PTHREAD_INC)\
  ${SSL_INCLUDE} ${NTLM_INCLUDE} -DGSEAL_ENABLED -DGKRELLM_CLIENT
@@ -92,11 +96,11 @@ UNIXOBJS = winops-x11.o
 
 all:	gkrellm$(BINEXT)
 
-gkrellm$(BINEXT): check_env $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
+gkrellm$(BINEXT): $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(UNIXOBJS) $(EXTRAOBJS) -o $@ \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
-static: check_env $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
+static: $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(UNIXOBJS) $(EXTRAOBJS) -o gkrellm.static -static \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
@@ -330,8 +334,3 @@ win32-resource.o: win32-resource.rc win32-resource.h
 
 libgkrellm.a: win32-libgkrellm.o
 	$(AR) -cr libgkrellm.a win32-libgkrellm.o
-
-# Checks if the build environment is ok
-check_env:
-	$(PKG_CONFIG) --atleast-version=2.32 glib-2.0
-	$(PKG_CONFIG) --atleast-version=2.4 gtk+-2.0
