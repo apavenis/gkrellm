@@ -1881,6 +1881,8 @@ gboolean gkrellm_sys_uptime_init(void)
 
 typedef void (WINAPI *PGetNativeSystemInfo)(SYSTEM_INFO *);
 
+typedef NTSTATUS (WINAPI *RtlGetVersionFunc)(OSVERSIONINFOEXW *);
+
 gchar *gkrellm_sys_get_system_name(void)
 	{
 	static gboolean	 have_sys_name;
@@ -1888,6 +1890,7 @@ gchar *gkrellm_sys_get_system_name(void)
 	OSVERSIONINFOEXW vi;
 	SYSTEM_INFO si;
 	PGetNativeSystemInfo pGNSI;
+	RtlGetVersionFunc rtlGetVersionFunc;
 
 	if (have_sys_name)
 		return sysname;
@@ -1900,8 +1903,19 @@ gchar *gkrellm_sys_get_system_name(void)
 	// Query version info
 	memset(&vi, 0, sizeof(OSVERSIONINFOEXW));
 	vi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEXW);
-	if (!GetVersionExW((OSVERSIONINFOW *)(&vi)))
-		return sysname;
+
+	rtlGetVersionFunc = (RtlGetVersionFunc)GetProcAddress(
+			GetModuleHandleW(L"ntdll"), "RtlGetVersion");
+
+	if (rtlGetVersionFunc != NULL) {
+		if (rtlGetVersionFunc(&vi) != 0)
+			return sysname;
+	} else {
+		if (!GetVersionExW((OSVERSIONINFOW *)(&vi)))
+			return sysname;
+	}
+
+	gkrellm_debug(DEBUG_SYSDEP, "OS Version: %d.%d\n", vi.dwMajorVersion, vi.dwMinorVersion);
 
 	// We actually only support decoding NT-based version info
 	if (vi.dwPlatformId != VER_PLATFORM_WIN32_NT)
@@ -1920,7 +1934,12 @@ gchar *gkrellm_sys_get_system_name(void)
 	/* NT Workstation identifies some Client/Desktop Windows version */
 	gboolean isWks = (vi.wProductType == VER_NT_WORKSTATION);
 
-	if (vi.dwMajorVersion == 6)
+	if (vi.dwMajorVersion == 10)
+		{
+		if (vi.dwMinorVersion == 0)
+			g_strlcpy(sysname, isWks ? "Windows 10" : "Windows Server 2016", sizeof(sysname));
+		}
+	else if (vi.dwMajorVersion == 6)
 		{
 		if (vi.dwMinorVersion == 0)
 			g_strlcpy(sysname, isWks ? "Windows Vista" : "Windows Server 2008", sizeof(sysname));
