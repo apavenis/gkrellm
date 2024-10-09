@@ -34,26 +34,28 @@
 #include "gkrellm.h"
 #include "gkrellm-private.h"
 
+#define DEFAULT_CLOCK_FORMAT "%X"
+#define DEFAULT_CAL_FORMAT "%x"
+
 #if defined(WIN32)
 
-#define DEFAULT_CLOCK_FORMAT "%#I:%M <span foreground=\"$A\"><small>%S</small></span>"
-#define ALT1_CLOCK_FORMAT "%#I:%M <span foreground=\"$A\"><small>%p</small></span>"
-#define ALT2_CLOCK_FORMAT "%#H:%M <span foreground=\"$A\"><small>%S</small></span>"
-#define DEFAULT_CAL_FORMAT "%a <span foreground=\"$A\"><big><big>%#d</big></big></span> %b"
-#define ALT1_CAL_FORMAT "<big>%a %b <span foreground=\"$A\">%#d</span></big>"
-#define ALT2_CAL_FORMAT "%a <span foreground=\"cyan2\"><span font_desc=\"16.5\"><i>%#d</i></span></span> %b"
+#define ALT1_CLOCK_FORMAT "%#I:%M <span foreground=\"$A\"><small>%S</small></span>"
+#define ALT2_CLOCK_FORMAT "%#I:%M <span foreground=\"$A\"><small>%p</small></span>"
+#define ALT3_CLOCK_FORMAT "%#H:%M <span foreground=\"$A\"><small>%S</small></span>"
+
+#define ALT1_CAL_FORMAT "%a <span foreground=\"$A\"><big><big>%#d</big></big></span> %b"
+#define ALT2_CAL_FORMAT "<big>%a %b <span foreground=\"$A\">%#d</span></big>"
+#define ALT3_CAL_FORMAT "%a <span foreground=\"cyan2\"><span font_desc=\"16.5\"><i>%#d</i></span></span> %b"
 
 #else
 
-#define DEFAULT_CLOCK_FORMAT \
-		_("%l:%M <span foreground=\"$A\"><small>%S</small></span>")
-#define ALT1_CLOCK_FORMAT "%l:%M <span foreground=\"$A\"><small>%p</small></span>"
-#define ALT2_CLOCK_FORMAT "%k:%M <span foreground=\"$A\"><small>%S</small></span>"
+#define ALT1_CLOCK_FORMAT "%l:%M <span foreground=\"$A\"><small>%S</small></span>"
+#define ALT2_CLOCK_FORMAT "%l:%M <span foreground=\"$A\"><small>%p</small></span>"
+#define ALT3_CLOCK_FORMAT "%k:%M <span foreground=\"$A\"><small>%S</small></span>"
 
-#define DEFAULT_CAL_FORMAT \
-		_("%a <span foreground=\"$A\"><big><big>%e</big></big></span> %b")
-#define ALT1_CAL_FORMAT  "<big>%a %b <span foreground=\"$A\">%e</span></big>"
-#define ALT2_CAL_FORMAT "%a <span foreground=\"cyan2\"><span font_desc=\"16.5\"><i>%e</i></span></span> %b"
+#define ALT1_CAL_FORMAT "%a <span foreground=\"$A\"><big><big>%e</big></big></span> %b"
+#define ALT2_CAL_FORMAT  "<big>%a %b <span foreground=\"$A\">%e</span></big>"
+#define ALT3_CAL_FORMAT "%a <span foreground=\"cyan2\"><span font_desc=\"16.5\"><i>%e</i></span></span> %b"
 
 #endif
 
@@ -739,6 +741,7 @@ create_clock_tab(GtkWidget *tab_vbox)
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(cal_format_combo_box), DEFAULT_CAL_FORMAT);
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(cal_format_combo_box), ALT1_CAL_FORMAT);
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(cal_format_combo_box), ALT2_CAL_FORMAT);
+	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(cal_format_combo_box), ALT3_CAL_FORMAT);
 	gtk_combo_box_set_active(GTK_COMBO_BOX(cal_format_combo_box), 0);
 	g_signal_connect(G_OBJECT(GTK_COMBO_BOX(cal_format_combo_box)), "changed",
 			G_CALLBACK(cal_format_cb), NULL);
@@ -758,6 +761,7 @@ create_clock_tab(GtkWidget *tab_vbox)
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(clock_format_combo_box), DEFAULT_CLOCK_FORMAT);
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(clock_format_combo_box), ALT1_CLOCK_FORMAT);
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(clock_format_combo_box), ALT2_CLOCK_FORMAT);
+	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(clock_format_combo_box), ALT3_CLOCK_FORMAT);
 	gtk_combo_box_set_active(GTK_COMBO_BOX(clock_format_combo_box), 0);
 	g_signal_connect(G_OBJECT(GTK_COMBO_BOX(clock_format_combo_box)), "changed",
 			G_CALLBACK(clock_format_cb), NULL);
