@@ -1915,7 +1915,10 @@ gchar *gkrellm_sys_get_system_name(void)
 			return sysname;
 	}
 
-	gkrellm_debug(DEBUG_SYSDEP, "OS Version: %d.%d\n", vi.dwMajorVersion, vi.dwMinorVersion);
+	gkrellm_debug(DEBUG_SYSDEP, "OS Version: %d.%d (build %d)\n",
+		vi.dwMajorVersion,
+		vi.dwMinorVersion,
+		vi.dwBuildNumber);
 
 	// We actually only support decoding NT-based version info
 	if (vi.dwPlatformId != VER_PLATFORM_WIN32_NT)
@@ -1937,7 +1940,24 @@ gchar *gkrellm_sys_get_system_name(void)
 	if (vi.dwMajorVersion == 10)
 		{
 		if (vi.dwMinorVersion == 0)
-			g_strlcpy(sysname, isWks ? "Windows 10" : "Windows Server 2016", sizeof(sysname));
+			{
+			if (isWks)
+				{
+				if (vi.dwBuildNumber >= 22000)
+					g_strlcpy(sysname, "Windows 11", sizeof(sysname));
+				else
+					g_strlcpy(sysname, "Windows 10", sizeof(sysname));
+				}
+			else
+				{
+				if (vi.dwBuildNumber >= 20348)
+					g_strlcpy(sysname, "Windows Server 2022", sizeof(sysname));
+				else if (vi.dwBuildNumber >= 17763)
+					g_strlcpy(sysname, "Windows Server 2019", sizeof(sysname));
+				else
+					g_strlcpy(sysname, "Windows Server 2016", sizeof(sysname));
+				}
+			}
 		}
 	else if (vi.dwMajorVersion == 6)
 		{
