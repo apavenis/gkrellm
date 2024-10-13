@@ -39,11 +39,6 @@ DUMMY_VAR := $(shell ./configure $(CONFIGURE_ARGS))
 # pull in variables set by configure script
 include configure.mk
 
-# Only use own md5-code if neither OpenSSL nor GnuTLS are present
-ifneq ($(HAVE_SSL),1)
-    EXTRAOBJS += md5c.o
-endif
-
 GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h $(SHARED_PATH)/log.h
 
 PKG_MODULES := "gtk+-2.0 >= 2.24" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
@@ -327,8 +322,7 @@ disk.o:      disk.c $(GKRELLM_H_SYS)
 fs.o:        fs.c $(GKRELLM_H_SYS)
 hostname.o:  hostname.c $(GKRELLM_H_SYS)
 inet.o:      inet.c $(GKRELLM_H_SYS)
-mail.o:      mail.c md5.h $(GKRELLM_H_SYS)
-md5c.o:      md5.h
+mail.o:      mail.c $(GKRELLM_H_SYS)
 mem.o:       mem.c  $(GKRELLM_H_SYS)
 net.o:	     net.c  $(GKRELLM_H_SYS)
 proc.o:      proc.c  $(GKRELLM_H_SYS)

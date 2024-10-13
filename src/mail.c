@@ -40,16 +40,8 @@
 
 #include	"pixmaps/mail/decal_mail.xpm"
 
-#if defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(__DragonFly__)
-#define HAVE_MD5_H
-#endif
-
 #if defined(HAVE_GNUTLS)
 #include <gnutls/openssl.h>
-
-#define MD5Init		MD5_Init
-#define MD5Update	MD5_Update
-#define MD5Final	MD5_Final
 
 #if GNUTLS_VERSION_NUMBER <= 0x020b00
 #include <gcrypt.h>
@@ -100,16 +92,6 @@ static struct gcry_thread_cbs gk_gcry_threads_glib = {
 
 #if defined(HAVE_SSL)
 #include <openssl/ssl.h>
-#include <openssl/md5.h>
-#define MD5Init		MD5_Init
-#define MD5Update	MD5_Update
-#define MD5Final	MD5_Final
-#else
-#if defined(HAVE_MD5_H)
-#include <md5.h>
-#else
-#include "md5.h"
-#endif
 #endif
 #endif
 

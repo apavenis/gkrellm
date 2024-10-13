@@ -75,7 +75,6 @@ BINMODE = 755
 # Solaris 2.x
 #------------
 #SYS_LIBS = -lkstat -lkvm -ldevinfo
-#EXTRAOBJS = md5c.o
 #BINMODE=2755
 #LOCALEDIR = /usr/local/share/locale
 
