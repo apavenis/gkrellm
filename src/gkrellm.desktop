@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=GKrellM System Monitor
+GenericName=System Monitor
+Comment=Monitor for CPU, memory, disks, network, mail and more
+Exec=gkrellm
+Icon=gkrellm
+Terminal=false
+Type=Application
+Categories=System;

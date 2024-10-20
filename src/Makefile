@@ -4,6 +4,8 @@ PACKAGE ?= gkrellm
 
 INSTALLDIR ?= $(INSTALLROOT)/bin
 MANDIR ?= $(INSTALLROOT)/share/man/man1
+MENUDIR ?= $(INSTALLROOT)/share/applications
+ICONDIR ?= $(INSTALLROOT)/share/icons
 
 X11_LIBS ?= -L/usr/X11R6/lib -lX11 -lSM -lICE
 MATH_LIB ?= -lm
@@ -179,7 +181,7 @@ windows: libgkrellm.a
 		UNIXOBJS="" \
 		all
 
-install: install_bin install_inc install_man
+install: install_bin install_inc install_man install-data
 
 install-strip:
 	$(MAKE) STRIP="-s" install
@@ -196,7 +198,29 @@ install_man:
 	$(INSTALL) -d -m $(MANDIRMODE) $(MANDIR)
 	$(INSTALL) -c -m $(MANMODE) ../gkrellm.1 $(MANDIR)/$(PACKAGE).1
 
-uninstall:
+install-data:
+	$(INSTALL) -d -m 755 $(MENUDIR)
+	$(INSTALL) -c -m 644 gkrellm.desktop $(MENUDIR)/
+	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/16x16/apps
+	$(INSTALL) -c -m 644 gkrellm-16.png $(ICONDIR)/hicolor/16x16/apps/gkrellm.png
+	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/24x24/apps
+	$(INSTALL) -c -m 644 gkrellm-24.png $(ICONDIR)/hicolor/24x24/apps/gkrellm.png
+	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/32x32/apps
+	$(INSTALL) -c -m 644 gkrellm-32.png $(ICONDIR)/hicolor/32x32/apps/gkrellm.png
+	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/48x48/apps
+	$(INSTALL) -c -m 644 gkrellm-48.png $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
+	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/64x64/apps
+	$(INSTALL) -c -m 644 gkrellm-64.png $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
+
+uninstall-data:
+	$(RM) $(MENUDIR)/gkrellm.desktop
+	$(RM) $(ICONDIR)/hicolor/16x16/apps/gkrellm.png
+	$(RM) $(ICONDIR)/hicolor/24x24/apps/gkrellm.png
+	$(RM) $(ICONDIR)/hicolor/32x32/apps/gkrellm.png
+	$(RM) $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
+	$(RM) $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
+
+uninstall: uninstall-data
 	$(RM) $(INSTALLDIR)/$(PACKAGE)
 	$(RM) -r $(INCLUDEDIR)/gkrellm2
 	$(RM) $(MANDIR)/$(PACKAGE).1
