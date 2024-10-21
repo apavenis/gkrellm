@@ -85,30 +85,3 @@ gdk_string_extents(void *font_desc, const char *string,
 	if (d)
 		*d = y_ink + height - baseline;
 	}
-
-
-/* ---------------- Intercept setuid() and setreuid() ------------------ */
-/* Enable this code as a debug test for when the gkrellmms plugin hangs.
-|  libxmms calls setuid() and setreuid() which can cause a gkrellm
-|  hang on Linux because of some kind of an interaction with running threads.
-*/
-
-#if 0
-
-#include <sys/types.h>
-
-int
-setuid(uid_t u)
-	{
-//	g_debug("setuid() intercepted\n");
-	return 0;
-	}
-
-int
-setreuid(uid_t r, uid_t e)
-	{
-//	g_debug("setreuid() intercepted\n");
-	return 0;
-	}
-
-#endif
