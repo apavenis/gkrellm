@@ -59,8 +59,6 @@
 
 #include	"pixmaps/decal_alarm.xpm"
 #include	"pixmaps/decal_warn.xpm"
-//#include	"pixmaps/krell_alarm.xpm"
-//#include	"pixmaps/krell_warn.xpm"
 
   /* These data images are used only for the default theme
   */
