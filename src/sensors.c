@@ -2171,9 +2171,6 @@ row_drop_possible(GtkTreeDragDest *drag_dest, GtkTreePath *path,
 	src_path = gtk_tree_row_reference_get_path(row_reference);
 	src_indices = gtk_tree_path_get_indices(src_path);
 	dst_indices = gtk_tree_path_get_indices(path);
-//g_debug("drop path: indices=[%d,%d]:%d, path=%s\n",
-//	dst_indices[0], dst_indices[1], gtk_tree_path_get_depth(path),
-//	gtk_tree_path_to_string(path));
 
 	if (   gtk_tree_path_get_depth(src_path) == 1	/* Dragging top level */
 		|| gtk_tree_path_get_depth(path) != 2

@@ -715,8 +715,6 @@ load_config(gchar *path)
 	gchar			buf[128+32+2], config[32], arg[128];
 	gchar			*s, *plugin_config_block = NULL;
 
-	//g_print("Trying to load config from file '%s'\n", path);
-
 	f = g_fopen(path, "r");
 	if (!f)
 		return;

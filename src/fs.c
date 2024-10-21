@@ -762,7 +762,6 @@ fs_update(void)
 
 	if (!force_fs_check && (!GK.second_tick || (!fs_check && !nfs_check)))
 		return;
-//g_debug("fs update %d nfs %d force %d\n", fs_check, nfs_check, force_fs_check);
 
 	refresh_mounts_list();
 
@@ -1861,9 +1860,6 @@ cb_tree_selection_changed(GtkTreeSelection *selection, gpointer data)
 	indices = gtk_tree_path_get_indices(path);
 	secondary = indices[0];
 	depth = gtk_tree_path_get_depth(path);
-// g_debug("selection: indices=[%d,%d]:%d, path=%s\n",
-//			indices[0], indices[1], gtk_tree_path_get_depth(path),
-//			gtk_tree_path_to_string(path));
 	change_row_reference(model, path);
 	gtk_tree_path_free(path);
 
