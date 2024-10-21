@@ -261,37 +261,6 @@ gkrellmd_send_to_client(GkrellmdClient *client, gchar *buf)
 	return n;
 	}
 
-#if 0
-static gint
-getline(gint fd, gchar *buf, gint len)
-	{
-	fd_set			read_fds;
-	struct timeval	tv;
-	gchar			*s;
-	gint			result, n;
-
-	FD_ZERO(&read_fds);
-	FD_SET(fd, &read_fds);
-	tv.tv_usec = 0;
-	tv.tv_sec = 15;
-	s = buf;
-	*s = '\0';
-	for (n = 0; n < len - 1; ++n)
-		{
-		result = select(fd + 1, &read_fds, NULL, NULL, &tv);
-		if (result <= 0 || read(fd, s, 1) != 1)
-			break;
-		if (*s == '\n')
-			{
-			*s = '\0';
-			break;
-			}
-		*++s = '\0';
-		}
-	return n;
-	}
-#endif
-
 #ifdef HAVE_GETADDRINFO
 static gboolean
 is_valid_reverse(char *addr, char *host, sa_family_t family)
@@ -569,7 +538,6 @@ accept_client(gint fd, struct sockaddr *sa, socklen_t salen)
 		buf[err] = '\0';
 	else
 		buf[0] = '\0';
-	//getline(fd, buf, sizeof(buf));
 
 	if (_GK.verbose)
 		g_print(_("connect string from client: %s\n"), buf);
