@@ -780,14 +780,13 @@ setup_piximages(void)
 	if (_GK.frame_left_width == 0)
 		_GK.frame_left_width =
 				gdk_pixbuf_get_width(_GK.frame_left_piximage->pixbuf);
-//	_GK.frame_left_width =	_GK.frame_left_width * _GK.theme_scale / 100;
+
 	gkrellm_set_piximage_border(_GK.frame_left_piximage,
 						&_GK.frame_left_border);
 
 	if (_GK.frame_right_width == 0)
 		_GK.frame_right_width =
 				gdk_pixbuf_get_width(_GK.frame_right_piximage->pixbuf);
-//	_GK.frame_right_width = _GK.frame_right_width * _GK.theme_scale / 100;
 
 	gkrellm_set_piximage_border(_GK.frame_right_piximage,
 						&_GK.frame_right_border);
