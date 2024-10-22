@@ -2288,11 +2288,10 @@ main(gint argc, gchar **argv)
 	gkrellm_build();
 	gkrellm_make_themes_list();
 
-	if ((_GK.gtk_settings = gtk_settings_get_default()) != NULL)
+	GtkSettings *gtk_settings = gtk_settings_get_default();
+	if (gtk_settings)
 		{
-		g_object_get(_GK.gtk_settings,
-					"gtk-theme-name", &_GK.gtk_theme_name, NULL);
-		g_signal_connect(_GK.gtk_settings, "notify::gtk-theme-name",
+		g_signal_connect(gtk_settings, "notify::gtk-theme-name",
 					G_CALLBACK(gkrellm_read_theme_event), NULL);
 		}
 

@@ -1657,7 +1657,7 @@ gkrellm_load_theme_config(void)
 
 
 void
-gkrellm_read_theme_event(GtkSettings  *settings)
+gkrellm_read_theme_event(GtkSettings *settings)
 	{
 	Theme	*theme;
 	gchar	*s, *theme_name = NULL;
@@ -1666,17 +1666,14 @@ gkrellm_read_theme_event(GtkSettings  *settings)
 	if (settings)	/* called via "notify::gtk-theme-name" signal connect, */
 					/* so get the current gtk theme name and switch to it  */
 		{
-		g_object_get(_GK.gtk_settings, "gtk-theme-name", &theme_name, NULL);
-		if (theme_name)
-			gkrellm_debug(DEBUG_GUI, "notify::gtk-theme-name: %s\n", theme_name);
-
-		if (   gkrellm_dup_string(&_GK.gtk_theme_name, theme_name)
-			&& _GK.track_gtk_theme_name
-		   )
+		g_object_get(settings, "gtk-theme-name", &theme_name, NULL);
+		if (theme_name && _GK.track_gtk_theme_name)
 			{
+			gkrellm_debug(DEBUG_GUI, "notify::gtk-theme-name: %s\n", theme_name);
 			theme = find_theme_in_list(theme_name);
 			if (!theme)
 				{
+				g_free(theme_name);
 				theme_name = g_strdup(_GK.default_track_theme);
 				if ((s = strrchr(theme_name, ':')) != NULL)
 					{
@@ -1684,7 +1681,6 @@ gkrellm_read_theme_event(GtkSettings  *settings)
 					alt = atoi(s);
 					}
 				theme = find_theme_in_list(theme_name);
-				g_free(theme_name);
 				}
 			if (   theme && theme->path
 				&& gkrellm_dup_string(&_GK.theme_path,
@@ -1697,6 +1693,7 @@ gkrellm_read_theme_event(GtkSettings  *settings)
 				gkrellm_build();
 				}
 			}
+		g_free(theme_name);
 		}
 	else		/* Called from cb_client_event() because we were sent the    */
 				/* _GKRELLM_READ_THEME client event, so reread theme config. */

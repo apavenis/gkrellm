@@ -123,9 +123,6 @@ struct	GkrellmConfig
 	gchar		*command_line_theme;
 	gchar		*command_line_plugin;
 
-	gchar		*gtk_theme_name;
-	GtkSettings	*gtk_settings;
-
 	gchar		*server;
 	gint		server_port;
 	gchar		*server_hostname;
