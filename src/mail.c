@@ -316,10 +316,6 @@ static gboolean	fetch_check_is_local;
 
 static GkrellmPanel	*mail;
 
-#if !GTK_CHECK_VERSION(2,12,0)
-static GtkTooltips	*tooltip;
-#endif
-
 static GkrellmDecalbutton	*mua_button;
 
 static gboolean	enable_mail,
@@ -490,20 +486,11 @@ update_tooltip(void)
 
 	if (show_tooltip && mboxes && mboxes->len > 0)
 		{
-#if GTK_CHECK_VERSION(2,12,0)
-		gtk_widget_set_tooltip_text(mail->drawing_area, mboxes->str); 
-#else
-		gtk_tooltips_set_tip(tooltip, mail->drawing_area, mboxes->str, "");
-		gtk_tooltips_enable(tooltip);
-#endif
+		gtk_widget_set_tooltip_text(mail->drawing_area, mboxes->str);
 		}
 	else
 		{
-#if GTK_CHECK_VERSION(2,12,0)
 		gtk_widget_set_has_tooltip(mail->drawing_area, FALSE);
-#else
-		gtk_tooltips_disable(tooltip);
-#endif
 		}
 
 	if (mboxes)
@@ -2490,11 +2477,7 @@ update_mail(void)
 
 		// Update tooltip if mail count changed or no tooltip has been set yet
 		if (   prev_new_mail_count != new_mail_count
-#if GTK_CHECK_VERSION(2,12,0)
 			|| gtk_widget_get_has_tooltip(mail->drawing_area) == FALSE
-#else
-			|| tooltip->active_tips_data == NULL
-#endif
 		   )
 			{
 			update_tooltip();
@@ -2952,9 +2935,6 @@ create_mail(GtkWidget *vbox, gint first_create)
 				G_CALLBACK(mail_expose_event), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area),"button_press_event",
 				G_CALLBACK(cb_panel_press), NULL);
-#if !GTK_CHECK_VERSION(2,12,0)
-		tooltip = gtk_tooltips_new();
-#endif
 		}
 	}
 
