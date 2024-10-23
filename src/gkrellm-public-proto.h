@@ -506,8 +506,8 @@ GKRELLM_API gchar* gkrellm_plugin_get_exported_label(GkrellmMonitor *mon,
   */
 GKRELLM_API void gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
 						gint xdest, gint ydest, gint width, gint height);
-GKRELLM_API void gkrellm_draw_drawable_ev(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
-						gint xdest, gint ydest, const GdkRectangle *area);
+GKRELLM_API void gkrellm_window_draw_pixmap(GdkWindow *window, GdkPixmap *pixmap,
+						const GdkRectangle *clip_area);
 GKRELLM_API GtkWidget* gkrellm_gtk_notebook_page(GtkWidget *, gchar *);
 GKRELLM_API GtkWidget* gkrellm_gtk_framed_notebook_page(GtkWidget *, char *);
 GKRELLM_API GtkWidget* gkrellm_gtk_launcher_table_new(GtkWidget *, gint);

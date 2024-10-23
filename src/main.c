@@ -871,14 +871,11 @@ draw_cap(GkrellmPiximage *piximage, gint y_mon, gint h_mon, gint h_spacer,
 
 	x_dst = left ? 0 : _GK.frame_right_width - w_pix;
 	gkrellm_scale_piximage_to_pixmap(piximage, &pixmap, &mask, w_pix, h_pix);
-	gkrellm_draw_drawable(
-				left ? gtree.frame_left_pixmap : gtree.frame_right_pixmap,
-				pixmap, 0, 0, x_dst, y, w_pix, h_cap);
+	gkrellm_draw_drawable(left ? gtree.frame_left_pixmap : gtree.frame_right_pixmap, pixmap, 0, 0, x_dst, y, w_pix, h_cap);
 
 	frame_mask = left ? gtree.frame_left_mask : gtree.frame_right_mask;
 	if (mask && frame_mask)
-		gkrellm_draw_drawable(frame_mask, mask,
-				0, 0, x_dst, y, w_pix, h_cap);
+		gkrellm_draw_drawable(frame_mask, mask, 0, 0, x_dst, y, w_pix, h_cap);
 	else if (mask || frame_mask)
 		frame_transparency_warning();
 
@@ -955,12 +952,9 @@ draw_left_frame_overlap(GdkPixbuf *pixbuf, GkrellmBorder *border,
 	gkrellm_scale_piximage_to_pixmap(&piximage, &pixmap, &mask,
 						overlap, height);
 	g_object_unref(G_OBJECT(piximage.pixbuf));
-	gkrellm_draw_drawable(gtree.frame_left_pixmap, pixmap,
-					0, 0, _GK.frame_left_width - overlap, y_frame,
-					overlap, height);
+	gkrellm_draw_drawable(gtree.frame_left_pixmap, pixmap, 0, 0, _GK.frame_left_width - overlap, y_frame, overlap, height);
 	if (mask && gtree.frame_left_mask)
-		gkrellm_draw_drawable(gtree.frame_left_mask, mask,
-					0, 0, _GK.frame_left_width - overlap, y_frame,
+		gkrellm_draw_drawable(gtree.frame_left_mask, mask, 0, 0, _GK.frame_left_width - overlap, y_frame,
 					overlap, height);
 	else if (mask || gtree.frame_left_mask)
 		frame_transparency_warning();
@@ -988,11 +982,9 @@ draw_right_frame_overlap(GdkPixbuf *pixbuf, GkrellmBorder *border,
 	gkrellm_scale_piximage_to_pixmap(&piximage, &pixmap, &mask,
 					overlap, height);
 	g_object_unref(G_OBJECT(piximage.pixbuf));
-	gkrellm_draw_drawable(gtree.frame_right_pixmap, pixmap,
-					0, 0, 0, y_frame, overlap, height);
+	gkrellm_draw_drawable(gtree.frame_right_pixmap, pixmap, 0, 0, 0, y_frame, overlap, height);
 	if (mask && gtree.frame_right_mask)
-		gkrellm_draw_drawable(gtree.frame_right_mask, mask,
-					0, 0, 0, y_frame, overlap, height);
+		gkrellm_draw_drawable(gtree.frame_right_mask, mask, 0, 0, 0, y_frame, overlap, height);
 	else if (mask || gtree.frame_right_mask)
 		frame_transparency_warning();
 

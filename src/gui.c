@@ -724,22 +724,8 @@ gkrellm_gtk_category_vbox(GtkWidget *box, gchar *category_header,
  * then x/y coordinates of source, destination and the (sub)size of the picture.
  */
 void
-gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
-		gint xdest, gint ydest, gint width, gint height)
+gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc, gint xdest, gint ydest, gint width, gint height)
 	{
-	/* 	The destination is the surface on which you're drawing.
-		The source is the "paint" to work with. It can be a pattern or a
-		previously created destination surface.
-		Here, the pixmap is the source.
-		The context keeps track of source, destination, and mask.
-		It also tracks several helper variables like your line width and style,
-		your font face and size, and the path, which is turned into a mask by
-		drawing verbs.
-	*/
-	/* TODO: gdk_cairo_create: Deprecated since: 3.22, use
-	 * GdkDrawingContext* ctx = gdk_window_begin_draw_frame(window, cairo_region_t *region);
-	 * cairo_t* cr = gdk_drawing_context_get_cairo_context(ctx);
-	*/
 	cairo_t *cr = gdk_cairo_create (window);
 	gdk_cairo_set_source_pixmap(cr, pixmap, xdest, ydest);
 	GdkRectangle rectangle;
@@ -752,19 +738,18 @@ gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc
 	cairo_destroy (cr);
 	}
 
-/* second wrapper around the legacy function gdk_draw_drawable().
- * This is intended to be used with functions that use GdkEventExpose pointers,
- * as they contain a GdkRectangle instead of explicit x/y/width/height parameters.
- */
 void
-gkrellm_draw_drawable_ev(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
-		gint xdest, gint ydest, const GdkRectangle *area)
+gkrellm_window_draw_pixmap(GdkWindow *window, GdkPixmap *pixmap, const GdkRectangle *clip_area)
 	{
-	cairo_t *cr = gdk_cairo_create (window);
-	gdk_cairo_set_source_pixmap(cr, pixmap, xdest, ydest);
-	gdk_cairo_rectangle (cr, area);
-	cairo_fill(cr);
-	cairo_destroy (cr);
+	cairo_t *cr = gdk_cairo_create(window);
+	// apply clipping
+	gdk_cairo_rectangle(cr, clip_area);
+	cairo_clip(cr);
+	// set source
+	gdk_cairo_set_source_pixmap(cr, pixmap, 0, 0);
+	// paint clipped source to window
+	cairo_paint(cr);
+	cairo_destroy(cr);
 	}
 
 

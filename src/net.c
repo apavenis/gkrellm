@@ -1127,9 +1127,7 @@ net_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 				break;
 			}
 	if (pixmap)
-		gkrellm_draw_drawable(gtk_widget_get_window(widget), pixmap,
-			ev->area.x, ev->area.y, ev->area.x, ev->area.y,
-			ev->area.width, ev->area.height);
+		gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
 	return FALSE;
 	}
 

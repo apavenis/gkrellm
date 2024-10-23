@@ -922,9 +922,7 @@ fs_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 		fs = (FSmon *) list->data;
 		if (widget == fs->panel->drawing_area)
 			{
-			gkrellm_draw_drawable_ev(gtk_widget_get_window(widget), fs->panel->pixmap,
-					ev->area.x, ev->area.y, ev->area.x, ev->area.y,
-					&(ev->area));
+			gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), fs->panel->pixmap, &ev->area);
 			break;
 			}
 		}

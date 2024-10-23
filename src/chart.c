@@ -106,13 +106,8 @@ gkrellm_clear_chart(GkrellmChart *cp)
 	{
 	if (!cp)
 		return;
-	gkrellm_draw_drawable(cp->pixmap, cp->bg_src_pixmap,
-						0, 0,	0, 0,   cp->w, cp->h);
-	gkrellm_draw_drawable(cp->bg_pixmap, cp->bg_src_pixmap,
-						0, 0,	0, 0,   cp->w, cp->h);
-	if (gtk_widget_get_window(cp->drawing_area))
-		gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap,
-						0, 0,	0, 0,   cp->w, cp->h);
+	gkrellm_clear_chart_pixmap(cp);
+	gtk_widget_queue_draw_area(cp->drawing_area, 0,0, cp->w, cp->h);
 	}
 
 void
@@ -120,10 +115,8 @@ gkrellm_clear_chart_pixmap(GkrellmChart *cp)
 	{
 	if (!cp)
 		return;
-	gkrellm_draw_drawable(cp->pixmap, cp->bg_src_pixmap,
-						0, 0,	0, 0,   cp->w, cp->h);
-	gkrellm_draw_drawable(cp->bg_pixmap, cp->bg_src_pixmap,
-						0, 0,	0, 0,   cp->w, cp->h);
+	gkrellm_draw_drawable(cp->pixmap, cp->bg_src_pixmap, 0, 0, 0, 0, cp->w, cp->h);
+	gkrellm_draw_drawable(cp->bg_pixmap, cp->bg_src_pixmap, 0, 0, 0, 0, cp->w, cp->h);
 	}
 
 void
@@ -132,8 +125,7 @@ gkrellm_clean_bg_src_pixmap(GkrellmChart *cp)
 	if (!cp)
 		return;
 	if (!gkrellm_winop_draw_rootpixmap_onto_transparent_chart(cp))
-		gkrellm_draw_drawable(cp->bg_src_pixmap,
-				cp->bg_clean_pixmap, 0, 0, 0, 0, cp->w, cp->h);
+		gkrellm_draw_drawable(cp->bg_src_pixmap, cp->bg_clean_pixmap, 0, 0, 0, 0, cp->w, cp->h);
 	cp->bg_sequence_id += 1;
 	}
 
@@ -145,8 +137,7 @@ gkrellm_draw_chart_grid_line(GkrellmChart *cp, GdkPixmap *pixmap, gint y)
 	if (!cp)
 		return;
 	gdk_drawable_get_size(cp->bg_grid_pixmap, NULL, &h);
-	gkrellm_draw_drawable(pixmap,
-				cp->bg_grid_pixmap, 0, 0, cp->x, y, cp->w, h);
+	gkrellm_draw_drawable(pixmap, cp->bg_grid_pixmap, 0, 0, cp->x, y, cp->w, h);
 	}
 
 void
@@ -155,8 +146,8 @@ gkrellm_draw_chart_to_screen(GkrellmChart *cp)
 	/* Draw the expose pixmap onto the screen.
 	*/
 	if (cp && gtk_widget_get_window(cp->drawing_area))
-		gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap,
-						0, 0,	0, 0,   cp->w, cp->h);
+		g_warning("%s: redrawing outside expose event\n", __func__);
+		gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, 0, 0, 0, cp->w, cp->h);
 	}
 
 static void
@@ -309,8 +300,8 @@ draw_layer_grid_lines(GkrellmChart *cp)
 	gint			active_split, current_split;
 	gboolean		do_next_split, done_once_per_split, tmp;
 
-	gkrellm_draw_drawable(cp->bg_pixmap,
-				cp->bg_src_pixmap, 0, 0,  0, 0,  cp->w, cp->h);
+	gkrellm_draw_drawable(cp->bg_pixmap, cp->bg_src_pixmap, 0, 0, 0, 0, cp->w, cp->h);
+
 	do_next_split = TRUE;
 	for (active_split = 0; do_next_split; ++active_split)
 		{
@@ -329,8 +320,7 @@ draw_layer_grid_lines(GkrellmChart *cp)
 					do_next_split = TRUE;
 				continue;
 				}
-			gkrellm_draw_drawable(cd->layer.pixmap,
-					*(cd->layer.src_pixmap), 0, 0,  0, 0,  cp->w, cp->h);
+			gkrellm_draw_drawable(cd->layer.pixmap, *(cd->layer.src_pixmap), 0, 0, 0, 0, cp->w, cp->h);
 
 			grid_res = cp->config->grid_resolution;
 			lines = cp->scale_max / grid_res;
@@ -347,8 +337,7 @@ draw_layer_grid_lines(GkrellmChart *cp)
 					y0 = chartdata_ycoord(cp, cd, y);
 					cd->inverted = tmp;
 					gdk_drawable_get_size(cd->layer.grid_pixmap, NULL, &h);
-					gkrellm_draw_drawable(cd->layer.pixmap,
-						cd->layer.grid_pixmap, 0, 0, cp->x, y0, cp->w, h);
+					gkrellm_draw_drawable(cd->layer.pixmap, cd->layer.grid_pixmap, 0, 0, cp->x, y0, cp->w, h);
 
 					if (!done_once_per_split)
 						{
@@ -365,10 +354,7 @@ draw_layer_grid_lines(GkrellmChart *cp)
 				y -= GRID_HEIGHT_Y_OFFSET_ADJUST(cp);
 				if (y >= 0)
 					{
-					gkrellm_draw_drawable(cp->bg_pixmap,
-							_GK.bg_separator_pixmap,
-							0, 0, cp->x, Y_SCREEN_MAP(cp, y),
-							cp->w, _GK.bg_separator_height);
+					gkrellm_draw_drawable(cp->bg_pixmap, _GK.bg_separator_pixmap, 0, 0, cp->x, Y_SCREEN_MAP(cp, y), cp->w, _GK.bg_separator_height);
 					}
 				}
 			done_once_per_split = TRUE;
@@ -645,8 +631,8 @@ gkrellm_draw_chartdata(GkrellmChart *cp)
 	if (!cp)
 		return;
 	i0 = setup_chart_scalemax(cp);
-	gkrellm_draw_drawable(cp->pixmap, cp->bg_pixmap,
-						0, 0,	0, 0,   cp->w, cp->h);
+
+	gkrellm_draw_drawable(cp->pixmap, cp->bg_pixmap, 0, 0, 0, 0, cp->w, cp->h);
 
 	current_split = active_split = 0;
 	for (list = cp->cd_list; list; list = list->next)
@@ -1233,8 +1219,8 @@ gkrellm_draw_chart_label(GkrellmChart *cp, GkrellmTextstyle *ts,
 
 	gkrellm_text_extents(ts->font, s, strlen(s), &w, &h, NULL, &y_ink);
 
-	gkrellm_draw_drawable(cp->pixmap, cp->bg_pixmap,
-				x, y, x, y, w + ts->effect, h + ts->effect);
+	gkrellm_draw_drawable(cp->pixmap, cp->bg_pixmap, x, y, x, y, w + ts->effect, h + ts->effect);
+
     gkrellm_draw_string(cp->pixmap, ts, x, y - y_ink, s);
 
 	return x + w + ts->effect;

@@ -76,11 +76,7 @@ gkrellm_uptime_set_base_uptime(time_t base)
 static gint
 uptime_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 	{
-	if (widget == uptime->drawing_area)
-		{
-		gkrellm_draw_drawable_ev(gtk_widget_get_window(widget), uptime->pixmap,
-				ev->area.x, ev->area.y, ev->area.x, ev->area.y, &(ev->area));
-		}
+	gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), uptime->pixmap, &ev->area);
 	return FALSE;
 	}
 

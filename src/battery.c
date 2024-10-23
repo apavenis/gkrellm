@@ -535,11 +535,7 @@ update_battery(void)
 static gboolean
 cb_expose_event(GtkWidget *widget, GdkEventExpose *ev, GkrellmPanel *p)
 	{
-	/* TODO: gtk3 migration is untested, I just dropped the widget style */
-	gkrellm_draw_drawable(gtk_widget_get_window(widget),
-			/* gtk_widget_get_style(widget)->fg_gc[gtk_widget_get_state(widget)], */ p->pixmap,
-			ev->area.x, ev->area.y, ev->area.x, ev->area.y,
-			ev->area.width, ev->area.height);
+	gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), p->pixmap, &ev->area);
 	return FALSE;
 	}
 

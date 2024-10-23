@@ -379,8 +379,7 @@ draw_inet_mark_data(InetMon *in, gint minute_mark)
 	/* Clear out the area and redraw the marks.
 	*/
 	y = cp->h - cp->y;
-	gkrellm_draw_drawable(cp->pixmap, cp->bg_src_pixmap,
-			0, y,  0, y,  cp->w, cp->y);
+	gkrellm_draw_drawable(cp->pixmap, cp->bg_src_pixmap, 0, y, 0, y, cp->w, cp->y);
 	gdk_gc_set_foreground(gc1, gkrellm_out_color());
 	gdk_gc_set_foreground(gc2, gkrellm_in_color());
 	gdk_gc_set_foreground(gc3, gkrellm_white_color());
@@ -394,8 +393,9 @@ draw_inet_mark_data(InetMon *in, gint minute_mark)
 			gdk_draw_line(cp->pixmap, gc3,
 						cp->x + n, cp->h - 1, cp->x + n, y);
 		}
-	gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap,
-			0, y,  0, y,  cp->w, cp->y);
+
+	g_warning("%s: redrawing outside expose event\n", __func__);
+	gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, y,  0, y,  cp->w, cp->y);
 	}
 
 static void
@@ -772,9 +772,7 @@ inet_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 			pixmap = in->chart_hour->pixmap;
 		if (pixmap)
 			{
-			gkrellm_draw_drawable_ev(gtk_widget_get_window(widget), pixmap,
-					ev->area.x, ev->area.y, ev->area.x, ev->area.y,
-					&(ev->area));
+			gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
 			break;
 			}
 		}

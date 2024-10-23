@@ -273,7 +273,7 @@ draw_panel_label(GkrellmPanel *p, gboolean to_bg)
 	}
 
 static void
-draw_panel(GkrellmPanel *p, gint to_screen)
+draw_panel(GkrellmPanel *p, gboolean to_screen)
 	{
 	if (!gkrellm_winop_draw_rootpixmap_onto_transparent_panel(p))
 		gkrellm_draw_drawable(p->bg_pixmap, p->bg_clean_pixmap,
@@ -286,12 +286,12 @@ draw_panel(GkrellmPanel *p, gint to_screen)
 	gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap,
 					0, 0, 0, 0, p->w, p->h);
 
-	if (gtk_widget_get_window(p->drawing_area) && to_screen)
-		{
-		gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap,
-					0, 0, 0, 0, p->w, p->h);
-		gkrellm_draw_panel_layers_force(p);
-		}
+	if (!to_screen)
+		return;
+
+	g_warning("%s: redrawing outside expose event\n", __func__);
+	gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap, 0, 0, 0, 0, p->w, p->h);
+	gkrellm_draw_panel_layers_force(p);
 	}
 
 void
@@ -370,17 +370,6 @@ gkrellm_panel_keep_lists(GkrellmPanel *p, gboolean keep)
 	if (p)
 		p->keep_lists = keep;
 	}
-
-#if 0
-static gboolean
-cb_panel_map_event(GtkWidget *widget, GdkEvent *event, GkrellmPanel *p)
-	{
-	gdk_window_get_position(gtk_widget_get_window(p->drawing_area), NULL, &p->y_mapped);
-	if (_GK.frame_left_panel_overlap > 0 || _GK.frame_right_panel_overlap > 0)
-		_GK.need_frame_packing = TRUE;
-	return FALSE;
-	}
-#endif
 
 static gboolean
 cb_panel_size_allocate(GtkWidget *widget, GtkAllocation *size, GkrellmPanel *p)
@@ -928,8 +917,7 @@ gkrellm_draw_panel_layers(GkrellmPanel *p)
 	*/
 	if (p->modified)
 		{
-		gkrellm_draw_drawable(p->pixmap, p->bg_text_layer_pixmap,
-					0, 0,  0, 0,  p->w, p->h);
+		gkrellm_draw_drawable(p->pixmap, p->bg_text_layer_pixmap, 0, 0, 0, 0, p->w, p->h);
 
 		do_top_layer_decals = push_decal_pixmaps(p, FALSE);
 		if (p->label_on_top_of_decals)
@@ -939,8 +927,10 @@ gkrellm_draw_panel_layers(GkrellmPanel *p)
 			push_decal_pixmaps(p, TRUE);
 
 		if (gtk_widget_get_window(p->drawing_area))
-			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap,
-						0, 0,   0, 0,   p->w, p->h);
+			{
+			g_warning("%s: redrawing outside expose event\n", __func__);
+			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap, 0, 0, 0, 0, p->w, p->h);
+			}
 		}
 	p->modified = FALSE;
 	}

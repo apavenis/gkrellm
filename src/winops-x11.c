@@ -539,6 +539,7 @@ gkrellm_winop_updated_background(void)
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	{
+#if 0
 	Window			child;
 	GkrellmMargin	*m;
 	gint			x, y;
@@ -602,11 +603,15 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 	cp->bg_sequence_id += 1;
 	return TRUE;
+#else
+	return FALSE;
+#endif
 	}
 
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 	{
+#if 0
 	Window	child;
 	gint	x, y;
 
@@ -634,6 +639,9 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
         gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 		}
 	return TRUE;
+#else
+	return FALSE;
+#endif
 	}
 
 static void
@@ -685,6 +693,7 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 void
 gkrellm_winop_apply_rootpixmap_transparency(void)
 	{
+#if 0
 	Window			child;
 	GtkWidget		*top_window = gkrellm_get_top_window();
 	Atom			prop,
@@ -763,4 +772,5 @@ gkrellm_winop_apply_rootpixmap_transparency(void)
 		draw_rootpixmap_onto_transparent_spacers(mon, x_root, y_root);
 		}
 	gdk_gc_set_clip_mask(_GK.text_GC, NULL);
+#endif
 	}
