@@ -474,7 +474,7 @@ gkrellm_sys_disk_read_data(void)
 
         CFRelease(storage_driver_stats);
         IOObjectRelease(storage_driver);
-    } // for()
+    }
 }
 
 gboolean

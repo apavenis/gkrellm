@@ -191,7 +191,7 @@ static void gkrellmd_syslog_log(GLogLevelFlags log_level, const gchar *message)
 
 	syslog(facility_priority, "%s", message);
 #endif // defined(WIN32)
-	} // gkrellmd_syslog_log()
+	}
 
 
 static void
@@ -902,7 +902,7 @@ get_args(gint argc, gchar **argv)
 			usage();
 			exit(0);
 			}
-		} // for()
+		}
 	}
 
 
@@ -1360,9 +1360,9 @@ gkrellmd_run(gint argc, gchar **argv)
 				}
 			}
 		gkrellmd_update_monitors();
-		} // while(1)
+		}
 	return 0;
-	} // gkrellmd_main()
+	}
 
 
 #if defined(WIN32)

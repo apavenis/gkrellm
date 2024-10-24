@@ -455,5 +455,5 @@ void win32_init_callbacks(void)
 
     gkrellm_callbacks.gkrellm_debugv = gkrellm_debugv;
 
-} // win32_init_callbacks()
+}
 

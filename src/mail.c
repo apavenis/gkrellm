@@ -1234,9 +1234,9 @@ static gchar *imap_strescape(const gchar *source)
 			default:
 				*q++ = *p; // copy
 				break;
-			} // switch
+			}
 		p++;
-		} // while
+		}
 	*q = 0; // final 0-byte
 	return dst;
 }
