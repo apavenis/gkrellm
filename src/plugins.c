@@ -1315,7 +1315,7 @@ shuffle_test(void)
 #endif
 
 static void
-replace_plugins()
+replace_plugins(void)
 	{
 	GList			*new_monitor_list, *list;
 	GkrellmMonitor	*mon;

@@ -2332,7 +2332,7 @@ gkrellm_sys_battery_read_data(void)
 	}
 
 gboolean
-gkrellm_sys_battery_init()
+gkrellm_sys_battery_init(void)
 	{
 	/*  Prefer sysfs power data to /proc/acpi (which is deprecated).
 	|  But temporarily allow command line override in case transition trouble

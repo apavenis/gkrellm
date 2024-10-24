@@ -1703,7 +1703,7 @@ gkrellm_battery_assign_data(gint id, gboolean present, gboolean on_line,
 	}
 
 gint
-gkrellm_battery_full_cap_fallback()
+gkrellm_battery_full_cap_fallback(void)
 	{
 	return 5000;	/* XXX Linux ACPI bug not handled by server */
 	}

@@ -118,7 +118,7 @@ static HANDLE h_event_log = NULL;
 
 
 static gboolean
-gkrellmd_syslog_init()
+gkrellmd_syslog_init(void)
 	{
 #if defined(WIN32)
 	h_event_log = RegisterEventSourceW(NULL, service_name);
@@ -134,7 +134,7 @@ gkrellmd_syslog_init()
 	}
 
 static gboolean
-gkrellmd_syslog_cleanup()
+gkrellmd_syslog_cleanup(void)
 	{
 #if defined(WIN32)
 	if (h_event_log)
@@ -223,7 +223,7 @@ remove_pidfile(void)
 	}
 
 static void
-gkrellmd_cleanup()
+gkrellmd_cleanup(void)
 	{
 	gkrellm_sys_main_cleanup();
 	gkrellm_log_cleanup();
@@ -1445,7 +1445,7 @@ void WINAPI service_main(DWORD argc, WCHAR* argv[])
 		}
 	}
 
-void service_run()
+void service_run(void)
 	{
 	SERVICE_TABLE_ENTRYW service_table[] =
 		{ {service_name, service_main}, { 0, 0 } };
@@ -1527,7 +1527,7 @@ static gboolean service_stop(SC_HANDLE serviceHandle)
 	}
 
 
-static gboolean service_install()
+static gboolean service_install(void)
 	{
 	WCHAR path[_MAX_PATH + 1];
 	SC_HANDLE scmHandle;
@@ -1593,7 +1593,7 @@ static gboolean service_install()
 	} /* service_install() */
 
 
-static gboolean service_uninstall()
+static gboolean service_uninstall(void)
 	{
 	SC_HANDLE scmHandle;
 	SC_HANDLE svcHandle;

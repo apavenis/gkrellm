@@ -83,7 +83,7 @@ static GPtrArray *s_log_facility_ptr_array = NULL;
 static FILE *s_gkrellm_logfile = NULL;
 
 static gboolean
-gkrellm_log_file_cleanup()
+gkrellm_log_file_cleanup(void)
 	{
 	if (s_gkrellm_logfile)
 		fclose(s_gkrellm_logfile);
@@ -193,7 +193,7 @@ gkrellm_log_handler(G_GNUC_UNUSED const gchar *log_domain, GLogLevelFlags log_le
 // Non-Static functions that can be used in gkrellm
 
 void
-gkrellm_log_init()
+gkrellm_log_init(void)
 	{
 	if (s_log_facility_ptr_array)
 		return; // already initialized
@@ -204,7 +204,7 @@ gkrellm_log_init()
 	}
 
 void
-gkrellm_log_cleanup()
+gkrellm_log_cleanup(void)
 	{
 	guint i;
 	GkrellmLogFacility *f;

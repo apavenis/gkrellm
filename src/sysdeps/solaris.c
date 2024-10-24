@@ -1011,7 +1011,7 @@ gkrellm_sys_battery_read_data(void)
 }
  
 gboolean
-gkrellm_sys_battery_init()
+gkrellm_sys_battery_init(void)
 {
       return FALSE;
 }

@@ -73,7 +73,7 @@ computed_index(GkrellmChart *cp, gint i)
 	}
 
 GList *
-gkrellm_get_chart_list()
+gkrellm_get_chart_list(void)
 	{
 	return chart_list;
 	}
@@ -2770,7 +2770,7 @@ gkrellm_load_chartconfig(GkrellmChartconfig **config, gchar *string,
 	}
 
 void
-debug_dump_chart_list()
+debug_dump_chart_list(void)
 	{
 	GList			*list, *cdlist;
 	GkrellmChart	*cp;

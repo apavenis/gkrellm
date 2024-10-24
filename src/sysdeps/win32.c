@@ -692,7 +692,7 @@ typedef struct _GK_NET
 static GPtrArray *s_net_ptr_array = NULL;
 
 static GK_NET *
-gk_net_new()
+gk_net_new(void)
 {
 	return g_new0(GK_NET, 1);
 }
@@ -828,7 +828,7 @@ typedef struct _GK_DISK
 static GPtrArray *s_disk_ptr_array = NULL;
 
 static GK_DISK *
-gk_disk_new()
+gk_disk_new(void)
 {
 	return g_new0(GK_DISK, 1);
 }
@@ -1484,7 +1484,7 @@ void gkrellm_sys_battery_read_data(void)
 		time_left);
 }
 
-gboolean gkrellm_sys_battery_init()
+gboolean gkrellm_sys_battery_init(void)
 	{
 	gkrellm_debug(DEBUG_SYSDEP, "INIT battery monitoring\n");
 	return TRUE;

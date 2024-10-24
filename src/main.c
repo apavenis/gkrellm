@@ -164,7 +164,7 @@ load_font(gchar *font_string, PangoFontDescription **gk_font,
 	}
 
 static void
-setup_fonts()
+setup_fonts(void)
 	{
 	load_font(_GK.large_font_string, &_GK.large_font, fail_large_font);
 	load_font(_GK.normal_font_string, &_GK.normal_font, fail_normal_font);
@@ -193,7 +193,7 @@ gkrellm_map_color_string(gchar *color_string, GdkColor *color)
 	}
 
 static void
-setup_colors()
+setup_colors(void)
 	{
 	GtkWidget	*win	= top_window;
 
@@ -417,7 +417,7 @@ gkrellm_start_timer(gint Hz)
 	}
 
 GtkWidget *
-gkrellm_get_top_window()
+gkrellm_get_top_window(void)
 	{
 	return top_window;
 	}
@@ -1263,7 +1263,7 @@ gkrellm_pack_side_frames(void)
 static gint	on_edge[4];		/* left, right, top, bottom */
 
 static void
-edge_record()
+edge_record(void)
 	{
 	gint	x, y, w, h;
 
@@ -1276,7 +1276,7 @@ edge_record()
 	}
 
 static void
-fix_edges()
+fix_edges(void)
 	{
 	gint	x, y, w, h, x0, y0, y_bottom;
 
@@ -1500,7 +1500,7 @@ gkrellm_spacers_hide(GkrellmMonitor *mon)
 	}
 
 static void
-create_widget_tree()
+create_widget_tree(void)
 	{
 	gchar		*title;
 #if !defined(WIN32)
@@ -1721,7 +1721,7 @@ cb_configure_notify(GtkWidget *widget, GdkEventConfigure *ev, gpointer data)
 	}
 
 void
-gkrellm_save_all()
+gkrellm_save_all(void)
 	{
 	gkrellm_net_save_data();
 	gkrellm_inet_save_data();
@@ -1779,7 +1779,7 @@ cb_delete_event(GtkWidget *widget, GdkEvent *event, gpointer data)
 	}
 
 static void
-cb_destroy_event()
+cb_destroy_event(void)
 	{
 	gtk_main_quit();
 	}
@@ -1831,7 +1831,7 @@ N_("\ndebug-level numbers are (bitwise OR to debug multiple sections):\n"
 };
 
 static void
-usage()
+usage(void)
 	{
 #ifdef WIN32
 	GtkWidget *dialog, *content_area, *scrolled, *text_view;
@@ -1873,7 +1873,7 @@ gkrellm_monitor_vbox(void)
 	}
 
 void
-gkrellm_build()
+gkrellm_build(void)
 	{
 	GkrellmMonitor		*mon;
 	GList		*list;
@@ -1969,7 +1969,7 @@ add_builtin(GkrellmMonitor *mon)
 	}
 
 static void
-load_builtin_monitors()
+load_builtin_monitors(void)
 	{
 	gkrellm_add_chart_style(NULL, "*");
 	gkrellm_add_meter_style(NULL, "*");

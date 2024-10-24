@@ -289,7 +289,7 @@ static GPtrArray *s_disk_ptr_array = NULL;
 
 
 static GK_DARWIN_DISK *
-gk_darwin_disk_new()
+gk_darwin_disk_new(void)
 {
 	return g_new0(GK_DARWIN_DISK, 1);
 }
