@@ -314,8 +314,8 @@ set_or_save_position(gint save)
 	}
 
 
-static gint
-update_monitors()
+static gboolean
+update_monitors(gpointer user_data)
 	{
 	GList			*list;
 	GkrellmMonitor			*mon;
@@ -411,8 +411,7 @@ gkrellm_start_timer(gint Hz)
 		{
 		interval = 1000 / Hz;
 		interval = interval * 60 / 63;	/* Compensate for overhead XXX */
-		timeout_id = g_timeout_add(interval,
-						(GSourceFunc) update_monitors,NULL);
+		timeout_id = g_timeout_add(interval, update_monitors, NULL);
 		}
 	}
 
