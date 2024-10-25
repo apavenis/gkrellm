@@ -241,34 +241,24 @@ draw_panel_label(GkrellmPanel *p, gboolean to_bg)
 	GkrellmLabel		*lbl	= p->label;
 	GkrellmTextstyle	*ts		= p->textstyle;
 	GkrellmMargin		*m;
-	gchar				*s;
 	gint				xdst;
 
-	if (   p->label_layout && lbl && ts
-		&& ((s = lbl->string) != NULL)
-		&& lbl->position >= 0
-	   )
+	if (p->label_layout && lbl && ts && lbl->string && lbl->position >= 0)
 		{
+		g_debug("%s: p=%p, to_bg=%d, lbl->string='%s', ts->effect=%d\n", __func__, p, to_bg, lbl->string, ts->effect);
 		m = gkrellm_get_style_margins(p->style);
-		xdst = gkrellm_label_x_position(lbl->position, p->w,
-								lbl->width, m->left);
+		xdst = gkrellm_label_x_position(lbl->position, p->w, lbl->width, m->left);
 		lbl->x_panel = xdst;
 		if (ts->effect)
 			{
-			gdk_draw_layout_with_colors(p->pixmap, _GK.text_GC,
-					xdst + 1, lbl->y_panel + 1, p->label_layout,
-					&ts->shadow_color, NULL);
+			gdk_draw_layout_with_colors(p->pixmap, _GK.text_GC, xdst + 1, lbl->y_panel + 1, p->label_layout, &ts->shadow_color, NULL);
 			if (to_bg)
-				gdk_draw_layout_with_colors(p->bg_pixmap, _GK.text_GC,
-						xdst + 1, lbl->y_panel + 1, p->label_layout,
-						&ts->shadow_color, NULL);
+				gdk_draw_layout_with_colors(p->bg_pixmap, _GK.text_GC, xdst + 1, lbl->y_panel + 1, p->label_layout, &ts->shadow_color, NULL);
 			}
 		gdk_gc_set_foreground(_GK.text_GC, &ts->color);
-		gdk_draw_layout(p->pixmap, _GK.text_GC, xdst,
-						lbl->y_panel, p->label_layout);
+		gdk_draw_layout(p->pixmap, _GK.text_GC, xdst, lbl->y_panel, p->label_layout);
 		if (to_bg)
-			gdk_draw_layout(p->bg_pixmap, _GK.text_GC, xdst,
-							lbl->y_panel, p->label_layout);
+			gdk_draw_layout(p->bg_pixmap, _GK.text_GC, xdst, lbl->y_panel, p->label_layout);
 		}
 	}
 
@@ -276,20 +266,16 @@ static void
 draw_panel(GkrellmPanel *p, gboolean to_screen)
 	{
 	if (!gkrellm_winop_draw_rootpixmap_onto_transparent_panel(p))
-		gkrellm_draw_drawable(p->bg_pixmap, p->bg_clean_pixmap,
-					0, 0, 0, 0, p->w, p->h);
+		gkrellm_draw_drawable(p->bg_pixmap, p->bg_clean_pixmap, 0, 0, 0, 0, p->w, p->h);
 
-	gkrellm_draw_drawable(p->pixmap, p->bg_pixmap,
-					0, 0, 0, 0, p->w, p->h);
+	gkrellm_draw_drawable(p->pixmap, p->bg_pixmap, 0, 0, 0, 0, p->w, p->h);
 	draw_panel_label(p, TRUE);
 
-	gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap,
-					0, 0, 0, 0, p->w, p->h);
+	gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap, 0, 0, 0, 0, p->w, p->h);
 
 	if (!to_screen)
 		return;
 
-	g_warning("%s: redrawing outside expose event\n", __func__);
 	gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap, 0, 0, 0, 0, p->w, p->h);
 	gkrellm_draw_panel_layers_force(p);
 	}
@@ -616,12 +602,15 @@ panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
 	gchar				*s;
 	gint				x, y;
 
-	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
+	cairo_t *cr = gdk_cairo_create(pixmap);
+	layout = pango_cairo_create_layout(cr);
+
 	rect.x = d->x;
 	rect.y = d->y;
 	rect.width = d->w;
 	rect.height = d->h;
-	gdk_gc_set_clip_rectangle(_GK.text_GC, &rect);
+	gdk_cairo_rectangle(cr, &rect);
+
 	for (list = d->text_list; list; list = list->next)
 		{
 		tx = (GkrellmText *) list->data;
@@ -680,18 +669,20 @@ panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
 		x += d->x;
 		y += d->y;
 
+		g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
 		if (ts->effect)
 			{
-			gdk_gc_set_foreground(_GK.text_GC, &ts->shadow_color);
-			gdk_draw_layout_with_colors(pixmap, _GK.text_GC,
-						x + 1, y + 1, layout,
-						&ts->shadow_color, NULL);
+			gdk_cairo_set_source_color(cr, &ts->shadow_color);
+			cairo_move_to(cr, x + 1, y + 1);
+			pango_cairo_show_layout(cr, layout);
 			}
-		gdk_gc_set_foreground(_GK.text_GC, &ts->color);
-		gdk_draw_layout(pixmap, _GK.text_GC, x, y, layout);
+
+		gdk_cairo_set_source_color(cr, &ts->color);
+		cairo_move_to(cr, x, y);
+		pango_cairo_show_layout(cr, layout);
 		}
-	gdk_gc_set_clip_rectangle(_GK.text_GC, NULL);
 	g_object_unref(layout);
+	cairo_destroy(cr);
 	}
 
   /* Draw text decals on a cache text layer to avoid high overhead Pango
@@ -721,15 +712,11 @@ panel_draw_decal_text_layer(GkrellmPanel *p)
 			{
 			if (d->flags & DF_MOVED)
 				{
-				gkrellm_draw_drawable(p->bg_text_layer_pixmap,
-					p->bg_pixmap,
-					d->x_old, d->y_old, d->x_old, d->y_old, d->w, d->h);
+				gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap, d->x_old, d->y_old, d->x_old, d->y_old, d->w, d->h);
 				d->flags &= ~DF_MOVED;
 				}
 			else
-				gkrellm_draw_drawable(p->bg_text_layer_pixmap,
-					p->bg_pixmap,
-					d->x, d->y,  d->x, d->y,   d->w, d->h);
+				gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap, d->x, d->y,  d->x, d->y, d->w, d->h);
 
 			panel_draw_decal_text_list(p->bg_text_layer_pixmap, d);
 			}
@@ -754,8 +741,7 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 		{
 		d = (GkrellmDecal *) list->data;
 		on_top = (d->flags & DF_TOP_LAYER);
-		is_non_overlapping_text_decal
-				= (d->text_list && !(d->flags & DF_TEXT_OVERLAPS));
+		is_non_overlapping_text_decal = (d->text_list && !(d->flags & DF_TEXT_OVERLAPS));
 
 		if (on_top && !top_layer)
 			do_top_layer = TRUE;
@@ -765,47 +751,39 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 			|| (!top_layer && (on_top || is_non_overlapping_text_decal))
 		   )
 			continue;
+
 		if (d->text_list)
+			{
+			g_debug("%s: drawing text list\n", __func__);
 			panel_draw_decal_text_list(p->pixmap, d);
+			}
 		else if (d->scroll_text)
 			{
 			x = d->x_off;
 			y = d->y_off;
 
 			// TODO: replacing with gkrellm_draw_drawable destroys uname text
-			gdk_draw_drawable(p->pixmap, _GK.draw1_GC, d->pixmap,
-						-x, -y, d->x, d->y, d->w, d->h);
+			g_debug("%s: drawing scroll pixmap\n", __func__);
+			gdk_draw_drawable(p->pixmap, _GK.draw1_GC, d->pixmap, -x, -y, d->x, d->y, d->w, d->h);
 			if (d->flags & DF_SCROLL_TEXT_H_LOOP)
 				{
 				x %= d->scroll_width;
 				if (x > 0)
 					{
-					gkrellm_draw_drawable(p->pixmap, d->pixmap,
-							d->scroll_width - x, -y,
-							d->x, d->y, x, d->h);
+					gkrellm_draw_drawable(p->pixmap, d->pixmap, d->scroll_width - x, -y, d->x, d->y, x, d->h);
 					}
-				else if (   x <= 0
-						 && (w = d->scroll_width + x) < d->w
-						)
+				else if (x <= 0 && (w = d->scroll_width + x) < d->w)
 					{
-					gkrellm_draw_drawable(p->pixmap, d->pixmap,
-							0, -y,
-							d->x + w, d->y, d->w - w, d->h);
+					gkrellm_draw_drawable(p->pixmap, d->pixmap, 0, -y, d->x + w, d->y, d->w - w, d->h);
 					}
 				}
 			if (d->flags & DF_SCROLL_TEXT_V_LOOP)
 				{
 				y %= d->scroll_height + d->y_ink;
 				if (y > 0)
-					gkrellm_draw_drawable(p->pixmap, d->pixmap,
-							-x, d->scroll_height + d->y_ink - y,
-							d->x, d->y, d->w, y);
-				else if (   y <= 0
-						 && (h = d->scroll_height + d->y_ink + y) < d->h
-						)
-					gkrellm_draw_drawable(p->pixmap, d->pixmap,
-							-x, 0,
-							d->x, d->y + h, d->w, d->h - h);
+					gkrellm_draw_drawable(p->pixmap, d->pixmap, -x, d->scroll_height + d->y_ink - y, d->x, d->y, d->w, y);
+				else if (y <= 0 && (h = d->scroll_height + d->y_ink + y) < d->h)
+					gkrellm_draw_drawable(p->pixmap, d->pixmap, -x, 0, d->x, d->y + h, d->w, d->h - h);
 				}
 			}
 		else
@@ -813,11 +791,12 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 			gdk_gc_set_clip_mask(_GK.draw3_GC, d->stencil);
 			gdk_gc_set_clip_origin(_GK.draw3_GC, d->x, d->y);
 			// TODO: replacing with gkrellm_draw_drawable destroys mail pixmap
-			gdk_draw_drawable(p->pixmap, _GK.draw3_GC, d->pixmap,
-						0, d->y_src, d->x, d->y, d->w, d->h);
+			g_debug("%s: drawing non-scroll pixmap\n", __func__);
+			gdk_draw_drawable(p->pixmap, _GK.draw3_GC, d->pixmap, 0, d->y_src, d->x, d->y, d->w, d->h);
 			restore_gc = TRUE;
 			}
 		}
+
 	if (restore_gc)
 		{
 		gdk_gc_set_clip_mask(_GK.draw3_GC, NULL);
@@ -844,6 +823,7 @@ push_krell_pixmaps(GkrellmPanel *p)
 		{
 		k = (GkrellmKrell *) list->data;
 		gdk_gc_set_clip_mask(_GK.text_GC, k->stencil);
+		restore_clip_mask = TRUE;
 		if (k->y0 != 0 || restore_clip_origin)
 			{
 			gdk_gc_set_clip_origin(_GK.text_GC, 0, k->y0);
@@ -851,9 +831,7 @@ push_krell_pixmaps(GkrellmPanel *p)
 			}
 		dr = &k->draw;
 		// TODO: migration to gkrellm_draw_drawable breaks mail pixmap
-		gdk_draw_drawable(p->pixmap, _GK.text_GC, k->pixmap,
-					dr->x_src, dr->y_src, dr->x_dst, dr->y_dst, dr->w, dr->h);
-		restore_clip_mask = TRUE;
+		gdk_draw_drawable(p->pixmap, _GK.text_GC, k->pixmap, dr->x_src, dr->y_src, dr->x_dst, dr->y_dst, dr->w, dr->h);
 		}
 	if (restore_clip_mask)
 		gdk_gc_set_clip_mask(_GK.text_GC, NULL);
@@ -874,9 +852,7 @@ gkrellm_draw_panel_layers(GkrellmPanel *p)
 
 	if (p->need_decal_overlap_check)
 		{
-		gkrellm_draw_drawable(p->bg_text_layer_pixmap,
-					p->bg_pixmap,
-					0, 0,  0, 0,  p->w, p->h);
+		gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap, 0, 0, 0, 0, p->w, p->h);
 		for (list = p->decal_list; list; list = list->next)
 			{
 			d = (GkrellmDecal *) list->data;
@@ -928,7 +904,6 @@ gkrellm_draw_panel_layers(GkrellmPanel *p)
 
 		if (gtk_widget_get_window(p->drawing_area))
 			{
-			g_warning("%s: redrawing outside expose event\n", __func__);
 			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap, 0, 0, 0, 0, p->w, p->h);
 			}
 		}

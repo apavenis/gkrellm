@@ -232,10 +232,7 @@ gkrellm_draw_decal_on_chart(GkrellmChart *cp, GkrellmDecal *d,
 				if (ts->effect)
 					{
 					gdk_gc_set_foreground(_GK.text_GC, &ts->shadow_color);
-					gdk_draw_layout_with_colors(cp->bg_text_pixmap,
-							_GK.text_GC,
-							x + 1, y + 1, layout,
-							&ts->shadow_color, NULL);
+					gdk_draw_layout_with_colors(cp->bg_text_pixmap, _GK.text_GC, x + 1, y + 1, layout, &ts->shadow_color, NULL);
 					}
 				gdk_gc_set_foreground(_GK.text_GC, &ts->color);
 				gdk_draw_layout(cp->bg_text_pixmap, _GK.text_GC, x, y, layout);
@@ -784,6 +781,7 @@ gkrellm_decal_scroll_text_set_internal(GkrellmPanel *p, GkrellmDecal *d,
 					d->scroll_height + b->top + b->bottom); /* XXX */
 		}
 
+	g_debug("%s: text='%s'\n", __func__, text);
 	ts = &d->text_style;
 	if (ts->effect)
 		{
@@ -865,7 +863,6 @@ gkrellm_remove_krell(GkrellmPanel *p, GkrellmKrell *k)
 		gkrellm_draw_drawable(p->pixmap, p->bg_pixmap, dr->x_dst, dr->y_dst, dr->x_dst, dr->y_dst, dr->w, dr->h);
 		if (p->drawing_area && gtk_widget_get_window(p->drawing_area))
 			{
-			g_warning("%s: redrawing outside expose event\n", __func__);
 			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->bg_pixmap, dr->x_dst, dr->y_dst, dr->x_dst, dr->y_dst, dr->w, dr->h);
 			}
 		gkrellm_draw_panel_layers_force(p);
@@ -1154,7 +1151,6 @@ _remove_decal(GkrellmPanel *p, GkrellmDecal *d)
 		gkrellm_draw_drawable(p->pixmap, p->bg_pixmap, d->x, d->y,  d->x, d->y, d->w, d->h);
 		if (p->drawing_area && gtk_widget_get_window(p->drawing_area))
 			{
-			g_warning("%s: redrawing outside expose event\n", __func__);
 			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->bg_pixmap, d->x, d->y, d->x, d->y, d->w, d->h);
 			}
 		gkrellm_draw_panel_layers_force(p);

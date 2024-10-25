@@ -146,7 +146,6 @@ gkrellm_draw_chart_to_screen(GkrellmChart *cp)
 	/* Draw the expose pixmap onto the screen.
 	*/
 	if (cp && gtk_widget_get_window(cp->drawing_area))
-		g_warning("%s: redrawing outside expose event\n", __func__);
 		gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, 0, 0, 0, cp->w, cp->h);
 	}
 

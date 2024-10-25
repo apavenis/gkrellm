@@ -394,8 +394,7 @@ draw_inet_mark_data(InetMon *in, gint minute_mark)
 						cp->x + n, cp->h - 1, cp->x + n, y);
 		}
 
-	g_warning("%s: redrawing outside expose event\n", __func__);
-	gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, y,  0, y,  cp->w, cp->y);
+	gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, y, 0, y, cp->w, cp->y);
 	}
 
 static void

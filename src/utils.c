@@ -434,6 +434,7 @@ gkrellm_gdk_draw_string(GdkDrawable *drawable, PangoFontDescription *font_desc,
 	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
 	pango_layout_set_font_description(layout, font_desc);
 	pango_layout_set_text(layout, string, strlen(string));
+	g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
 	gdk_draw_layout(drawable, gc, x, y, layout);
 	g_object_unref(layout);
 	}
@@ -448,6 +449,7 @@ gkrellm_gdk_draw_string_markup(GdkDrawable *drawable,
 	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
 	pango_layout_set_font_description(layout, font_desc);
 	pango_layout_set_markup(layout, string, strlen(string));
+	g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
 	gdk_draw_layout(drawable, gc, x, y, layout);
 	g_object_unref(layout);
 	}
@@ -462,6 +464,7 @@ gkrellm_gdk_draw_text(GdkDrawable *drawable, PangoFontDescription *font_desc,
 	pango_layout_set_font_description(layout, font_desc);
 	if (g_utf8_validate(string, -1, NULL))
 		pango_layout_set_text(layout, string, len);
+	g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
 	gdk_draw_layout(drawable, gc, x, y, layout);
 	g_object_unref(layout);
 	}
@@ -476,6 +479,7 @@ gkrellm_gdk_draw_text_markup(GdkDrawable *drawable,
 	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
 	pango_layout_set_font_description(layout, font_desc);
 	pango_layout_set_markup(layout, string, len);
+	g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
 	gdk_draw_layout(drawable, gc, x, y, layout);
 	g_object_unref(layout);
 	}

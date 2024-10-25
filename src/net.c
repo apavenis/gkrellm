@@ -2097,8 +2097,7 @@ create_net_timer(GtkWidget *vbox, gint first_create)
 		y = time_decal->y - tb->top;
 		gkrellm_paste_piximage(bg_timer_piximage, p->pixmap, x, y, w, h);
 		gkrellm_paste_piximage(bg_timer_piximage, p->bg_pixmap, x, y, w, h);
-		gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap,
-                0, 0,  0, 0,  p->w, p->h);
+		gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap, 0, 0, 0, 0, p->w, p->h);
 
 		}
 
