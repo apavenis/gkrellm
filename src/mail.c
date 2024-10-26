@@ -40,16 +40,8 @@
 
 #include	"pixmaps/mail/decal_mail.xpm"
 
-#if defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(__DragonFly__)
-#define HAVE_MD5_H
-#endif
-
 #if defined(HAVE_GNUTLS)
 #include <gnutls/openssl.h>
-
-#define MD5Init		MD5_Init
-#define MD5Update	MD5_Update
-#define MD5Final	MD5_Final
 
 #if GNUTLS_VERSION_NUMBER <= 0x020b00
 #include <gcrypt.h>
@@ -100,16 +92,6 @@ static struct gcry_thread_cbs gk_gcry_threads_glib = {
 
 #if defined(HAVE_SSL)
 #include <openssl/ssl.h>
-#include <openssl/md5.h>
-#define MD5Init		MD5_Init
-#define MD5Update	MD5_Update
-#define MD5Final	MD5_Final
-#else
-#if defined(HAVE_MD5_H)
-#include <md5.h>
-#else
-#include "md5.h"
-#endif
 #endif
 #endif
 
@@ -895,18 +877,18 @@ hmac_md5(unsigned char *password,  size_t pass_len,
 	unsigned char opad[64];
 	unsigned char hash_passwd[16];
 
-	MD5_CTX ctx;
-
 	if (resp_len != 16)
 		return;
 
+	GChecksum *checksum = g_checksum_new(G_CHECKSUM_MD5);
+
 	if (pass_len > sizeof(ipad))
 		{
-		MD5Init(&ctx);
-		MD5Update(&ctx, password, pass_len);
-		MD5Final(hash_passwd, &ctx);
-		password = hash_passwd;
+		g_checksum_update(checksum, password, pass_len);
 		pass_len = sizeof(hash_passwd);
+		password = hash_passwd;
+		g_checksum_get_digest(checksum, hash_passwd, &pass_len);
+		g_checksum_reset(checksum);
 		}
 
 	memset(ipad, 0, sizeof(ipad));
@@ -920,15 +902,15 @@ hmac_md5(unsigned char *password,  size_t pass_len,
 		opad[i] ^= 0x5c;
 		}
 
-	MD5Init(&ctx);
-	MD5Update(&ctx, ipad, sizeof(ipad));
-	MD5Update(&ctx, challenge, chal_len);
-	MD5Final(response, &ctx);
+	g_checksum_update(checksum, ipad, sizeof(ipad));
+	g_checksum_update(checksum, challenge, chal_len);
+	g_checksum_get_digest(checksum, response, &resp_len);
+	g_checksum_reset(checksum);
 
-	MD5Init(&ctx);
-	MD5Update(&ctx, opad, sizeof(opad));
-	MD5Update(&ctx, response, resp_len);
-	MD5Final(response, &ctx);
+	g_checksum_update(checksum, opad, sizeof(opad));
+	g_checksum_update(checksum, response, resp_len);
+	g_checksum_get_digest(checksum, response, &resp_len);
+	g_checksum_free(checksum);
 	}
 
 /* authenticate as per RFC2195 */
@@ -1109,12 +1091,7 @@ check_pop3(Mailbox *mbox)
 
 	if (account->authmech == AUTH_APOP)
 		{
-		static const gchar hex[] = "0123456789abcdef";
-		MD5_CTX ctx;
-		gint	i;
 		gchar	*key, *p;
-		guchar	digest[16];
-		gchar	ascii_digest[33];
 
 		if ((key = strchr(challenge, '<')) == NULL)
 			{
@@ -1131,17 +1108,10 @@ check_pop3(Mailbox *mbox)
 		*(p + 1) = '\0';
 		snprintf(line, sizeof(line), "%s%s", key, account->password);
 		g_free(challenge);
-		MD5Init(&ctx);
-		MD5Update(&ctx, (unsigned char *)line, strlen(line));
-		MD5Final(digest, &ctx);
-		for (i = 0;  i < 16;  i++)
-			{
-			ascii_digest[i + i] = hex[digest[i] >> 4];
-			ascii_digest[i + i + 1] = hex[digest[i] & 0x0f];
-			}
-		ascii_digest[i + i] = '\0';
+		gchar *ascii_digest = g_compute_checksum_for_string(G_CHECKSUM_MD5, line, -1);
 		snprintf(line, sizeof(line),
 			 "APOP %s %s\r\n", account->username, ascii_digest);
+		g_free(ascii_digest);
 		server_command(&conn, mbox, line);
 		}
 	else if (account->authmech == AUTH_CRAM_MD5)
