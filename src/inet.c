@@ -1932,12 +1932,6 @@ create_inet_tab(GtkWidget *tab_vbox)
 			G_CALLBACK(cb_delete), NULL);
 	gtk_box_pack_start(GTK_BOX(hbox), button, TRUE, TRUE, 0);
 
-	/* everybody knows about CNTL click, right? */
-//	button = gtk_button_new_from_stock(GTK_STOCK_NEW);
-//	g_signal_connect(G_OBJECT(button), "clicked",
-//			G_CALLBACK(reset_entries), NULL);
-//	gtk_box_pack_start(GTK_BOX(hbox), button, TRUE, TRUE, 0);
-
 	button = gtk_button_new_from_stock(GTK_STOCK_ADD);
 	g_signal_connect(G_OBJECT(button), "clicked",
 			G_CALLBACK(cb_enter), NULL);

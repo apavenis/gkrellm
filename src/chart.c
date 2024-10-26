@@ -1754,17 +1754,6 @@ render_chart_margin_spacers(GkrellmChart *cp)
 		gtk_widget_hide(bs->vbox);
 	}
 
-#if 0
-static gboolean
-cb_chart_map_event(GtkWidget *widget, GdkEvent *event, GkrellmChart *cp)
-    {
-    gdk_window_get_position(gtk_widget_get_window(cp->drawing_area), NULL, &cp->y_mapped);
-	if (_GK.frame_left_chart_overlap > 0 || _GK.frame_right_chart_overlap > 0)
-		_GK.need_frame_packing = TRUE;
-    return FALSE;
-    }
-#endif
-
 static gboolean
 cb_chart_size_allocate(GtkWidget *widget, GtkAllocation *size,
 				GkrellmChart *cp)
@@ -1882,8 +1871,6 @@ gkrellm_chart_create(GtkWidget *vbox, GkrellmMonitor *mon, GkrellmChart *cp,
 		cp->style_id = style_id;
 		insert_in_chartlist(cp);
 		cp->y_mapped = -1;
-//		g_signal_connect(G_OBJECT (cp->drawing_area), "map_event",
-//					G_CALLBACK(cb_chart_map_event), cp);
 		g_signal_connect(G_OBJECT (cp->drawing_area), "size-allocate",
 					G_CALLBACK(cb_chart_size_allocate), cp);
 		}
