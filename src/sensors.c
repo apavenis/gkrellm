@@ -1414,9 +1414,9 @@ make_temperature_panel(GtkWidget *vbox, gint first_create)
 	draw_bezels(pTemp, temperature_list, 0, 0, 1);
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(pTemp->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(pTemp->drawing_area), "expose-event",
 				G_CALLBACK(expose_event), pTemp);
-		g_signal_connect(G_OBJECT(pTemp->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(pTemp->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pTemp);
 		}
 	draw_temperatures(TRUE);
@@ -1473,9 +1473,9 @@ make_fan_panel(GtkWidget *vbox, gint first_create)
 	draw_bezels(pFan, fan_list, 0, 0, 0);
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(pFan->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(pFan->drawing_area), "expose-event",
 				G_CALLBACK(expose_event), pFan);
-		g_signal_connect(G_OBJECT(pFan->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(pFan->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pFan);
 		}
 	draw_fans(TRUE);
@@ -1506,9 +1506,9 @@ make_volt_panel(GtkWidget *vbox, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(pVolt->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(pVolt->drawing_area), "expose-event",
 				G_CALLBACK(expose_event), pVolt);
-		g_signal_connect(G_OBJECT(pVolt->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(pVolt->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pVolt);
 		}
 	draw_voltages(NULL, TRUE);
@@ -2738,11 +2738,11 @@ create_sensors_tab(GtkWidget *tab_vbox)
 	treeview = GTK_TREE_VIEW(gtk_tree_view_new_with_model(model));
 	gtk_tree_view_set_rules_hint(treeview, TRUE);
 	gtk_tree_view_set_reorderable(treeview, TRUE);
-	g_signal_connect(G_OBJECT(treeview), "drag_begin",
+	g_signal_connect(G_OBJECT(treeview), "drag-begin",
 				G_CALLBACK(cb_drag_begin), NULL);
-	g_signal_connect(G_OBJECT(treeview), "drag_end",
+	g_signal_connect(G_OBJECT(treeview), "drag-end",
 				G_CALLBACK(cb_drag_end), NULL);
-	g_signal_connect(G_OBJECT(treeview), "delete_event",
+	g_signal_connect(G_OBJECT(treeview), "delete-event",
 				G_CALLBACK(cb_config_deleted), NULL);
 
 	renderer = gtk_cell_renderer_text_new();

@@ -457,7 +457,7 @@ create_hostname(GtkWidget *vbox, gint first_create)
 	gkrellm_panel_create(vbox, mon_host, host);
 
 	if (first_create)
-		g_signal_connect(G_OBJECT(host->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(host->drawing_area), "expose-event",
 				G_CALLBACK(host_expose_event), NULL);
 
 	hostname_visible = _GK.enable_hostname;

@@ -601,7 +601,7 @@ gkrellm_gtk_spin_button(GtkWidget *box, GtkWidget **spin_button, gfloat value,
 	if (!data)
 		data = (gpointer) spin;
 	if (cb_func)
-		g_signal_connect(G_OBJECT(adj), "value_changed",
+		g_signal_connect(G_OBJECT(adj), "value-changed",
 				G_CALLBACK(cb_func), data);
 	if (box)
 		{
@@ -2286,7 +2286,7 @@ create_config_window(void)
 	selected_monitor = NULL;
 
 	config_window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-	g_signal_connect(G_OBJECT(config_window), "delete_event",
+	g_signal_connect(G_OBJECT(config_window), "delete-event",
 			G_CALLBACK(close_config), GINT_TO_POINTER(1));
 
 	config_name = gkrellm_make_config_file_name(NULL, "GKrellM");

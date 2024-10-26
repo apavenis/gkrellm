@@ -1509,7 +1509,7 @@ cb_place_button(GtkWidget *widget, gpointer data)
 	if (!place_plugin_window)
 		{
 		place_plugin_window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-		g_signal_connect(G_OBJECT(place_plugin_window), "delete_event",
+		g_signal_connect(G_OBJECT(place_plugin_window), "delete-event",
 				G_CALLBACK(place_plugin_window_delete_event), NULL);
 		gtk_window_set_title(GTK_WINDOW(place_plugin_window),
 				_("GKrellM Place Plugin"));

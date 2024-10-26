@@ -807,14 +807,14 @@ create_disk_monitor(DiskMon *disk, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(cp->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "expose-event",
 				G_CALLBACK(disk_expose_event), NULL);
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
 				G_CALLBACK(disk_expose_event), NULL);
 
-		g_signal_connect(G_OBJECT(cp->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "button-press-event",
 				G_CALLBACK(cb_disk_extra), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 		}
 	else

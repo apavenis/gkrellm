@@ -450,7 +450,7 @@ gkrellm_panel_create(GtkWidget *vbox, GkrellmMonitor *mon, GkrellmPanel *p)
 		gtk_widget_realize(p->drawing_area);
 		panel_list = g_list_append(panel_list, p);
 		p->y_mapped = -1;
-		g_signal_connect(G_OBJECT (p->drawing_area), "size_allocate",
+		g_signal_connect(G_OBJECT (p->drawing_area), "size-allocate",
 					G_CALLBACK(cb_panel_size_allocate), p);
 		}
 	gtk_widget_set_size_request(p->drawing_area, p->w, p->h);

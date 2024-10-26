@@ -1884,7 +1884,7 @@ gkrellm_chart_create(GtkWidget *vbox, GkrellmMonitor *mon, GkrellmChart *cp,
 		cp->y_mapped = -1;
 //		g_signal_connect(G_OBJECT (cp->drawing_area), "map_event",
 //					G_CALLBACK(cb_chart_map_event), cp);
-		g_signal_connect(G_OBJECT (cp->drawing_area), "size_allocate",
+		g_signal_connect(G_OBJECT (cp->drawing_area), "size-allocate",
 					G_CALLBACK(cb_chart_size_allocate), cp);
 		}
 	else
@@ -2560,7 +2560,7 @@ gkrellm_chartconfig_window_create(GkrellmChart *cp)
 		return;
 		}
 	cp->config_window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-	g_signal_connect(G_OBJECT(cp->config_window), "delete_event",
+	g_signal_connect(G_OBJECT(cp->config_window), "delete-event",
 			G_CALLBACK(chart_config_window_delete_event), cp);
 
 	p = cp->panel;

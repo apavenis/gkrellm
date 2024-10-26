@@ -1219,19 +1219,19 @@ fs_monitor_create(GtkWidget *vbox, FSmon *fs, gint index, gint first_create)
 		}
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(p->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "expose-event",
 				G_CALLBACK(fs_expose_event), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area),"button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area),"button-press-event",
 				G_CALLBACK(cb_panel_press), fs);
-		g_signal_connect(G_OBJECT(p->drawing_area),"button_release_event",
+		g_signal_connect(G_OBJECT(p->drawing_area),"button-release-event",
 				G_CALLBACK(cb_panel_release), fs);
-		g_signal_connect(G_OBJECT(p->drawing_area),"scroll_event",
+		g_signal_connect(G_OBJECT(p->drawing_area),"scroll-event",
 				G_CALLBACK(cb_panel_scroll), fs);
-		g_signal_connect(G_OBJECT(p->drawing_area),"motion_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area),"motion-notify-event",
 				G_CALLBACK(cb_panel_motion), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "enter_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "enter-notify-event",
 				G_CALLBACK(cb_panel_enter), fs);
-		g_signal_connect(G_OBJECT(p->drawing_area), "leave_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "leave-notify-event",
 				G_CALLBACK(cb_panel_leave), fs);
 		if (   !secondary_monitors_shown && fs->secondary
 			&& (!fs_is_mounted(fs) || !fs->show_if_mounted))
@@ -2393,9 +2393,9 @@ create_fs_panels_page(GtkWidget *vbox)
 	g_object_unref(G_OBJECT(model));
 	gtk_tree_view_set_rules_hint(treeview, TRUE);
 	gtk_tree_view_set_reorderable(treeview, TRUE);
-	g_signal_connect(G_OBJECT(treeview), "drag_begin",
+	g_signal_connect(G_OBJECT(treeview), "drag-begin",
 				G_CALLBACK(cb_drag_begin), NULL);
-	g_signal_connect(G_OBJECT(treeview), "drag_end",
+	g_signal_connect(G_OBJECT(treeview), "drag-end",
 				G_CALLBACK(cb_drag_end), NULL);
 
 	renderer = gtk_cell_renderer_text_new();

@@ -918,9 +918,9 @@ chart_create(InetMon *in, GkrellmChart *cp, GkrellmChartconfig **cfp,
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (cp->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (cp->drawing_area), "expose-event",
 				G_CALLBACK(inet_expose_event), NULL);
-		g_signal_connect(G_OBJECT(cp->drawing_area),"button_press_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area),"button-press-event",
 				G_CALLBACK(cb_inet_extra), NULL);
 		}
 	}
@@ -993,9 +993,9 @@ create_inet_monitor(GtkWidget *vbox1, InetMon *in, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(p->drawing_area),"expose_event",
+		g_signal_connect(G_OBJECT(p->drawing_area),"expose-event",
 				G_CALLBACK(inet_expose_event), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 
 		gtk_widget_show(vbox);
@@ -1957,7 +1957,7 @@ create_inet_tab(GtkWidget *tab_vbox)
 	g_object_unref(G_OBJECT(model));
 	gtk_tree_view_set_rules_hint(treeview, TRUE);
 	gtk_tree_view_set_reorderable(treeview, TRUE);
-	g_signal_connect(G_OBJECT(treeview), "drag_end",
+	g_signal_connect(G_OBJECT(treeview), "drag-end",
 				G_CALLBACK(cb_drag_end), NULL);
 
 	renderer = gtk_cell_renderer_text_new();

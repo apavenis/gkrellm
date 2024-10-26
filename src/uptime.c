@@ -194,7 +194,7 @@ create_uptime(GtkWidget *vbox, gint first_create)
 		gkrellm_spacers_show(mon_uptime);
 
 	if (first_create)
-		g_signal_connect(G_OBJECT (uptime->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(uptime->drawing_area), "expose-event",
 				G_CALLBACK(uptime_expose_event), NULL);
 	gkrellm_setup_launcher(uptime, &launch, METER_PANEL_TYPE, 0);
 

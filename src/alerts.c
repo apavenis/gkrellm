@@ -1159,7 +1159,7 @@ gkrellm_alert_config_window(GkrellmAlert **ap)
 	if (!alert->config_window)
 		{
 		alert->config_window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-		g_signal_connect(G_OBJECT(alert->config_window), "delete_event",
+		g_signal_connect(G_OBJECT(alert->config_window), "delete-event",
 				G_CALLBACK(alert_config_window_delete_event), ap);
 		gtk_window_set_title(GTK_WINDOW(alert->config_window),
 				_("GKrellM Set Alerts"));

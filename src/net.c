@@ -775,7 +775,7 @@ net_stats_window_show(NetMon *net)
 	gtk_window_set_wmclass(GTK_WINDOW(stats_window),
 				"Gkrellm_netstats", "Gkrellm");
 
-	g_signal_connect(G_OBJECT(stats_window), "configure_event",
+	g_signal_connect(G_OBJECT(stats_window), "configure-event",
 				G_CALLBACK(net_stats_window_configure_cb), NULL);
 	gtk_window_set_default_size(GTK_WINDOW(stats_window),
 				-1, net_stats_window_height);
@@ -1613,20 +1613,20 @@ create_net_monitor(GtkWidget *vbox, NetMon *net, gint first_create)
 	net->new_text_format = TRUE;
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (cp->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (cp->drawing_area), "expose-event",
 					G_CALLBACK(net_expose_event), NULL);
-		g_signal_connect(G_OBJECT(cp->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "button-press-event",
 					G_CALLBACK(cb_chart_press), net);
-		g_signal_connect(G_OBJECT(cp->drawing_area), "button_release_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "button-release-event",
 					G_CALLBACK(cb_chart_release), net);
-		g_signal_connect(G_OBJECT(cp->drawing_area), "enter_notify_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "enter-notify-event",
 					G_CALLBACK(cb_chart_enter), net);
-		g_signal_connect(G_OBJECT(cp->drawing_area), "leave_notify_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "leave-notify-event",
 					G_CALLBACK(cb_chart_leave), net);
 
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
 					G_CALLBACK(net_expose_event), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 					G_CALLBACK(cb_panel_press), NULL);
 
 		gtk_widget_show_all(net->vbox);
@@ -2074,13 +2074,13 @@ create_net_timer(GtkWidget *vbox, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
 					G_CALLBACK(net_expose_event), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_release_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-release-event",
 					G_CALLBACK(cb_timer_button_release), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "leave_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "leave-notify-event",
 					G_CALLBACK(cb_timer_button_release), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 					G_CALLBACK(cb_timer_button_press), NULL);
 		}
 

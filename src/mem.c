@@ -724,9 +724,9 @@ create_chart(MeminfoChart *mc, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(cp->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "expose-event",
 					G_CALLBACK(meminfo_expose_event), NULL);
-		g_signal_connect(G_OBJECT(cp->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "button-press-event",
 					G_CALLBACK(cb_extra), mc);
 		gtk_widget_show(mc->vbox);
 		}
@@ -739,17 +739,17 @@ create_chart(MeminfoChart *mc, gint first_create)
 static void
 connect_panel_signals(GkrellmPanel *p, MeminfoMeter *mm)
 		{
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
 					G_CALLBACK(meminfo_expose_event), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 					G_CALLBACK(cb_panel_press), mm);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_release_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-release-event",
 					G_CALLBACK(cb_panel_release), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "motion_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "motion-notify-event",
 					G_CALLBACK(cb_panel_motion), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "enter_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "enter-notify-event",
 					G_CALLBACK(cb_panel_enter), mm);
-		g_signal_connect(G_OBJECT(p->drawing_area), "leave_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "leave-notify-event",
 					G_CALLBACK(cb_panel_leave), mm);
 		}
 

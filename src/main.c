@@ -2294,35 +2294,35 @@ main(gint argc, gchar **argv)
 					G_CALLBACK(gkrellm_read_theme_event), NULL);
 		}
 
-	g_signal_connect(G_OBJECT(gtree.window), "delete_event",
+	g_signal_connect(G_OBJECT(gtree.window), "delete-event",
 				G_CALLBACK(cb_delete_event), NULL);
 	g_signal_connect(G_OBJECT(gtree.window), "destroy",
 				G_CALLBACK(cb_destroy_event), NULL);
-	g_signal_connect(G_OBJECT(gtree.window), "configure_event",
+	g_signal_connect(G_OBJECT(gtree.window), "configure-event",
 				G_CALLBACK(cb_configure_notify), NULL);
-	g_signal_connect(G_OBJECT(gtree.window), "map_event",
+	g_signal_connect(G_OBJECT(gtree.window), "map-event",
 				G_CALLBACK(cb_map_event), NULL);
-	g_signal_connect(G_OBJECT(gtree.window), "size_allocate",
+	g_signal_connect(G_OBJECT(gtree.window), "size-allocate",
 				G_CALLBACK(cb_size_allocate), NULL);
-	g_signal_connect(G_OBJECT(gtree.window), "client_event",
+	g_signal_connect(G_OBJECT(gtree.window), "client-event",
 				G_CALLBACK(cb_client_event), NULL);
 
-	g_signal_connect(G_OBJECT(gtree.top0_event_box), "button_press_event",
+	g_signal_connect(G_OBJECT(gtree.top0_event_box), "button-press-event",
 				G_CALLBACK(top_frame_button_press), NULL );
-	g_signal_connect(G_OBJECT(gtree.top1_event_box), "button_press_event",
+	g_signal_connect(G_OBJECT(gtree.top1_event_box), "button-press-event",
 				G_CALLBACK(top_frame_button_press), NULL );
-	g_signal_connect(G_OBJECT(gtree.top0_event_box), "motion_notify_event",
+	g_signal_connect(G_OBJECT(gtree.top0_event_box), "motion-notify-event",
 				G_CALLBACK(gkrellm_motion), NULL);
-	g_signal_connect(G_OBJECT(gtree.top1_event_box), "motion_notify_event",
+	g_signal_connect(G_OBJECT(gtree.top1_event_box), "motion-notify-event",
 				G_CALLBACK(gkrellm_motion), NULL);
-	g_signal_connect(G_OBJECT(gtree.top0_event_box), "button_release_event",
+	g_signal_connect(G_OBJECT(gtree.top0_event_box), "button-release-event",
 				G_CALLBACK(top_frame_button_release), NULL );
-	g_signal_connect(G_OBJECT(gtree.top1_event_box), "button_release_event",
+	g_signal_connect(G_OBJECT(gtree.top1_event_box), "button-release-event",
 				G_CALLBACK(top_frame_button_release), NULL );
 
-	g_signal_connect(G_OBJECT(gtree.left_event_box), "button_press_event",
+	g_signal_connect(G_OBJECT(gtree.left_event_box), "button-press-event",
 				G_CALLBACK(side_frame_button_press), NULL );
-	g_signal_connect(G_OBJECT(gtree.right_event_box), "button_press_event",
+	g_signal_connect(G_OBJECT(gtree.right_event_box), "button-press-event",
 				G_CALLBACK(side_frame_button_press), NULL );
 
 	ui_manager = gkrellm_create_ui_manager_popup();

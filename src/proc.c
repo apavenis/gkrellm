@@ -585,13 +585,13 @@ create_proc_monitor(GtkWidget *vbox, gint first_create)
 	new_text_format = TRUE;
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(cp->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area), "expose-event",
 				G_CALLBACK(proc_expose_event), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "expose-event",
 				G_CALLBACK(proc_expose_event), NULL);
-		g_signal_connect(G_OBJECT(cp->drawing_area),"button_press_event",
+		g_signal_connect(G_OBJECT(cp->drawing_area),"button-press-event",
 				G_CALLBACK(cb_proc_extra), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 		}
 	else

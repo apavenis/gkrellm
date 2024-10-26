@@ -289,12 +289,12 @@ create_calendar_panel(GtkWidget *vbox, gint first_create)
 		*/
 		extern void gkrellm_motion(GtkWidget *, GdkEventMotion *, gpointer);
 
-		g_signal_connect(G_OBJECT(pcal->drawing_area), "motion_notify_event",
+		g_signal_connect(G_OBJECT(pcal->drawing_area), "motion-notify-event",
 				G_CALLBACK(gkrellm_motion), NULL);
 
-		g_signal_connect(G_OBJECT (pcal->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (pcal->drawing_area), "expose-event",
 				G_CALLBACK(expose_event), NULL);
-		g_signal_connect(G_OBJECT(pcal->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(pcal->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 		}
 	gkrellm_setup_launcher(pcal, &cal_launch, METER_PANEL_TYPE, 0);
@@ -393,9 +393,9 @@ create_clock_panel(GtkWidget *vbox, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (pclock->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT (pclock->drawing_area), "expose-event",
 				G_CALLBACK(expose_event), NULL);
-		g_signal_connect(G_OBJECT(pclock->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(pclock->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 		}
 	gkrellm_setup_launcher(pclock, &clock_launch, METER_PANEL_TYPE, 0);

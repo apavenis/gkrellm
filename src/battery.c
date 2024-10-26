@@ -635,13 +635,13 @@ create_battery_panel(Battery *bat, gboolean first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(p->drawing_area), "expose_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "expose-event",
 				G_CALLBACK(cb_expose_event), p);
-		g_signal_connect(G_OBJECT(p->drawing_area), "button_press_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), bat);
-		g_signal_connect(G_OBJECT(p->drawing_area), "enter_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "enter-notify-event",
                 G_CALLBACK(cb_panel_enter), bat);
-		g_signal_connect(G_OBJECT(p->drawing_area), "leave_notify_event",
+		g_signal_connect(G_OBJECT(p->drawing_area), "leave-notify-event",
                 G_CALLBACK(cb_panel_leave), bat);
 		 }
 
