@@ -2301,7 +2301,7 @@ create_fs_panels_page(GtkWidget *vbox)
 				((Mount *)list->data)->directory);
 		}
 	gtk_combo_box_set_active(GTK_COMBO_BOX(dir_combo_box), -1);
-	g_signal_connect(G_OBJECT(GTK_COMBO_BOX(dir_combo_box)),
+	g_signal_connect(G_OBJECT(dir_combo_box),
 			"changed", G_CALLBACK(cb_combo_changed), NULL);
 
 	vbox1 = gtk_vbox_new(FALSE, 0);
@@ -2572,7 +2572,7 @@ fs_tab_create(GtkWidget *tab_vbox)
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(data_format_combo_box), ALT1_DATA_FORMAT);
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(data_format_combo_box), ALT2_DATA_FORMAT);
 	gtk_combo_box_set_active(GTK_COMBO_BOX(data_format_combo_box), 0);
-	g_signal_connect(G_OBJECT(GTK_COMBO_BOX(data_format_combo_box)), "changed",
+	g_signal_connect(G_OBJECT(data_format_combo_box), "changed",
 			G_CALLBACK(cb_data_format), NULL);
 
 /* --Info tab */

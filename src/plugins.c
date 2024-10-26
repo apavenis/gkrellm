@@ -1761,7 +1761,7 @@ gkrellm_plugins_config_create(GtkWidget *tab_vbox)
 
 	place_button = gtk_button_new_with_label(_("Place"));
 	gtk_box_pack_start(GTK_BOX(hbox), place_button, TRUE, TRUE, 0);
-	g_signal_connect(G_OBJECT(GTK_BUTTON(place_button)), "clicked",
+	g_signal_connect(G_OBJECT(place_button), "clicked",
 			G_CALLBACK(cb_place_button), NULL);
 	gtk_widget_set_sensitive(place_button, FALSE);
 

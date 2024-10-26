@@ -1365,7 +1365,7 @@ create_meminfo_tab(GtkWidget *tab_vbox)
 	gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(text_format_combo_box),
 		"\\ww\\C\\f$M\\D3\\f\\ai\\.$i\\D0\\f\\ao\\.$o");
 	gtk_combo_box_set_active(GTK_COMBO_BOX(text_format_combo_box), 0);
-	g_signal_connect(G_OBJECT(GTK_COMBO_BOX(text_format_combo_box)), "changed",
+	g_signal_connect(G_OBJECT(text_format_combo_box), "changed",
 			G_CALLBACK(cb_text_format), NULL);
 
 	vbox1 = gkrellm_gtk_category_vbox(vbox,
@@ -1387,7 +1387,7 @@ create_meminfo_tab(GtkWidget *tab_vbox)
 		_("$t - $u used  $s sh  $b bf  $c ca"));
 	gtk_entry_set_text(GTK_ENTRY(gtk_bin_get_child(GTK_BIN(mem_format_combo_box))),
 			mem.data_format);
-	g_signal_connect(G_OBJECT(GTK_COMBO_BOX(mem_format_combo_box)), "changed",
+	g_signal_connect(G_OBJECT(mem_format_combo_box), "changed",
 			G_CALLBACK(cb_mem_format), NULL);
 	label = gtk_label_new(_("Mem"));
 	gtk_label_set_justify(GTK_LABEL(label), GTK_JUSTIFY_LEFT);
@@ -1408,7 +1408,7 @@ create_meminfo_tab(GtkWidget *tab_vbox)
 		_("$t - $U"));
 	gtk_entry_set_text(GTK_ENTRY(gtk_bin_get_child(GTK_BIN(swap_format_combo_box))),
 			swap.data_format);
-	g_signal_connect(G_OBJECT(GTK_COMBO_BOX(swap_format_combo_box)), "changed",
+	g_signal_connect(G_OBJECT(swap_format_combo_box), "changed",
 			G_CALLBACK(cb_swap_format), NULL);
 	label = gtk_label_new(_("Swap"));
 	gtk_label_set_justify(GTK_LABEL(label), GTK_JUSTIFY_LEFT);
