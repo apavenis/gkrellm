@@ -28,10 +28,10 @@ messages:
 
 merge:
 	for f in $(FILES_PO) ; do \
-		msgmerge --no-fuzzy-matching $$f gkrellm.pot > $$f.new; \
-		mv $$f.new $$f; done
+		msgmerge --update --backup=none --previous $$f gkrellm.pot; \
+		done
 
-install: 
+install:
 	$(MAKE) all
 	for f in $(FILES_MO) ; do mkdir -p \
 		$(INSTALL_PREFIX)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES ; \
