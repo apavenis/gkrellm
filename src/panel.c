@@ -328,8 +328,10 @@ gkrellm_panel_destroy(GkrellmPanel *p)
 	gkrellm_destroy_krell_list(p);
 	gkrellm_destroy_decal_list(p);	/* Also destroys buttons */
 	if (p->button_list || p->button_signals_connected)
-		fprintf(stderr, "gkrellm_destroy_panel: button_list=%p connected=%d\n",
-				p->button_list, p->button_signals_connected);
+		{
+		g_warning("gkrellm_destroy_panel: button_list=%p connected=%d\n",
+				(void*)p->button_list, p->button_signals_connected);
+		}
 	if (p->label)
 		{
 		if (p->label->string)
@@ -570,9 +572,10 @@ gkrellm_panel_cleanup(void)
 			gkrellm_destroy_krell_list(p);
 			gkrellm_destroy_decal_list(p);	/* Also destroys buttons */
 			if (p->krell_list || p->decal_list || p->button_list)
-				fprintf(stderr,
-					"GKrellM: gkrellm_panel_cleanup krell=%p decal=%p button=%p\n",
-						p->krell_list, p->decal_list, p->button_list);
+				{
+				g_warning("gkrellm_panel_cleanup krell=%p decal=%p button=%p\n",
+						(void*)p->krell_list, (void*)p->decal_list, (void*)p->button_list);
+				}
 			}
 		else
 			{
