@@ -2755,29 +2755,3 @@ gkrellm_load_chartconfig(GkrellmChartconfig **config, gchar *string,
 			break;
 		}
 	}
-
-void
-debug_dump_chart_list(void)
-	{
-	GList			*list, *cdlist;
-	GkrellmChart	*cp;
-	GkrellmPanel	*p;
-	GkrellmChartdata *cd;
-
-	g_debug("\n");
-	for (list = gkrellm_get_chart_list(); list; list = list->next)
-		{
-		cp = (GkrellmChart *) list->data;
-		p = cp->panel;
-		if (p && p->label && p->label->string)
-			g_debug("%s [%d]: ", p->label->string, cp->style_id);
-		else
-			g_debug("(null) [%d]: ", cp->style_id);
-		for (cdlist = cp->cd_list; cdlist; cdlist = cdlist->next)
-			{
-			cd = (GkrellmChartdata *) cdlist->data;
-			g_debug("%s %p->data ", cd->label, cd->data);
-			}
-		g_debug("\n");
-		}
-	}
