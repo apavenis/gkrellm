@@ -777,8 +777,10 @@ gkrellm_alert_plugin_alert_connect(GkrellmAlertPlugin *gap,
 
 void
 gkrellm_alert_plugin_config_connect(GkrellmAlertPlugin *gap, gchar *tab_name,
-			void (*config_create_func)(), void (*config_apply_func),
-			void (*config_save_func)(), void (*config_load_func)())
+			void (*config_create_func)(),
+			void (*config_apply_func)(),
+			void (*config_save_func)(),
+			void (*config_load_func)())
 	{
 	if (!gap)
 		return;
