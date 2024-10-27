@@ -595,21 +595,17 @@ static void
 panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
 	{
 	PangoLayout			*layout;
-	GdkRectangle		rect;
 	GList				*list;
 	GkrellmText			*tx;
 	GkrellmTextstyle	*ts;
 	gchar				*s;
 	gint				x, y;
 
+	// FIXME: pixmap should be a cairo_surface_t
 	cairo_t *cr = gdk_cairo_create(pixmap);
-	layout = pango_cairo_create_layout(cr);
+	cairo_rectangle(cr, d->x, d->y, d->w, d->h);
 
-	rect.x = d->x;
-	rect.y = d->y;
-	rect.width = d->w;
-	rect.height = d->h;
-	gdk_cairo_rectangle(cr, &rect);
+	layout = pango_cairo_create_layout(cr);
 
 	for (list = d->text_list; list; list = list->next)
 		{
