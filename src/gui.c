@@ -1712,40 +1712,55 @@ cb_load_theme(GtkAction *action, GtkWidget *widget)
 	GtkTreePath		*path;
 	Theme			*theme;
 	gint			row;
-        const gchar *act = gtk_action_get_name(action);
 
 	++_GK.theme_reload_count;
 	if (_GK.no_config)
 		return;
 	if (!themes_list)
 		gkrellm_make_themes_list();
-	if (strcmp(act, "ThemeAltNextAction") == 0 || strcmp(act, "ThemeAltPrevAction") == 0)
+
+	const gchar *act = gtk_action_get_name(action);
+
+	if (strcmp(act, "theme-alt-next") == 0 || strcmp(act, "theme-alt-prev") == 0)
 		{
-		_GK.theme_alternative += ((strcmp(act, "ThemeAltNextAction") == 0) ? 1 : -1);
+		if (strcmp(act, "theme-alt-next") == 0)
+			{
+			gkrellm_debug(DEBUG_GUI, "Switching to next theme alternative (if present)\n");
+			_GK.theme_alternative += 1;
+			}
+		else
+			{
+			gkrellm_debug(DEBUG_GUI, "Switching to previous theme alternative (if present)\n");
+			_GK.theme_alternative -= 1;
+			}
+
+		// switch to next/previous theme if out of alternatives
 		if (_GK.theme_alternative > _GK.theme_n_alternatives)
 			{
 			_GK.theme_alternative = 0;
-			act = "ThemeNextAction";
+			act = "theme-next";
 			}
-		if (_GK.theme_alternative < 0)
+		else if (_GK.theme_alternative < 0)
 			{
 			_GK.theme_alternative = 100;
-			act = "ThemePrevAction";
+			act = "theme-prev";
 			}
 		theme_modified = TRUE;
 		}
 
-	if (strcmp(act, "ThemeNextAction") == 0 || strcmp(act, "ThemePrevAction") == 0)
+	if (strcmp(act, "theme-next") == 0 || strcmp(act, "theme-prev") == 0)
 		{
 		_GK.theme_alternative = 0;
-		if (strcmp(act, "ThemeNextAction") == 0)
+		if (strcmp(act, "theme-next") == 0)
 			{
+			gkrellm_debug(DEBUG_GUI, "Switching to next theme\n");
 			theme_position_in_list = theme_position_in_list->next;
 			if (!theme_position_in_list)
 				theme_position_in_list = themes_list;
 			}
 		else
 			{
+			gkrellm_debug(DEBUG_GUI, "Switching to previous theme\n");
 			theme_position_in_list = theme_position_in_list->prev;
 			if (!theme_position_in_list)
 				theme_position_in_list = g_list_last(themes_list);
@@ -1764,16 +1779,20 @@ cb_load_theme(GtkAction *action, GtkWidget *widget)
 					strcmp(theme->path, "Default") ? theme->path : "");
 		theme_modified = TRUE;
 		}
-	if (strcmp(act, "ThemeScaleUp") == 0 && _GK.theme_scale < 380)
+
+	if (strcmp(act, "theme-scale-up") == 0 && _GK.theme_scale < 380)
 		{
+		gkrellm_debug(DEBUG_GUI, "Scaling theme up\n");
 		_GK.theme_scale += 20;
 		theme_modified = TRUE;
 		}
-	else if (strcmp(act, "ThemeScaleDn") == 0 && _GK.theme_scale > 50)
+	else if (strcmp(act, "theme-scale-down") == 0 && _GK.theme_scale > 50)
 		{
+		gkrellm_debug(DEBUG_GUI, "Scaling theme down\n");
 		_GK.theme_scale -= 20;
 		theme_modified = TRUE;
 		}
+
 	gkrellm_build();
 	}
 
@@ -2449,10 +2468,8 @@ gkrellm_open_config_window(GkrellmMonitor *mon)
 
 static const char *ui_items_no_config = "\
 <ui>\
-  <popup>\
-    <separator/>\
-    <menuitem name=\"Quit\" action=\"QuitAction\"/>\
-    <separator/>\
+  <popup accelerators=\"true\">\
+    <menuitem name=\"Quit\" action=\"gkrellm-quit\"/>\
   </popup>\
 </ui>\
 ";
@@ -2460,85 +2477,71 @@ static const char *ui_items_no_config = "\
 static const char *ui_items = "\
 <ui>\
   <popup accelerators=\"true\">\
-    <menuitem name=\"Configuration\" action=\"ConfigurationAction\"/>\
-    <menu name=\"ThemeMenu\" action=\"ThemeMenuAction\">\
-      <menuitem name=\"ThemeAltNext\" action=\"ThemeAltNextAction\"/>\
-      <menuitem name=\"ThemeAltPrev\" action=\"ThemeAltPrevAction\"/>\
+    <menuitem name=\"Configuration\" action=\"gkrellm-configure\"/>\
+    <menu name=\"ThemeMenu\" action=\"theme-menu\">\
+      <menuitem name=\"ReloadTheme\" action=\"theme-reload\"/>\
+      <menuitem name=\"ThemeNext\" action=\"theme-next\"/>\
+      <menuitem name=\"ThemePrev\" action=\"theme-prev\"/>\
+      <menuitem name=\"ThemeAltNext\" action=\"theme-alt-next\"/>\
+      <menuitem name=\"ThemeAltPrev\" action=\"theme-alt-prev\"/>\
+      <menuitem name=\"ScaleThemeUp\" action=\"theme-scale-up\"/>\
+      <menuitem name=\"ScaleThemeDn\" action=\"theme-scale-down\"/>\
     </menu>\
     <separator/>\
-    <menuitem name=\"Quit\" action=\"QuitAction\"/>\
+    <menuitem name=\"Quit\" action=\"gkrellm-quit\"/>\
   </popup>\
 </ui>\
 ";
 
-/*
-static const char *ui_items_debug = "\
-  <popup>\
-    <menuitem name=\"ThemeNext\" action=\"ThemeNextAction\"/>\
-    <menuitem name=\"ThemePrev\" action=\"ThemePrevAction\"/>\
-    <menuitem name=\"MenuPopup\" action=\"MenuPopupAction\"/>\
-    <menuitem name=\"ReloadTheme\" action=\"ReloadThemeAction\"/>\
-    <menuitem name=\"ScaleThemeUp\" action=\"ScaleThemeUpAction\"/>\
-    <menuitem name=\"ScaleThemeDn\" action=\"ScaleThemeDnAction\"/>\
-  </popup>\
-";
-*/
-
-static GtkActionEntry ui_entries[] = 
+static const GtkActionEntry ui_entries[] =
 {
-    { "QuitAction", NULL, N_("Quit"),
-      NULL, NULL, G_CALLBACK(gtk_main_quit) },
-    { "ConfigurationAction", NULL, N_("Configuration"),
-      "F1", NULL, G_CALLBACK(create_config_window) },
-    { "ThemeMenuAction", NULL, N_("Theme"),
-      NULL, NULL, NULL },
-    { "ThemeAltNextAction", NULL, N_("Next"),
-      "<shift>Page_Up", NULL, G_CALLBACK(cb_load_theme) },
-    { "ThemeAltPrevAction", NULL, N_("Prev"),
-      "<shift>Page_Down", NULL, G_CALLBACK(cb_load_theme) },
-    { "ThemeNextAction", NULL, N_("Theme next"),
-      "<control>Page_Up", NULL, G_CALLBACK(cb_load_theme) },
-    { "ThemePrevAction", NULL, N_("Theme prev"),
-      "<control>Page_Down", NULL, G_CALLBACK(cb_load_theme) },
-    { "MenuPopupAction", NULL, N_("Menu Popup"),
-      "F2", NULL, G_CALLBACK(cb_load_theme) },
-    { "ReloadThemeAction", NULL, N_("Reload Theme"),
-      "F5", NULL, G_CALLBACK(cb_load_theme) },
-    { "ScaleThemeUpAction", NULL, N_("Scale Theme Up"),
-      "F6", NULL, G_CALLBACK(cb_load_theme) },
-    { "ScaleThemeDnAction", NULL, N_("Scale Theme Dn"),
-      "F7", NULL, G_CALLBACK(cb_load_theme) },
+	{ "gkrellm-quit", "gtk-quit", N_("Quit"),
+				"<Control>Q", NULL, G_CALLBACK(gtk_main_quit) },
+	{ "gkrellm-configure", "gtk-preferences", N_("Configuration"),
+				"F1", NULL, G_CALLBACK(create_config_window) },
+	{ "theme-menu", NULL, N_("Theme"), NULL, NULL, NULL },
+	{ "theme-reload", NULL, N_("Reload Theme"),
+				"F5", NULL, G_CALLBACK(cb_load_theme) },
+	{ "theme-next", NULL, N_("Next Theme"),
+				"<Control>Page_Up", NULL, G_CALLBACK(cb_load_theme) },
+	{ "theme-prev", NULL, N_("Previous Theme"),
+				"<Control>Page_Down", NULL, G_CALLBACK(cb_load_theme) },
+	{ "theme-alt-next", NULL, N_("Next Theme Alternative"),
+				"<Shift>Page_Up", NULL, G_CALLBACK(cb_load_theme) },
+	{ "theme-alt-prev", NULL, N_("Previous Theme Alternative"),
+				"<Shift>Page_Down", NULL, G_CALLBACK(cb_load_theme) },
+	{ "theme-scale-up", NULL, N_("Scale Theme Up"),
+				"F6", NULL, G_CALLBACK(cb_load_theme) },
+	{ "theme-scale-down", NULL, N_("Scale Theme Down"),
+				"F7", NULL, G_CALLBACK(cb_load_theme) },
 };
-static guint n_ui_entries = G_N_ELEMENTS (ui_entries);
+static guint n_ui_entries = G_N_ELEMENTS(ui_entries);
 
 GtkUIManager *
 gkrellm_create_ui_manager_popup(void)
 	{
-	GtkWidget		*top_win;
-        GtkUIManager *ui_manager;
-        GtkActionGroup *action_group;
-        GError *error;
+	GtkWidget *top_win = gkrellm_get_top_window();
 
-	top_win = gkrellm_get_top_window();
-        action_group = gtk_action_group_new ("UiActions");
-        gtk_action_group_add_actions (action_group, ui_entries, n_ui_entries, NULL);
-        ui_manager = gtk_ui_manager_new ();
-        gtk_ui_manager_insert_action_group (ui_manager, action_group, 0);
-        error = NULL;
-        if (_GK.no_config)
-            gtk_ui_manager_add_ui_from_string (ui_manager, ui_items_no_config,
-                                               strlen(ui_items_no_config), &error);
-        else
-            gtk_ui_manager_add_ui_from_string (ui_manager, ui_items,
-                                               strlen(ui_items), &error);
-        if (error)
-        {
-            g_message ("building menus failed: %s", error->message);
-            g_error_free (error);
-            return NULL;
-        }
+	GtkActionGroup *action_group = gtk_action_group_new("UiActions");
+	gtk_action_group_set_translation_domain(action_group, PACKAGE);
+	gtk_action_group_add_actions(action_group, ui_entries, n_ui_entries, NULL);
+
+	GtkUIManager *ui_manager = gtk_ui_manager_new();
+	gtk_ui_manager_insert_action_group(ui_manager, action_group, 0);
+
+	GError *error = NULL;
+	gtk_ui_manager_add_ui_from_string(ui_manager,
+				_GK.no_config ? ui_items_no_config : ui_items,
+				-1, &error );
+	if (error)
+		{
+		g_message("Building menus failed: %s", error->message);
+		g_error_free(error);
+		return NULL;
+		}
+
 	gtk_window_add_accel_group(GTK_WINDOW(top_win),
-                                   gtk_ui_manager_get_accel_group (ui_manager));
+				gtk_ui_manager_get_accel_group(ui_manager));
 
 	return ui_manager;
 	}
