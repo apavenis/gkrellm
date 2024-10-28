@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-27 20:28+0100\n"
+"POT-Creation-Date: 2024-10-28 19:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -187,7 +187,7 @@ msgid ""
 msgstr ""
 
 #: ../src/battery.c:1164 ../src/clock.c:727 ../src/cpu.c:1374
-#: ../src/disk.c:1445 ../src/fs.c:2537 ../src/gui.c:1066 ../src/gui.c:1908
+#: ../src/disk.c:1445 ../src/fs.c:2537 ../src/gui.c:1066 ../src/gui.c:1927
 #: ../src/mail.c:4197 ../src/mem.c:1308 ../src/proc.c:917 ../src/sensors.c:2822
 #: ../src/sensors.c:2857 ../src/uptime.c:277
 msgid "Options"
@@ -248,7 +248,7 @@ msgid "Alerts check for percent capacity remaining."
 msgstr ""
 
 #: ../src/battery.c:1251 ../src/clock.c:805 ../src/cpu.c:1493
-#: ../src/disk.c:1537 ../src/fs.c:2579 ../src/gui.c:1176 ../src/gui.c:1989
+#: ../src/disk.c:1537 ../src/fs.c:2579 ../src/gui.c:1176 ../src/gui.c:2008
 #: ../src/inet.c:2048 ../src/mail.c:4265 ../src/mem.c:1437 ../src/net.c:3254
 #: ../src/proc.c:988 ../src/sensors.c:2903
 msgid "Info"
@@ -1129,109 +1129,89 @@ msgstr ""
 msgid "%d total theme alternatives"
 msgstr ""
 
-#: ../src/gui.c:1856 ../src/gui.c:1888 ../src/gui.c:2493
+#: ../src/gui.c:1875 ../src/gui.c:1907 ../src/gui.c:2504
 msgid "Theme"
 msgstr ""
 
-#: ../src/gui.c:1860
+#: ../src/gui.c:1879
 msgid "Theme:"
 msgstr ""
 
-#: ../src/gui.c:1870
+#: ../src/gui.c:1889
 msgid "Author:"
 msgstr ""
 
-#: ../src/gui.c:1916
+#: ../src/gui.c:1935
 msgid "Track Gtk theme changes for similarly named themes"
 msgstr ""
 
-#: ../src/gui.c:1923
+#: ../src/gui.c:1942
 msgid "Default"
 msgstr ""
 
-#: ../src/gui.c:1938
+#: ../src/gui.c:1957
 msgid "Scale"
 msgstr ""
 
-#: ../src/gui.c:1944
+#: ../src/gui.c:1963
 msgid "Fonts"
 msgstr ""
 
-#: ../src/gui.c:1947
+#: ../src/gui.c:1966
 msgid "Large font"
 msgstr ""
 
-#: ../src/gui.c:1959 ../src/gui.c:1973 ../src/gui.c:1986
+#: ../src/gui.c:1978 ../src/gui.c:1992 ../src/gui.c:2005
 msgid "Browse"
 msgstr ""
 
-#: ../src/gui.c:1961
+#: ../src/gui.c:1980
 msgid "Normal font"
 msgstr ""
 
-#: ../src/gui.c:1975
+#: ../src/gui.c:1994
 msgid "Small font"
 msgstr ""
 
-#: ../src/gui.c:1990
+#: ../src/gui.c:2009
 #, c-format
 msgid "Untar your theme tar files in %s/%s"
 msgstr ""
 
-#: ../src/gui.c:1999
+#: ../src/gui.c:2018
 msgid "Download themes from the GKrellM theme site at www.muhri.net"
 msgstr ""
 
-#: ../src/gui.c:2293 ../src/gui.c:2491
+#: ../src/gui.c:2312 ../src/gui.c:2502
 msgid "Configuration"
 msgstr ""
 
-#: ../src/gui.c:2321
+#: ../src/gui.c:2340
 msgid "General"
 msgstr ""
 
-#: ../src/gui.c:2326
+#: ../src/gui.c:2345
 msgid "Builtins"
 msgstr ""
 
-#: ../src/gui.c:2346 ../src/plugins.c:1721
+#: ../src/gui.c:2365 ../src/plugins.c:1721
 msgid "Plugins"
 msgstr ""
 
-#: ../src/gui.c:2351
+#: ../src/gui.c:2370
 msgid "Themes"
 msgstr ""
 
-#: ../src/gui.c:2356
+#: ../src/gui.c:2375
 msgid "About"
 msgstr ""
 
-#: ../src/gui.c:2381
+#: ../src/gui.c:2400
 msgid "Monitors"
 msgstr ""
 
-#: ../src/gui.c:2489
+#: ../src/gui.c:2500
 msgid "Quit"
-msgstr ""
-
-#: ../src/gui.c:2495
-msgid "Next"
-msgstr ""
-
-#: ../src/gui.c:2497
-msgid "Prev"
-msgstr ""
-
-#: ../src/gui.c:2499
-msgid "Theme next"
-msgstr ""
-
-#: ../src/gui.c:2501
-msgid "Theme prev"
-msgstr ""
-
-#: ../src/gui.c:2503
-msgid "Menu Popup"
 msgstr ""
 
 #: ../src/gui.c:2505
@@ -1239,11 +1219,27 @@ msgid "Reload Theme"
 msgstr ""
 
 #: ../src/gui.c:2507
-msgid "Scale Theme Up"
+msgid "Next Theme"
 msgstr ""
 
 #: ../src/gui.c:2509
-msgid "Scale Theme Dn"
+msgid "Previous Theme"
+msgstr ""
+
+#: ../src/gui.c:2511
+msgid "Next Theme Alternative"
+msgstr ""
+
+#: ../src/gui.c:2513
+msgid "Previous Theme Alternative"
+msgstr ""
+
+#: ../src/gui.c:2515
+msgid "Scale Theme Up"
+msgstr ""
+
+#: ../src/gui.c:2517
+msgid "Scale Theme Down"
 msgstr ""
 
 #: ../src/inet.c:626
