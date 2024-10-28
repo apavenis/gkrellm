@@ -42,57 +42,8 @@
 
 #if defined(HAVE_GNUTLS)
 #include <gnutls/openssl.h>
-
-#if GNUTLS_VERSION_NUMBER <= 0x020b00
-#include <gcrypt.h>
-/* gcrypt mutex setup is only needed for GnuTLS < 2.12 */
-
-static int gk_gcry_glib_mutex_init (void **priv) {
-    GMutex *lock = g_mutex_new();
-    if (!lock)
-        return ENOMEM;
-    *priv = lock;
-    return 0;
-}
-
-static int gk_gcry_glib_mutex_destroy (void **lock) {
-    if (!lock || !*lock)
-        return 1; // what to return?
-    g_mutex_free((GMutex *)*lock);
-    return 0;
-}
-
-static int gk_gcry_glib_mutex_lock (void **lock) {
-    if (!lock || !*lock)
-        return 1; // what to return?
-    g_mutex_lock((GMutex*)*lock);
-    return 0;
-}
-
-static int gk_gcry_glib_mutex_unlock (void **lock) {
-    if (!lock || !*lock)
-        return 1; // what to return?
-    g_mutex_unlock((GMutex*)*lock);
-    return 0;
-}
-
-static struct gcry_thread_cbs gk_gcry_threads_glib = {
-  (GCRY_THREAD_OPTION_USER | (GCRY_THREAD_OPTION_VERSION << 8)),
-  NULL /* init() */,
-  gk_gcry_glib_mutex_init,
-  gk_gcry_glib_mutex_destroy,
-  gk_gcry_glib_mutex_lock,
-  gk_gcry_glib_mutex_unlock,
-  NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
-};
-
-#endif
-
-#else
-
-#if defined(HAVE_SSL)
+#elif defined(HAVE_SSL)
 #include <openssl/ssl.h>
-#endif
 #endif
 
 #if defined(HAVE_NTLM)
@@ -4330,10 +4281,6 @@ gkrellm_init_mail_monitor(void)
 	_GK.decal_mail_delay = 1;
 
 #ifdef HAVE_GNUTLS
-#if GNUTLS_VERSION_NUMBER <= 0x020b00
-	/* gcrypt mutex setup, only needed for GnuTLS < 2.12 */
-	gcry_control (GCRYCTL_SET_THREAD_CBS, &gk_gcry_threads_glib);
-#endif
 	gnutls_global_init();
 	SSL_load_error_strings();
 	SSL_library_init();
