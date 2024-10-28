@@ -2,21 +2,21 @@
 # Released under the GPL.
 # Gernot Poetsch <gernot@mayn.de>, 2000.
 # Steffen Weise <swepublic@t-online.de>, 2002-
-# Stefan Gehn <stefan+gkrellm@srcbox.net>, 2014.
+# Stefan Gehn <stefan+gkrellm@srcbox.net>, 2014-2024
 msgid ""
 msgstr ""
-"Project-Id-Version: GKrellM 2.3.1-rc1\n"
+"Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-28 19:52+0100\n"
-"PO-Revision-Date: 2014-11-19 22:04+0200\n"
+"POT-Creation-Date: 2024-10-28 19:51+0100\n"
+"PO-Revision-Date: 2024-10-28 19:57+0100\n"
 "Last-Translator: Stefan Gehn <stefan+gkrellm@srcbox.net>\n"
 "Language-Team: none <none>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Virtaal 0.7.1\n"
+"X-Generator: Poedit 3.4.4\n"
 
 #: ../src/alerts.c:1167
 msgid "GKrellM Set Alerts"
@@ -586,10 +586,8 @@ msgid "Bytes per second"
 msgstr "Bytes pro Sekunde"
 
 #: ../src/disk.c:1103
-#, fuzzy
-#| msgid "Composite Battery"
 msgid "Composite chart"
-msgstr "Zusammengesetzte Batterie"
+msgstr "Zusammengesetztes Diagramm"
 
 #: ../src/disk.c:1414
 msgid "\t$L    the Disk label\n"
@@ -937,16 +935,7 @@ msgid "comment"
 msgstr "Kommentar"
 
 #: ../src/gui.c:760
-#, fuzzy, c-format
-#| msgid ""
-#| "GKrellM %d.%d.%d%s\n"
-#| "GNU Krell Monitors\n"
-#| "\n"
-#| "Copyright (c) 1999-2019 by Bill Wilson\n"
-#| "billw@gkrellm.net\n"
-#| "https://gkrellm.srcbox.net\n"
-#| "\n"
-#| "Released under the GNU General Public License"
+#, c-format
 msgid ""
 "GKrellM %d.%d.%d%s\n"
 "GNU Krell Monitors\n"
@@ -960,7 +949,7 @@ msgstr ""
 "GKrellM %d.%d.%d%s\n"
 "GNU Krell Monitors\n"
 "\n"
-"Copyright (c) 1999-2019 by Bill Wilson\n"
+"Copyright (c) %s by Bill Wilson\n"
 "billw@gkrellm.net\n"
 "https://gkrellm.srcbox.net\n"
 "\n"
@@ -973,7 +962,7 @@ msgid ""
 "and\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
 msgstr ""
-"FreeBSD-Code wurde beigetragen von:\n"
+"Mac OS X Code wurde beigetragen von:\n"
 "Ben Hines <bhines@alumni.ucsd.edu>\n"
 "und\n"
 "Hajimu UMEMOTO <ume@mahoroba.org>"
@@ -1372,38 +1361,28 @@ msgid "Reload Theme"
 msgstr "Thema neu laden"
 
 #: ../src/gui.c:2507
-#, fuzzy
-#| msgid "Theme"
 msgid "Next Theme"
-msgstr "Thema"
+msgstr "Nächstes Thema"
 
 #: ../src/gui.c:2509
-#, fuzzy
-#| msgid "Reload Theme"
 msgid "Previous Theme"
-msgstr "Thema neu laden"
+msgstr "Vorheriges Thema"
 
 #: ../src/gui.c:2511
-#, fuzzy
-#| msgid "%d total theme alternatives"
 msgid "Next Theme Alternative"
-msgstr "%d Alternativen in diesem Thema"
+msgstr "Nächste Themenalternative"
 
 #: ../src/gui.c:2513
-#, fuzzy
-#| msgid "%d total theme alternatives"
 msgid "Previous Theme Alternative"
-msgstr "%d Alternativen in diesem Thema"
+msgstr "Vorherige Themenalternative"
 
 #: ../src/gui.c:2515
 msgid "Scale Theme Up"
-msgstr "Thema hoch skalieren"
+msgstr "Thema hochskalieren"
 
 #: ../src/gui.c:2517
-#, fuzzy
-#| msgid "Scale Theme Up"
 msgid "Scale Theme Down"
-msgstr "Thema hoch skalieren"
+msgstr "Thema runterskalieren"
 
 #: ../src/inet.c:626
 #, c-format
@@ -2540,14 +2519,12 @@ msgid "\\f\\ww\\c\\f$M\\D2\\f\\ar\\.$r\\D1\\f\\at\\.$t\\b\\c\\f$L"
 msgstr "\\f\\ww\\c\\f$M\\D2\\f\\ar\\.$r\\D1\\f\\at\\.$t\\b\\c\\f$L"
 
 #: ../src/net.c:3226
-#, fuzzy
-#| msgid "Enable new interfaces"
 msgid "Ignore Net Interfaces"
-msgstr "Neue Schnittstellen aktivieren"
+msgstr "Ignorierte Netzwerkschnittstellen"
 
 #: ../src/net.c:3228
 msgid "Space separated list of patterns.\n"
-msgstr ""
+msgstr "Leerzeichen-separierte Liste von Mustern.\n"
 
 #: ../src/net.c:3246
 msgid "Start day for cumulative monthly transmit and receive bytes"
@@ -2824,7 +2801,7 @@ msgstr ""
 
 #: ../src/sensors.c:2683
 msgid "    <span foreground='cyan'>CPU</span>\n"
-msgstr ""
+msgstr "    <span foreground='cyan'>CPU</span>\n"
 
 #: ../src/sensors.c:2686
 msgid "\t$s    current sensor value.\n"
@@ -2907,7 +2884,7 @@ msgstr ""
 
 #: ../src/sysdeps/linux.c:4083
 msgid "Use nvclock for NVIDIA GPU temperatures"
-msgstr "nvclock für NVIDIA GPU Temperaturen benutzen"
+msgstr "Benutze nvclock für NVIDIA GPU Temperaturen"
 
 #~ msgid "%l:%M <span foreground=\"$A\"><small>%S</small></span>"
 #~ msgstr "%l:%M <span foreground=\"$A\"><small>%S</small></span>"
