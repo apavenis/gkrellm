@@ -97,8 +97,13 @@ User Interface
 Requirements
 ============
 To use or compile GKrellM, you need:
-	* Gtk+-2.24
-To compile, you additionally need the development libs.
+	* GTK 2 >= 2.24
+	* OpenSSL or GnuTLS >= 2.12 (optional, for email monitoring)
+	* libntlm (optional, for email monitoring)
+	* libsensors (optional, for hardware sensors on Linux)
+
+To compile, you need a C99-capable C compiler and development files for
+these requirements.
 
 
 Installation
