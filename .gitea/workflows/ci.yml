@@ -14,7 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         build_options:
-          - ""
+          - "without-gnutls=1"
+          - "without-ssl=1"
           - "without-ssl=1 without-gnutls=1"
           - "without-libsensors=1"
     runs-on: ubuntu-latest
@@ -24,3 +25,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Build
         run: make all ${{ matrix.build_options }}
+      - name: Dump build configuration
+        run: |
+          cat src/configure.log
+          cat src/configure.h
