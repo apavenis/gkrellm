@@ -235,18 +235,7 @@ gkrellm_draw_decal_on_chart(GkrellmChart *cp, GkrellmDecal *d,
 				x = d->x + tx->x_off;
 				y = d->y + tx->y_off;
 
-				// TODO: same code as in panel
-				g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
-				if (ts->effect)
-					{
-					gdk_cairo_set_source_color(cr, &ts->shadow_color);
-					cairo_move_to(cr, x + 1, y + 1);
-					pango_cairo_show_layout(cr, layout);
-					}
-				gdk_cairo_set_source_color(cr, &ts->color);
-				cairo_move_to(cr, x, y);
-				pango_cairo_show_layout(cr, layout);
-				// ---
+				gkrellm_pango_cairo_show_layout_textstyle(cr, layout, ts, x, y);
 
 				pango_layout_get_pixel_extents(layout, &ink, NULL);
 				if (r->x == 0 || ink.x + x < r->x)	/* Shadow ??? */
@@ -794,17 +783,11 @@ gkrellm_decal_scroll_text_set_internal(GkrellmPanel *p, GkrellmDecal *d,
 					d->scroll_height + b->top + b->bottom); /* XXX */
 		}
 
-	g_debug("%s: text='%s'\n", __func__, text);
 	ts = &d->text_style;
-	if (ts->effect)
-		{
-		gdk_gc_set_foreground(_GK.text_GC, &ts->shadow_color);
-		gdk_draw_layout_with_colors(d->pixmap, _GK.text_GC,
-					1, -y_ink + 1, layout,
-					&ts->shadow_color, NULL);
-		}
-	gdk_gc_set_foreground(_GK.text_GC, &ts->color);
-	gdk_draw_layout(d->pixmap, _GK.text_GC, 0, -y_ink, layout);
+
+	cairo_t *cr = gdk_cairo_create(d->pixmap);
+	gkrellm_pango_cairo_show_layout_textstyle(cr, layout, ts, 0, -y_ink);
+	cairo_destroy(cr);
 
 	g_object_unref(G_OBJECT(layout));
 	}

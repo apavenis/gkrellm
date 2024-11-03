@@ -245,20 +245,20 @@ draw_panel_label(GkrellmPanel *p, gboolean to_bg)
 
 	if (p->label_layout && lbl && ts && lbl->string && lbl->position >= 0)
 		{
-		g_debug("%s: p=%p, to_bg=%d, lbl->string='%s', ts->effect=%d\n", __func__, p, to_bg, lbl->string, ts->effect);
 		m = gkrellm_get_style_margins(p->style);
 		xdst = gkrellm_label_x_position(lbl->position, p->w, lbl->width, m->left);
 		lbl->x_panel = xdst;
-		if (ts->effect)
-			{
-			gdk_draw_layout_with_colors(p->pixmap, _GK.text_GC, xdst + 1, lbl->y_panel + 1, p->label_layout, &ts->shadow_color, NULL);
-			if (to_bg)
-				gdk_draw_layout_with_colors(p->bg_pixmap, _GK.text_GC, xdst + 1, lbl->y_panel + 1, p->label_layout, &ts->shadow_color, NULL);
-			}
-		gdk_gc_set_foreground(_GK.text_GC, &ts->color);
-		gdk_draw_layout(p->pixmap, _GK.text_GC, xdst, lbl->y_panel, p->label_layout);
+
+		cairo_t* cr = gdk_cairo_create(p->pixmap);
+		gkrellm_pango_cairo_show_layout_textstyle(cr, p->label_layout, ts, xdst, lbl->y_panel);
+		cairo_destroy(cr);
+
 		if (to_bg)
-			gdk_draw_layout(p->bg_pixmap, _GK.text_GC, xdst, lbl->y_panel, p->label_layout);
+			{
+			cairo_t* cr = gdk_cairo_create(p->bg_pixmap);
+			gkrellm_pango_cairo_show_layout_textstyle(cr, p->label_layout, ts, xdst, lbl->y_panel);
+			cairo_destroy(cr);
+			}
 		}
 	}
 
@@ -605,7 +605,7 @@ panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
 	cairo_t *cr = gdk_cairo_create(pixmap);
 	cairo_rectangle(cr, d->x, d->y, d->w, d->h);
 
-	layout = pango_cairo_create_layout(cr);
+	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
 
 	for (list = d->text_list; list; list = list->next)
 		{
@@ -665,17 +665,7 @@ panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
 		x += d->x;
 		y += d->y;
 
-		g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
-		if (ts->effect)
-			{
-			gdk_cairo_set_source_color(cr, &ts->shadow_color);
-			cairo_move_to(cr, x + 1, y + 1);
-			pango_cairo_show_layout(cr, layout);
-			}
-
-		gdk_cairo_set_source_color(cr, &ts->color);
-		cairo_move_to(cr, x, y);
-		pango_cairo_show_layout(cr, layout);
+		gkrellm_pango_cairo_show_layout_textstyle(cr, layout, ts, x, y);
 		}
 	g_object_unref(layout);
 	cairo_destroy(cr);

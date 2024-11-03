@@ -535,3 +535,18 @@ gkrellm_locale_dup_string(gchar **dst_utf8, gchar *src, gchar **dst_locale)
 		}
 	return TRUE;
 	}
+
+void
+gkrellm_pango_cairo_show_layout_textstyle(cairo_t *cr, PangoLayout *layout, const GkrellmTextstyle *ts, int x, int y)
+{
+	g_debug("%s: text='%s'\n", __func__, pango_layout_get_text(layout));
+	if (ts->effect)
+		{
+		gdk_cairo_set_source_color(cr, &ts->shadow_color);
+		cairo_move_to(cr, x + 1, y + 1);
+		pango_cairo_show_layout(cr, layout);
+		}
+	gdk_cairo_set_source_color(cr, &ts->color);
+	cairo_move_to(cr, x, y);
+	pango_cairo_show_layout(cr, layout);
+}
