@@ -280,22 +280,6 @@ static gint		anim_frame,
 
 static gint		style_id;
 
-#ifdef HAVE_SSL
-#ifndef HAVE_GNUTLS
-static GMutex		**ssl_locks;
-
-#if defined(OPENSSL_VERSION_NUMBER) && (OPENSSL_VERSION_NUMBER < 0x10100000L)
-static void
-ssl_locking_cb(int mode, int n, const char *file, int line)
-	{
-	if (mode & CRYPTO_LOCK)
-		g_mutex_lock(ssl_locks[n]);
-	else
-		g_mutex_unlock(ssl_locks[n]);
-	}
-#endif
-#endif
-#endif
 
   /* This may be called from gkrellm_sys_main_init()
   */
@@ -739,14 +723,14 @@ ssl_negotiate(ConnInfo *conn, Mailbox *mbox)
 	const SSL_METHOD	*ssl_method = NULL;
 	gchar	buf[128];
 
-#if defined(OPENSSL_VERSION_NUMBER) && (OPENSSL_VERSION_NUMBER >= 0x10100000L)
+#if !defined(HAVE_GNUTLS) // OpenSSL
 	ssl_method = TLS_client_method();
 	if (_GK.debug_level & DEBUG_MAIL)
 		{
 		format_remote_mbox_name(mbox, buf, sizeof(buf));
 		g_debug("ssl_negotiate( %s ): will use TLS client method\n", buf);
 		}
-#else
+#else // TODO: use native GnuTLS API instead of gnutls-openssl compat layer
 	if (mbox->account->use_ssl == SSL_TRANSPORT)
 		{
 		ssl_method = SSLv23_client_method();
@@ -4257,12 +4241,6 @@ static GkrellmMonitor	monitor_mail =
 GkrellmMonitor *
 gkrellm_init_mail_monitor(void)
 	{
-#ifdef HAVE_SSL
-#ifndef HAVE_GNUTLS
-	int i, num_locks = CRYPTO_num_locks();
-#endif
-#endif
-
 	monitor_mail.name = _(monitor_mail.name);
 	enable_mail = TRUE;
 	show_tooltip = TRUE;
@@ -4280,22 +4258,12 @@ gkrellm_init_mail_monitor(void)
 	_GK.decal_mail_frames = 18;
 	_GK.decal_mail_delay = 1;
 
-#ifdef HAVE_GNUTLS
+#if defined(HAVE_GNUTLS)
 	gnutls_global_init();
 	SSL_load_error_strings();
 	SSL_library_init();
-#else
-#ifdef HAVE_SSL
-	SSL_load_error_strings();
-	SSL_library_init();
-	ssl_locks = g_new(GMutex *, num_locks);
-	for (i = 0; i < num_locks; i++)
-		{
-		ssl_locks[i] = g_new(GMutex, 1);
-		g_mutex_init(ssl_locks[i]);
-		}
-	CRYPTO_set_locking_callback(ssl_locking_cb);
-#endif
+#elif defined(HAVE_SSL)
+	// OpenSSL >= 1.1 need no explicit initialization
 #endif
 
 	mail_fetch = g_new0(Mailbox, 1);

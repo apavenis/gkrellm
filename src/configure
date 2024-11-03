@@ -46,25 +46,25 @@ then
 echo -n "Checking for OpenSSL... "
 echo "Checking for OpenSSL... " 1>& 5
 
-OPENSSL_INCLUDE="$(${PKG_CONFIG} openssl --cflags 2>& 5 || true)"
-OPENSSL_LIBS="$(${PKG_CONFIG} openssl --libs 2>& 5 || true)"
+OPENSSL_INCLUDE="$(${PKG_CONFIG} 'openssl >= 1.1.0' --cflags 2>& 5 || true)"
+OPENSSL_LIBS="$(${PKG_CONFIG} 'openssl >= 1.1.0' --libs 2>& 5 || true)"
 if [ -z "$OPENSSL_LIBS" ]
 then
 	echo "OpenSSL not found via pkg-config, using hardcoded library names" 1>& 5
 	OPENSSL_LIBS="-lssl -lcrypto"
 fi
 
+# Disable deprecated OpenSSL API
+OPENSSL_INCLUDE="${OPENSSL_INCLUDE} -DOPENSSL_API_COMPAT=0x10100000L -DOPENSSL_NO_DEPRECATED"
+
 cat << EOF > test.c
 #include <openssl/ssl.h>
 
 int main()
 	{
-	const SSL_METHOD	*ssl_method  = NULL;
-
-	SSLeay_add_ssl_algorithms();
-	SSL_load_error_strings();
-	if ((ssl_method = SSLv23_client_method()) == NULL)
-		return 1;
+	const SSL_METHOD *ssl_method = TLS_client_method();
+	SSL_CTX *ctx = SSL_CTX_new(ssl_method);
+	SSL_CTX_free(ctx);
 	return 0;
 	}
 EOF
