@@ -636,6 +636,7 @@ GKRELLM_API void gkrellm_gdk_draw_text_markup(GdkDrawable *drawable,
 					PangoFontDescription *font,
 					cairo_t *gc, gint x, gint y, gchar *string, gint len);
 GKRELLM_API void gkrellm_pango_cairo_show_layout_textstyle(cairo_t *cr, PangoLayout *layout, const GkrellmTextstyle *ts, int x, int y);
+GKRELLM_API void gkrellm_pango_cairo_show_string_textstyle(cairo_t *cr, const char *string, const GkrellmTextstyle *ts, int x, int y);
 
 G_END_DECLS
 

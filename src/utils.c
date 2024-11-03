@@ -550,3 +550,15 @@ gkrellm_pango_cairo_show_layout_textstyle(cairo_t *cr, PangoLayout *layout, cons
 	cairo_move_to(cr, x, y);
 	pango_cairo_show_layout(cr, layout);
 }
+
+
+void
+gkrellm_pango_cairo_show_string_textstyle(cairo_t *cr, const char *string, const GkrellmTextstyle *ts, int x, int y)
+{
+	g_debug("%s: string='%s'\n", __func__, string);
+	PangoLayout *layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
+	pango_layout_set_font_description(layout, ts->font);
+	pango_layout_set_text(layout, string, -1);
+	gkrellm_pango_cairo_show_layout_textstyle(cr, layout, ts, x, y);
+	g_object_unref(layout);
+}

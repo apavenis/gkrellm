@@ -1220,7 +1220,9 @@ gkrellm_draw_chart_label(GkrellmChart *cp, GkrellmTextstyle *ts,
 
 	gkrellm_draw_drawable(cp->pixmap, cp->bg_pixmap, x, y, x, y, w + ts->effect, h + ts->effect);
 
-    gkrellm_draw_string(cp->pixmap, ts, x, y - y_ink, s);
+	cairo_t *cr = gdk_cairo_create(cp->pixmap);
+	gkrellm_pango_cairo_show_string_textstyle(cr, s, ts, x, y - y_ink);
+	cairo_destroy(cr);
 
 	return x + w + ts->effect;
 	}
