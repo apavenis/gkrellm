@@ -759,7 +759,6 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 			y = d->y_off;
 
 			// TODO: replacing with gkrellm_draw_drawable destroys uname text
-			g_debug("%s: drawing scroll pixmap\n", __func__);
 			gdk_draw_drawable(p->pixmap, _GK.draw1_GC, d->pixmap, -x, -y, d->x, d->y, d->w, d->h);
 			if (d->flags & DF_SCROLL_TEXT_H_LOOP)
 				{
@@ -787,7 +786,6 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 			gdk_gc_set_clip_mask(_GK.draw3_GC, d->stencil);
 			gdk_gc_set_clip_origin(_GK.draw3_GC, d->x, d->y);
 			// TODO: replacing with gkrellm_draw_drawable destroys mail pixmap
-			g_debug("%s: drawing non-scroll pixmap\n", __func__);
 			gdk_draw_drawable(p->pixmap, _GK.draw3_GC, d->pixmap, 0, d->y_src, d->x, d->y, d->w, d->h);
 			restore_gc = TRUE;
 			}
