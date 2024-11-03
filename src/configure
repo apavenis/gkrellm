@@ -95,8 +95,8 @@ then
 echo -n "Checking for gnutls... "
 echo "Checking for gnutls... " 1>& 5
 
-GNUTLS_INCLUDE="$(${PKG_CONFIG} gnutls --cflags 2>& 5 || true)"
-GNUTLS_LIBS="$(${PKG_CONFIG} gnutls --libs 2>& 5 || true) -lgnutls-openssl"
+GNUTLS_INCLUDE="$(${PKG_CONFIG} 'gnutls >= 2.12' --cflags 2>& 5 || true)"
+GNUTLS_LIBS="$(${PKG_CONFIG} 'gnutls >= 2.12' --libs 2>& 5 || true) -lgnutls-openssl"
 
 cat << EOF > test.c
 #include <gnutls/openssl.h>
@@ -107,9 +107,8 @@ int main()
 	SSL_METHOD	*ssl_method  = NULL;
 
 	gnutls_global_init();
-
-	SSLeay_add_ssl_algorithms();
 	SSL_load_error_strings();
+	SSL_library_init();
 	if ((ssl_method = SSLv23_client_method()) == NULL)
 		return 1;
 	return 0;
