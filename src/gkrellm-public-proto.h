@@ -31,6 +31,9 @@
 |  as that of the covered work.
 */
 
+#ifndef GKRELLM_PUBLIC_PROTO_H
+#define GKRELLM_PUBLIC_PROTO_H
+
 
 /* Public GKrellM function prototypes available for all monitors and plugins */
 
@@ -631,3 +634,5 @@ void	gkrellm_gdk_draw_text(GdkDrawable *drawable,
 void	gkrellm_gdk_draw_text_markup(GdkDrawable *drawable,
 					PangoFontDescription *font,
 					GdkGC *gc, gint x, gint y, gchar *string, gint len);
+
+#endif

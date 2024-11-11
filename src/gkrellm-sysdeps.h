@@ -31,6 +31,9 @@
 |  as that of the covered work.
 */
 
+#ifndef GKRELLM_SYSDEPS_H
+#define GKRELLM_SYSDEPS_H
+
 /* These functions define the GKrellM interface to the system dependent
 |  data reading module.  All gkrellm_sys_xxx() functions must exist in
 |  an implementation.
@@ -333,3 +336,5 @@ gboolean	gkrellm_sys_sensors_mbmon_port_change(gint port);
   /* Config migration helper */
 void	gkrellm_sensors_config_migrate_connect(
 				gboolean (*config_migrate_func)(), gint sysdep_private);
+
+#endif

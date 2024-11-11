@@ -1082,5 +1082,4 @@ typedef struct _GkrellmMonitor
 
 #include "gkrellm-public-proto.h"
 
-#endif // GKRELLM_H
-
+#endif

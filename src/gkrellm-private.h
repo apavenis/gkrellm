@@ -31,6 +31,9 @@
 |  as that of the covered work.
 */
 
+#ifndef GKRELLM_PRIVATE_H
+#define GKRELLM_PRIVATE_H
+
 #include "configure.h"
 
   /* Debugs for debug_level	*/
@@ -511,3 +514,5 @@ enum GkrellmConnectState
 void		gkrellm_client_mode_connect_thread(void);
 gint		gkrellm_client_server_get_net_timer(void);
 guint		big_endian_uint(guint8 *b);
+
+#endif

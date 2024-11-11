@@ -31,18 +31,18 @@
 |  as that of the covered work.
 */
 
-#ifndef GK_LOG_H
-#define GK_LOG_H
+#ifndef GKRELLM_LOG_H
+#define GKRELLM_LOG_H
 
 #include <glib.h>
 
 /**
  * @brief Prints our and/or logs a debug message.
- *  
+ *
  * If a logfile was set @see gkrellm_log_set_filename() the message will
  * be logged into the logfile as well.
- **/    
+ **/
 void gkrellm_debug(guint debug_level, const gchar *format, ...);
 void gkrellm_debugv(guint debug_level, const gchar *format, va_list arg);
 
-#endif //GK_LOG_H
+#endif
