@@ -114,17 +114,17 @@ static GList	*fstab_list;
 
 static gint		uid;
 
-void			(*get_mounts_list)(),
-				(*get_fsusage)(gpointer mon, gchar *dir),
-				(*get_fstab_list)();
-gboolean		(*get_fstab_modified)();
+static GkrellmFsGetMountsListFunc get_mounts_list;
+static GkrellmFsGetUsageFunc get_fsusage;
+static GkrellmFsGetFstabListFunc get_fstab_list;
+static GkrellmFsGetFstabModifiedFunc get_fstab_modified;
 
 
 /* If ejecting is available via an ioctl() or if there is an eject command,
 |  set these up in gkrellm_sys_fs_init() by calling gkrellm_fs_setup_eject().
 */
-void			(*eject_cdrom_func)(gchar *dev),
-				(*close_cdrom_func)(gchar *dev);
+static GkrellmFsEjectFunc eject_cdrom_func;
+static GkrellmFsCloseFunc close_cdrom_func;
 static gchar	*eject_cdrom_command,
 				*close_cdrom_command;
 static gboolean	cdrom_thread_busy;		/* for the cdrom_funcs */
@@ -187,19 +187,21 @@ setup_fs_interface(void)
 	}
 
 void
-gkrellm_fs_client_divert(void (*get_fsusage_func)(),
-                void (*get_mounts_func)(), void (*get_fstab_func)(),
-                gboolean (*fstab_modified_func)())
+gkrellm_fs_client_divert(GkrellmFsGetUsageFunc get_usage_func,
+			GkrellmFsGetMountsListFunc get_mounts_func,
+			GkrellmFsGetFstabListFunc get_fstab_func,
+			GkrellmFsGetFstabModifiedFunc get_fstab_modified_func)
 	{
-	get_fsusage = get_fsusage_func;
+	get_fsusage = get_usage_func;
 	get_mounts_list = get_mounts_func;
 	get_fstab_list = get_fstab_func;
-	get_fstab_modified = fstab_modified_func;
+	get_fstab_modified = get_fstab_modified_func;
 	}
 
 void
 gkrellm_fs_setup_eject(gchar *eject_tray, gchar *close_tray,
-			void (*eject_func)(), void (*close_func)())
+			GkrellmFsEjectFunc eject_func,
+			GkrellmFsCloseFunc close_func)
 	{
 	eject_cdrom_command = g_strdup(eject_tray);
 	close_cdrom_command = g_strdup(close_tray);

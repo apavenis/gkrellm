@@ -44,8 +44,7 @@ static GkrellmLauncher	launch;
 static time_t			base_uptime,
 						uptime_seconds;
 
-time_t					(*read_uptime)();
-
+static GkrellmUptimeReadFunc read_uptime;
 
 static gint				style_id;
 static gboolean			uptime_enabled	= TRUE;
@@ -63,7 +62,7 @@ setup_uptime_interface(void)
 	}
 
 void
-gkrellm_uptime_client_divert(time_t (*read_func)())
+gkrellm_uptime_client_divert(GkrellmUptimeReadFunc read_func)
 	{
 	read_uptime = read_func;
 	}

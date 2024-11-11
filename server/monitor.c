@@ -1335,7 +1335,8 @@ static gchar *remote_fs_types[] =
 
 void
 gkrellm_fs_setup_eject(gchar *eject_tray, gchar *close_tray,
-			void (*eject_func)(), void (*close_func)())
+			GkrellmFsEjectFunc eject_func,
+			GkrellmFsCloseFunc close_func)
 	{
 	/* Not supported remotely */
 	}
@@ -1868,7 +1869,9 @@ run_sensors_thread(void)
 
 
 void
-gkrellm_sensors_config_migrate_connect(gboolean (*func)(), gint sysdep_version)
+gkrellm_sensors_config_migrate_connect(
+			GkrellmSensorsConfigMigrateFunc migrate_func,
+			gint sysdep_private)
 	{
 	}
 
@@ -1887,7 +1890,8 @@ gkrellm_sensors_set_group(gpointer sr, gint group)
 	}
 
 void
-gkrellm_sensors_sysdep_option(gchar *keyword, gchar *label, void (*func)())
+gkrellm_sensors_sysdep_option(gchar *keyword, gchar *label,
+			GkrellmSensorsSysdepOptionFunc func)
 	{
 	}
 

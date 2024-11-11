@@ -94,24 +94,21 @@ static GList	*temp_order_list,	/* For ordering from the config. */
 static gboolean	using_new_config,
 				need_disk_temperature_update;
 
-static gboolean	(*get_temperature)(gchar *name, gint id,
-			gint iodev, gint inter, gfloat *t);
-static gboolean	(*get_fan)(gchar *name, gint id,
-			gint iodev, gint inter, gfloat *f);
-static gboolean	(*get_voltage)(gchar *name, gint id,
-			gint iodev, gint inter, gfloat *v);
+static GkrellmSensorsGetTempFunc get_temperature;
+static GkrellmSensorsGetFanFunc get_fan;
+static GkrellmSensorsGetVoltFunc get_voltage;
 
 static void read_sensors_config(void);
-static gboolean	(*config_migrate)(gchar *current_name, gchar *config_name,
-					gint current, gint config);
+static GkrellmSensorsConfigMigrateFunc config_migrate;
 
 static gint		sensor_config_version;
 static gint		sensor_current_sysdep_private;
 static gint		sensor_config_sysdep_private;
 
 void
-gkrellm_sensors_client_divert(gboolean (*get_temp_func)(),
-			gboolean (*get_fan_func)(), gboolean (*get_volt_func)())
+gkrellm_sensors_client_divert(GkrellmSensorsGetTempFunc get_temp_func,
+			GkrellmSensorsGetFanFunc get_fan_func,
+			GkrellmSensorsGetVoltFunc get_volt_func)
 	{
 	get_temperature = get_temp_func;
 	get_fan = get_fan_func;
@@ -119,7 +116,8 @@ gkrellm_sensors_client_divert(gboolean (*get_temp_func)(),
 	}
 
 void
-gkrellm_sensors_config_migrate_connect(gboolean (*migrate_func)(),
+gkrellm_sensors_config_migrate_connect(
+			GkrellmSensorsConfigMigrateFunc migrate_func,
 			gint sysdep_private)
 	{
 	config_migrate = migrate_func;
@@ -1685,7 +1683,7 @@ typedef struct
 	gchar		*config_keyword,
 				*config_label;
 	gboolean	value;
-	void		(*func)(gboolean value);
+	GkrellmSensorsSysdepOptionFunc func;
 	}
 	SysdepOption;
 
@@ -1717,7 +1715,8 @@ create_sensor_alert(Sensor *s)
 	}
 
 void
-gkrellm_sensors_sysdep_option(gchar *keyword, gchar *label, void (*func)())
+gkrellm_sensors_sysdep_option(gchar *keyword, gchar *label,
+			GkrellmSensorsSysdepOptionFunc func)
 	{
 	SysdepOption	*so = NULL;
 

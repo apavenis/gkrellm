@@ -67,7 +67,7 @@ void	gkrellm_sys_main_cleanup(void);
 	|  initialized, register the function by calling this from
 	|  gkrellm_sys_main_init().
 	*/
-void	gkrellm_sys_setup_connect(void (*setup_func)());
+void	gkrellm_sys_setup_connect(void (*setup_func)(gint argc, gchar **argv));
 
 	/* The setup function will be passed the main() argc and argv and
 	|  should be declared like:  void XXX_setup(gint ac, gchar **av);
@@ -108,7 +108,9 @@ GThread *gkrellm_mail_get_active_thread(void);
 gboolean gkrellm_sys_cpu_init(void);
 void	gkrellm_sys_cpu_read_data(void);
 
-void	gkrellm_cpu_client_divert(void (*read_func)());
+typedef void (*GkrellmCpuReadFunc)(void);
+
+void	gkrellm_cpu_client_divert(GkrellmCpuReadFunc read_func);
 void	gkrellm_cpu_set_number_of_cpus(gint n_cpus);
 void	gkrellm_cpu_add_instance(gint inst);
 void	gkrellm_cpu_nice_time_unsupported(void);
@@ -126,8 +128,11 @@ gboolean gkrellm_sys_proc_init(void);
 void	gkrellm_sys_proc_read_data(void);
 void	gkrellm_sys_proc_read_users(void);
 
-void	gkrellm_proc_client_divert(void (*read_proc_func)(),
-				void (*read_users_func)());
+typedef void (*GkrellmProcReadProcFunc)(void);
+typedef void (*GkrellmProcReadUsersFunc)(void);
+
+void	gkrellm_proc_client_divert(GkrellmProcReadProcFunc read_proc_func,
+				GkrellmProcReadUsersFunc read_users_func);
 void	gkrellm_proc_assign_data(gint n_processes, gint n_running,
 				gulong n_forks, gfloat load);
 void	gkrellm_proc_assign_users(gint n_users);
@@ -159,8 +164,14 @@ gchar	*gkrellm_sys_disk_name_from_device(gint device_number,
 				gint unit_number, gint *order);
 gint	gkrellm_sys_disk_order_from_name(const gchar *name);
 
-void	gkrellm_disk_client_divert(void (*read_func)(),
-			gchar *(*name_from_device_func)(), gint (*order_from_name_func)());
+typedef void (*GkrellmDiskReadFunc)(void);
+typedef gchar* (*GkrellmDiskNameFromDeviceFunc)(gint device_number,
+				gint uint_number, gint *order);
+typedef gint (*GkrellmDiskOrderFromNameFunc)(const gchar *name);
+
+void	gkrellm_disk_client_divert(GkrellmDiskReadFunc read_func,
+				GkrellmDiskNameFromDeviceFunc name_from_device_func,
+				GkrellmDiskOrderFromNameFunc order_from_name_func);
 void    gkrellm_disk_add_by_name(const gchar *name, const gchar *label);
 void	gkrellm_disk_assign_data_by_device(gint device_number,
 				gint unit_number, guint64 r, guint64 w, gboolean virtual);
@@ -185,7 +196,9 @@ void	gkrellm_disk_units_are_blocks(void);	/* Otherwise bytes */
 gboolean gkrellm_sys_inet_init(void);
 void	gkrellm_sys_inet_read_tcp_data(void);
 
-void	gkrellm_inet_client_divert(void (*read_tcp_func)());
+typedef void (*GkrellmInetReadFunc)(void);
+
+void	gkrellm_inet_client_divert(GkrellmInetReadFunc read_func);
 void	gkrellm_inet_log_tcp_port_data(gpointer tcp);
 
 
@@ -211,8 +224,13 @@ void	gkrellm_sys_net_read_data(void);
 void	gkrellm_sys_net_check_routes(void);
 gboolean gkrellm_sys_net_isdn_online(void);
 
-void	gkrellm_net_client_divert(void (*read_func)(),
-				void (*check_routes_func)(), gboolean (*isdn_online_func)());
+typedef void (*GkrellmNetReadFunc)(void);
+typedef void (*GkrellmNetCheckRoutesFunc)(void);
+typedef gboolean (*GkrellmNetIsdnIsOnlineFunc)(void);
+
+void	gkrellm_net_client_divert(GkrellmNetReadFunc read_func,
+				GkrellmNetCheckRoutesFunc check_routes_func,
+				GkrellmNetIsdnIsOnlineFunc isdn_online_func);
 void	gkrellm_net_assign_data(gchar *, gulong, gulong);
 gchar	*gkrellm_net_mon_first(void);
 gchar	*gkrellm_net_mon_next(void);
@@ -235,8 +253,11 @@ gboolean gkrellm_sys_mem_init(void);
 void	gkrellm_sys_mem_read_data(void);
 void	gkrellm_sys_swap_read_data(void);
 
-void	gkrellm_mem_client_divert(void (*read_mem_func)(),
-				void (*read_swap_func)());
+typedef void (*GkrellmMemReadMemFunc)(void);
+typedef void (*GkrellmMemReadSwapFunc)(void);
+
+void	gkrellm_mem_client_divert(GkrellmMemReadMemFunc read_mem_func,
+				GkrellmMemReadSwapFunc read_swap_func);
 void	gkrellm_mem_assign_data(guint64 total, guint64 used, guint64 free,
 				guint64 shared, guint64 buffers, guint64 cached);
 void	gkrellm_swap_assign_data(guint64 total, guint64 used,
@@ -256,16 +277,26 @@ void	gkrellm_sys_fs_get_mounts_list(void);
 void	gkrellm_sys_fs_get_fstab_list(void);
 gboolean gkrellm_sys_fs_fstab_modified(void);
 
-void	gkrellm_fs_client_divert(void (*get_fsusage_func)(),
-				void (*get_mounts_func)(), void (*get_fstab_func)(),
-				gboolean (*fstab_modified_func)());
+typedef void (*GkrellmFsGetUsageFunc)(gpointer mon, gchar *dir);
+typedef void (*GkrellmFsGetMountsListFunc)(void);
+typedef void (*GkrellmFsGetFstabListFunc)(void);
+typedef gboolean (*GkrellmFsGetFstabModifiedFunc)(void);
+
+typedef void (*GkrellmFsEjectFunc)(gchar *dev);
+typedef void (*GkrellmFsCloseFunc)(gchar *dev);
+
+void	gkrellm_fs_client_divert(GkrellmFsGetUsageFunc get_usage_func,
+				GkrellmFsGetMountsListFunc get_mounts_func,
+				GkrellmFsGetFstabListFunc get_fstab_func,
+				GkrellmFsGetFstabModifiedFunc get_fstab_modified_func);
 void	gkrellm_fs_assign_fsusage_data(gpointer fs,
 				gint64 blocks, gint64 avail, gint64 free, gint64 bsize);
 void	gkrellm_fs_add_to_fstab_list(gchar *dir, gchar *dev, gchar *type,
 				gchar *options);
 void	gkrellm_fs_add_to_mounts_list(gchar *dir, gchar *dev, gchar *type);
 void	gkrellm_fs_setup_eject(gchar *eject_tray, gchar *close_tray,
-				void (*eject_func)(), void (*close_func)());
+				GkrellmFsEjectFunc eject_func,
+				GkrellmFsCloseFunc close_func);
 void	gkrellm_fs_mounting_unsupported(void);
 
 
@@ -278,7 +309,9 @@ void	gkrellm_fs_mounting_unsupported(void);
 gboolean gkrellm_sys_battery_init(void);
 void	gkrellm_sys_battery_read_data(void);
 
-void	gkrellm_battery_client_divert(void (*read_func)());
+typedef void (*GkrellmBatteryReadFunc)(void);
+
+void	gkrellm_battery_client_divert(GkrellmBatteryReadFunc read_func);
 void	gkrellm_battery_assign_data(gint id, gboolean available,
 				gboolean on_line, gboolean charging,
 				gint percent, gint time_left /* minutes */);
@@ -290,13 +323,23 @@ void	gkrellm_battery_assign_data(gint id, gboolean available,
 gboolean gkrellm_sys_uptime_init(void);
 time_t	gkrellm_sys_uptime_read_uptime(void);
 
-void	gkrellm_uptime_client_divert(time_t (*read_func)());
+typedef time_t (*GkrellmUptimeReadFunc)(void);
+
+void	gkrellm_uptime_client_divert(GkrellmUptimeReadFunc read_func);
 void	gkrellm_uptime_set_base_uptime(time_t base_uptime);
 
 
 /* ===================================================================== */
 /* Sensor monitor interface
 */
+
+typedef gboolean (*GkrellmSensorsGetTempFunc)(gchar *name, gint id,
+				gint iodev, gint inter, gfloat *t);
+typedef gboolean (*GkrellmSensorsGetFanFunc)(gchar *name, gint id,
+				gint iodev, gint inter, gfloat *f);
+typedef gboolean (*GkrellmSensorsGetVoltFunc)(gchar *name, gint id,
+				gint iodev, gint inter, gfloat *v);
+typedef void (*GkrellmSensorsSysdepOptionFunc)(gboolean value);
 
 gboolean gkrellm_sys_sensors_init(void);
 gboolean gkrellm_sys_sensors_get_temperature(gchar *name, gint id,
@@ -306,15 +349,16 @@ gboolean gkrellm_sys_sensors_get_fan(gchar *name, gint id,
 gboolean gkrellm_sys_sensors_get_voltage(gchar *name, gint id,
 			gint iodev, gint inter, gfloat *v);
 
-void	gkrellm_sensors_client_divert(gboolean (*get_temp_func)(),
-            gboolean (*get_fan_func)(), gboolean (*get_volt_func)());
+void	gkrellm_sensors_client_divert(GkrellmSensorsGetTempFunc get_temp_func,
+				GkrellmSensorsGetFanFunc get_fan_func,
+				GkrellmSensorsGetVoltFunc get_volt_func);
 gpointer gkrellm_sensors_add_sensor(gint type, gchar *sensor_path,
 			gchar *id_name,
         	gint id, gint iodev, gint inter,
         	gfloat factor, gfloat offset, gchar *vref, gchar *default_label);
 void	gkrellm_sensors_set_group(gpointer sr, gint group);
 void	gkrellm_sensors_sysdep_option(gchar *keyword, gchar *label,
-			void (*func)());
+			GkrellmSensorsSysdepOptionFunc func);
 
   /* Common sensor reading from daemons.  Interfaces from 0 - 20 are available
   |  for system dependent interfaces.  Interfaces from 20 up are used here
@@ -334,7 +378,12 @@ gboolean	gkrellm_sys_sensors_mbmon_get_value(gchar *name, gfloat *value);
 gboolean	gkrellm_sys_sensors_mbmon_port_change(gint port);
 
   /* Config migration helper */
+  
+typedef gboolean (*GkrellmSensorsConfigMigrateFunc)(gchar *current_name,
+				gchar *config_name, gint current, gint config);
+
 void	gkrellm_sensors_config_migrate_connect(
-				gboolean (*config_migrate_func)(), gint sysdep_private);
+				GkrellmSensorsConfigMigrateFunc config_migrate_func,
+				gint sysdep_private);
 
 #endif

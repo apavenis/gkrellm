@@ -126,8 +126,8 @@ static gint			x_scroll,
 static MeminfoMeter	*mon_in_motion;
 
 
-static void	(*read_mem_data)();
-static void	(*read_swap_data)();
+static GkrellmMemReadMemFunc read_mem_data;
+static GkrellmMemReadSwapFunc read_swap_data;
 
 
 static gint
@@ -142,7 +142,8 @@ setup_meminfo_interface(void)
 	}
 
 void
-gkrellm_mem_client_divert(void (*read_mem_func)(), void (*read_swap_func)())
+gkrellm_mem_client_divert(GkrellmMemReadMemFunc read_mem_func,
+				GkrellmMemReadSwapFunc read_swap_func)
 	{
 	read_mem_data = read_mem_func;
 	read_swap_data = read_swap_func;

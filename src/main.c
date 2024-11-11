@@ -2079,7 +2079,7 @@ setup_signal_handler(void)
 	}
 
 void
-gkrellm_sys_setup_connect(void (*setup_func)())
+gkrellm_sys_setup_connect(void (*setup_func)(gint, gchar **))
 	{
 	_GK.sys_setup_func = setup_func;
 	}

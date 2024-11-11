@@ -97,7 +97,7 @@ static GkrellmMonitor
 GList			*cpu_mon_list,
 				*instance_list;
 
-void			(*read_cpu_data)();
+static GkrellmCpuReadFunc read_cpu_data;
 static CpuMon	*composite_cpu;
 
 static GkrellmAlert	*cpu_alert;		/* One alert duped for each CPU */
@@ -138,7 +138,7 @@ setup_cpu_interface(void)
 	}
 
 void
-gkrellm_cpu_client_divert(void (*read_func)())
+gkrellm_cpu_client_divert(GkrellmCpuReadFunc read_func)
 	{
 	read_cpu_data = read_func;
 	}

@@ -78,7 +78,7 @@ gkrellmd_plugin_install(gchar *plugin_name)
 	{
 	GModule					*module;
 	GkrellmdMonitor			*m;
-	GkrellmdMonitor			*(*init_plugin)();
+	GkrellmdMonitor			*(*init_plugin)(void);
 	gchar					buf[256];
 
 	if (!g_module_supported())

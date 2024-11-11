@@ -64,8 +64,8 @@ typedef struct
 
 ProcMon	proc;
 
-void	(*read_proc_data)();
-void	(*read_user_data)();
+static GkrellmProcReadProcFunc read_proc_data;
+static GkrellmProcReadUsersFunc read_user_data;
 
 GkrellmAlert	*load_alert,
 				*processes_alert,
@@ -83,8 +83,8 @@ setup_proc_interface(void)
 	}
 
 void
-gkrellm_proc_client_divert(void (*read_proc_func)(),
-			void (*read_users_func)())
+gkrellm_proc_client_divert(GkrellmProcReadProcFunc read_proc_func,
+			GkrellmProcReadUsersFunc read_users_func)
 	{
 	read_proc_data = read_proc_func;
 	read_user_data = read_users_func;

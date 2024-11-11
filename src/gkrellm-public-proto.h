@@ -597,11 +597,15 @@ void		gkrellm_set_external_mbox_tooltip(gpointer, gchar *);
 
 
 /* -------- Client mode functions ----------- */
+
+typedef void (*GkrellmClientDataFunc)(gchar *line);
+
 gboolean	gkrellm_client_mode(void);
 void		gkrellm_client_plugin_get_setup(gchar *key_name,
-					void (*setup_func_cb)(gchar *str));
+					GkrellmClientDataFunc setup_func_cb);
 void		gkrellm_client_plugin_serve_data_connect(GkrellmMonitor *mon,
-					gchar *key_name, void (*func_cb)(gchar *line));
+					gchar *key_name,
+					GkrellmClientDataFunc func_cb);
 void		gkrellm_client_plugin_reconnect_connect(gchar *key_name,
 					void (*func_cb)());
 gboolean	gkrellm_client_send_to_server(gchar *key_name, gchar *line);

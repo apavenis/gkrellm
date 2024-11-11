@@ -103,10 +103,9 @@ static gint		assign_method;
 static gboolean	sys_handles_composite_reset;
 static gboolean	units_are_blocks;
 
-static void		(*read_disk_data)();
-static gchar	*(*name_from_device)(gint device_number, gint uint_number, gint *order);
-static gint		(*order_from_name)(const gchar *name);
-
+static GkrellmDiskReadFunc read_disk_data;
+static GkrellmDiskNameFromDeviceFunc name_from_device;
+static GkrellmDiskOrderFromNameFunc order_from_name;
 
 
 DiskMon *
@@ -255,8 +254,9 @@ setup_disk_interface(void)
 
 /* ------------- Disk monitor to system dependent interface ------------- */
 void
-gkrellm_disk_client_divert(void (*read_func)(),
-		gchar *(*name_from_device_func)(), gint (*order_from_name_func)())
+gkrellm_disk_client_divert(GkrellmDiskReadFunc read_func,
+				GkrellmDiskNameFromDeviceFunc name_from_device_func,
+				GkrellmDiskOrderFromNameFunc order_from_name_func)
 	{
 	read_disk_data = read_func;
 	name_from_device = name_from_device_func;

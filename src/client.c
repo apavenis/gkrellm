@@ -84,13 +84,13 @@
 # endif
 #endif
 
-
 typedef struct
 	{
-	gchar	*key;
-	void	(*func)();
+	const gchar *key;
+	GkrellmClientDataFunc func;
 	}
-	KeyTable;
+	ClientUpdateTable;
+
 
 static gint		server_major_version,
 				server_minor_version,
@@ -382,7 +382,7 @@ read_disk_data(void)
 	}
 
 static gint
-order_from_name(gchar *name)
+order_from_name(const gchar *name)
 	{
 	return -1;
 	}
@@ -1325,7 +1325,16 @@ client_sysname_setup(gchar *s)
 	}
 
 
-KeyTable	monitor_table[] =
+typedef void (*MonitorInitFunc)(void);
+
+typedef struct
+	{
+	const gchar* key;
+	MonitorInitFunc func;
+	}
+	MonitorInitTable;
+
+static MonitorInitTable	monitor_table[] =
 	{
 	{"sensors",		client_sys_sensors_init },
 	{"cpu",			client_sys_cpu_init },
@@ -1361,7 +1370,7 @@ client_plugin_add_setup_line(gchar *line)
   */
 void
 gkrellm_client_plugin_get_setup(gchar *key_name,
-				void (*setup_func_cb)(gchar *str))
+				GkrellmClientDataFunc setup_func_cb)
 	{
 	GList	*list;
 	gchar	*line, *s;
@@ -1386,14 +1395,14 @@ gkrellm_client_plugin_get_setup(gchar *key_name,
 static void
 client_monitor_setup(gchar *line)
 	{
-	void			(*func)();
+	MonitorInitFunc func;
 	gchar			buf[64];
 	gint			i;
 	gboolean		found_builtin = FALSE;
 
 	if (!*line || setup_done)
 		return;
-	for (i = 0; i < sizeof(monitor_table) / sizeof(KeyTable); ++i)
+	for (i = 0; i < sizeof(monitor_table) / sizeof(MonitorInitTable); ++i)
 		{
 		if (!strcmp(line, monitor_table[i].key))
 			{
@@ -1469,7 +1478,8 @@ client_server_reconnect_timeout(gchar *line)
 
 
 /* ================================================================= */
-KeyTable	setup_table[] =
+
+static ClientUpdateTable setup_table[] =
 	{
 	{"<version>",		client_server_version_setup },
 	{"<sensors_setup>",	client_sensors_setup },
@@ -1498,19 +1508,19 @@ typedef struct
 	{
 	GkrellmMonitor	*mon;
 	gchar			*key_name;
-	void			(*func_cb)(gchar *line);
+	GkrellmClientDataFunc func_cb;
 	}
 	ClientPlugin;
 
 static GList	*client_plugin_serve_data_list;
 static GList	*plugin_initial_update_list;
 
-static GkrellmFunc
+static GkrellmClientDataFunc
 client_plugin_func(gchar *line)
 	{
 	GList			*list;
 	ClientPlugin	*plug;
-	void			(*func)() = NULL;
+	GkrellmClientDataFunc func = NULL;
 	gchar			*s;
 	gint			n;
 
@@ -1617,7 +1627,7 @@ gkrellm_client_send_to_server(gchar *key_name, gchar *line)
 	return result;
 	}
 
-KeyTable	update_table[] =
+static ClientUpdateTable update_table[] =
 	{
 	{"<cpu>",			client_cpu_line_from_server},
 	{"<proc>",			client_proc_line_from_server},
@@ -1681,9 +1691,9 @@ gkrellm_getline(gint fd, gchar *buf, gint len)
 	}
 
 static void
-process_server_line(KeyTable *table, gint table_size, gchar *line)
+process_server_line(const ClientUpdateTable *table, gint table_size, gchar *line)
 	{
-	static void		(*func)(gchar *);
+	static GkrellmClientDataFunc func;
 	gint			i;
 
 	if (!*line || *line == '#')
@@ -1734,7 +1744,7 @@ read_server_setup(gint fd)
 	*/
 	locale_sync();
 	_GK.client_server_read_time = time(0);
-	table_size = sizeof(setup_table) / sizeof(KeyTable);
+	table_size = sizeof(setup_table) / sizeof(ClientUpdateTable);
 
 	gkrellm_free_glist_and_data(&client_plugin_setup_line_list);
 
@@ -1762,7 +1772,7 @@ read_server_setup(gint fd)
 
 	/* Read the initial update data
 	*/
-	table_size = sizeof(update_table) / sizeof(KeyTable);
+	table_size = sizeof(update_table) / sizeof(ClientUpdateTable);
 	while (1)
 		{
 		rs = gkrellm_getline(fd, buf, sizeof(buf));
@@ -1819,7 +1829,7 @@ read_server_input(gpointer data, gint fd, GdkInputCondition condition)
 		_GK.client_server_read_time = _GK.time_now;
 	server_buf[buf_index + count] = '\0';
 	line = server_buf;
-	table_size = sizeof(update_table) / sizeof(KeyTable);
+	table_size = sizeof(update_table) / sizeof(ClientUpdateTable);
 	while (*line && (eol = strchr(line, '\n')) != NULL)
 		{
 		*eol = '\0';

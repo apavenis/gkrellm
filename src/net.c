@@ -158,9 +158,9 @@ static gchar	*lock_directory;
 static gchar	*net_data_dir;
 static gchar	*net_ignore_patterns;
 
-static void		(*read_net_data)();
-static void		(*check_net_routes)();
-static gboolean	(*isdn_is_online)();
+static GkrellmNetReadFunc read_net_data;
+static GkrellmNetCheckRoutesFunc check_net_routes;
+static GkrellmNetIsdnIsOnlineFunc isdn_is_online;
 
 static gboolean	net_use_routed;
 static gboolean	net_config_use_routed;
@@ -276,11 +276,12 @@ lookup_net(gchar *name)
 /* ------------- Net monitor to system dependent interface ------------- */
 
 void
-gkrellm_net_client_divert(void (*read_func)(), void (*check_routes)(),
-			gboolean (*isdn_online_func)())
+gkrellm_net_client_divert(GkrellmNetReadFunc read_func,
+				GkrellmNetCheckRoutesFunc check_routes_func,
+				GkrellmNetIsdnIsOnlineFunc isdn_online_func)
 	{
 	read_net_data = read_func;
-	check_net_routes = check_routes;
+	check_net_routes = check_routes_func;
 	isdn_is_online = isdn_online_func;
 	}
 

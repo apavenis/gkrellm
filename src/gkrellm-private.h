@@ -81,9 +81,6 @@ enum GkrellmState
 	};
 
 
-typedef	void (*GkrellmFunc)();
-
-
 /* Private global extern declarations and function prototypes.
 */
 
@@ -480,7 +477,6 @@ void		gkrellm_sensors_rebuild(gboolean do_temp, gboolean do_fan,
 						gboolean do_volt);
 void		gkrellm_sensors_model_update(void);
 void		gkrellm_sensors_interface_remove(gint _interface);
-void		gkrellm_sensors_sysdep_option(gchar *, gchar *, void (*func)());
 
 /* pixops */
 void		gkrellm_border_adjust(GkrellmBorder *border,

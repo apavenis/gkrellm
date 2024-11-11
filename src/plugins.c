@@ -881,7 +881,7 @@ install_plugin(gchar *plugin_name)
 	GList					*list;
 	GModule					*module;
 	GkrellmMonitor			*m, *mm;
-	GkrellmMonitor			*(*init_plugin)();
+	GkrellmMonitor			*(*init_plugin)(void);
 	gchar					buf[256];
 	static GkrellmMonitor	mon_tmp;
 

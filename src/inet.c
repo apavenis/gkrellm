@@ -96,7 +96,7 @@ static GList		*inet_mon_list;
 static GList		*active_tcp_list,
 					*free_tcp_list;
 
-void 				(*read_tcp_data)();
+static GkrellmInetReadFunc read_tcp_data;
 
 static GtkWidget	*inet_vbox;
 static GdkImage		*grid;
@@ -240,9 +240,9 @@ setup_inet_interface(void)
 	}
 
 void
-gkrellm_inet_client_divert(void (*read_tcp_func)())
+gkrellm_inet_client_divert(GkrellmInetReadFunc read_func)
 	{
-	read_tcp_data = read_tcp_func;
+	read_tcp_data = read_func;
 	}
 
 

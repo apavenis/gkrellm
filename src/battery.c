@@ -96,7 +96,7 @@ static gint				style_id;
 static gboolean			alert_units_percent,
 						alert_units_need_estimate_mode;
 
-static void		(*read_battery_data)();
+static GkrellmBatteryReadFunc read_battery_data;
 static void		create_battery_panel(Battery *bat, gboolean first_create);
 
 static gint		n_batteries;
@@ -178,8 +178,8 @@ setup_battery_interface(void)
 	return read_battery_data ? TRUE : FALSE;
 	}
 
-void 
-gkrellm_battery_client_divert(void (*read_func)())
+void
+gkrellm_battery_client_divert(GkrellmBatteryReadFunc read_func)
 	{
 	read_battery_data = read_func;
 	}
