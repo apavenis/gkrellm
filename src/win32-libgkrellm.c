@@ -1414,11 +1414,13 @@ void		gkrellm_alert_plugin_alert_connect(GkrellmAlertPlugin *gap,
     (*(callbacks->gkrellm_alert_plugin_alert_connect))(gap, alarm_func, warn_func, update_func, check_func, destroy_func);
 }
 void		gkrellm_alert_plugin_config_connect(GkrellmAlertPlugin *gap,
-					gchar *tab_name,
-            		void (*config_create_func)(), void (*config_done_func),
-            		void (*config_save_func)(),void (*config_load_func)())
+						gchar *tab_name,
+						void (*config_create_func)(),
+						void (*config_apply_func)(),
+						void (*config_save_func)(),
+						void (*config_load_func)())
 {
-    (*(callbacks->gkrellm_alert_plugin_config_connect))(gap, tab_name, config_create_func, config_done_func, config_save_func, config_load_func);
+    (*(callbacks->gkrellm_alert_plugin_config_connect))(gap, tab_name, config_create_func, config_apply_func, config_save_func, config_load_func);
 }
 gchar		*gkrellm_alert_plugin_config_get_id_string(GkrellmAlert *alert)
 {
