@@ -31,6 +31,9 @@
 |  as that of the covered work.
 */
 
+#ifndef GKRELLM_PRIVATE_H
+#define GKRELLM_PRIVATE_H
+
 #include "configure.h"
 
 #include "../src/gkrellm-sysdeps.h"
@@ -171,3 +174,5 @@ void			gkrellmd_serve_setup(GkrellmdClient *client);
 GkrellmdMonitor *gkrellmd_init_mail_monitor(void);
 
 gint		gkrellm_connect_to(gchar *, gint);
+
+#endif

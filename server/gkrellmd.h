@@ -247,4 +247,4 @@ void		gkrellmd_add_mailbox(gchar *);
 GkrellmdTicks *gkrellmd_ticks(void);
 gint		gkrellmd_get_timer_ticks(void);
 
-#endif // GKRELLMD_H
+#endif
