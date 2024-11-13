@@ -159,8 +159,6 @@ extern struct GkrellmdConfig	_GK;
 
 extern gchar	*plugin_install_log;
 
-typedef	void (*GkrellmdFunc)();
-
 extern GList	*gkrellmd_client_list,
 				*gkrellmd_plugin_enable_list,
 				*gkrellmd_plugin_config_list;

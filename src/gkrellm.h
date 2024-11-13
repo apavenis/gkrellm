@@ -527,14 +527,6 @@ typedef struct
 	GkrellmPanel;
 
 
-typedef struct
-	{
-	void		(*func)();
-	gpointer	data;
-	}
-	GkrellmCallback;
-
-
 #define CHART_WIDTH_MAX	1000
 #define CHART_WIDTH_MIN	25
 
