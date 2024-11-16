@@ -763,6 +763,8 @@ read_config(void)
 	_GK.debug_level = 0;
 	_GK.max_clients = 2;
 	_GK.server_port = GKRELLMD_SERVER_PORT;
+	_GK.io_timeout = 30;
+	_GK.reconnect_timeout = 60;
 
 	_GK.fs_interval = 2;
 	_GK.nfs_interval = 16;
