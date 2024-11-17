@@ -5,7 +5,7 @@
 # Roman Savochenko <rom_as@altlinux.ru>, 2011.
 msgid ""
 msgstr ""
-"Project-Id-Version: GKrellM 2.3.5\n"
+"Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-10-28 19:51+0100\n"
 "PO-Revision-Date: 2011-07-17 18:57MSK\n"

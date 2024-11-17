@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: GKrellM 2.2.4\n"
+"Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-10-28 19:51+0100\n"
 "PO-Revision-Date: 2004-12-08 23:26+0100\n"

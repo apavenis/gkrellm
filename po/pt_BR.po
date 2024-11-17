@@ -8,7 +8,7 @@
 # Phantom X <megaphantomx at bol.com.br>, 2009, 2010, 2011, 2014.
 msgid ""
 msgstr ""
-"Project-Id-Version: pt_BR\n"
+"Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-10-28 19:51+0100\n"
 "PO-Revision-Date: 2014-12-24 12:06-0200\n"

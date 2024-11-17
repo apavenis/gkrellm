@@ -3,7 +3,7 @@
 # Vasil Vasilev <Ekspert@mbox.contact.bg>, 2006.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bg1\n"
+"Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-10-28 19:51+0100\n"
 "PO-Revision-Date: 2006-03-11 14:03+0200\n"
