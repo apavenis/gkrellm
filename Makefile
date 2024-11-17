@@ -297,3 +297,6 @@ windows: gkrellm.pc
 msgmerge:
 	(cd po && ${MAKE} messages)
 	(cd po && ${MAKE} merge)
+
+po-check:
+	(cd po && $(MAKE) check)

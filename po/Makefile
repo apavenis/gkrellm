@@ -31,6 +31,11 @@ merge:
 		msgmerge --update --backup=none --previous $$f gkrellm.pot; \
 		done
 
+check:
+	for f in $(FILES_PO) ; do \
+		msgfmt --check --statistics --verbose $$f; \
+		done
+
 install:
 	$(MAKE) all
 	for f in $(FILES_MO) ; do mkdir -p \
