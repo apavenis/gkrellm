@@ -27,7 +27,7 @@ BEGIN
             VALUE "FileDescription", "GKrellM"
             VALUE "FileVersion", "2.3.11"
             VALUE "InternalName", "gkrellm"
-            VALUE "LegalCopyright", "Copyright (C) 1999-2019 Bill Wilson"
+            VALUE "LegalCopyright", "Copyright (C) 1999-2021 Bill Wilson"
             VALUE "OriginalFilename", "gkrellm.exe"
             VALUE "ProductName", "GKrellM"
             VALUE "ProductVersion", "2.3.11"

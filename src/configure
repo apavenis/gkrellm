@@ -3,7 +3,7 @@
 # Configure some things for GKrellM when make is run.
 # This configure is run automatically so no need to run it by hand.
 #
-# Copyright (C) 2003-2009  Bill Wilson
+# Copyright (C) 2003-2021  Bill Wilson
 set -e
 
 for i

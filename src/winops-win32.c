@@ -1,6 +1,6 @@
 /* GKrellM
-|  Copyright (C) 1999-2019 Bill Wilson
-|                2007-2019 Stefan Gehn
+|  Copyright (C) 1999-2021 Bill Wilson
+|                2007-2024 Stefan Gehn
 |
 |  Authors:  Bill Wilson    billw@gkrellm.net
 |            Stefan Gehn    stefan+gkrellm@srcbox.net

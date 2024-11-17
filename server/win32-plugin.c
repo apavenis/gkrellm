@@ -1,5 +1,5 @@
  /* GKrellM Windows Portion
-|  Copyright (C) 2006-2019 Stefan Gehn
+|  Copyright (C) 2006-2024 Stefan Gehn
 |
 |  Authors:  Stefan Gehn    stefan+gkrellm@srcbox.net
 |  Latest versions might be found at:  https://gkrellm.srcbox.net
