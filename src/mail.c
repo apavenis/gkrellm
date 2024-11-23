@@ -660,16 +660,6 @@ tcp_close(ConnInfo *conn)
 	SSL_SESSION *session;
 #endif
 #endif
-
-	if (conn->fd != -1)
-		{
-#ifdef WIN32
-		closesocket(conn->fd);
-#else
-		close(conn->fd);
-#endif
-		conn->fd = -1;
-		}
 #ifdef HAVE_SSL
 	if (conn->ssl)
 		{
@@ -687,6 +677,15 @@ tcp_close(ConnInfo *conn)
 		conn->ssl_ctx = NULL;
 		}
 #endif
+	if (conn->fd != -1)
+		{
+#ifdef WIN32
+		closesocket(conn->fd);
+#else
+		close(conn->fd);
+#endif
+		conn->fd = -1;
+		}
 }
 
 static gboolean
