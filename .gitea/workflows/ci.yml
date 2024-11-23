@@ -27,7 +27,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build
-        run: make all ${{ matrix.build_options }}
+        run: make -j$(nproc) all ${{ matrix.build_options }}
       - name: Dump build configuration
         run: |
           cat src/configure.log
