@@ -656,15 +656,10 @@ static void
 tcp_close(ConnInfo *conn)
 	{
 #ifdef HAVE_SSL
-#ifndef HAVE_GNUTLS
-	SSL_SESSION *session;
-#endif
-#endif
-#ifdef HAVE_SSL
 	if (conn->ssl)
 		{
 #ifndef HAVE_GNUTLS
-		session = SSL_get_session(conn->ssl);
+		SSL_SESSION *session = SSL_get_session(conn->ssl);
 		if (session)
 			SSL_CTX_remove_session(conn->ssl_ctx, session);
 #endif
