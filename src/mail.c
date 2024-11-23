@@ -41,7 +41,7 @@
 #include	"pixmaps/mail/decal_mail.xpm"
 
 #if defined(HAVE_GNUTLS)
-#include <gnutls/openssl.h>
+#include <gnutls/gnutls.h>
 #elif defined(HAVE_SSL)
 #include <openssl/ssl.h>
 #endif
@@ -226,7 +226,10 @@ typedef struct
 typedef struct
 	{
 	gint	fd;
-#ifdef HAVE_SSL
+#if defined(HAVE_GNUTLS)
+	gnutls_session_t session;
+	gnutls_certificate_credentials_t credentials;
+#elif defined(HAVE_SSL)
 	SSL	*ssl;
 	SSL_CTX	*ssl_ctx;
 #endif
@@ -548,7 +551,17 @@ tcp_getline(ConnInfo *conn, Mailbox *mbox)
 	s = buf;
 	for (;;)
 		{
-#ifdef HAVE_SSL
+#if defined(HAVE_GNUTLS)
+		if (conn->session)
+			{
+			do
+				{
+				n = gnutls_record_recv(conn->session, s, 1);
+				}
+			while (n == GNUTLS_E_AGAIN || n == GNUTLS_E_INTERRUPTED);
+			}
+		else
+#elif defined(HAVE_SSL)
 		if (conn->ssl)
 			n = SSL_read(conn->ssl, s, 1);
 		else
@@ -584,8 +597,22 @@ static void
 tcp_putline(ConnInfo *conn, gchar *line)
 	{
 	gint	n;
-
-#ifdef HAVE_SSL
+#if defined(HAVE_GNUTLS)
+	if (conn->session)
+		{
+		do
+			{
+			n = gnutls_record_send(conn->session, line, strlen(line));
+			}
+		while (n == GNUTLS_E_AGAIN || n == GNUTLS_E_INTERRUPTED);
+		if (n < 0)
+			{
+			g_warning("tcp_putline: %s", gnutls_strerror(n));
+			}
+		return;
+		}
+	else
+#elif defined(HAVE_SSL)
 	if (conn->ssl)
 		n = SSL_write(conn->ssl, line, strlen(line));
 	else
@@ -655,14 +682,29 @@ static gchar	*tcp_error_message[]	=
 static void
 tcp_close(ConnInfo *conn)
 	{
-#ifdef HAVE_SSL
+#if defined(HAVE_GNUTLS)
+	if (conn->session != NULL)
+		{
+		int res = 0;
+		do
+			{
+			res = gnutls_bye(conn->session, GNUTLS_SHUT_RDWR);
+			}
+		while (res == GNUTLS_E_AGAIN || res == GNUTLS_E_INTERRUPTED);
+		gnutls_deinit(conn->session);
+		conn->session = NULL;
+		}
+	if (conn->credentials != NULL)
+		{
+		gnutls_certificate_free_credentials(conn->credentials);
+		conn->credentials = NULL;
+		}
+#elif defined(HAVE_SSL)
 	if (conn->ssl)
 		{
-#ifndef HAVE_GNUTLS
 		SSL_SESSION *session = SSL_get_session(conn->ssl);
 		if (session)
 			SSL_CTX_remove_session(conn->ssl_ctx, session);
-#endif
 		SSL_free(conn->ssl);
 		conn->ssl = NULL;
 		}
@@ -714,36 +756,54 @@ tcp_shutdown(ConnInfo *conn, Mailbox *mbox, gchar *message, gboolean warn)
 static gboolean
 ssl_negotiate(ConnInfo *conn, Mailbox *mbox)
 	{
-	const SSL_METHOD	*ssl_method = NULL;
-	gchar	buf[128];
+	gkrellm_debug(DEBUG_MAIL, "Starting TLS negotiation\n");
 
-#if !defined(HAVE_GNUTLS) // OpenSSL
-	ssl_method = TLS_client_method();
+#if defined(HAVE_GNUTLS)
+	g_assert(conn->session == NULL);
+	if (gnutls_init(&(conn->session), GNUTLS_CLIENT) != GNUTLS_E_SUCCESS)
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL handler."), FALSE);
+		}
+
+	if (gnutls_set_default_priority(conn->session) != GNUTLS_E_SUCCESS)
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL method."), FALSE);
+		}
+
+	g_assert(conn->credentials == NULL);
+	if (gnutls_certificate_allocate_credentials(&(conn->credentials)) != GNUTLS_E_SUCCESS)
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL server certificate handler."), FALSE);
+		}
+
+	if (gnutls_credentials_set(conn->session, GNUTLS_CRD_CERTIFICATE, conn->credentials) != GNUTLS_E_SUCCESS)
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL server certificate handler."), FALSE);
+		}
+
+	gnutls_transport_set_int2(conn->session, conn->fd, conn->fd);
+	gnutls_handshake_set_timeout(conn->session, GNUTLS_DEFAULT_HANDSHAKE_TIMEOUT);
+
+	int handshake_result = 0;
+	do
+		{
+		handshake_result = gnutls_handshake(conn->session);
+		}
+	while (handshake_result < 0 && gnutls_error_is_fatal(handshake_result) == 0);
+
+	if (handshake_result < 0)
+		{
+		// TODO: forward gnutls error message?
+		return tcp_shutdown(conn, mbox, tcp_error_message[0], FALSE); // unable to connect
+		}
+#else // OpenSSL
+	const SSL_METHOD *ssl_method = TLS_client_method();
 	if (_GK.debug_level & DEBUG_MAIL)
 		{
+		gchar	buf[128];
 		format_remote_mbox_name(mbox, buf, sizeof(buf));
 		g_debug("ssl_negotiate( %s ): will use TLS client method\n", buf);
 		}
-#else // TODO: use native GnuTLS API instead of gnutls-openssl compat layer
-	if (mbox->account->use_ssl == SSL_TRANSPORT)
-		{
-		ssl_method = SSLv23_client_method();
-		if (_GK.debug_level & DEBUG_MAIL)
-			{
-			format_remote_mbox_name(mbox, buf, sizeof(buf));
-			g_debug("ssl_negotiate( %s ): will use SSLv23 client method\n", buf);
-			}
-		}
-	else
-		{
-		ssl_method = TLSv1_client_method();
-		if (_GK.debug_level & DEBUG_MAIL)
-			{
-			format_remote_mbox_name(mbox, buf, sizeof(buf));
-			g_debug("ssl_negotiate( %s ): will use TLSv1 client method\n", buf);
-			}
-		}
-#endif
 	if (ssl_method == NULL)
 		return tcp_shutdown(conn, mbox,
 				    N_("Cannot initialize SSL method."),
@@ -758,14 +818,13 @@ ssl_negotiate(ConnInfo *conn, Mailbox *mbox)
 		return tcp_shutdown(conn, mbox,
 				    N_("Cannot initialize SSL handler."),
 				    FALSE);
-#ifndef HAVE_GNUTLS
-	SSL_clear(conn->ssl);
-#endif
 
+	SSL_clear(conn->ssl);
 	SSL_set_fd(conn->ssl, conn->fd);
 	SSL_set_connect_state(conn->ssl);
 	if (SSL_connect(conn->ssl) < 0)
 		return tcp_shutdown(conn, mbox, tcp_error_message[0], FALSE);
+#endif
 
 	return TRUE;
 	}
@@ -4250,14 +4309,6 @@ gkrellm_init_mail_monitor(void)
 	mua_inhibit_mode = FALSE;
 	_GK.decal_mail_frames = 18;
 	_GK.decal_mail_delay = 1;
-
-#if defined(HAVE_GNUTLS)
-	gnutls_global_init();
-	SSL_load_error_strings();
-	SSL_library_init();
-#elif defined(HAVE_SSL)
-	// OpenSSL >= 1.1 need no explicit initialization
-#endif
 
 	mail_fetch = g_new0(Mailbox, 1);
 	mail_fetch->account = g_new0(MailAccount, 1);

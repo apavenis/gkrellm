@@ -98,7 +98,7 @@ Requirements
 ============
 To use or compile GKrellM, you need:
 	* GTK 2 >= 2.24
-	* OpenSSL >= 1.1 or GnuTLS >= 2.12 (optional, for email monitoring)
+	* OpenSSL >= 1.1.0 or GnuTLS >= 3.3.0 (optional, for email monitoring)
 	* libntlm (optional, for email monitoring)
 	* libsensors (optional, for hardware sensors on Linux)
 
