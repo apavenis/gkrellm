@@ -13,13 +13,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        container:
+          - gkrellm-dev
+          - gkrellm-alpine
         build_options:
           - "without-gnutls=1"
           - "without-ssl=1"
           - "without-ssl=1 without-gnutls=1"
           - "without-libsensors=1"
     runs-on: ubuntu-latest
-    container: git.srcbox.net/stefan/gkrellm-dev:latest
+    container: git.srcbox.net/stefan/${{ matrix.container }}:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
