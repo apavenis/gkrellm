@@ -741,7 +741,7 @@ serve_inet_data(GkrellmdMonitor *mon, gboolean first_serve)
 	ActiveTCP	*tcp;
 	GList		*list;
 	gchar		buf[NI_MAXHOST + 128], *cp;
-#if defined(INET6) && defined(HAVE_GETADDRINFO)
+#if defined(INET6)
 	struct sockaddr_in6	sin6;
 	char		addrbuf[NI_MAXHOST];
 #endif
@@ -761,7 +761,7 @@ serve_inet_data(GkrellmdMonitor *mon, gboolean first_serve)
 				snprintf(buf, sizeof(buf), "+0 %x %s:%x\n",
 							tcp->local_port, cp, tcp->remote_port);
 				}
-#if defined(INET6) && defined(HAVE_GETADDRINFO)
+#if defined(INET6)
 			else if (tcp->family == AF_INET6
 				 && (in->new_connection || first_serve))
 				{
@@ -803,7 +803,7 @@ serve_inet_data(GkrellmdMonitor *mon, gboolean first_serve)
 				snprintf(buf, sizeof(buf), "-0 %x %s:%x\n",
 							tcp->local_port, cp, tcp->remote_port);
 				}
-#if defined(INET6) && defined(HAVE_GETADDRINFO)
+#if defined(INET6)
 			else if (tcp->family == AF_INET6)
 				{
 				memset(&sin6, 0, sizeof(sin6));

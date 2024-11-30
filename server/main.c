@@ -41,21 +41,6 @@
 	#include <syslog.h>
 #endif // !WIN32
 
-// win32 defines addrinfo but only supports getaddrinfo call on winxp or newer
-#if !defined(HAVE_GETADDRINFO) && !defined(WIN32)
-struct addrinfo
-	{
-	int		ai_flags;		/* AI_PASSIVE, AI_CANONNAME, AI_NUMERICHOST */
-	int		ai_family;		/* PF_xxx */
-	int		ai_socktype;	/* SOCK_xxx */
-	int		ai_protocol;	/* 0 or IPPROTO_xxx for IPv4 and IPv6 */
-	size_t	ai_addrlen;		/* length of ai_addr */
-	char	*ai_canonname;	/* canonical name for hostname */
-	struct	sockaddr *ai_addr;	/* binary address */
-	struct	addrinfo *ai_next;	/* next structure in linked list */
-	};
-#endif // !HAVE_GETADDRINFO
-
 #if !defined(IPV6_V6ONLY) && defined(IPV6_BINDV6ONLY)
 #define	IPV6_V6ONLY	IPV6_BINDV6ONLY
 #endif
@@ -261,7 +246,6 @@ gkrellmd_send_to_client(GkrellmdClient *client, gchar *buf)
 	return n;
 	}
 
-#ifdef HAVE_GETADDRINFO
 static gboolean
 is_valid_reverse(char *addr, char *host, sa_family_t family)
 	{
@@ -302,14 +286,12 @@ is_valid_reverse(char *addr, char *host, sa_family_t family)
 	freeaddrinfo(res);
 	return good;
 	}
-#endif
 
 /* Check for CIDR match.
  */
 static gboolean
 cidr_match(struct sockaddr *sa, socklen_t salen, char *allowed)
 {
-#ifdef HAVE_GETADDRINFO
 	struct addrinfo hints, *res;
 	union {
 	    struct sockaddr_storage	ss;
@@ -404,27 +386,19 @@ cidr_match(struct sockaddr *sa, socklen_t salen, char *allowed)
 			return FALSE;
 		}
 	return TRUE;
-#else
-	return FALSE;
-#endif
 }
 
 static gboolean
 allow_host(GkrellmdClient *client, struct sockaddr *sa, socklen_t salen)
 	{
 	GList			*list;
-#ifdef HAVE_GETADDRINFO
 	int error;
 	char hostbuf[NI_MAXHOST], addrbuf[NI_MAXHOST];
-#else
-	struct hostent	*hostent;
-#endif
 	gchar			buf[128];
 	gchar			*hostname = NULL,
 					*addr = NULL;
 	gchar			*s, *allowed;
 
-#ifdef HAVE_GETADDRINFO
 	error = getnameinfo(sa, salen, addrbuf, sizeof(addrbuf),
 			    NULL, 0, NI_NUMERICHOST | NI_WITHSCOPEID);
 	if (error == 0)
@@ -436,13 +410,6 @@ allow_host(GkrellmdClient *client, struct sockaddr *sa, socklen_t salen)
 		    is_valid_reverse(addrbuf, hostbuf, sa->sa_family))
 			hostname = hostbuf;
 		}
-#else
-	hostent = gethostbyaddr((gchar *)&((struct sockaddr_in *)sa)->sin_addr,
-				sizeof(struct in_addr), AF_INET);
-	if (hostent)
-		hostname = hostent->h_name;
-	addr = inet_ntoa(((struct sockaddr_in *)sa)->sin_addr);
-#endif
 
 	gkrellm_debug(DEBUG_SERVER, "Connect from %s[%s]\n", hostname ? hostname : "[unknown]", addr);
 
@@ -913,16 +880,11 @@ socksetup(int af)
 	{
 	struct addrinfo	hints, *res, *r;
 	gint			maxs, *s, *socks;
-#ifndef HAVE_GETADDRINFO
-	struct sockaddr_in	sin;
-#else
 	gchar			portnumber[6];
 	gint			error;
-#endif
 
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_socktype = SOCK_STREAM;
-#ifdef HAVE_GETADDRINFO
 	hints.ai_flags = AI_PASSIVE;
 	hints.ai_family = af;
 	snprintf(portnumber, sizeof(portnumber), "%d", _GK.server_port);
@@ -939,26 +901,6 @@ socksetup(int af)
 		g_warning("gkrellmd %s\n", gai_strerror(error));
 		return NULL;
 		}
-#else
-	/* Set up the address structure for the listen socket and bind the
-	|  listen address to the socket.
-	*/
-	hints.ai_family = PF_INET;
-	hints.ai_addrlen = sizeof(struct sockaddr_in);
-	hints.ai_next = NULL;
-	hints.ai_addr = (struct sockaddr *) &sin;
-	sin.sin_family = PF_INET;
-	if (!_GK.server_address || strlen(_GK.server_address) == 0)
-		{
-		sin.sin_addr.s_addr = INADDR_ANY;
-		}
-	else
-		{
-		sin.sin_addr.s_addr = inet_addr(_GK.server_address);
-		}
-	sin.sin_port = htons(_GK.server_port);
-	res = &hints;
-#endif
 
 	/* count max number of sockets we may open */
 	for (maxs = 0, r = res; r; r = r->ai_next, maxs++)
@@ -1036,10 +978,8 @@ socksetup(int af)
 		s++;
 	}
 
-#ifdef HAVE_GETADDRINFO
 	if (res)
 		freeaddrinfo(res);
-#endif
 
 	if (*socks == 0)
 		{
@@ -1149,11 +1089,7 @@ static gint
 gkrellmd_run(gint argc, gchar **argv)
 	{
     union {
-#ifdef HAVE_GETADDRINFO
 	struct sockaddr_storage ss;
-#else
-	struct sockaddr_in	ss;
-#endif
 	struct sockaddr_in	sin;
 	struct sockaddr	sa;
     } client_addr;
