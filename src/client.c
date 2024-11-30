@@ -53,35 +53,9 @@
 #include <errno.h>
 
 
-
-#if defined(__linux__)
-#define HAVE_GETADDRINFO	1
-#endif
-
-#if defined(__DragonFly__)
-#define HAVE_GETADDRINFO	1
-#endif
-
-#if defined(__FreeBSD__)
-#if __FreeBSD_version >= 400000
-#define HAVE_GETADDRINFO	1
-#endif
-#endif
-
-#if defined(__OpenBSD__)
-#define HAVE_GETADDRINFO	1
-#endif
-
-#if defined(__NetBSD__)
-#define HAVE_GETADDRINFO	1
-#endif
-
 #if defined(__solaris__)
 /* getaddrinfo is related to IPv6 stuff */
 # include <netconfig.h>
-# if defined(NC_INET6)
-#  define HAVE_GETADDRINFO	1
-# endif
 #endif
 
 typedef struct
@@ -579,7 +553,7 @@ client_inet_line_from_server(gchar *line)
 	GList		*list;
 	ActiveTCP	tcp, *t;
 	gchar		*ap, *aap;
-#if defined(INET6) && defined(HAVE_GETADDRINFO)
+#if defined(INET6)
 	struct addrinfo	hints, *res;
 	gchar		buf[NI_MAXHOST+1];
 #else
@@ -597,7 +571,7 @@ client_inet_line_from_server(gchar *line)
 			return;
 		tcp.family = AF_INET;
 		}
-#if defined(INET6) && defined(HAVE_GETADDRINFO)
+#if defined(INET6)
 	else if (*(line + 1) == '6')
 		{
 		n = sscanf(line + 3, "%x [%" G_STRINGIFY(NI_MAXHOST) "[^]]]:%x",
@@ -1859,16 +1833,10 @@ gint
 gkrellm_connect_to(gchar *server, gint server_port)
 	{
 	gint		fd	= -1;
-#ifdef HAVE_GETADDRINFO
 	gint 		rv	= 0;
 	struct addrinfo	hints, *res, *res0;
 	gchar		portnumber[6];
-#else
-	struct hostent	*addr;
-	struct sockaddr_in s;
-#endif
 
-#ifdef HAVE_GETADDRINFO
 	snprintf (portnumber, sizeof(portnumber), "%d", server_port);
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_family = PF_UNSPEC;
@@ -1895,36 +1863,6 @@ gkrellm_connect_to(gchar *server, gint server_port)
 		fd = -1;
 		}
 	freeaddrinfo(res0);
-#else
-	gkrellm_debug(DEBUG_CLIENT, "\t[gkrellm_connect_to: %s:%d]\n", server,
-		server_port);
-	addr = gethostbyname(server);
-	if (addr)
-		{
-		fd = socket(AF_INET, SOCK_STREAM, 0);
-		if (fd >= 0)
-			{
-			memset(&s, 0, sizeof(s));
-			memcpy(&s.sin_addr.s_addr, addr->h_addr, addr->h_length);
-			s.sin_family = AF_INET;
-			s.sin_port = htons(server_port);
-			if (connect(fd, (struct sockaddr *)&s, sizeof (s)) < 0)
-				{
-				gkrellm_debug(DEBUG_CLIENT, "gkrellm_connect_to(); connect() failed\n");
-#ifdef WIN32
-				closesocket(fd);
-#else
-				close(fd);
-#endif
-				fd = -1;
-				}
-			}
-		}
-	else
-		{
-		gkrellm_debug(DEBUG_CLIENT, "gkrellm_connect_to(); gethostbyname() failed\n");
-		}
-#endif
 	if (fd < 0)
 		return -1;
 

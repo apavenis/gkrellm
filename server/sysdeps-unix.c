@@ -150,16 +150,10 @@ gint
 gkrellm_connect_to(gchar *server, gint server_port)
 	{
 	gint		fd	= -1;
-#ifdef HAVE_GETADDRINFO
 	gint 		rv	= 0;
 	struct addrinfo	hints, *res, *res0;
 	gchar		portnumber[6];
-#else
-	struct hostent	*addr;
-	struct sockaddr_in s;
-#endif // HAVE_GETADDRINFO
 
-#ifdef HAVE_GETADDRINFO
 	snprintf (portnumber, sizeof(portnumber), "%d", server_port);
 	memset(&hints, 0, sizeof(hints));
 	hints.ai_family = PF_UNSPEC;
@@ -186,31 +180,6 @@ gkrellm_connect_to(gchar *server, gint server_port)
 		fd = -1;
 		}
 	freeaddrinfo(res0);
-#else
-	gkrellm_debug(DEBUG_SENSORS, "\t[gkrellm_connect_to: %s:%d]\n", server,
-		server_port);
-	addr = gethostbyname(server);
-	if (addr)
-		{
-		fd = socket(AF_INET, SOCK_STREAM, 0);
-		if (fd >= 0)
-			{
-			memset(&s, 0, sizeof(s));
-			memcpy(&s.sin_addr.s_addr, he->h_addr, he->h_length);
-			s.sin_family = AF_INET;
-			s.sin_port = htons(server_port);
-			if (connect(fd, (struct sockaddr *)&s, sizeof (s)) < 0)
-				{
-#ifdef WIN32
-				closesocket(fd);
-#else
-				close(fd);
-#endif // WIN32
-				fd = -1;
-				}
-			}
-		}
-#endif // HAVE_GETADDRINFO
 	if (fd < 0)
 		return -1;
 

@@ -67,10 +67,6 @@ ifneq ($(PACKAGE_D),gkrellmd)
     FLAGS += -DPACKAGE_D=\"$(PACKAGE_D)\"
 endif
 
-ifeq ($(HAVE_GETADDRINFO),1)
-    FLAGS += -DHAVE_GETADDRINFO
-endif
-
 OS_RELEASE=$(shell uname -r)
 
 OBJS = main.o monitor.o mail.o plugins.o utils.o sysdeps-unix.o log.o
@@ -93,7 +89,7 @@ freebsd3 freebsd:
 
 # Darwin target for systems that still have libkvm
 darwin: 
-	$(MAKE) HAVE_GETADDRINFO=1 \
+	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -101,7 +97,7 @@ darwin:
 
 # Darwin 9.x and newer (OS X > 10.4) do not have libkvm, build without it
 darwin9: 
-	$(MAKE) HAVE_GETADDRINFO=1 \
+	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \

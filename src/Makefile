@@ -79,10 +79,6 @@ ifneq ($(PACKAGE),gkrellm)
     FLAGS += -DPACKAGE=\"$(PACKAGE)\"
 endif
 
-ifeq ($(HAVE_GETADDRINFO),1)
-    FLAGS += -DHAVE_GETADDRINFO
-endif
-
 
 OBJS =	main.o alerts.o battery.o base64.o clock.o cpu.o disk.o fs.o \
 	hostname.o inet.o mail.o mem.o net.o proc.o sensors.o uptime.o \
@@ -118,13 +114,13 @@ endif
 # Darwin target for systems that still have libkvm
 darwin: 
 ifeq ($(HAVE_SSL),1)
-	$(MAKE) HAVE_GETADDRINFO=1 \
+	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellm
 else
-	$(MAKE) HAVE_GETADDRINFO=1 \
+	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm -lmd5" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -133,7 +129,7 @@ endif
 
 # Mac OS X target with X11-based Gtk+
 darwin9: 
-	$(MAKE) HAVE_GETADDRINFO=1 \
+	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
@@ -141,7 +137,7 @@ darwin9:
 
 # Mac OS X target with Quartz-based Gtk+ (experimental)
 macosx: 
-	$(MAKE) HAVE_GETADDRINFO=1 \
+	$(MAKE) \
 		EXTRAOBJS="winops-gtk-mac.o" \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
