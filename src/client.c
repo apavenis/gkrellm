@@ -547,6 +547,43 @@ static GList	*inet_list;
 
 static gboolean	inet_unsupported;
 
+static gboolean
+client_inet_parse_numeric_host(const char *name, int family, ActiveTCP *tcp)
+{
+	struct addrinfo	hints;
+	memset(&hints, 0, sizeof(hints));
+	hints.ai_family = family;
+	hints.ai_socktype = SOCK_STREAM;
+	hints.ai_flags = AI_PASSIVE | AI_NUMERICHOST;
+
+	struct addrinfo *res = NULL;
+	if (getaddrinfo(name, NULL, &hints, &res) != 0)
+		{
+		return FALSE;
+		}
+
+	g_assert(res->ai_family == family);
+	tcp->family = family;
+
+	if (family == AF_INET)
+		{
+		memcpy(&tcp->remote_addr,
+					&((struct sockaddr_in *)res->ai_addr)->sin_addr,
+					sizeof(struct in_addr));
+		}
+#if defined(INET6)
+	else if (family == AF_INET6)
+		{
+		memcpy(&tcp->remote_addr6,
+					&((struct sockaddr_in6 *)res->ai_addr)->sin6_addr,
+					sizeof(struct in6_addr));
+		}
+#endif
+
+	freeaddrinfo(res);
+	return TRUE;
+}
+
 static void
 client_inet_line_from_server(gchar *line)
 	{
@@ -554,7 +591,6 @@ client_inet_line_from_server(gchar *line)
 	ActiveTCP	tcp, *t;
 	gchar		*ap, *aap;
 #if defined(INET6)
-	struct addrinfo	hints, *res;
 	gchar		buf[NI_MAXHOST+1];
 #else
 	gchar		buf[128];
@@ -567,28 +603,20 @@ client_inet_line_from_server(gchar *line)
 		{
 		n = sscanf(line + 3, "%x %127[^:]:%x", &tcp.local_port,
 			   buf, &tcp.remote_port);
-		if (n != 3 || inet_aton(buf, &tcp.remote_addr) == 0)
+		if (n != 3 || !client_inet_parse_numeric_host(buf, AF_INET, &tcp))
+			{
 			return;
-		tcp.family = AF_INET;
+			}
 		}
 #if defined(INET6)
 	else if (*(line + 1) == '6')
 		{
 		n = sscanf(line + 3, "%x [%" G_STRINGIFY(NI_MAXHOST) "[^]]]:%x",
 			   &tcp.local_port, buf, &tcp.remote_port);
-		if (n != 3)
+		if (n != 3 || !client_inet_parse_numeric_host(buf, AF_INET6, &tcp))
+			{
 			return;
-		memset(&hints, 0, sizeof(hints));
-		hints.ai_family = AF_INET6;
-		hints.ai_socktype = SOCK_STREAM;
-		hints.ai_flags = AI_PASSIVE | AI_NUMERICHOST;
-		if (getaddrinfo(buf, NULL, &hints, &res) != 0)
-			return;
-		memcpy(&tcp.remote_addr6,
-		       &((struct sockaddr_in6 *)res->ai_addr)->sin6_addr,
-		       sizeof(struct in6_addr));
-		freeaddrinfo(res);
-		tcp.family = AF_INET6;
+			}
 		}
 #endif
 	if (*line == '+')
