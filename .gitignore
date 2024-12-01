@@ -6,4 +6,5 @@ configure.log
 configure.mk
 gkrellm.pc
 server/gkrellmd
+server/gkrellmd.service
 src/gkrellm

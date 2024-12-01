@@ -10,6 +10,11 @@ CFGMODE ?= 644
 
 SMANDIR ?= $(INSTALLROOT)/share/man/man1
 
+SERVICE_DIR ?= $(INSTALLROOT)/lib/systemd/system
+SERVICE_DIR_MODE ?= 755
+SERVICE_FILE = $(PACKAGE_D).service
+SERVICE_FILE_MODE ?= 644
+
 EXTRAOBJS =
 
 ifeq ($(without-libsensors),yes)
@@ -71,7 +76,7 @@ OS_RELEASE=$(shell uname -r)
 
 OBJS = main.o monitor.o mail.o plugins.o utils.o sysdeps-unix.o log.o
 
-all:	gkrellmd$(BINEXT)
+all:	gkrellmd$(BINEXT) $(SERVICE_FILE)
 
 gkrellmd$(BINEXT): $(OBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(EXTRAOBJS) -o $@ \
@@ -135,7 +140,17 @@ windows: libgkrellmd.a
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
 		all
 
-install: install_bin install_inc install_man install_cfg
+$(SERVICE_FILE): $(SERVICE_FILE).in
+	sed -e 's#@SINSTALLDIR@#$(SINSTALLDIR)#g' $(SERVICE_FILE).in > $@
+
+install-service:
+	$(INSTALL) -d -m $(SERVICE_DIR_MODE) $(SERVICE_DIR)
+	$(INSTALL) -c -m $(SERVICE_FILE_MODE) $(SERVICE_FILE) $(SERVICE_DIR)/$(SERVICE_FILE)
+
+uninstall-service:
+	$(RM) -f $(SERVICE_DIR)/$(SERVICE_FILE)
+
+install: install_bin install_inc install_man install_cfg install-service
 
 install-strip:
 	$(MAKE) STRIP="-s" install
@@ -169,7 +184,7 @@ install_cfg:
 uninstall_cfg:
 	$(RM) $(CFGDIR)/gkrellmd.conf
 
-uninstall: uninstall_bin uninstall_inc uninstall_man uninstall_cfg
+uninstall: uninstall_bin uninstall_inc uninstall_man uninstall_cfg uninstall-service
 
 install_darwin install_darwin9 install_macosx:
 	$(MAKE) install
@@ -202,6 +217,7 @@ uninstall_windows: uninstall
 
 clean:
 	$(RM) *.o *~ *.bak configure.h configure.log gkrellmd gkrellmd.exe \
+		$(SERVICE_FILE) \
 		libgkrellmd.a core
 
 SYSDEPS = ../src/sysdeps/bsd-common.c ../src/sysdeps/bsd-net-open.c \
