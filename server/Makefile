@@ -144,13 +144,23 @@ install_bin:
 	$(INSTALL) -d -m $(INSTALLDIRMODE) $(SINSTALLDIR)
 	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE_D)$(BINEXT) $(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
 
+uninstall_bin:
+	$(RM) $(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
+
 install_inc:
 	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(INCLUDEDIR)/gkrellm2
 	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLMD_INCLUDES) $(INCLUDEDIR)/gkrellm2
 
+# FIXME: may remove too many files, overlaps with uninstall_inc from client
+uninstall_inc:
+	$(RM) -r $(INCLUDEDIR)/gkrellm2
+
 install_man:
 	$(INSTALL) -d -m $(MANDIRMODE) $(SMANDIR)
 	$(INSTALL) -c -m $(MANMODE) ../gkrellmd.1 $(SMANDIR)/$(PACKAGE_D).1
+
+uninstall_man:
+	$(RM) $(SMANDIR)/$(PACKAGE_D).1
 
 install_cfg:
 	$(INSTALL) -d -m $(CFGDIRMODE) $(CFGDIR)
@@ -159,9 +169,7 @@ install_cfg:
 uninstall_cfg:
 	$(RM) $(CFGDIR)/gkrellmd.conf
 
-uninstall: uninstall_cfg
-	$(RM) $(SINSTALLDIR)/$(PACKAGE_D)
-	$(RM) $(SMANDIR)/$(PACKAGE_D).1
+uninstall: uninstall_bin uninstall_inc uninstall_man uninstall_cfg
 
 install_darwin install_darwin9 install_macosx:
 	$(MAKE) install
@@ -188,6 +196,9 @@ install_windows: install_inc install_cfg
 	$(MAKE) BINEXT=".exe" install_bin
 	$(INSTALL) -d -m $(LIBDIRMODE) $(LIBDIR)
 	$(INSTALL) -c -m $(BINMODE) libgkrellmd.a $(LIBDIR)
+
+uninstall_windows: uninstall
+	$(RM) $(LIBDIR)/libgkrellmd.a
 
 clean:
 	$(RM) *.o *~ *.bak configure.h configure.log gkrellmd gkrellmd.exe \

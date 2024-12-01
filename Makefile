@@ -188,6 +188,11 @@ install_windows: windows install_gkrellm.pc
 	(cd src && ${MAKE} install_windows)
 	(cd server && ${MAKE} install_windows)
 
+uninstall_windows:
+	(cd po && ${MAKE} uninstall)
+	(cd src && ${MAKE} uninstall_windows)
+	(cd server && ${MAKE} uninstall_windows)
+
 clean:
 	(cd po && ${MAKE} clean)
 	(cd src && ${MAKE} clean)

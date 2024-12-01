@@ -181,13 +181,23 @@ install_bin:
 	$(INSTALL) -d -m $(INSTALLDIRMODE) $(INSTALLDIR)
 	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE)$(BINEXT) $(INSTALLDIR)/$(PACKAGE)$(BINEXT)
 
+uninstall_bin:
+	$(RM) $(INSTALLDIR)/$(PACKAGE)$(BINEXT)
+
 install_inc:
 	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(INCLUDEDIR)/gkrellm2
 	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLM_INCLUDES) $(INCLUDEDIR)/gkrellm2
 
+# FIXME: may remove too many files, overlaps with uninstall_inc from server
+uninstall_inc:
+	$(RM) -r $(INCLUDEDIR)/gkrellm2
+
 install_man:
 	$(INSTALL) -d -m $(MANDIRMODE) $(MANDIR)
 	$(INSTALL) -c -m $(MANMODE) ../gkrellm.1 $(MANDIR)/$(PACKAGE).1
+
+uninstall_man:
+	$(RM) $(MANDIR)/$(PACKAGE).1
 
 install-data:
 	$(INSTALL) -d -m 755 $(MENUDIR)
@@ -211,11 +221,7 @@ uninstall-data:
 	$(RM) $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
 	$(RM) $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
 
-uninstall: uninstall-data
-	$(RM) $(INSTALLDIR)/$(PACKAGE)
-	$(RM) -r $(INCLUDEDIR)/gkrellm2
-	$(RM) $(MANDIR)/$(PACKAGE).1
-	$(RM) $(LIBDIR)/libgkrellm.a
+uninstall: uninstall_bin uninstall_inc uninstall_man uninstall-data
 
 install_darwin install_darwin9 install_macosx:
 	$(MAKE) install
@@ -242,6 +248,9 @@ install_windows: windows
 	$(MAKE) BINEXT=".exe" install_bin install_inc
 	$(INSTALL) -d -m $(LIBDIRMODE) $(LIBDIR)
 	$(INSTALL) -c -m $(BINMODE) libgkrellm.a $(LIBDIR)
+
+uninstall_windows: uninstall
+	$(RM) $(LIBDIR)/libgkrellmd.a
 
 clean:
 	$(RM) *.o *~ *.bak configure.h configure.mk configure.log gkrellm gkrellm.exe \
