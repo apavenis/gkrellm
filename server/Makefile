@@ -135,7 +135,7 @@ windows: libgkrellmd.a
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
 		all
 
-install: install_bin install_inc install_man
+install: install_bin install_inc install_man install_cfg
 
 install-strip:
 	$(MAKE) STRIP="-s" install
@@ -156,7 +156,10 @@ install_cfg:
 	$(INSTALL) -d -m $(CFGDIRMODE) $(CFGDIR)
 	$(INSTALL) -c -m $(CFGMODE) gkrellmd.conf $(CFGDIR)/gkrellmd.conf
 
-uninstall:
+uninstall_cfg:
+	$(RM) $(CFGDIR)/gkrellmd.conf
+
+uninstall: uninstall_cfg
 	rm -f $(SINSTALLDIR)/$(PACKAGE_D)
 	rm -f $(SMANDIR)/$(PACKAGE_D).1
 
