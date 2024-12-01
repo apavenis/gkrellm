@@ -160,8 +160,8 @@ uninstall_cfg:
 	$(RM) $(CFGDIR)/gkrellmd.conf
 
 uninstall: uninstall_cfg
-	rm -f $(SINSTALLDIR)/$(PACKAGE_D)
-	rm -f $(SMANDIR)/$(PACKAGE_D).1
+	$(RM) $(SINSTALLDIR)/$(PACKAGE_D)
+	$(RM) $(SMANDIR)/$(PACKAGE_D).1
 
 install_darwin install_darwin9 install_macosx:
 	$(MAKE) install

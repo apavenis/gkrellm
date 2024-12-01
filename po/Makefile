@@ -44,7 +44,7 @@ install:
 
 uninstall:
 	for f in $(FILES_MO) ; do \
-		rm -f $(INSTALL_PREFIX)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES/$(PACKAGE).mo ; done
+		$(RM) $(INSTALL_PREFIX)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES/$(PACKAGE).mo ; done
 
 %.mo: %.po
 	$(MSGFMT) $(MSGFMT_OPT) $@ $<

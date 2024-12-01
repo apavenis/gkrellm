@@ -152,7 +152,7 @@ uninstall:
 	(cd po && ${MAKE} uninstall)
 	(cd src && ${MAKE} uninstall)
 	(cd server && ${MAKE} uninstall)
-	rm -f $(PKGCONFIGDIR)/gkrellm.pc
+	$(RM) $(PKGCONFIGDIR)/gkrellm.pc
 
 install_gkrellm.pc: gkrellm.pc
 	$(INSTALL) -d $(PKGCONFIGDIR)
@@ -192,7 +192,7 @@ clean:
 	(cd po && ${MAKE} clean)
 	(cd src && ${MAKE} clean)
 	(cd server && ${MAKE} clean)
-	rm -f gkrellm.pc
+	$(RM) gkrellm.pc
 
 freebsd2:	gkrellm.pc
 	(cd po && ${MAKE} all)
