@@ -126,8 +126,8 @@ GKRELLM_PC_EXTRA=
 
 all gkrellm: gkrellm.pc
 	(cd po && ${MAKE} all)
-	(cd src && ${MAKE} gkrellm)
-	(cd server && ${MAKE} gkrellmd)
+	(cd src && ${MAKE} all)
+	(cd server && ${MAKE} all)
 
 gkrellm.pc: Makefile
 	echo 'prefix=$(INSTALLROOT)' > gkrellm.pc
