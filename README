@@ -125,7 +125,7 @@ Some of the options are:
 	   the Themes configuration window.  Theme changes are not saved
 	   when GKrellM is run with this option.
 	-g, --geometry +x+y
-	   Or -g +x+y.  Makes GKrellM move to an x y postition on the screen
+	   Or -g +x+y.  Makes GKrellM move to an x y position on the screen
 	   at startup.  Standard X window geometry position (not size) formats
 	   are parsed, ie +x+y -x+y +x-y -x-y.  Except, negative geometry
 	   positions are not recognized (ie +-x--y )
@@ -654,7 +654,7 @@ For cases 2 and 3, the sensor chip input network looks like:
                     o--/\/\--o Vref
                         R2
 where,
-    Vs   is the motherboard voltage under measurment
+    Vs   is the motherboard voltage under measurement
     Vin  is the voltage at the input pin of the sensor chip and therefore is
          the voltage reading that will need correction.
     Vref is a level shifting voltage reference.  For case 2, Vref is ground
