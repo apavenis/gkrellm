@@ -25,8 +25,7 @@
   "install-strip" make target if you want the old behavior.
 - Fix syntax errors in manual pages (patch by Sandro Tosi)
 - Fix GTK and GLib deprecation warnings and require GTK >= 2.24
-- Fix several compiler warnings when building gkrellm with gcc >= 13 as well as
-  clang >= 18
+- Fix most compiler warnings when building with GCC 13 and Clang 18
 - Center each line in multiline clock/calendar decals
 - Fix IPv6 address matching in gkrellmd client access list
 - Update French translation (patch by Jerome UZEL)
@@ -57,27 +56,27 @@
 - Add option to ignore network interfaces that match a regular expression
   pattern
 - Fix composite disk graph double counting
-- Handle dynamic disk major numbers for dm and mdp virtual devices and don't
+- Handle dynamic disk major numbers for `dm` and `mdp` virtual devices and don't
   add their data to the composite disk
 - Disk panel labels are now configurable. This is mostly useful for user
   labeling of virtual disks
 - Use wrap bytes instead of discarding data when cumulative chart data overflows
-- Changed keyboard shortcut for theme changes to Shift+PageUp/PageDown
+- Changed keyboard shortcut for theme changes to `Shift+Page Up` and `Shift+Page Down`
   (patch by Pavel Reznicek)
 - Indentation cleanup bugfix for Linux kernel version detection
   (patch by Ville Skytta)
 
 ## [2.3.7](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.3.7) - 2016-06-03
 
-- Use gdk_pixbuf_new_from_data() instead of deprecated
-  gdk_pixbuf_new_from_inline(). Inline alert_inline[] needed to be --raw.
+- Use `gdk_pixbuf_new_from_data()` instead of deprecated
+  `gdk_pixbuf_new_from_inline()`. Inline `alert_inline[]` needed to be --raw.
 - Fix sending error message back to clients that were refused by gkrellmd and
   add dialog to gkrellm client to display the error message
 - Fix possible chart rendering problem for single pixels
 - Fix compilation without OpenSSL and GnuTLS (patch by Felix Janda)
-- Always use getaddrinfo() on Linux to fix IPv6 support on C libraries other
+- Always use `getaddrinfo()` on Linux to fix IPv6 support on C libraries other
   than glibc (for example musl libc)
-- Fix handling of mmcblkN SD disk partition numbers
+- Fix handling of `mmcblkN` SD disk partition numbers
 
 ## [2.3.6-RC2](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.3.6-rc2) - 2015-12-23
 
@@ -85,11 +84,10 @@
   charts may be split into multiple instances. For systems with large numbers
   of CPUs.
 - Make drawing CPU panel labels optional to allow saving vertical space.
-- Patch from Ville Skytta: fix some netbsd.c and winops-win32.c issues flagged
-  by cppcheck.
+- Patch from Ville Skytta: fix some `netbsd.c` and `winops-win32.c` issues flagged by cppcheck.
 - Patch from Neil Booth: Add multiple CPU capability to CPU monitor for
-  Dragonfly. Acquired dragonfly.c from web so could apply patch. I have no clue
-  why I never had a dragonfly.c.
+  Dragonfly. Acquired `dragonfly.c` from web so could apply patch. I have no clue
+  why I never had a `dragonfly.c`.
 - Patch from Jindrich Makovicka: Update multiple GKrellM files to compile with
   `-DGTK_DISABLE_DEPRECATED -DGSEAL_ENABLE` for GTK3 compatibility. Replaces
   GtkItemFactory and GtkTooltips.
@@ -111,7 +109,7 @@
   of Libgcrypt.
 - Patch from Gerard Neil: Skip autofs mounts in free disk space polling
 - Patch from Gerard Neil: Handle cifs as remote filesystem to use longer
-  nfs-timeout polling interval
+  `nfs-timeout` polling interval
 - Patch from Alexandre Rostovtsev: Explicitly link against gmodule-2.0
 - Add support for GPU-Z sensor information on Windows
 - Increase minimum required GLib version to 2.32, some parts of gkrellm use
