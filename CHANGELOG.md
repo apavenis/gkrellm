@@ -2,6 +2,7 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+- Add native GnuTLS support mail check via SSL/TLS and require GnuTLS 3.3 or newer (#29)
 - Add and install a systemd service unit for gkrellmd
 - Install gkrellmd configuration file in standard "install" make target
 - Require and always use getaddrinfo(). In a previous release this was already
