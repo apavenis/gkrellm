@@ -747,86 +747,6 @@ gkrellm_gtk_framed_notebook_page(GtkWidget *tabs, char *name)
 	return vbox;
 	}
 
-static void
-create_about_tab(GtkWidget *vbox)
-	{
-	GtkWidget	*label;
-	gchar		*buf;
-
-	vbox = gkrellm_gtk_framed_vbox(vbox, NULL, 2, TRUE, 0, 0);
-	label = gtk_label_new("");
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-
-	buf = g_strdup_printf(_("GKrellM %d.%d.%d%s\nGNU Krell Monitors\n\n"
-				"Copyright (c) %s by Bill Wilson\n"
-				"billw@gkrellm.net\n"
-				"https://gkrellm.srcbox.net\n\n"
-				"Released under the GNU General Public License"),
-				GKRELLM_VERSION_MAJOR, GKRELLM_VERSION_MINOR,
-				GKRELLM_VERSION_REV, GKRELLM_EXTRAVERSION,
-				"1999-2021");
-	label = gtk_label_new(buf);
-	gtk_label_set_justify(GTK_LABEL(label), GTK_JUSTIFY_CENTER);
-	g_free(buf);
-	gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 0);
-
-	label = gtk_label_new("");
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-
-#if defined(__APPLE__)
-	buf = g_strdup_printf(_("Mac OS X code was contributed by:\n"
-						"Ben Hines <bhines@alumni.ucsd.edu>\n"
-						"and\n"
-						"Hajimu UMEMOTO <ume@mahoroba.org>"));
-	label = gtk_label_new(buf);
-	g_free(buf);
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-#endif
-#if defined(__FreeBSD__)
-	buf = g_strdup_printf(
-				_("FreeBSD system dependent code was contributed by:\n"
-				"Hajimu UMEMOTO <ume@mahoroba.org>"));
-	label = gtk_label_new(buf);
-	g_free(buf);
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-#endif
-#if defined(__DragonFly__)
-	buf = g_strdup_printf(
-				_("DragonFly system dependent code was contributed by:\n"
-				"Joerg Sonnenberger <joerg@bec.de>"));
-	label = gtk_label_new(buf);
-	g_free(buf);
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-#endif
-#if defined(__NetBSD__)
-	buf = g_strdup_printf(
-				_("NetBSD system dependent code was contributed by:\n"
-				"Anthony Mallet <anthony.mallet@useless-ficus.net>"));
-	label = gtk_label_new(buf);
-	g_free(buf);
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-#endif
-#if defined(__solaris__)
-	buf = g_strdup_printf(
-				_("Solaris system dependent code was contributed by:\n"
-				"Daisuke Yabuki <dxy@acm.org>"));
-	label = gtk_label_new(buf);
-	g_free(buf);
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-#endif
-#if defined(WIN32)
-	buf = g_strdup_printf(
-				_("Windows system dependent code was contributed by:\n"
-				"Bill Nalen <bill@nalens.com>\n"
-				"Stefan Gehn <stefan+gkrellm@srcbox.net>\n"));
-	label = gtk_label_new(buf);
-	g_free(buf);
-	gtk_box_pack_start(GTK_BOX(vbox), label, TRUE, TRUE, 0);
-#endif // !WIN32
-	gtk_label_set_justify(GTK_LABEL(label), GTK_JUSTIFY_CENTER);
-	}
-
-
 /* ------------------General Settings---------------------------------*/
 static GtkWidget
 			*enable_hst_button,
@@ -2370,11 +2290,6 @@ create_config_window(void)
 	vbox = create_config_page(NULL, model, &iter, config_notebook);
 	create_theme_tab(vbox);
 
-	gtk_tree_store_append(model, &iter, NULL);
-	gtk_tree_store_set(model, &iter, NAME_COLUMN, _("About"), -1);
-	vbox = create_config_page(NULL, model, &iter, config_notebook);
-	create_about_tab(vbox);
-
 	/* Add plugin notebook pages last since they may need special add/remove
 	|  actions as plugins are enabled/disabled.
 	*/
@@ -2465,6 +2380,99 @@ gkrellm_open_config_window(GkrellmMonitor *mon)
 	gtk_tree_view_set_cursor(treeview, path, NULL, FALSE);
 	}
 
+static void
+gk_show_about_dialog()
+	{
+	static const gchar *authors[] =
+		{
+		"Anthony Mallet <anthony.mallet@useless-ficus.net>",
+		"Ben Hines <bhines@alumni.ucsd.edu>",
+		"Bill Nalen <bill@nalens.com>",
+		"Bill Wilson <billw@gkrellm.net>",
+		"Daisuke Yabuki <dxy@acm.org>",
+		"Felix Janda <felix.janda@posteo.de>",
+		"Hajimu UMEMOTO <ume@mahoroba.org>",
+		"Jindřich Makovička <makovick@gmail.com>",
+		"Jörg Sonnenberger <joerg@bec.de>",
+		"Mark Morschhaeuser <mark.morschhaeuser@posteo.de>",
+		"Stefan Gehn <stefan+gkrellm@srcbox.net>",
+		"Ville Skyttä <ville.skytta@iki.fi>",
+		NULL
+		};
+
+	const gchar * comments = _(
+		"GKrellM is a single process stack of system monitors which "
+		"supports applying themes to match its appearance to your "
+		"window manager, Gtk, or any other theme."
+		);
+
+	static const gchar *copyright =
+		"Copyright \302\251 1999-2021 Bill Wilson\n"
+		"Copyright \302\251 2024 Stefan Gehn\n";
+
+	static const gchar *license =
+		"This program is free software: you can redistribute it and/or modify "
+		"it under the terms of the GNU General Public License as published by "
+		"the Free Software Foundation, either version 3 of the License, or "
+		"(at your option) any later version.\n"
+		"\n"
+		"This program is distributed in the hope that it will be useful, "
+		"but WITHOUT ANY WARRANTY; without even the implied warranty of "
+		"MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the "
+		"GNU General Public License for more details.\n"
+		"\n"
+		"You should have received a copy of the GNU General Public License "
+		"along with this program.  If not, see http://www.gnu.org/licenses/.\n"
+		"\n"
+		"Additional permission under GNU GPL version 3 section 7:\n"
+		"\n"
+		"If you modify this program, or any covered work, by linking or "
+		"combining it with the OpenSSL project's OpenSSL library (or a "
+		"modified version of that library), containing parts covered by "
+		"the terms of the OpenSSL or SSLeay licenses, you are granted "
+		"additional permission to convey the resulting work. "
+		"Corresponding Source for a non-source form of such a combination "
+		"shall include the source code for the parts of OpenSSL used as well "
+		"as that of the covered work.\n";
+
+	static const gchar *translator_credits =
+		"Chris Larsen <darth@vader.dk>\n" // da.po
+		"Christian Rose <menthos@menthos.com>\n" // sv.po
+		"Cristian Martínez <cfuga@itam.mx>\n" // es.po
+		"Daniel van Eeden <daniel_e@dds.nl>\n" // nl.po
+		"Jan Hornyák <pav@oook.cz>\n" // cs.po
+		"Jérôme UZEL <jerome.uzel@wanadoo.fr>\n" // fr.po
+		"Michał Smoczyk <msmoczyk@wp.pl>\n" // pl.po
+		"Phantom X <megaphantomx at bol dot com dot br>\n" // pt_BR.po
+		"Roman Savochenko <rom_as@altlinux.ru>\n" // ru.po, uk.po
+		"Simon Cahuk <simon.cahuk@uni-mb.si>\n" // sl.po
+		"Stefan Gehn <stefan+gkrellm@srcbox.net>\n" // de.po
+		"Takeshi AIHANA <aihana@gnome.gr.jp>\n" // ja.po
+		"Vasil Vasilev <Ekspert@mbox.contact.bg>\n" // bg.po
+		"Vincenzo Reale <smart2128@baslug.org>\n" // it.po
+		"Zé <ze@mageia.org>\n" // pt.po
+		;
+
+	static const gchar *version = G_STRINGIFY(GKRELLM_VERSION_MAJOR) "."
+		G_STRINGIFY(GKRELLM_VERSION_MINOR) "."
+		G_STRINGIFY(GKRELLM_VERSION_REV) GKRELLM_EXTRAVERSION;
+
+	gtk_show_about_dialog(
+		GTK_WINDOW(gkrellm_get_top_window()),
+		"authors", authors,
+		"comments", comments,
+		"copyright", copyright,
+		"license", license,
+		"logo-icon-name", "gkrellm",
+		"program-name", _("GKrellM"),
+		"title", _("About GKrellM"),
+		"translator-credits", translator_credits,
+		"version", version,
+		"website", "https://gkrellm.srcbox.net",
+		"wrap-license", TRUE,
+		NULL);
+	}
+
 static const char *ui_items_no_config = "\
 <ui>\
   <popup accelerators=\"true\">\
@@ -2477,6 +2485,7 @@ static const char *ui_items = "\
 <ui>\
   <popup accelerators=\"true\">\
     <menuitem name=\"Configuration\" action=\"gkrellm-configure\"/>\
+    <menuitem name=\"About\" action=\"gkrellm-about\"/>\
     <menu name=\"ThemeMenu\" action=\"theme-menu\">\
       <menuitem name=\"ReloadTheme\" action=\"theme-reload\"/>\
       <menuitem name=\"ThemeNext\" action=\"theme-next\"/>\
@@ -2498,6 +2507,8 @@ static const GtkActionEntry ui_entries[] =
 				"<Control>Q", NULL, G_CALLBACK(gtk_main_quit) },
 	{ "gkrellm-configure", "gtk-preferences", N_("Configuration"),
 				"F1", NULL, G_CALLBACK(create_config_window) },
+	{ "gkrellm-about", "gtk-about", N_("About"),
+				NULL, NULL, G_CALLBACK(gk_show_about_dialog) },
 	{ "theme-menu", NULL, N_("Theme"), NULL, NULL, NULL },
 	{ "theme-reload", NULL, N_("Reload Theme"),
 				"F5", NULL, G_CALLBACK(cb_load_theme) },
