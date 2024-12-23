@@ -5,9 +5,9 @@
 - Add native GnuTLS support mail check via SSL/TLS and require GnuTLS 3.3 or newer (#29)
 - Add and install a systemd service unit for gkrellmd
 - Install gkrellmd configuration file in standard "install" make target
-- Require and always use getaddrinfo(). In a previous release this was already
-  done on Linux, now it also applies to other platforms like BSD, macOS,
-  Solaris and Windows.
+- Require and always use `getaddrinfo()` function. In a previous release this
+  was already done on Linux. Now it also applies to other platforms like BSD,
+  macOS, Solaris and Windows.
 - Enable gkrellmd timeouts by default to make gkrellm clients automatically
   reconnect after a connection loss
 - Fix syslog facility/priority code in gkrellmd to be POSIX compliant so it
@@ -23,8 +23,8 @@
   and launchers.
 - Use locale-dependent date and time formatting by default
 - Add Windows 10, 11, Server 2016/2019/2022 OS version detection
-- Do not strip executables during installation by default anymore. Use the
-  "install-strip" make target if you want the old behavior.
+- Do not strip executables during installation by default anymore. Use
+  `make install-strip` if you prefer the old behavior.
 - Fix syntax errors in manual pages (patch by Sandro Tosi)
 - Fix GTK and GLib deprecation warnings and require GTK >= 2.24
 - Fix most compiler warnings when building with GCC 13 and Clang 18
