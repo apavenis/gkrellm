@@ -19,7 +19,8 @@
 - Add and install XDG desktop file as well as icons on Unix/Linux systems.
   This uses the GKrellM icon used on Windows only so far because the old icon
   is only available in a very small size that is not suitable for modern
-  screen sizes.
+  screen sizes. The icon is also used as the default window icon in taskbars
+  and launchers.
 - Use locale-dependent date and time formatting by default
 - Add Windows 10, 11, Server 2016/2019/2022 OS version detection
 - Do not strip executables during installation by default anymore. Use the

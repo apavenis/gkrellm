@@ -36,11 +36,6 @@
 #include "gkrellm-sysdeps.h"
 #include "log-private.h"
 
-// GTK+-win32 automatically uses the application-icon
-#if !defined(WIN32)
-#include "icon.xpm"
-#endif
-
 #include <signal.h>
 
 
@@ -1502,17 +1497,11 @@ static void
 create_widget_tree(void)
 	{
 	gchar		*title;
-#if !defined(WIN32)
-	GdkPixbuf	*icon;
-#endif
+
+	gtk_window_set_default_icon_name("gkrellm");
 
 	gtree.window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
 	gtk_widget_set_name(gtree.window, PACKAGE);
-
-#if !defined(WIN32)
-	icon = gdk_pixbuf_new_from_xpm_data((const gchar **) icon_xpm);
-	gtk_window_set_default_icon(icon);
-#endif
 
 	title = gkrellm_make_config_file_name(NULL, PACKAGE);
 	gtk_window_set_title(GTK_WINDOW(gtree.window), title);
