@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-28 19:51+0100\n"
+"POT-Creation-Date: 2024-12-27 11:33+0100\n"
 "PO-Revision-Date: 2004-11-09 23:10+0100\n"
 "Last-Translator: Chris Larsen <darth@vader.dk>\n"
 "Language-Team: n/a\n"
@@ -23,7 +23,7 @@ msgid "GKrellM Set Alerts"
 msgstr "GKrellM Sæt Alarm"
 
 #: ../src/alerts.c:1179 ../src/battery.c:1134 ../src/gui.c:555
-#: ../src/sensors.c:2806
+#: ../src/sensors.c:2804
 msgid "Alerts"
 msgstr "Alarmer"
 
@@ -104,7 +104,7 @@ msgstr ""
 "Batteriets alarm enheder er ændret\n"
 "og alarm skal omkonfigureres"
 
-#: ../src/battery.c:1117 ../src/mail.c:3808 ../src/sensors.c:2671
+#: ../src/battery.c:1117 ../src/mail.c:3796 ../src/sensors.c:2670
 msgid "<h>Setup\n"
 msgstr "<h>Opsætning\n"
 
@@ -153,8 +153,8 @@ msgstr ""
 "100%.\n"
 "Hvis dette er tilfældet, Vælg da den eksponentielle opladnings model.\n"
 
-#: ../src/battery.c:1136 ../src/cpu.c:1352 ../src/disk.c:1420 ../src/fs.c:2499
-#: ../src/mem.c:1282 ../src/net.c:3055 ../src/proc.c:903 ../src/sensors.c:2685
+#: ../src/battery.c:1136 ../src/cpu.c:1352 ../src/disk.c:1420 ../src/fs.c:2500
+#: ../src/mem.c:1283 ../src/net.c:3055 ../src/proc.c:903 ../src/sensors.c:2684
 msgid "Substitution variables may be used in alert commands.\n"
 msgstr "Erstatninger for variable må bruges i alarm kommandoer.\n"
 
@@ -178,12 +178,12 @@ msgstr "\t$o    online status (boolsk).\n"
 msgid "\t$c    charging state (boolean).\n"
 msgstr "\t$c    opladnings status (boolsk).\n"
 
-#: ../src/battery.c:1143 ../src/fs.c:2501 ../src/inet.c:1823 ../src/mem.c:1285
+#: ../src/battery.c:1143 ../src/fs.c:2502 ../src/inet.c:1823 ../src/mem.c:1286
 msgid "<h>Mouse Button Actions:\n"
 msgstr "<h>Muse knap funktioner:\n"
 
-#: ../src/battery.c:1144 ../src/fs.c:2502 ../src/gui.c:1041 ../src/inet.c:1824
-#: ../src/mail.c:3849 ../src/mail.c:3852 ../src/mem.c:1286
+#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:1041 ../src/inet.c:1824
+#: ../src/mail.c:3837 ../src/mail.c:3840 ../src/mem.c:1287
 msgid "<b>\tLeft "
 msgstr "<b>\tVenstre "
 
@@ -195,7 +195,7 @@ msgstr ""
 " klik på opladnings tilstand dekorationen for at skifte visning\n"
 "\t\tmellem minutter, procent eller opladnings rate.\n"
 
-#: ../src/battery.c:1147 ../src/inet.c:1827 ../src/mail.c:3855
+#: ../src/battery.c:1147 ../src/inet.c:1827 ../src/mail.c:3843
 msgid "<b>\tMiddle "
 msgstr "<b>\tMellem "
 
@@ -205,14 +205,14 @@ msgid ""
 msgstr " klik på et vilkårligt sted på Batteri panelet skifter visningen.\n"
 
 #: ../src/battery.c:1164 ../src/clock.c:727 ../src/cpu.c:1374
-#: ../src/disk.c:1445 ../src/fs.c:2537 ../src/gui.c:1066 ../src/gui.c:1927
-#: ../src/mail.c:4197 ../src/mem.c:1308 ../src/proc.c:917 ../src/sensors.c:2822
-#: ../src/sensors.c:2857 ../src/uptime.c:277
+#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:1066 ../src/gui.c:1926
+#: ../src/mail.c:4184 ../src/mem.c:1309 ../src/proc.c:917 ../src/sensors.c:2820
+#: ../src/sensors.c:2855 ../src/uptime.c:276
 msgid "Options"
 msgstr "Muligheder"
 
 #: ../src/battery.c:1169 ../src/clock.c:733 ../src/clock.c:753
-#: ../src/disk.c:1459 ../src/plugins.c:1734 ../src/sensors.c:2755
+#: ../src/disk.c:1458 ../src/plugins.c:1733 ../src/sensors.c:2753
 msgid "Enable"
 msgstr "Aktiver"
 
@@ -244,20 +244,20 @@ msgstr "Total batteri opladnings tid i timer"
 msgid "Exponential charge model"
 msgstr "Eksponentiel opladnings model"
 
-#: ../src/battery.c:1218 ../src/inet.c:2011
+#: ../src/battery.c:1218 ../src/inet.c:2010
 msgid "Seconds between updates"
 msgstr "Sekunder mellem opdatering"
 
 #: ../src/battery.c:1222 ../src/clock.c:770 ../src/cpu.c:1430
-#: ../src/disk.c:1501 ../src/fs.c:2534 ../src/inet.c:2005 ../src/mail.c:3888
-#: ../src/mem.c:1347 ../src/net.c:3201 ../src/proc.c:957 ../src/sensors.c:2724
-#: ../src/uptime.c:274
+#: ../src/disk.c:1500 ../src/fs.c:2535 ../src/inet.c:2004 ../src/mail.c:3876
+#: ../src/mem.c:1348 ../src/net.c:3201 ../src/proc.c:957 ../src/sensors.c:2723
+#: ../src/uptime.c:273
 msgid "Setup"
 msgstr "Opsætning"
 
 #: ../src/battery.c:1225 ../src/clock.c:797 ../src/cpu.c:1470
-#: ../src/disk.c:1523 ../src/inet.c:2035 ../src/mem.c:1419 ../src/net.c:3189
-#: ../src/proc.c:976 ../src/uptime.c:285
+#: ../src/disk.c:1522 ../src/inet.c:2034 ../src/mem.c:1420 ../src/net.c:3189
+#: ../src/proc.c:976 ../src/uptime.c:284
 msgid "Launch Commands"
 msgstr "Kør kommandoer"
 
@@ -266,9 +266,9 @@ msgid "Alerts check for percent capacity remaining."
 msgstr ""
 
 #: ../src/battery.c:1251 ../src/clock.c:805 ../src/cpu.c:1493
-#: ../src/disk.c:1537 ../src/fs.c:2579 ../src/gui.c:1176 ../src/gui.c:2008
-#: ../src/inet.c:2048 ../src/mail.c:4265 ../src/mem.c:1437 ../src/net.c:3254
-#: ../src/proc.c:988 ../src/sensors.c:2903
+#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1176 ../src/gui.c:2007
+#: ../src/inet.c:2047 ../src/mail.c:4252 ../src/mem.c:1438 ../src/net.c:3254
+#: ../src/proc.c:988 ../src/sensors.c:2901
 msgid "Info"
 msgstr "Info"
 
@@ -451,16 +451,16 @@ msgstr "nice tid"
 msgid "CPU"
 msgstr "CPU"
 
-#: ../src/cpu.c:982 ../src/fs.c:1314 ../src/mem.c:999
+#: ../src/cpu.c:982 ../src/fs.c:1316 ../src/mem.c:1000
 msgid "Percent Usage"
 msgstr "Procent forbrug"
 
 #: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:1001 ../src/inet.c:1812
-#: ../src/mem.c:1255 ../src/net.c:3039 ../src/proc.c:894
+#: ../src/mem.c:1256 ../src/net.c:3039 ../src/proc.c:894
 msgid "<h>Chart Labels\n"
 msgstr "<h>Graf beskrivelser\n"
 
-#: ../src/cpu.c:1344 ../src/disk.c:1413 ../src/inet.c:1813 ../src/mem.c:1256
+#: ../src/cpu.c:1344 ../src/disk.c:1413 ../src/inet.c:1813 ../src/mem.c:1257
 #: ../src/net.c:3040 ../src/proc.c:895
 msgid "Substitution variables for the format string for chart labels:\n"
 msgstr "Erstat variablerne i format strengen for graf beskrivelser:\n"
@@ -526,7 +526,7 @@ msgstr "Samlet CPU."
 msgid "%s"
 msgstr "%s"
 
-#: ../src/cpu.c:1433 ../src/disk.c:1504 ../src/inet.c:2017 ../src/mem.c:1350
+#: ../src/cpu.c:1433 ../src/disk.c:1503 ../src/inet.c:2016 ../src/mem.c:1351
 #: ../src/net.c:3204 ../src/proc.c:960
 msgid "Format String for Chart Labels"
 msgstr "Format streng for graf beskrivelser"
@@ -559,8 +559,8 @@ msgstr "\\ww\\D2\\f\\au\\.$u\\D1\\f\\as\\.$s"
 msgid "\\ww\\D3\\f$L\\n\\f\\as\\.$s\\n\\f\\au\\.$u"
 msgstr "\\ww\\D3\\f\\au\\.$u\\D0\\f\\as\\.$s"
 
-#: ../src/disk.c:327 ../src/disk.c:1467 ../src/disk.c:1546 ../src/disk.c:1574
-#: ../src/sensors.c:2302 ../src/sensors.c:2366 ../src/sysdeps/openbsd.c:410
+#: ../src/disk.c:327 ../src/disk.c:1466 ../src/disk.c:1545 ../src/disk.c:1573
+#: ../src/sensors.c:2301 ../src/sensors.c:2365 ../src/sysdeps/openbsd.c:410
 msgid "Disk"
 msgstr "Disk"
 
@@ -594,7 +594,7 @@ msgstr "Komposit batteri"
 msgid "\t$L    the Disk label\n"
 msgstr ""
 
-#: ../src/disk.c:1415 ../src/inet.c:1814 ../src/mem.c:1257 ../src/net.c:3041
+#: ../src/disk.c:1415 ../src/inet.c:1814 ../src/mem.c:1258 ../src/net.c:3041
 msgid "\t$M    maximum chart value\n"
 msgstr "\t$M    maximum graf værdi\n"
 
@@ -610,13 +610,13 @@ msgstr "\t$r    læste bytes\n"
 msgid "\t$w    write bytes\n"
 msgstr "\t$w    skrevne bytes\n"
 
-#: ../src/disk.c:1472 ../src/fs.c:2281 ../src/fs.c:2403 ../src/inet.c:1873
-#: ../src/inet.c:1879 ../src/inet.c:1958 ../src/inet.c:1978
-#: ../src/sensors.c:2764
+#: ../src/disk.c:1471 ../src/fs.c:2283 ../src/fs.c:2404 ../src/inet.c:1873
+#: ../src/inet.c:1879 ../src/inet.c:1957 ../src/inet.c:1977
+#: ../src/sensors.c:2762
 msgid "Label"
 msgstr "Beskrivelse"
 
-#: ../src/disk.c:1517
+#: ../src/disk.c:1516
 msgid "\\f\\ww\\r\\f$M\\D2\\f\\ar\\. $r\\D1\\f\\aw\\. $w"
 msgstr "\\f\\ww\\r\\f$M\\D2\\f\\ar\\. $r\\D1\\f\\aw\\. $w"
 
@@ -624,31 +624,31 @@ msgstr "\\f\\ww\\r\\f$M\\D2\\f\\ar\\. $r\\D1\\f\\aw\\. $w"
 msgid "$t - $f free"
 msgstr "$t - $f fri"
 
-#: ../src/fs.c:40 ../src/mem.c:1383 ../src/mem.c:1406
+#: ../src/fs.c:40 ../src/mem.c:1384 ../src/mem.c:1407
 msgid "$t - $u used"
 msgstr "$t - $u brugt"
 
-#: ../src/fs.c:41 ../src/mem.c:1385 ../src/mem.c:1408
+#: ../src/fs.c:41 ../src/mem.c:1386 ../src/mem.c:1409
 msgid "$t - $U"
 msgstr "$t - $U"
 
-#: ../src/fs.c:895
+#: ../src/fs.c:897
 msgid "GKrellM Mount Error"
 msgstr "GkrellM monterings fejl"
 
-#: ../src/fs.c:1583
+#: ../src/fs.c:1585
 msgid "Primary"
 msgstr "Primær"
 
-#: ../src/fs.c:1597 ../src/fs.c:2314
+#: ../src/fs.c:1599 ../src/fs.c:2316
 msgid "Secondary"
 msgstr "Sekundær"
 
-#: ../src/fs.c:1936 ../src/fs.c:2033 ../src/fs.c:2045 ../src/fs.c:2053
+#: ../src/fs.c:1938 ../src/fs.c:2035 ../src/fs.c:2047 ../src/fs.c:2055
 msgid "Entry Error"
 msgstr "Indtastning fejl"
 
-#: ../src/fs.c:1937
+#: ../src/fs.c:1939
 msgid ""
 "At least one primary fs monitor must exist to click on in order to show\n"
 "secondary ones.\n"
@@ -656,51 +656,51 @@ msgstr ""
 "Mindst en primær filsystem overvågning skal eksistere for at man kan få vist "
 "de sekundære.\n"
 
-#: ../src/fs.c:2035
+#: ../src/fs.c:2037
 msgid "Both a label and a mount point must be entered."
 msgstr "Både en beskrivelse og et monteringspunkt skal indtastes"
 
-#: ../src/fs.c:2046
+#: ../src/fs.c:2048
 msgid "Both mount and umount commands must be entered."
 msgstr "Både 'mount' og 'umount' kommandoerne skal indtastes."
 
-#: ../src/fs.c:2054
+#: ../src/fs.c:2056
 msgid "Missing ejectable device entry."
 msgstr "Mangler udskydbar enheds linie."
 
-#: ../src/fs.c:2290 ../src/fs.c:2407
+#: ../src/fs.c:2292 ../src/fs.c:2408
 msgid "Mount Point"
 msgstr "Monteringspunkt"
 
-#: ../src/fs.c:2321
+#: ../src/fs.c:2323
 msgid "Show if mounted"
 msgstr "Vis hvis monteret"
 
-#: ../src/fs.c:2327
+#: ../src/fs.c:2329
 msgid "Enable /etc/fstab mounting"
 msgstr "Tillad /etc/fstab montering"
 
-#: ../src/fs.c:2341
+#: ../src/fs.c:2343
 msgid "Ejectable"
 msgstr "Udskydbar"
 
-#: ../src/fs.c:2347
+#: ../src/fs.c:2349
 msgid "Device"
 msgstr "Enhed"
 
-#: ../src/fs.c:2362
+#: ../src/fs.c:2364
 msgid "mount"
 msgstr "montering"
 
-#: ../src/fs.c:2364
+#: ../src/fs.c:2366
 msgid "umount"
 msgstr "afmontering"
 
-#: ../src/fs.c:2430
+#: ../src/fs.c:2431
 msgid "<h>Mounting\n"
 msgstr "<h>Montering\n"
 
-#: ../src/fs.c:2431
+#: ../src/fs.c:2432
 msgid ""
 "Enter file system mount points to monitor and enter a label to describe\n"
 "the mount point.  The krell shows the ratio of blocks used to total blocks\n"
@@ -715,11 +715,11 @@ msgstr ""
 "aktiveres\n"
 "på en af følgende måder:\n"
 
-#: ../src/fs.c:2436
+#: ../src/fs.c:2437
 msgid "<b>\t1) Mounting using /etc/fstab: "
 msgstr "<b>\t1) Montering gennem /etc/fstab: "
 
-#: ../src/fs.c:2438
+#: ../src/fs.c:2439
 msgid ""
 "If a mount point is in your\n"
 "\t/etc/fstab and you have mount permission then mount and umount\n"
@@ -743,15 +743,15 @@ msgstr ""
 "\thave mulighed for at montere din floppy, din /etc/fstab kunne have\n"
 "\ten linie som enten:\n"
 
-#: ../src/fs.c:2448
+#: ../src/fs.c:2449
 msgid "<i>\t\t/dev/fd0 /mnt/floppy ext2 user,noauto,rw,exec 0 0\n"
 msgstr "<i>\t\t/dev/fd0 /mnt/floppy ext2 user,noauto,rw,exec 0 0\n"
 
-#: ../src/fs.c:2449
+#: ../src/fs.c:2450
 msgid "\tor\n"
 msgstr "\teller\n"
 
-#: ../src/fs.c:2450
+#: ../src/fs.c:2451
 msgid ""
 "<i>\t\t/dev/fd0 /mnt/floppy ext2 user,defaults 0 0\n"
 "\n"
@@ -759,11 +759,11 @@ msgstr ""
 "<i>\t\t/dev/fd0 /mnt/floppy ext2 user,defaults 0 0\n"
 "\n"
 
-#: ../src/fs.c:2452
+#: ../src/fs.c:2453
 msgid "<b>\t2) Mounting using custom commands: "
 msgstr "<b>\t2) Montering med brugertilpassede kommandoer: "
 
-#: ../src/fs.c:2453
+#: ../src/fs.c:2454
 msgid ""
 "If GKrellM is run as root or if\n"
 "\tyou have sudo permission to run the mount commands, then a custom\n"
@@ -777,15 +777,15 @@ msgstr ""
 "\tfeltet. En 'umount' kommando skal også indtastes, såfremt du vælger\n"
 "\tdenne metode. Eksempler på mount og umount linier ved brug af sudo:\n"
 
-#: ../src/fs.c:2459
+#: ../src/fs.c:2460
 msgid "<i>\t\tsudo /bin/mount -t msdos /dev/fd0 /mnt/A\n"
 msgstr "<i>\t\tsudo /bin/mount -t msdos /dev/fd0 /mnt/A\n"
 
-#: ../src/fs.c:2460
+#: ../src/fs.c:2461
 msgid "<i>\t\tsudo /bin/umount /mnt/A\n"
 msgstr "<i>\t\tsudo /bin/umount /mnt/A\n"
 
-#: ../src/fs.c:2462
+#: ../src/fs.c:2463
 msgid ""
 "\tNotes: the mount point specified in a custom mount command\n"
 "\t(/mnt/A in this example) must be the same as entered in the\n"
@@ -798,11 +798,11 @@ msgstr ""
 "\t\"Monterinspunkt\" feltet. Du bør have aktiveret NOPASSWD mulighed\n"
 "\ti /etc/sudoers såfremt du anvender sudo.\n"
 
-#: ../src/fs.c:2467
+#: ../src/fs.c:2468
 msgid "<h>Primary and Secondary Monitors\n"
 msgstr "<h>Primære og Sekundære overvågninger\n"
 
-#: ../src/fs.c:2468
+#: ../src/fs.c:2469
 #, no-c-format
 msgid ""
 "File system monitors can be created as primary (always visible)\n"
@@ -835,87 +835,87 @@ msgstr ""
 "kunne oprettes blot for at have monterings muligeden tilstede.\n"
 "\n"
 
-#: ../src/fs.c:2485 ../src/gui.c:1023 ../src/mem.c:1262
+#: ../src/fs.c:2486 ../src/gui.c:1023 ../src/mem.c:1263
 msgid "<h>Panel Labels\n"
 msgstr "<h>Panel beskrivelser\n"
 
-#: ../src/fs.c:2486
+#: ../src/fs.c:2487
 msgid "Substitution variables for the format string for file system panels:\n"
 msgstr "Erstat variable i format strenge for fil system panelerne:\n"
 
-#: ../src/fs.c:2487
+#: ../src/fs.c:2488
 msgid "\t$t    total capacity\n"
 msgstr "\t$t    total kapacitet\n"
 
-#: ../src/fs.c:2488
+#: ../src/fs.c:2489
 msgid "\t$u    used space\n"
 msgstr "\t$u    brugt plads\n"
 
-#: ../src/fs.c:2489
+#: ../src/fs.c:2490
 msgid "\t$f    free space\n"
 msgstr "\t$f    fri plads\n"
 
-#: ../src/fs.c:2490
+#: ../src/fs.c:2491
 msgid "\t$U    used %,\n"
 msgstr "\t$U    % brugt,\n"
 
-#: ../src/fs.c:2491 ../src/mem.c:1271
+#: ../src/fs.c:2492 ../src/mem.c:1272
 msgid "\t$F    free %\n"
 msgstr "\tF$    % fri\n"
 
-#: ../src/fs.c:2492
+#: ../src/fs.c:2493
 msgid "\t$l    the panel label\n"
 msgstr "\t$l    panel beskrivelse\n"
 
-#: ../src/fs.c:2494
+#: ../src/fs.c:2495
 msgid "\t$D    the mount point\n"
 msgstr "\t$D    monterings punktet\n"
 
-#: ../src/fs.c:2496
+#: ../src/fs.c:2497
 msgid "\t$D    the disk\n"
 msgstr "\t$D    disken\n"
 
-#: ../src/fs.c:2503
+#: ../src/fs.c:2504
 msgid "click on a panel to scroll a programmable display\n"
 msgstr "klik på panelet for at rulle den programmerbare visning\n"
 
-#: ../src/fs.c:2504
+#: ../src/fs.c:2505
 msgid "\t\tof file system capacities (default is total and free space).\n"
 msgstr "\t\taf fil systemes kapaciteter (standard er total og fri plads).\n"
 
-#: ../src/fs.c:2505
+#: ../src/fs.c:2506
 msgid "<b>\tWheel "
 msgstr "<b>\tHjul "
 
-#: ../src/fs.c:2506
+#: ../src/fs.c:2507
 msgid "Shows and hides the secondary file system monitors.\n"
 msgstr "Vis og skjul de sekundære fil system overvågninger.\n"
 
-#: ../src/fs.c:2524
+#: ../src/fs.c:2525
 msgid "Panels"
 msgstr "Paneler"
 
-#: ../src/fs.c:2542
+#: ../src/fs.c:2543
 msgid "Use binary units (MiB, GiG) for reporting disk capacities."
 msgstr "Anvend binære enheder (MiB, GiG) for raportering af disk kapaciteter."
 
-#: ../src/fs.c:2548
+#: ../src/fs.c:2549
 msgid "Auto eject when ejectable devices are unmounted"
 msgstr "Auto udskyd når udskydbare enheder bliver afmonteret"
 
-#: ../src/fs.c:2557
+#: ../src/fs.c:2558
 msgid "Seconds between data updates for local mounted file systems"
 msgstr "Sekunder mellem opdatering af data for lokalt monterede fil systemer"
 
-#: ../src/fs.c:2562
+#: ../src/fs.c:2563
 msgid "Seconds between data updates for remote mounted file systems"
 msgstr "Sekunder mellem opdatering af data for eksternt monterede fil systemer"
 
-#: ../src/fs.c:2566 ../src/mem.c:1372
+#: ../src/fs.c:2567 ../src/mem.c:1373
 msgid "Format String for Panel Labels"
 msgstr "Format streng for panel beskrivelser"
 
-#: ../src/fs.c:2593
+#: ../src/fs.c:2594
 msgid "File System"
 msgstr "Fil System"
 
@@ -1040,7 +1040,7 @@ msgstr ""
 "vindue. I de fleste tilfælde vil auto skalering dog give de bedste "
 "resultater.\n"
 
-#: ../src/gui.c:999 ../src/gui.c:1037 ../src/sensors.c:2894
+#: ../src/gui.c:999 ../src/gui.c:1037 ../src/sensors.c:2892
 msgid "See the README or do a \"man gkrellm\" for more information.\n"
 msgstr "See README file eller udfør \"man gkrellm\" for mere information.\n"
 
@@ -1157,7 +1157,7 @@ msgstr ""
 "\tind i panelet på overvågeren.\n"
 "\n"
 
-#: ../src/gui.c:1040 ../src/mail.c:3848
+#: ../src/gui.c:1040 ../src/mail.c:3836
 msgid ""
 "<h>\n"
 "Mouse Button Actions:\n"
@@ -1266,7 +1266,7 @@ msgstr ""
 msgid "%d total theme alternatives"
 msgstr "%d total antal tema alternativer"
 
-#: ../src/gui.c:1875 ../src/gui.c:1907 ../src/gui.c:2504
+#: ../src/gui.c:1875 ../src/gui.c:1906 ../src/gui.c:2501
 msgid "Theme"
 msgstr "Tema"
 
@@ -1278,112 +1278,112 @@ msgstr "Tema:"
 msgid "Author:"
 msgstr "Forfatter:"
 
-#: ../src/gui.c:1935
+#: ../src/gui.c:1934
 msgid "Track Gtk theme changes for similarly named themes"
 msgstr "Følg Gtk tema ændringer for temaer med lignende navne"
 
-#: ../src/gui.c:1942
+#: ../src/gui.c:1941
 msgid "Default"
 msgstr "Standard"
 
-#: ../src/gui.c:1957
+#: ../src/gui.c:1956
 msgid "Scale"
 msgstr "Skala"
 
-#: ../src/gui.c:1963
+#: ../src/gui.c:1962
 msgid "Fonts"
 msgstr "Skrifttyper"
 
-#: ../src/gui.c:1966
+#: ../src/gui.c:1965
 msgid "Large font"
 msgstr "Stor type"
 
-#: ../src/gui.c:1978 ../src/gui.c:1992 ../src/gui.c:2005
+#: ../src/gui.c:1977 ../src/gui.c:1991 ../src/gui.c:2004
 msgid "Browse"
 msgstr "Gennemse"
 
-#: ../src/gui.c:1980
+#: ../src/gui.c:1979
 msgid "Normal font"
 msgstr "Normal type"
 
-#: ../src/gui.c:1994
+#: ../src/gui.c:1993
 msgid "Small font"
 msgstr "Lille type"
 
-#: ../src/gui.c:2009
+#: ../src/gui.c:2008
 #, c-format
 msgid "Untar your theme tar files in %s/%s"
 msgstr "Udpak dine tema tar filer i %s/%s"
 
-#: ../src/gui.c:2018
+#: ../src/gui.c:2017
 msgid "Download themes from the GKrellM theme site at www.muhri.net"
 msgstr "Download temaer fra GKrellM tema hjemmesiden www.muhri.net"
 
-#: ../src/gui.c:2312 ../src/gui.c:2502
+#: ../src/gui.c:2311 ../src/gui.c:2499
 msgid "Configuration"
 msgstr "Konfiguration"
 
-#: ../src/gui.c:2340
+#: ../src/gui.c:2339
 msgid "General"
 msgstr "Generel"
 
-#: ../src/gui.c:2345
+#: ../src/gui.c:2344
 msgid "Builtins"
 msgstr "Indbyggede"
 
-#: ../src/gui.c:2365 ../src/plugins.c:1721
+#: ../src/gui.c:2364 ../src/plugins.c:1721
 msgid "Plugins"
 msgstr "Moduler"
 
-#: ../src/gui.c:2370
+#: ../src/gui.c:2369
 msgid "Themes"
 msgstr "Temaer"
 
-#: ../src/gui.c:2375
+#: ../src/gui.c:2374
 msgid "About"
 msgstr "Om"
 
-#: ../src/gui.c:2400
+#: ../src/gui.c:2399
 msgid "Monitors"
 msgstr "Overvågninger"
 
-#: ../src/gui.c:2500
+#: ../src/gui.c:2497
 #, fuzzy
 #| msgid "/Quit"
 msgid "Quit"
 msgstr "/Afslut"
 
-#: ../src/gui.c:2505
+#: ../src/gui.c:2502
 msgid "Reload Theme"
 msgstr ""
 
-#: ../src/gui.c:2507
+#: ../src/gui.c:2504
 #, fuzzy
 #| msgid "Theme"
 msgid "Next Theme"
 msgstr "Tema"
 
-#: ../src/gui.c:2509
+#: ../src/gui.c:2506
 msgid "Previous Theme"
 msgstr ""
 
-#: ../src/gui.c:2511
+#: ../src/gui.c:2508
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Next Theme Alternative"
 msgstr "%d total antal tema alternativer"
 
-#: ../src/gui.c:2513
+#: ../src/gui.c:2510
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Previous Theme Alternative"
 msgstr "%d total antal tema alternativer"
 
-#: ../src/gui.c:2515
+#: ../src/gui.c:2512
 msgid "Scale Theme Up"
 msgstr ""
 
-#: ../src/gui.c:2517
+#: ../src/gui.c:2514
 msgid "Scale Theme Down"
 msgstr ""
 
@@ -1517,11 +1517,11 @@ msgstr "Data0"
 msgid "Data1"
 msgstr "Data1"
 
-#: ../src/inet.c:1875 ../src/inet.c:1881 ../src/inet.c:1963 ../src/inet.c:1983
+#: ../src/inet.c:1875 ../src/inet.c:1881 ../src/inet.c:1962 ../src/inet.c:1982
 msgid "Port0"
 msgstr "Port0"
 
-#: ../src/inet.c:1877 ../src/inet.c:1883 ../src/inet.c:1968 ../src/inet.c:1988
+#: ../src/inet.c:1877 ../src/inet.c:1883 ../src/inet.c:1967 ../src/inet.c:1987
 msgid "Port1"
 msgstr "Port1"
 
@@ -1529,7 +1529,7 @@ msgstr "Port1"
 msgid "Port0 - Port1 is a range"
 msgstr "Port0 - Port1 er et interval"
 
-#: ../src/inet.c:2061
+#: ../src/inet.c:2060
 msgid "Internet"
 msgstr "Internet"
 
@@ -1537,104 +1537,104 @@ msgstr "Internet"
 msgid "create_krell: NULL image or style\n"
 msgstr "create_krell: NUL billede eller stil\n"
 
-#: ../src/mail.c:710
+#: ../src/mail.c:672
 msgid "Unable to connect."
 msgstr "Kan ikke forbinde."
 
-#: ../src/mail.c:711
+#: ../src/mail.c:673
 msgid "Bad response after connect."
 msgstr "Forkert svar efter forbindelse"
 
-#: ../src/mail.c:712
+#: ../src/mail.c:674
 msgid "Bad response after username."
 msgstr "Forkert svar efter brugernavn"
 
-#: ../src/mail.c:713
+#: ../src/mail.c:675
 msgid "Bad response after password."
 msgstr "Forkert svar efter adgangskode"
 
-#: ../src/mail.c:714
+#: ../src/mail.c:676
 msgid "Bad response after STAT or STATUS."
 msgstr "Forkert svar efter STAT eller STATUS."
 
-#: ../src/mail.c:715
+#: ../src/mail.c:677
 msgid "Bad response after UIDL."
 msgstr "Forkert svar efter UDIL."
 
-#: ../src/mail.c:716
+#: ../src/mail.c:678
 msgid "Bad APOP response after connect."
 msgstr "Forkert APOP svar efter forbindelse."
 
-#: ../src/mail.c:717
+#: ../src/mail.c:679
 msgid "Bad CRAM_MD5 response after connect."
 msgstr "Forker CRAM_MD5 svar efter forbindelse."
 
-#: ../src/mail.c:765
+#: ../src/mail.c:736
 #, c-format
 msgid "Mail TCP Error: %s - %s\n"
 msgstr "Mail TCP Fejl: %s - %s\n"
 
-#: ../src/mail.c:820
-msgid "Cannot initialize SSL method."
-msgstr "Kan ikke initialisere SSL metode."
-
-#: ../src/mail.c:824
-msgid "Cannot initialize SSL server certificate handler."
-msgstr "Kan ikke initialisere SSL server certifikat håndtering."
-
-#: ../src/mail.c:830
+#: ../src/mail.c:765 ../src/mail.c:819
 msgid "Cannot initialize SSL handler."
 msgstr "Kan ikke initialisere SSL håndtering."
 
-#: ../src/mail.c:956 ../src/mail.c:1028
+#: ../src/mail.c:770 ../src/mail.c:809
+msgid "Cannot initialize SSL method."
+msgstr "Kan ikke initialisere SSL metode."
+
+#: ../src/mail.c:776 ../src/mail.c:781 ../src/mail.c:813
+msgid "Cannot initialize SSL server certificate handler."
+msgstr "Kan ikke initialisere SSL server certifikat håndtering."
+
+#: ../src/mail.c:944 ../src/mail.c:1016
 msgid "could not decode BASE64 challenge\n"
 msgstr "kunne ikke dekode BASE64 udfordring\n"
 
-#: ../src/mail.c:963
+#: ../src/mail.c:951
 #, c-format
 msgid "decoded as %s\n"
 msgstr "dekodet som %s\n"
 
-#: ../src/mail.c:1080
+#: ../src/mail.c:1068
 msgid "Bad response after STLS."
 msgstr "Forkert svar efter STLS."
 
-#: ../src/mail.c:1247
+#: ../src/mail.c:1235
 msgid "Bad response after STARTTLS."
 msgstr "Forkert svar efter STARTTLS."
 
-#: ../src/mail.c:1269
+#: ../src/mail.c:1257
 msgid "Bad response after CAPABILITY."
 msgstr ""
 
-#: ../src/mail.c:1831
+#: ../src/mail.c:1819
 #, c-format
 msgid "mute"
 msgstr "stille"
 
-#: ../src/mail.c:2106
+#: ../src/mail.c:2094
 msgid "seen"
 msgstr "set"
 
-#: ../src/mail.c:3561
+#: ../src/mail.c:3549
 msgid "GKrellM Config Error"
 msgstr "GKrellM konfigurations fejl"
 
-#: ../src/mail.c:3562
+#: ../src/mail.c:3550
 msgid "Incomplete mailbox entries"
 msgstr "Ukomplette mailbox linier"
 
-#: ../src/mail.c:3798
+#: ../src/mail.c:3786
 msgid "<h>Mailboxes\n"
 msgstr "<h>Mail konti\n"
 
-#: ../src/mail.c:3800
+#: ../src/mail.c:3788
 msgid "Mailboxes to monitor can be local or remote mailbox types.\n"
 msgstr ""
 "Mail kontoer der overvåges kan enten være lokale eller fjerne mail konto "
 "typer.\n"
 
-#: ../src/mail.c:3801
+#: ../src/mail.c:3789
 msgid ""
 "For local mailboxes, the path name may be a mbox file or it may be\n"
 "a Maildir or MH mail style directory.\n"
@@ -1642,11 +1642,11 @@ msgstr ""
 "For lokale mail konti, kan stien pege på en mbox fil eller\n"
 "en Maildir eller MH mail type folder.\n"
 
-#: ../src/mail.c:3809
+#: ../src/mail.c:3797
 msgid "<b>Mail reading program\n"
 msgstr "<b>Mail program\n"
 
-#: ../src/mail.c:3810
+#: ../src/mail.c:3798
 msgid ""
 "If you enter a mail reading program (your mail user agent or MUA)\n"
 "it can be launched by clicking on the mail monitor message count button.\n"
@@ -1654,11 +1654,11 @@ msgstr ""
 "Hvis du indtaster et mail program (mail agent eller MUA)\n"
 "kan det startes ved at klikke på mail overvågningens besked tæller knap.\n"
 
-#: ../src/mail.c:3813
+#: ../src/mail.c:3801
 msgid "<b>Sound notify program\n"
 msgstr "<b>Lyd besked program\n"
 
-#: ../src/mail.c:3814
+#: ../src/mail.c:3802
 msgid ""
 "If you enter a notify (sound) command, it will be run when new mail\n"
 "is detected.\n"
@@ -1666,11 +1666,11 @@ msgstr ""
 "Såfremt du indtaster en besked kommando, vil dette køre når ny post\n"
 "er fundet\n"
 
-#: ../src/mail.c:3821
+#: ../src/mail.c:3809
 msgid "<b>fetch/check Program\n"
 msgstr "<b>hent/tjek program\n"
 
-#: ../src/mail.c:3822
+#: ../src/mail.c:3810
 msgid ""
 "If you want to download remote mail or check for remote mail without\n"
 "using the builtin POP3 or IMAP mail checking which is set up in the\n"
@@ -1678,11 +1678,11 @@ msgstr ""
 "Såfremt du anvender et program til at hente eller checke ekstern post\n"
 "uden at anvende de indbyggede POP3 eller IMAP protokoller som er sat op i\n"
 
-#: ../src/mail.c:3824 ../src/mail.c:3842
+#: ../src/mail.c:3812 ../src/mail.c:3830
 msgid "<i>Mailboxes"
 msgstr "<i>Mail konti"
 
-#: ../src/mail.c:3825
+#: ../src/mail.c:3813
 msgid ""
 " tab, then do this by entering a mail fetch/check command.\n"
 "For example, fetchmail can be run periodically to download mail\n"
@@ -1704,11 +1704,11 @@ msgstr ""
 "af beskeder lokalt eller på en server. Såfremt du anvender en kommando\n"
 "der gøre dette, skal du aktivere dette i fanebladet for Egenskaber:\n"
 
-#: ../src/mail.c:3835
+#: ../src/mail.c:3823
 msgid "<i>\tFetch/check program checks messages only\n"
 msgstr "<i>\tHent/tjek program tæller kun beskeder\n"
 
-#: ../src/mail.c:3836
+#: ../src/mail.c:3824
 msgid ""
 "For checking messages on a remote server, GKrellM can read the\n"
 "output of the program "
@@ -1716,15 +1716,15 @@ msgstr ""
 "For at tjekke beskeder på en server kan GKrellM læse udskriften\n"
 "programmet "
 
-#: ../src/mail.c:3838
+#: ../src/mail.c:3826
 msgid "<i>fetchmail -c"
 msgstr "<i>fetchmail -c"
 
-#: ../src/mail.c:3839
+#: ../src/mail.c:3827
 msgid " (you must append the -c).\n"
 msgstr " (du skal tilføje -c).\n"
 
-#: ../src/mail.c:3840
+#: ../src/mail.c:3828
 msgid ""
 "But, do not combine these methods for the same mailbox!  If you enter a\n"
 "POP3 mailbox in the "
@@ -1733,21 +1733,21 @@ msgstr ""
 "bruger\n"
 "POP3 til at tjekke en mailbox"
 
-#: ../src/mail.c:3843
+#: ../src/mail.c:3831
 msgid " tab, then don't check it again with fetchmail.\n"
 msgstr " må du ikke tjekke den igen med fetchmail\n"
 
-#: ../src/mail.c:3850
+#: ../src/mail.c:3838
 msgid "click the mail count button to launch the mail reading program.\n"
 msgstr "klikker man på mail tæller knappen starter dette mail programmet.\n"
 
-#: ../src/mail.c:3851
+#: ../src/mail.c:3839
 msgid "\t\tIf options permit, also stop animations and reset remote counts.\n"
 msgstr ""
 "\t\tHvis egenskaberne tillader det, stop animationer og nulstil eksterne "
 "tællere.\n"
 
-#: ../src/mail.c:3853
+#: ../src/mail.c:3841
 msgid ""
 "click the envelope decal to force a mail check regardless of\n"
 "\t\tany mute mode or inhibit mail checking option settings.\n"
@@ -1755,7 +1755,7 @@ msgstr ""
 "click på konvelut ikonet for at tvinge et tjek af mail, uanset\n"
 "\t\tindstilleng af Stille eller Forbyd mail tjek egenskaberne.\n"
 
-#: ../src/mail.c:3856
+#: ../src/mail.c:3844
 msgid ""
 "click the mail panel to toggle a mute mode which inhibits\n"
 "\t\tthe sound notify program and optionally inhibits all mail\n"
@@ -1765,186 +1765,186 @@ msgstr ""
 "\t\tsom bevirker at lyd besked programmet og valgfrit stopper\n"
 "\t\talt mail tjek\n"
 
-#: ../src/mail.c:3893
+#: ../src/mail.c:3881
 msgid "Enable Mailcheck"
 msgstr "Tillad Mailtjek"
 
-#: ../src/mail.c:3905
+#: ../src/mail.c:3893
 msgid "Mail reading program:"
 msgstr "Mail program:"
 
-#: ../src/mail.c:3920
+#: ../src/mail.c:3908
 msgid "Notify (sound) program:"
 msgstr "Besked (lyd) program:"
 
-#: ../src/mail.c:3937
+#: ../src/mail.c:3925
 msgid "Mail fetch/check program:"
 msgstr "Mail hent/tjek program:"
 
-#: ../src/mail.c:3956
+#: ../src/mail.c:3944
 msgid "Run fetch/check program at local interval"
 msgstr ""
 
-#: ../src/mail.c:3966
+#: ../src/mail.c:3954
 msgid "Check local mailboxes every"
 msgstr "Tjek lokale mail konti hver"
 
-#: ../src/mail.c:3973
+#: ../src/mail.c:3961
 msgid "seconds"
 msgstr "sekunder"
 
-#: ../src/mail.c:3979
+#: ../src/mail.c:3967
 msgid "Do remote checks every"
 msgstr "Udfør server tjek hver"
 
-#: ../src/mail.c:3981
+#: ../src/mail.c:3969
 msgid "Check mail every"
 msgstr "Tjek mail hver"
 
-#: ../src/mail.c:3988
+#: ../src/mail.c:3976
 msgid "minutes"
 msgstr "minutter"
 
-#: ../src/mail.c:3991
+#: ../src/mail.c:3979
 msgid "Mailboxes"
 msgstr "Mail konti"
 
-#: ../src/mail.c:4007
+#: ../src/mail.c:3995
 msgid "Path name:"
 msgstr "Sti navn:"
 
-#: ../src/mail.c:4025
+#: ../src/mail.c:4013
 msgid "Server"
 msgstr "Server:"
 
-#: ../src/mail.c:4032
+#: ../src/mail.c:4020
 msgid "User name"
 msgstr "Brugernavn:"
 
-#: ../src/mail.c:4039
+#: ../src/mail.c:4027
 msgid "Password"
 msgstr "Adgangskode"
 
-#: ../src/mail.c:4047 ../src/mail.c:4137
+#: ../src/mail.c:4035 ../src/mail.c:4124
 msgid "Protocol"
 msgstr "Protokol"
 
-#: ../src/mail.c:4061
+#: ../src/mail.c:4049
 msgid "Use SSL"
 msgstr "Anvend SSL"
 
-#: ../src/mail.c:4068
+#: ../src/mail.c:4056
 msgid "No"
 msgstr "Nej"
 
-#: ../src/mail.c:4076
+#: ../src/mail.c:4064
 msgid "IMAP folder"
 msgstr "IMAP folder"
 
-#: ../src/mail.c:4086
+#: ../src/mail.c:4074
 msgid "Specify port"
 msgstr "Angiv port"
 
-#: ../src/mail.c:4105
+#: ../src/mail.c:4093
 msgid "Local mailbox"
 msgstr "Lokal mail konto"
 
-#: ../src/mail.c:4111
+#: ../src/mail.c:4099
 msgid "Remote mailbox"
 msgstr "Server mail konto"
 
-#: ../src/mail.c:4147
+#: ../src/mail.c:4134
 msgid "Mailbox"
 msgstr "Mail konto"
 
-#: ../src/mail.c:4158
+#: ../src/mail.c:4145
 msgid "Animation"
 msgstr "Animation"
 
-#: ../src/mail.c:4161
+#: ../src/mail.c:4148
 msgid "Animation Select"
 msgstr "Vælg animation"
 
-#: ../src/mail.c:4166
+#: ../src/mail.c:4153
 msgid "None"
 msgstr "Ingen"
 
-#: ../src/mail.c:4169
+#: ../src/mail.c:4156
 msgid "Envelope"
 msgstr "Konvolut"
 
-#: ../src/mail.c:4174
+#: ../src/mail.c:4161
 msgid "Daemon"
 msgstr "Dæmon"
 
-#: ../src/mail.c:4176
+#: ../src/mail.c:4163
 msgid "Penguin"
 msgstr "Pingvin"
 
-#: ../src/mail.c:4180
+#: ../src/mail.c:4167
 msgid "Both"
 msgstr "Begge"
 
-#: ../src/mail.c:4193
+#: ../src/mail.c:4180
 msgid "Run animation continuously as long as there is a new mail count"
 msgstr "Kør animationen så længe der er ny post"
 
-#: ../src/mail.c:4200
+#: ../src/mail.c:4187
 msgid "Message Counting"
 msgstr "Tæl beskeder"
 
-#: ../src/mail.c:4205
+#: ../src/mail.c:4192
 msgid "new/total"
 msgstr "nye/total"
 
-#: ../src/mail.c:4209
+#: ../src/mail.c:4196
 msgid "new"
 msgstr "nye"
 
-#: ../src/mail.c:4213
+#: ../src/mail.c:4200
 msgid "do not count"
 msgstr "tæl ikke"
 
-#: ../src/mail.c:4226
+#: ../src/mail.c:4213
 msgid "Fetch/check program checks messages only (see Mail Info tab)"
 msgstr "Hent/tjek program tæller kun beskeder (see Mail Info faneblad)"
 
-#: ../src/mail.c:4231
+#: ../src/mail.c:4218
 msgid "Reset remote message counts when message count button is pressed."
 msgstr "Nulstil server besked tæller når besked tæller knap bliv aktiveret"
 
-#: ../src/mail.c:4236
+#: ../src/mail.c:4223
 msgid "Count accessed but unseen mail as new (if this status is available)"
 msgstr ""
 "Tæl antallet af tilgåede beskeder som ikke er læst som ny (såfremt denne "
 "status er tilgængelig)"
 
-#: ../src/mail.c:4241
+#: ../src/mail.c:4228
 msgid "Mute mode inhibits all mail checking, not just notify (sound) program"
 msgstr ""
 "Stille indstilling stopper alt mail tjek, ikke kun besked (lyd) program"
 
-#: ../src/mail.c:4246
+#: ../src/mail.c:4233
 msgid "Inhibit all mail checking while the mail reader is running"
 msgstr "Stop mail tjek medens mail program kører"
 
-#: ../src/mail.c:4251
+#: ../src/mail.c:4238
 msgid "Allow multiple launches of the mail reader program"
 msgstr "Tillad flere instanser af mail program"
 
-#: ../src/mail.c:4256
+#: ../src/mail.c:4243
 msgid "List mailboxes containing new mail in a tooltip"
 msgstr "Vis mail konti der indeholder ny post i et tool-tip"
 
-#: ../src/mail.c:4262
+#: ../src/mail.c:4249
 msgid "Ignore .mh_sequences when checking MH mail."
 msgstr "Ignorer .mg_sequences når der tjekkes MH post."
 
-#: ../src/mail.c:4285
+#: ../src/mail.c:4272
 msgid "Mail"
 msgstr "Post"
 
-#: ../src/main.c:135
+#: ../src/main.c:130
 msgid ""
 "You can configure your monitors by right clicking on\n"
 "the top frame of GKrellM or by hitting the F1 key\n"
@@ -1957,53 +1957,53 @@ msgstr ""
 "\n"
 "Læs info sider i konfigurationen for at få hjælp til opsætningen."
 
-#: ../src/main.c:174
+#: ../src/main.c:169
 msgid "Error: Could not load all fonts.\n"
 msgstr "Fejl: Kunne ikke indlæse alle skrifttyperne.\n"
 
-#: ../src/main.c:1710
+#: ../src/main.c:1699
 msgid "GKrellM Introduction"
 msgstr "GKrellm Introduktion"
 
-#: ../src/main.c:1788
+#: ../src/main.c:1777
 msgid ""
 "usage: gkrellm [options]\n"
 "options:\n"
 msgstr ""
 
-#: ../src/main.c:1790
+#: ../src/main.c:1779
 msgid "   -t, --theme theme_dir    Select a theme directory.\n"
 msgstr ""
 
-#: ../src/main.c:1791
+#: ../src/main.c:1780
 msgid "   -g, --geometry +x+y      Position the window on the screen.\n"
 msgstr ""
 
-#: ../src/main.c:1792
+#: ../src/main.c:1781
 msgid "       --wm                 Allow window manager decorations.\n"
 msgstr ""
 
-#: ../src/main.c:1793
+#: ../src/main.c:1782
 msgid ""
 "       --m2                 Left button side frame shading (for 2 btn "
 "mice).\n"
 msgstr ""
 
-#: ../src/main.c:1794
+#: ../src/main.c:1783
 msgid "       --nt                 No transparency.\n"
 msgstr ""
 
-#: ../src/main.c:1795
+#: ../src/main.c:1784
 msgid "   -w, --withdrawn          Draw GKrellM in withdrawn mode.\n"
 msgstr ""
 
-#: ../src/main.c:1796
+#: ../src/main.c:1785
 msgid ""
 "   -c, --config suffix      Use alternate config files generated by\n"
 "                            appending \"suffix\" to config file names.\n"
 msgstr ""
 
-#: ../src/main.c:1798
+#: ../src/main.c:1787
 msgid ""
 "   -f, --force-host-config  Creates config files generated by appending the\n"
 "                            hostname to config file names.  Subsequent runs\n"
@@ -2015,51 +2015,51 @@ msgid ""
 "                            This option has no effect in client mode.\n"
 msgstr ""
 
-#: ../src/main.c:1806
+#: ../src/main.c:1795
 msgid ""
 "   -s, --server hostname    Run in client mode: connect to \"hostname\" and\n"
 "                            read monitor data from a gkrellmd server.\n"
 msgstr ""
 
-#: ../src/main.c:1808
+#: ../src/main.c:1797
 msgid ""
 "   -P, --port server_port   Use \"server_port\" for the server connection.\n"
 msgstr ""
 
-#: ../src/main.c:1809
+#: ../src/main.c:1798
 msgid ""
 "       --nc                 No config mode prevents configuration changes.\n"
 msgstr ""
 
-#: ../src/main.c:1810
+#: ../src/main.c:1799
 msgid "       --config-clean       Clean out unused configs on config write.\n"
 msgstr ""
 
-#: ../src/main.c:1811
+#: ../src/main.c:1800
 msgid "       --nolock             Allow multiple gkrellm instances.\n"
 msgstr ""
 
-#: ../src/main.c:1812
+#: ../src/main.c:1801
 msgid ""
 "   -p, --plugin plugin.so   While developing, load your plugin under test.\n"
 msgstr ""
 
-#: ../src/main.c:1813
+#: ../src/main.c:1802
 msgid ""
 "       --demo               Force enabling of many monitors so themers can\n"
 "                            see everything. All config saving is inhibited.\n"
 msgstr ""
 
-#: ../src/main.c:1816
+#: ../src/main.c:1805
 msgid "   -v, --version            Print GKrellM version number and exit.\n"
 msgstr ""
 
-#: ../src/main.c:1817
+#: ../src/main.c:1806
 msgid ""
 "   -d, --debug-level n      Turn debugging on for selective code sections.\n"
 msgstr ""
 
-#: ../src/main.c:1819
+#: ../src/main.c:1808
 msgid ""
 "\n"
 "debug-level numbers are (bitwise OR to debug multiple sections):\n"
@@ -2075,61 +2075,61 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ../src/main.c:1838
+#: ../src/main.c:1827
 msgid "GKrellM"
 msgstr ""
 
-#: ../src/main.c:2031
+#: ../src/main.c:2020
 msgid "segmentation fault"
 msgstr "segmenterings fejl"
 
-#: ../src/main.c:2033
+#: ../src/main.c:2022
 msgid "floating point exception"
 msgstr "flydende tal fejl"
 
-#: ../src/main.c:2035
+#: ../src/main.c:2024
 msgid "aborted"
 msgstr "afbrudt"
 
-#: ../src/main.c:2038
+#: ../src/main.c:2027
 msgid "initializing"
 msgstr "initialiseret"
 
-#: ../src/main.c:2219
+#: ../src/main.c:2208
 #, c-format
 msgid "Bad arg: %s\n"
 msgstr "Forkert argument: %s\n"
 
-#: ../src/mem.c:709
+#: ../src/mem.c:710
 msgid "Swap Out"
 msgstr "Swap ud"
 
-#: ../src/mem.c:710
+#: ../src/mem.c:711
 msgid "Swap In"
 msgstr "Swap in"
 
-#: ../src/mem.c:719
+#: ../src/mem.c:720
 msgid "Swap in/out pages per sec"
 msgstr "Swap ind/ud sider per sek"
 
-#: ../src/mem.c:828 ../src/mem.c:1392 ../src/mem.c:1423
+#: ../src/mem.c:829 ../src/mem.c:1393 ../src/mem.c:1424
 msgid "Mem"
 msgstr "Mem"
 
-#: ../src/mem.c:904 ../src/mem.c:997 ../src/mem.c:1311 ../src/mem.c:1413
-#: ../src/mem.c:1430
+#: ../src/mem.c:905 ../src/mem.c:998 ../src/mem.c:1312 ../src/mem.c:1414
+#: ../src/mem.c:1431
 msgid "Swap"
 msgstr "Swap"
 
-#: ../src/mem.c:995 ../src/mem.c:1329 ../src/mem.c:1453
+#: ../src/mem.c:996 ../src/mem.c:1330 ../src/mem.c:1454
 msgid "Memory"
 msgstr "Hukommelse"
 
-#: ../src/mem.c:1248
+#: ../src/mem.c:1249
 msgid "<h>Used and Free\n"
 msgstr "<h>Brug og Fri\n"
 
-#: ../src/mem.c:1249
+#: ../src/mem.c:1250
 msgid ""
 "The used and free memory here are calculated from the kernel reported\n"
 "used and free by subtracting or adding the buffers and cache memory.  See\n"
@@ -2147,19 +2147,19 @@ msgstr ""
 "efter\n"
 "den krell længst til højre.\n"
 
-#: ../src/mem.c:1258
+#: ../src/mem.c:1259
 msgid "\t$T    total swap in blocks + swap out blocks\n"
 msgstr "\t$T    total swap i blokke + swap ud blokke\n"
 
-#: ../src/mem.c:1259
+#: ../src/mem.c:1260
 msgid "\t$i    swap in blocks\n"
 msgstr "\t$i    swap ind blokke\n"
 
-#: ../src/mem.c:1260
+#: ../src/mem.c:1261
 msgid "\t$o    swap out blocks\n"
 msgstr "\t$o    swap ud blokke\n"
 
-#: ../src/mem.c:1263
+#: ../src/mem.c:1264
 msgid ""
 "Substitution variables for the format string for the Mem and Swap\n"
 "panels (a MiB is a binary megabyte - 2^20):\n"
@@ -2167,53 +2167,53 @@ msgstr ""
 "Erstatnings variabler til format strengen for Mem og Swap\n"
 "panelern (en MiB er en binær megabyte - 2^20):\n"
 
-#: ../src/mem.c:1266
+#: ../src/mem.c:1267
 msgid "For memory and swap:\n"
 msgstr "For hukommelse og swap:\n"
 
-#: ../src/mem.c:1267
+#: ../src/mem.c:1268
 msgid "\t$t    total MiB\n"
 msgstr "\t$t    total MiB\n"
 
-#: ../src/mem.c:1268
+#: ../src/mem.c:1269
 msgid "\t$u    used MiB\n"
 msgstr "\t$u    brugt MiB\n"
 
-#: ../src/mem.c:1269
+#: ../src/mem.c:1270
 msgid "\t$f    free MiB\n"
 msgstr "\t$f    fri MiB\n"
 
-#: ../src/mem.c:1270
+#: ../src/mem.c:1271
 msgid "\t$U    used %\n"
 msgstr "\t$U    % brugt\n"
 
-#: ../src/mem.c:1272
+#: ../src/mem.c:1273
 msgid "\t$l    the panel label"
 msgstr "\t$l    panel beskrivelse"
 
-#: ../src/mem.c:1274
+#: ../src/mem.c:1275
 msgid "For memory only:\n"
 msgstr "Kun til hukommelse:\n"
 
-#: ../src/mem.c:1275
+#: ../src/mem.c:1276
 msgid "\t$s    shared MiB\n"
 msgstr "\t$s    delt MiB\n"
 
-#: ../src/mem.c:1276
+#: ../src/mem.c:1277
 msgid "\t$b    buffered MiB\n"
 msgstr "\t$b    buffer MiB\n"
 
-#: ../src/mem.c:1277
+#: ../src/mem.c:1278
 msgid "\t$c    cached MiB\n"
 msgstr "\t$c    cache MiB\n"
 
-#: ../src/mem.c:1279
+#: ../src/mem.c:1280
 msgid ""
 "The free and used variables may have a 'r' qualifier for printing\n"
 "raw free and raw used values.  For example: $fr for raw free.\n"
 msgstr ""
 
-#: ../src/mem.c:1287
+#: ../src/mem.c:1288
 msgid ""
 "click on a panel to scroll a programmable display of\n"
 "\t\tof memory or swap usage.\n"
@@ -2221,23 +2221,23 @@ msgstr ""
 "klik på et panel for at rulle den programmerbare visning\n"
 "\t\taf hukommelse og swap forbrug.\n"
 
-#: ../src/mem.c:1316
+#: ../src/mem.c:1317
 msgid "Enable swap pages in/out chart"
 msgstr "Aktivér swap sider ind/ud graf"
 
-#: ../src/mem.c:1322
+#: ../src/mem.c:1323
 msgid "Enable swap meter"
 msgstr "Aktivér swap måler"
 
-#: ../src/mem.c:1336
+#: ../src/mem.c:1337
 msgid "Enable memory meter"
 msgstr "Aktivér hukommelses måler"
 
-#: ../src/mem.c:1344
+#: ../src/mem.c:1345
 msgid "Show three memory krells:   [used | buffers | cache | raw free]"
 msgstr "Vis 3 hukommelses krells:   [used | buffers | cache | raw free]"
 
-#: ../src/mem.c:1387
+#: ../src/mem.c:1388
 msgid "$t - $u used  $s sh  $b bf  $c ca"
 msgstr "$t - $u used  $s sh  $b bf  $c ca"
 
@@ -2574,19 +2574,19 @@ msgstr "Modul standard indstillinger"
 msgid "from command line"
 msgstr "fra kommando linien"
 
-#: ../src/plugins.c:1741
+#: ../src/plugins.c:1740
 msgid "Plugin"
 msgstr "Modul"
 
-#: ../src/plugins.c:1762
+#: ../src/plugins.c:1761
 msgid "Place"
 msgstr "Placering"
 
-#: ../src/plugins.c:1769
+#: ../src/plugins.c:1768
 msgid "Install Log"
 msgstr "Installations log"
 
-#: ../src/plugins.c:1777
+#: ../src/plugins.c:1776
 msgid "No plugins found."
 msgstr "Ingen moduler fundet"
 
@@ -2671,51 +2671,51 @@ msgstr "\\f$L\\r\\f$F \\w88\\b\\p\\a$p\\f procs\\n\\e$u\\f users"
 msgid "Proc"
 msgstr "Proc"
 
-#: ../src/sensors.c:742
+#: ../src/sensors.c:740
 #, c-format
 msgid "Can't find a %s panel to relocate sensor to."
 msgstr "Kan ikke finde et %s panel at flytte sensoren til"
 
-#: ../src/sensors.c:1629 ../src/sensors.c:2927
+#: ../src/sensors.c:1627 ../src/sensors.c:2925
 msgid "Sensors"
 msgstr "Sensorer"
 
-#: ../src/sensors.c:1701
+#: ../src/sensors.c:1699
 msgid "Sensor Volt Limits"
 msgstr "Sensorer Volt grænser"
 
-#: ../src/sensors.c:1705
+#: ../src/sensors.c:1703
 msgid "Sensor Temperature Limits (in displayed degree units)"
 msgstr "Sensorer Temparatur gærnse (i viste grad enheder)"
 
-#: ../src/sensors.c:1709
+#: ../src/sensors.c:1707
 msgid "Sensor Fan RPM Limits"
 msgstr "Sensorer Blæser RPM grænser"
 
-#: ../src/sensors.c:2044 ../src/sensors.c:2824
+#: ../src/sensors.c:2043 ../src/sensors.c:2822
 msgid "Temperatures"
 msgstr "Temperatur"
 
-#: ../src/sensors.c:2051
+#: ../src/sensors.c:2050
 msgid "Fans"
 msgstr "Blæser"
 
-#: ../src/sensors.c:2058 ../src/sensors.c:2837
+#: ../src/sensors.c:2057 ../src/sensors.c:2835
 msgid "Voltages"
 msgstr "Volt"
 
-#: ../src/sensors.c:2643
+#: ../src/sensors.c:2642
 msgid ""
 "Can't read sensor data from mbmon daemon.\n"
 "Check mbmon port number and '-r' option.\n"
 "Run gkrellm -d 0x80 for debug output.\n"
 msgstr ""
 
-#: ../src/sensors.c:2665
+#: ../src/sensors.c:2664
 msgid "<b>No sensors detected.\n"
 msgstr "<b>Ingen sensorer fundet.\n"
 
-#: ../src/sensors.c:2672
+#: ../src/sensors.c:2671
 msgid ""
 "Enter data scaling factors and offsets for the sensors if the default\n"
 "values are not correct for your motherboard.  Do a man gkrellm or\n"
@@ -2726,88 +2726,88 @@ msgstr ""
 "gkrellm\n"
 "eller GKrellM README filen.\n"
 
-#: ../src/sensors.c:2675
+#: ../src/sensors.c:2674
 msgid "Enter a zero factor and a blank label to restore default values.\n"
 msgstr ""
 "Indtast en nul faktor og en blank beskrivelse for at genskabe standard "
 "indstillingen.\n"
 
-#: ../src/sensors.c:2677
+#: ../src/sensors.c:2676
 msgid "Drag and drop sensor rows to change the displayed order.\n"
 msgstr "Træk og slip sensor rækker for at ændre visnings rækkefølgen.\n"
 
-#: ../src/sensors.c:2679
+#: ../src/sensors.c:2678
 msgid "Temperature offset values must be in centigrade units.\n"
 msgstr "Temperatur justering værdier skal være i celsius grader.\n"
 
-#: ../src/sensors.c:2681
+#: ../src/sensors.c:2680
 msgid ""
 "If you use Pango markup for any custom labels, do not use double quotes.\n"
 msgstr ""
 
-#: ../src/sensors.c:2682
+#: ../src/sensors.c:2681
 msgid "For example, to set a colored CPU label, use single quotes:\n"
 msgstr ""
 
-#: ../src/sensors.c:2683
+#: ../src/sensors.c:2682
 msgid "    <span foreground='cyan'>CPU</span>\n"
 msgstr ""
 
-#: ../src/sensors.c:2686
+#: ../src/sensors.c:2685
 msgid "\t$s    current sensor value.\n"
 msgstr "\t$s    aktuelle sensor værdig\n"
 
-#: ../src/sensors.c:2687
+#: ../src/sensors.c:2686
 msgid "\t$l    sensor label.\n"
 msgstr "\t$l    sensor beskrivelse\n"
 
-#: ../src/sensors.c:2749
+#: ../src/sensors.c:2747
 msgid "Sensor"
 msgstr "Sensor"
 
-#: ../src/sensors.c:2787
+#: ../src/sensors.c:2785
 msgid "Factor"
 msgstr "Faktor"
 
-#: ../src/sensors.c:2792
+#: ../src/sensors.c:2790
 msgid "Offset"
 msgstr "Justering"
 
-#: ../src/sensors.c:2797
+#: ../src/sensors.c:2795
 msgid "Location"
 msgstr "Lokation"
 
-#: ../src/sensors.c:2828
+#: ../src/sensors.c:2826
 msgid "Display fahrenheit"
 msgstr "Vis fahrenheit"
 
-#: ../src/sensors.c:2832
+#: ../src/sensors.c:2830
 msgid "Show units"
 msgstr ""
 
-#: ../src/sensors.c:2839
+#: ../src/sensors.c:2837
 msgid "Normal with labels"
 msgstr "Normal med beskrivelser"
 
-#: ../src/sensors.c:2849
+#: ../src/sensors.c:2847
 msgid "Compact with no labels"
 msgstr "Kompakt, ingen beskrivelser"
 
-#: ../src/sensors.c:2874
+#: ../src/sensors.c:2872
 msgid "MBmon Daemon Port"
 msgstr ""
 
-#: ../src/sensors.c:2879
+#: ../src/sensors.c:2877
 msgid ""
 "<small>Daemon command must be: <b>mbmon -r -P port</b>\n"
 "where 'port' must match the port number entered here:</small>"
 msgstr ""
 
-#: ../src/uptime.c:282
+#: ../src/uptime.c:281
 msgid "Enable Uptime"
 msgstr "Aktivér oppetid"
 
-#: ../src/uptime.c:289 ../src/uptime.c:299
+#: ../src/uptime.c:288 ../src/uptime.c:298
 msgid "Uptime"
 msgstr "Oppetid"
 
