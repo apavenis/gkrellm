@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-27 12:49+0100\n"
-"PO-Revision-Date: 2024-10-28 19:57+0100\n"
+"PO-Revision-Date: 2024-12-27 12:50+0100\n"
 "Last-Translator: Stefan Gehn <stefan+gkrellm@srcbox.net>\n"
 "Language-Team: none <none>\n"
 "Language: de\n"
@@ -1279,16 +1279,17 @@ msgid ""
 "themes to match its appearance to your window manager, Gtk, or any other "
 "theme."
 msgstr ""
+"GKrellM stellt einen Stapel System-Monitore in einem einzelnen Prozess dar "
+"und kann sich durch Themen an das Aussehen der Fensterverwaltung, Gtk oder "
+"einem anderen Thema anpassen."
 
 #: ../src/gui.c:2467 ../src/main.c:1827
 msgid "GKrellM"
 msgstr "GKrellM"
 
 #: ../src/gui.c:2468
-#, fuzzy
-#| msgid "GKrellM"
 msgid "About GKrellM"
-msgstr "GKrellM"
+msgstr "Über GKrellM"
 
 #: ../src/gui.c:2506
 msgid "Quit"
