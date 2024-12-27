@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-27 11:33+0100\n"
+"POT-Creation-Date: 2024-12-27 11:55+0100\n"
 "PO-Revision-Date: 2006-03-11 14:03+0200\n"
 "Last-Translator: Vasil Vasilev <Ekspert@mbox.contact.bg>\n"
 "Language-Team:  Bulgarian <dict@fsa-bg.org>\n"
@@ -184,7 +184,7 @@ msgstr "\t$c    режим на зареждане (да/не).\n"
 msgid "<h>Mouse Button Actions:\n"
 msgstr "<h>Действия на бутоните на мишката:\n"
 
-#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:1041 ../src/inet.c:1824
+#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:961 ../src/inet.c:1824
 #: ../src/mail.c:3837 ../src/mail.c:3840 ../src/mem.c:1287
 msgid "<b>\tLeft "
 msgstr "<b>\tЛяв "
@@ -211,7 +211,7 @@ msgstr ""
 "\t\t  батерията.\n"
 
 #: ../src/battery.c:1164 ../src/clock.c:727 ../src/cpu.c:1374
-#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:1066 ../src/gui.c:1926
+#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:986 ../src/gui.c:1846
 #: ../src/mail.c:4184 ../src/mem.c:1309 ../src/proc.c:917 ../src/sensors.c:2820
 #: ../src/sensors.c:2855 ../src/uptime.c:276
 msgid "Options"
@@ -272,7 +272,7 @@ msgid "Alerts check for percent capacity remaining."
 msgstr ""
 
 #: ../src/battery.c:1251 ../src/clock.c:805 ../src/cpu.c:1493
-#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1176 ../src/gui.c:2007
+#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1096 ../src/gui.c:1927
 #: ../src/inet.c:2047 ../src/mail.c:4252 ../src/mem.c:1438 ../src/net.c:3254
 #: ../src/proc.c:988 ../src/sensors.c:2901
 msgid "Info"
@@ -461,7 +461,7 @@ msgstr "Процесор"
 msgid "Percent Usage"
 msgstr "Процент на натоварване"
 
-#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:1001 ../src/inet.c:1812
+#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:921 ../src/inet.c:1812
 #: ../src/mem.c:1256 ../src/net.c:3039 ../src/proc.c:894
 msgid "<h>Chart Labels\n"
 msgstr "<h>Етикети на диаграми\n"
@@ -849,7 +849,7 @@ msgstr ""
 "просто за удобство при монтиране/демонтиране.\n"
 "\n"
 
-#: ../src/fs.c:2486 ../src/gui.c:1023 ../src/mem.c:1263
+#: ../src/fs.c:2486 ../src/gui.c:943 ../src/mem.c:1263
 msgid "<h>Panel Labels\n"
 msgstr "<h>Етикети на панелите\n"
 
@@ -946,90 +946,11 @@ msgstr "Команда %s:"
 msgid "comment"
 msgstr "Коментар"
 
-#: ../src/gui.c:760
-#, fuzzy, c-format
-#| msgid ""
-#| "GKrellM %d.%d.%d%s\n"
-#| "GNU Krell Monitors\n"
-#| "\n"
-#| "Copyright (c) 1999-2021 by Bill Wilson\n"
-#| "billw@gkrellm.net\n"
-#| "https://gkrellm.srcbox.net\n"
-#| "\n"
-#| "Released under the GNU General Public License"
-msgid ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) %s by Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Released under the GNU General Public License"
-msgstr ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) 1999-2021 by Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Разпространява се под GNU General Public License"
-
-#: ../src/gui.c:777
-msgid ""
-"Mac OS X code was contributed by:\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"and\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Код за Mac OS X написан\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"и\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-#: ../src/gui.c:787
-msgid ""
-"FreeBSD system dependent code was contributed by:\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Системо-зависимият код за FreeBSD е написан\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-#: ../src/gui.c:795
-msgid ""
-"DragonFly system dependent code was contributed by:\n"
-"Joerg Sonnenberger <joerg@bec.de>"
-msgstr ""
-
-#: ../src/gui.c:803
-msgid ""
-"NetBSD system dependent code was contributed by:\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-msgstr ""
-"Системо-зависимият код за NetBSD е написан\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-
-#: ../src/gui.c:811
-msgid ""
-"Solaris system dependent code was contributed by:\n"
-"Daisuke Yabuki <dxy@acm.org>"
-msgstr ""
-"Системо-зависимият код за Solaris е написан\n"
-"Daisuke Yabuki <dxy@acm.org>"
-
-#: ../src/gui.c:819
-msgid ""
-"Windows system dependent code was contributed by:\n"
-"Bill Nalen <bill@nalens.com>\n"
-"Stefan Gehn <stefan+gkrellm@srcbox.net>\n"
-msgstr ""
-
-#: ../src/gui.c:987
+#: ../src/gui.c:907
 msgid "<h>Krells\n"
 msgstr "<h>Крели\n"
 
-#: ../src/gui.c:988
+#: ../src/gui.c:908
 msgid ""
 "Krells are the horizontally moving indicators below each chart and\n"
 "on meter style monitors.  Depending on the monitor, they show fast\n"
@@ -1039,11 +960,11 @@ msgstr ""
 "измерващите датчици. В зависимост от датчика те показват\n"
 "скоростта на обновяване, процент от някакъв обем или нещо друго.\n"
 
-#: ../src/gui.c:992
+#: ../src/gui.c:912
 msgid "<h>Charts\n"
 msgstr "<h>Диаграми\n"
 
-#: ../src/gui.c:993
+#: ../src/gui.c:913
 msgid ""
 "The default for most charts is to automatically adjust the number of\n"
 "grid lines drawn and the resolution per grid so drawn data will be\n"
@@ -1057,87 +978,87 @@ msgstr ""
 "и/или фиксирана резолюция в прозореца за настройка на диаграмата. Но\n"
 "някои комбинации с автоматичен режим могат да дадат по-добър резултат.\n"
 
-#: ../src/gui.c:999 ../src/gui.c:1037 ../src/sensors.c:2892
+#: ../src/gui.c:919 ../src/gui.c:957 ../src/sensors.c:2892
 msgid "See the README or do a \"man gkrellm\" for more information.\n"
 msgstr "За подробности вижте е README или в „man gkrellm“.\n"
 
-#: ../src/gui.c:1002
+#: ../src/gui.c:922
 msgid "Chart label format strings place text on charts using position codes:\n"
 msgstr ""
 "Реда на формат помества текста на диаграмата чрез код на\n"
 "позициите:\n"
 
-#: ../src/gui.c:1003
+#: ../src/gui.c:923
 msgid "\t\\t    top left\n"
 msgstr "\t\\t    горе в ляво\n"
 
-#: ../src/gui.c:1004
+#: ../src/gui.c:924
 msgid "\t\\b    bottom left\n"
 msgstr "\t\\b    долу в ляво\n"
 
-#: ../src/gui.c:1005
+#: ../src/gui.c:925
 msgid "\t\\n    next line\n"
 msgstr "\t\\n    нов ред\n"
 
-#: ../src/gui.c:1006
+#: ../src/gui.c:926
 msgid "\t\\N    next line only if last string had visible characters\n"
 msgstr "\t\\N    нов ред ако в предишния са били видими символи\n"
 
-#: ../src/gui.c:1007
+#: ../src/gui.c:927
 msgid "\t\\p    previous line\n"
 msgstr "\t\\p    предишен ред\n"
 
-#: ../src/gui.c:1008
+#: ../src/gui.c:928
 msgid "\t\\c    center the text\n"
 msgstr "\t\\c    центриране\n"
 
-#: ../src/gui.c:1009
+#: ../src/gui.c:929
 msgid "\t\\C    begin drawing text at the center\n"
 msgstr "\t\\C    започни текста от центъра\n"
 
-#: ../src/gui.c:1010
+#: ../src/gui.c:930
 msgid "\t\\r    right justify\n"
 msgstr "\t\\r    подравняване отдясно\n"
 
-#: ../src/gui.c:1011
+#: ../src/gui.c:931
 msgid "\t\\f    use alternate font for the next string\n"
 msgstr "\t\\f    използване на алтернативен шрифт за текста\n"
 
-#: ../src/gui.c:1012
+#: ../src/gui.c:932
 msgid "\t\\w    use the following string to define a field width\n"
 msgstr "\t\\w    определяне широчината на полето чрез текста\n"
 
-#: ../src/gui.c:1013
+#: ../src/gui.c:933
 msgid "\t\\a    draw left justified in the defined field width\n"
 msgstr "\t\\a    подравняване отляво по указаната ширина на полето\n"
 
-#: ../src/gui.c:1014
+#: ../src/gui.c:934
 msgid "\t\\e    draw right justified in the defined field width\n"
 msgstr "\t\\e    подравняване отдясно по указаната ширина на полето\n"
 
-#: ../src/gui.c:1015
+#: ../src/gui.c:935
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
 msgstr "\t\\.     нищо, използва се за разделяне на реда на две части.\n"
 
-#: ../src/gui.c:1016
+#: ../src/gui.c:936
 msgid ""
 "\t\\D0   bottom of charts first data view (D2 for second data view ...)\n"
 msgstr "\t\\D0   първите данни се показват отдолу (D2 - следващите данни...)\n"
 
-#: ../src/gui.c:1017
+#: ../src/gui.c:937
 msgid "\t\\D1   top of charts first data view (D3 for second data view ...)\n"
 msgstr "\t\\D1   първите данни се показват отгоре (D3 - следващите данни...)\n"
 
-#: ../src/gui.c:1019
+#: ../src/gui.c:939
 msgid "\tText drawn on charts cannot use Pango markup and changing the color\n"
 msgstr ""
 
-#: ../src/gui.c:1020
+#: ../src/gui.c:940
 msgid ""
 "\tused for a chart default or alternate font requires editing the theme.\n"
 msgstr ""
 
-#: ../src/gui.c:1024
+#: ../src/gui.c:944
 msgid ""
 "\tMost panel labels can use Pango markup to customize the font or\n"
 "\ttext color.  If the Pango markup string requires quote characters some\n"
@@ -1145,7 +1066,7 @@ msgid ""
 "\tquotes.  For example, to set a big colored CPU label, use markup:\n"
 msgstr ""
 
-#: ../src/gui.c:1031
+#: ../src/gui.c:951
 msgid ""
 "<h>\n"
 "Commands\n"
@@ -1153,7 +1074,7 @@ msgstr ""
 "<h>\n"
 "Команди\n"
 
-#: ../src/gui.c:1032
+#: ../src/gui.c:952
 msgid ""
 "\tMany monitors can be configured to launch commands.  Just enter the\n"
 "\tcommand where you see a \"command\" entry and also a comment if you\n"
@@ -1168,7 +1089,7 @@ msgstr ""
 "бутона за нея става активен при преместване на мишката в областта на \n"
 "датчика\n"
 
-#: ../src/gui.c:1040 ../src/mail.c:3836
+#: ../src/gui.c:960 ../src/mail.c:3836
 msgid ""
 "<h>\n"
 "Mouse Button Actions:\n"
@@ -1176,98 +1097,98 @@ msgstr ""
 "<h>\n"
 "Действия на бутоните на мишката:\n"
 
-#: ../src/gui.c:1042
+#: ../src/gui.c:962
 msgid "clicking on charts will toggle a display of some extra info.\n"
 msgstr ""
 "Бутонът включва допълнителна\n"
 "\t\t\tинформация от датчика.\n"
 
-#: ../src/gui.c:1043 ../src/gui.c:1045
+#: ../src/gui.c:963 ../src/gui.c:965
 msgid "<b>\tRight "
 msgstr "<b>\tДесен "
 
-#: ../src/gui.c:1044
+#: ../src/gui.c:964
 msgid "clicking on charts brings up a chart configuration window.\n"
 msgstr ""
 "  бутон при натискане върху диаграма изважда диалог\n"
 "\t\t\tконфигурация на диаграма.\n"
 
-#: ../src/gui.c:1046
+#: ../src/gui.c:966
 msgid "clicking on many panels opens its monitor configuration window.\n"
 msgstr ""
 "  бутон при натискане на панела на датчика отваря прозорец\n"
 "\t\t\tконфигурации на датчика.\n"
 
-#: ../src/gui.c:1075
+#: ../src/gui.c:995
 msgid "Hostname display"
 msgstr "Показване на името на хоста"
 
-#: ../src/gui.c:1081
+#: ../src/gui.c:1001
 msgid "Short hostname"
 msgstr "Съкратено име на машината"
 
-#: ../src/gui.c:1086
+#: ../src/gui.c:1006
 msgid "System name display"
 msgstr "Показване на името на ОС и използваното ядро"
 
-#: ../src/gui.c:1091
+#: ../src/gui.c:1011
 msgid "Remember screen location at exit and move to it at next startup"
 msgstr "Запомняне на положението на екрана при изход"
 
-#: ../src/gui.c:1097
+#: ../src/gui.c:1017
 msgid "Allow multiple instances"
 msgstr "Разрешаване на няколко копия"
 
-#: ../src/gui.c:1104
+#: ../src/gui.c:1024
 msgid ""
 "Make gkrellm a topmost window (restart gkrellm for this to take effect)."
 msgstr "Винаги да е на преден план (нужно е да се рестартира gkrellm)."
 
-#: ../src/gui.c:1113 ../src/hostname.c:400
+#: ../src/gui.c:1033 ../src/hostname.c:400
 msgid "gkrellmd server disconnect"
 msgstr "Прекъсване на връзка с gkrellmd"
 
-#: ../src/gui.c:1121
+#: ../src/gui.c:1041
 msgid "Krell and LED updates per second."
 msgstr "Обновявания на крелите и индикаторите в сек."
 
-#: ../src/gui.c:1127
+#: ../src/gui.c:1047
 msgid "GKrellM width"
 msgstr "Ширина на GKrellM"
 
-#: ../src/gui.c:1131
+#: ../src/gui.c:1051
 msgid "Properties"
 msgstr "Свойства"
 
-#: ../src/gui.c:1134
+#: ../src/gui.c:1054
 msgid "Set sticky state"
 msgstr "Присъства навсякъде"
 
-#: ../src/gui.c:1137
+#: ../src/gui.c:1057
 msgid "Set on top of other windows of the same type"
 msgstr "Над всички прозорци"
 
-#: ../src/gui.c:1140
+#: ../src/gui.c:1060
 msgid "Set below other windows of the same type"
 msgstr "На заден план"
 
-#: ../src/gui.c:1147
+#: ../src/gui.c:1067
 msgid "Set window type to be a dock or panel"
 msgstr "Задай тип на прозореца dock или panel"
 
-#: ../src/gui.c:1152
+#: ../src/gui.c:1072
 msgid "Use window manager decorations"
 msgstr "Използвай декорацията на прозорците"
 
-#: ../src/gui.c:1156
+#: ../src/gui.c:1076
 msgid "Do not include on a taskbar"
 msgstr "Не показвай в панела за задачите"
 
-#: ../src/gui.c:1160
+#: ../src/gui.c:1080
 msgid "Do not include on a pager"
 msgstr "Не показвай на пейджера"
 
-#: ../src/gui.c:1170
+#: ../src/gui.c:1090
 msgid ""
 "Some of these properties require a standards compliant window manager.\n"
 "You may have to restart gkrellm for them to take effect.\n"
@@ -1276,129 +1197,144 @@ msgstr ""
 "изглед на прозорците. Може да се наложи рестартиране на gkrellm,\n"
 "за да влязат в сила промените\n"
 
-#: ../src/gui.c:1560
+#: ../src/gui.c:1480
 #, c-format
 msgid "%d total theme alternatives"
 msgstr "%d други теми"
 
-#: ../src/gui.c:1875 ../src/gui.c:1906 ../src/gui.c:2501
+#: ../src/gui.c:1795 ../src/gui.c:1826 ../src/gui.c:2512
 msgid "Theme"
 msgstr "Тема"
 
-#: ../src/gui.c:1879
+#: ../src/gui.c:1799
 msgid "Theme:"
 msgstr "Тема:"
 
-#: ../src/gui.c:1889
+#: ../src/gui.c:1809
 msgid "Author:"
 msgstr "Автор:"
 
-#: ../src/gui.c:1934
+#: ../src/gui.c:1854
 msgid "Track Gtk theme changes for similarly named themes"
 msgstr "Проследяване смяната на темите на Gtk"
 
-#: ../src/gui.c:1941
+#: ../src/gui.c:1861
 msgid "Default"
 msgstr "По подразбиране"
 
-#: ../src/gui.c:1956
+#: ../src/gui.c:1876
 msgid "Scale"
 msgstr "Мащаб"
 
-#: ../src/gui.c:1962
+#: ../src/gui.c:1882
 msgid "Fonts"
 msgstr "Шрифтове"
 
-#: ../src/gui.c:1965
+#: ../src/gui.c:1885
 msgid "Large font"
 msgstr "Голям шрифт"
 
-#: ../src/gui.c:1977 ../src/gui.c:1991 ../src/gui.c:2004
+#: ../src/gui.c:1897 ../src/gui.c:1911 ../src/gui.c:1924
 msgid "Browse"
 msgstr "Показване"
 
-#: ../src/gui.c:1979
+#: ../src/gui.c:1899
 msgid "Normal font"
 msgstr "Нормален шрифт"
 
-#: ../src/gui.c:1993
+#: ../src/gui.c:1913
 msgid "Small font"
 msgstr "Дребен шрифт"
 
-#: ../src/gui.c:2008
+#: ../src/gui.c:1928
 #, c-format
 msgid "Untar your theme tar files in %s/%s"
 msgstr "Разархивирайте архива с темата в %s/%s"
 
-#: ../src/gui.c:2017
+#: ../src/gui.c:1937
 msgid "Download themes from the GKrellM theme site at www.muhri.net"
 msgstr "Други теми могат да се изтеглят от сайта на GKrellM www.muhri.net"
 
-#: ../src/gui.c:2311 ../src/gui.c:2499
+#: ../src/gui.c:2231 ../src/gui.c:2508
 msgid "Configuration"
 msgstr "Конфигурация"
 
-#: ../src/gui.c:2339
+#: ../src/gui.c:2259
 msgid "General"
 msgstr "Общи"
 
-#: ../src/gui.c:2344
+#: ../src/gui.c:2264
 msgid "Builtins"
 msgstr "Вградени"
 
-#: ../src/gui.c:2364 ../src/plugins.c:1721
+#: ../src/gui.c:2284 ../src/plugins.c:1721
 msgid "Plugins"
 msgstr "Приставки"
 
-#: ../src/gui.c:2369
+#: ../src/gui.c:2289
 msgid "Themes"
 msgstr "Теми"
 
-#: ../src/gui.c:2374
-msgid "About"
-msgstr "За програмата"
-
-#: ../src/gui.c:2399
+#: ../src/gui.c:2314
 msgid "Monitors"
 msgstr "Датчици"
 
-#: ../src/gui.c:2497
+#: ../src/gui.c:2404
+msgid ""
+"GKrellM is a single process stack of system monitors which supports applying "
+"themes to match its appearance to your window manager, Gtk, or any other "
+"theme."
+msgstr ""
+
+#: ../src/gui.c:2467 ../src/main.c:1827
+msgid "GKrellM"
+msgstr ""
+
+#: ../src/gui.c:2468
+msgid "About GKrellM"
+msgstr ""
+
+#: ../src/gui.c:2506
 #, fuzzy
 #| msgid "/Quit"
 msgid "Quit"
 msgstr "/Спиране на програмата"
 
-#: ../src/gui.c:2502
+#: ../src/gui.c:2510
+msgid "About"
+msgstr "За програмата"
+
+#: ../src/gui.c:2513
 msgid "Reload Theme"
 msgstr ""
 
-#: ../src/gui.c:2504
+#: ../src/gui.c:2515
 #, fuzzy
 #| msgid "Theme"
 msgid "Next Theme"
 msgstr "Тема"
 
-#: ../src/gui.c:2506
+#: ../src/gui.c:2517
 msgid "Previous Theme"
 msgstr ""
 
-#: ../src/gui.c:2508
+#: ../src/gui.c:2519
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Next Theme Alternative"
 msgstr "%d други теми"
 
-#: ../src/gui.c:2510
+#: ../src/gui.c:2521
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Previous Theme Alternative"
 msgstr "%d други теми"
 
-#: ../src/gui.c:2512
+#: ../src/gui.c:2523
 msgid "Scale Theme Up"
 msgstr ""
 
-#: ../src/gui.c:2514
+#: ../src/gui.c:2525
 msgid "Scale Theme Down"
 msgstr ""
 
@@ -2082,10 +2018,6 @@ msgid ""
 "     0x8000  battery\n"
 "     0x20000 plugin \n"
 "\n"
-msgstr ""
-
-#: ../src/main.c:1827
-msgid "GKrellM"
 msgstr ""
 
 #: ../src/main.c:2020
@@ -2849,6 +2781,67 @@ msgstr "Внимание: флаг -w се игнорира при използ�
 #: ../src/sysdeps/linux.c:4083
 msgid "Use nvclock for NVIDIA GPU temperatures"
 msgstr ""
+
+#, fuzzy, c-format
+#~| msgid ""
+#~| "GKrellM %d.%d.%d%s\n"
+#~| "GNU Krell Monitors\n"
+#~| "\n"
+#~| "Copyright (c) 1999-2021 by Bill Wilson\n"
+#~| "billw@gkrellm.net\n"
+#~| "https://gkrellm.srcbox.net\n"
+#~| "\n"
+#~| "Released under the GNU General Public License"
+#~ msgid ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) %s by Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Released under the GNU General Public License"
+#~ msgstr ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) 1999-2021 by Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Разпространява се под GNU General Public License"
+
+#~ msgid ""
+#~ "Mac OS X code was contributed by:\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "and\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Код за Mac OS X написан\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "и\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+#~ msgid ""
+#~ "FreeBSD system dependent code was contributed by:\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Системо-зависимият код за FreeBSD е написан\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+#~ msgid ""
+#~ "NetBSD system dependent code was contributed by:\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+#~ msgstr ""
+#~ "Системо-зависимият код за NetBSD е написан\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+
+#~ msgid ""
+#~ "Solaris system dependent code was contributed by:\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
+#~ msgstr ""
+#~ "Системо-зависимият код за Solaris е написан\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
 
 #~ msgid "/Control/-"
 #~ msgstr "/Регулиране/-"

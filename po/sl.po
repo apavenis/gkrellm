@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-27 11:33+0100\n"
+"POT-Creation-Date: 2024-12-27 11:55+0100\n"
 "PO-Revision-Date: 2004-01-11 12:15+0100\n"
 "Last-Translator: \n"
 "Language-Team:  <en@li.org>\n"
@@ -243,7 +243,7 @@ msgstr "<h>Dejanje tipke na miški:\n"
 # src/mail.c:3087 src/mem.c:1076
 # src/apm.c:783 src/fs.c:2158 src/gui.c:800 src/inet.c:1710 src/mail.c:3084
 # src/mail.c:3087 src/mem.c:1076
-#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:1041 ../src/inet.c:1824
+#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:961 ../src/inet.c:1824
 #: ../src/mail.c:3837 ../src/mail.c:3840 ../src/mem.c:1287
 msgid "<b>\tLeft "
 msgstr "<b>\tLeva "
@@ -278,7 +278,7 @@ msgstr " s klikom kjerkoli na plošči Baterija se spremeni prikazni način.\n"
 # src/gui.c:822 src/mail.c:3376 src/mem.c:1099 src/proc.c:710
 # src/sensors.c:2296 src/uptime.c:248
 #: ../src/battery.c:1164 ../src/clock.c:727 ../src/cpu.c:1374
-#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:1066 ../src/gui.c:1926
+#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:986 ../src/gui.c:1846
 #: ../src/mail.c:4184 ../src/mem.c:1309 ../src/proc.c:917 ../src/sensors.c:2820
 #: ../src/sensors.c:2855 ../src/uptime.c:276
 msgid "Options"
@@ -369,7 +369,7 @@ msgstr ""
 # src/gui.c:1699 src/inet.c:1929 src/mail.c:3430 src/mem.c:1181
 # src/net.c:1832 src/proc.c:743 src/sensors.c:2321
 #: ../src/battery.c:1251 ../src/clock.c:805 ../src/cpu.c:1493
-#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1176 ../src/gui.c:2007
+#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1096 ../src/gui.c:1927
 #: ../src/inet.c:2047 ../src/mail.c:4252 ../src/mem.c:1438 ../src/net.c:3254
 #: ../src/proc.c:988 ../src/sensors.c:2901
 msgid "Info"
@@ -622,7 +622,7 @@ msgstr "Uporaba v odstotkih"
 # src/net.c:1693 src/proc.c:654
 # src/cpu.c:1025 src/disk.c:717 src/gui.c:774 src/inet.c:1700 src/mem.c:1051
 # src/net.c:1686 src/proc.c:686
-#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:1001 ../src/inet.c:1812
+#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:921 ../src/inet.c:1812
 #: ../src/mem.c:1256 ../src/net.c:3039 ../src/proc.c:894
 msgid "<h>Chart Labels\n"
 msgstr "<h>Oznake diagrama\n"
@@ -1131,7 +1131,7 @@ msgstr ""
 
 # src/fs.c:2148 src/mem.c:1058
 # src/fs.c:2148 src/mem.c:1058
-#: ../src/fs.c:2486 ../src/gui.c:1023 ../src/mem.c:1263
+#: ../src/fs.c:2486 ../src/gui.c:943 ../src/mem.c:1263
 msgid "<h>Panel Labels\n"
 msgstr "<h>Oznake za ploščo\n"
 
@@ -1272,102 +1272,15 @@ msgstr "%s ukaz"
 msgid "comment"
 msgstr "komentar"
 
-#: ../src/gui.c:760
-#, fuzzy, c-format
-#| msgid ""
-#| "GKrellM %d.%d.%d%s\n"
-#| "GNU Krell Monitors\n"
-#| "\n"
-#| "Copyright (c) 1999-2021 by Bill Wilson\n"
-#| "billw@gkrellm.net\n"
-#| "https://gkrellm.srcbox.net\n"
-#| "\n"
-#| "Released under the GNU General Public License"
-msgid ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) %s by Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Released under the GNU General Public License"
-msgstr ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) 1999-2021 by Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Izdano pod GNU General Public License"
-
-# src/gui.c:615
-# src/gui.c:624
-#: ../src/gui.c:777
-msgid ""
-"Mac OS X code was contributed by:\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"and\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Kodo za Mac OS X je prispeval:\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"in\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-# src/gui.c:625
-# src/gui.c:634
-#: ../src/gui.c:787
-msgid ""
-"FreeBSD system dependent code was contributed by:\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Sistemsko odvisno kodo za FreeBSD je prispeval:\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-#: ../src/gui.c:795
-msgid ""
-"DragonFly system dependent code was contributed by:\n"
-"Joerg Sonnenberger <joerg@bec.de>"
-msgstr ""
-
-# src/gui.c:633
-# src/gui.c:642
-#: ../src/gui.c:803
-msgid ""
-"NetBSD system dependent code was contributed by:\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-msgstr ""
-"Sistemsko odvisno kodo za NETBSD je prispeval:\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-
-# src/gui.c:641
-# src/gui.c:650
-#: ../src/gui.c:811
-msgid ""
-"Solaris system dependent code was contributed by:\n"
-"Daisuke Yabuki <dxy@acm.org>"
-msgstr ""
-"Sistemsko odvisno kodo za Solaris je prispeval:\n"
-"Daisuke Yabuki <dxy@acm.org>"
-
-#: ../src/gui.c:819
-msgid ""
-"Windows system dependent code was contributed by:\n"
-"Bill Nalen <bill@nalens.com>\n"
-"Stefan Gehn <stefan+gkrellm@srcbox.net>\n"
-msgstr ""
-
 # src/gui.c:738
 # src/gui.c:747
-#: ../src/gui.c:987
+#: ../src/gui.c:907
 msgid "<h>Krells\n"
 msgstr "<h>Kreli\n"
 
 # src/gui.c:739
 # src/gui.c:748
-#: ../src/gui.c:988
+#: ../src/gui.c:908
 msgid ""
 "Krells are the horizontally moving indicators below each chart and\n"
 "on meter style monitors.  Depending on the monitor, they show fast\n"
@@ -1379,13 +1292,13 @@ msgstr ""
 
 # src/gui.c:743
 # src/gui.c:752
-#: ../src/gui.c:992
+#: ../src/gui.c:912
 msgid "<h>Charts\n"
 msgstr "<h>Diagrami\n"
 
 # src/gui.c:744
 # src/gui.c:753
-#: ../src/gui.c:993
+#: ../src/gui.c:913
 msgid ""
 "The default for most charts is to automatically adjust the number of\n"
 "grid lines drawn and the resolution per grid so drawn data will be\n"
@@ -1399,97 +1312,97 @@ msgstr ""
 "fiksne resolucije mrež v oknu za nastavitev diagrama. Nekatere\n"
 "kombinacije samodejnega načina merjenja lahko dajo najboljše rezultate.\n"
 
-#: ../src/gui.c:999 ../src/gui.c:1037 ../src/sensors.c:2892
+#: ../src/gui.c:919 ../src/gui.c:957 ../src/sensors.c:2892
 msgid "See the README or do a \"man gkrellm\" for more information.\n"
 msgstr "Glejte README ali za več informacij izvedi \"man gkrellm\".\n"
 
 # src/gui.c:766
 # src/gui.c:775
-#: ../src/gui.c:1002
+#: ../src/gui.c:922
 msgid "Chart label format strings place text on charts using position codes:\n"
 msgstr "Postavitev oblike oznake na diagramu na položaju:\n"
 
 # src/gui.c:767
 # src/gui.c:776
-#: ../src/gui.c:1003
+#: ../src/gui.c:923
 msgid "\t\\t    top left\n"
 msgstr "\t\\t     levo zgoraj\n"
 
 # src/gui.c:768
 # src/gui.c:777
-#: ../src/gui.c:1004
+#: ../src/gui.c:924
 msgid "\t\\b    bottom left\n"
 msgstr "\t\\b     levo spodaj\n"
 
 # src/gui.c:769
 # src/gui.c:778
-#: ../src/gui.c:1005
+#: ../src/gui.c:925
 msgid "\t\\n    next line\n"
 msgstr "\t\\n    naslednja vrstica\n"
 
 # src/gui.c:770
 # src/gui.c:779
-#: ../src/gui.c:1006
+#: ../src/gui.c:926
 msgid "\t\\N    next line only if last string had visible characters\n"
 msgstr "\t\\N    naslednja vrstica le, če ima zadnja zveza vidne znake\n"
 
 # src/gui.c:771
 # src/gui.c:780
-#: ../src/gui.c:1007
+#: ../src/gui.c:927
 msgid "\t\\p    previous line\n"
 msgstr "\t\\p    prejšnja vrstica\n"
 
 # src/gui.c:772
 # src/gui.c:781
-#: ../src/gui.c:1008
+#: ../src/gui.c:928
 msgid "\t\\c    center the text\n"
 msgstr "\t\\c    besedilo postavi na sredino\n"
 
 # src/gui.c:773
 # src/gui.c:782
-#: ../src/gui.c:1009
+#: ../src/gui.c:929
 msgid "\t\\C    begin drawing text at the center\n"
 msgstr "\t\\C    besedilo začni pisati na sredini\n"
 
 # src/gui.c:774
 # src/gui.c:783
-#: ../src/gui.c:1010
+#: ../src/gui.c:930
 msgid "\t\\r    right justify\n"
 msgstr "\t\\r    poravnaj desno\n"
 
 # src/gui.c:775
 # src/gui.c:784
-#: ../src/gui.c:1011
+#: ../src/gui.c:931
 msgid "\t\\f    use alternate font for the next string\n"
 msgstr "\t\\f    uporabi alternativno pisavo za naslednjo zvezo\n"
 
 # src/gui.c:776
 # src/gui.c:785
-#: ../src/gui.c:1012
+#: ../src/gui.c:932
 msgid "\t\\w    use the following string to define a field width\n"
 msgstr "\t\\w    za definicijo širine polja uporabi naslednjo zvezo\n"
 
 # src/gui.c:777
 # src/gui.c:786
-#: ../src/gui.c:1013
+#: ../src/gui.c:933
 msgid "\t\\a    draw left justified in the defined field width\n"
 msgstr "\t\\a    piši levo poravnano v definirani širini polja\n"
 
 # src/gui.c:778
 # src/gui.c:787
-#: ../src/gui.c:1014
+#: ../src/gui.c:934
 msgid "\t\\e    draw right justified in the defined field width\n"
 msgstr "\t\\e    piši desno poravnano v definirani širini polja\n"
 
 # src/gui.c:779
 # src/gui.c:788
-#: ../src/gui.c:1015
+#: ../src/gui.c:935
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
 msgstr "\t\\.     ničta operacija.  Razdeli zvezo na dva dela.\n"
 
 # src/gui.c:780
 # src/gui.c:789
-#: ../src/gui.c:1016
+#: ../src/gui.c:936
 msgid ""
 "\t\\D0   bottom of charts first data view (D2 for second data view ...)\n"
 msgstr ""
@@ -1498,22 +1411,22 @@ msgstr ""
 
 # src/gui.c:781
 # src/gui.c:790
-#: ../src/gui.c:1017
+#: ../src/gui.c:937
 msgid "\t\\D1   top of charts first data view (D3 for second data view ...)\n"
 msgstr ""
 "\t\\D1   diagrami zgoraj, prvi ogled podatkov (D3 za drugi ogled "
 "podatkov ...)\n"
 
-#: ../src/gui.c:1019
+#: ../src/gui.c:939
 msgid "\tText drawn on charts cannot use Pango markup and changing the color\n"
 msgstr ""
 
-#: ../src/gui.c:1020
+#: ../src/gui.c:940
 msgid ""
 "\tused for a chart default or alternate font requires editing the theme.\n"
 msgstr ""
 
-#: ../src/gui.c:1024
+#: ../src/gui.c:944
 msgid ""
 "\tMost panel labels can use Pango markup to customize the font or\n"
 "\ttext color.  If the Pango markup string requires quote characters some\n"
@@ -1523,7 +1436,7 @@ msgstr ""
 
 # src/gui.c:783
 # src/gui.c:792
-#: ../src/gui.c:1031
+#: ../src/gui.c:951
 msgid ""
 "<h>\n"
 "Commands\n"
@@ -1533,7 +1446,7 @@ msgstr ""
 
 # src/gui.c:784
 # src/gui.c:793
-#: ../src/gui.c:1032
+#: ../src/gui.c:952
 msgid ""
 "\tMany monitors can be configured to launch commands.  Just enter the\n"
 "\tcommand where you see a \"command\" entry and also a comment if you\n"
@@ -1552,7 +1465,7 @@ msgstr ""
 
 # src/gui.c:790 src/mail.c:3083
 # src/gui.c:799 src/mail.c:3083
-#: ../src/gui.c:1040 ../src/mail.c:3836
+#: ../src/gui.c:960 ../src/mail.c:3836
 msgid ""
 "<h>\n"
 "Mouse Button Actions:\n"
@@ -1562,122 +1475,122 @@ msgstr ""
 
 # src/gui.c:792
 # src/gui.c:801
-#: ../src/gui.c:1042
+#: ../src/gui.c:962
 msgid "clicking on charts will toggle a display of some extra info.\n"
 msgstr "s klikom na diagramih se bodo pojavile dodatne informacije.\n"
 
 # src/gui.c:793 src/gui.c:795
 # src/gui.c:802 src/gui.c:804
-#: ../src/gui.c:1043 ../src/gui.c:1045
+#: ../src/gui.c:963 ../src/gui.c:965
 msgid "<b>\tRight "
 msgstr "<b>\tDesna "
 
 # src/gui.c:794
 # src/gui.c:803
-#: ../src/gui.c:1044
+#: ../src/gui.c:964
 msgid "clicking on charts brings up a chart configuration window.\n"
 msgstr "s klikom na diagramih se pojavi konfiguracijsko okno diagrama.\n"
 
 # src/gui.c:796
 # src/gui.c:805
-#: ../src/gui.c:1046
+#: ../src/gui.c:966
 msgid "clicking on many panels opens its monitor configuration window.\n"
 msgstr ""
 "s klikom na več ploščah se odpre njihovo konfiguracijsko okno prikaza.\n"
 
 # src/gui.c:821
 # src/gui.c:830
-#: ../src/gui.c:1075
+#: ../src/gui.c:995
 msgid "Hostname display"
 msgstr "Prikaz imena računalnika"
 
 # src/gui.c:825
 # src/gui.c:834
-#: ../src/gui.c:1081
+#: ../src/gui.c:1001
 msgid "Short hostname"
 msgstr "Kratko ime računalnika"
 
 # src/gui.c:829
 # src/gui.c:838
-#: ../src/gui.c:1086
+#: ../src/gui.c:1006
 msgid "System name display"
 msgstr "Prikaz imena sistema"
 
 # src/gui.c:833
 # src/gui.c:842
-#: ../src/gui.c:1091
+#: ../src/gui.c:1011
 msgid "Remember screen location at exit and move to it at next startup"
 msgstr "Zapomni položaj pri izhodu in pri naslednjem zagonu"
 
-#: ../src/gui.c:1097
+#: ../src/gui.c:1017
 msgid "Allow multiple instances"
 msgstr "Dovoli več zahtev"
 
 # src/gui.c:844
 # src/gui.c:853
-#: ../src/gui.c:1104
+#: ../src/gui.c:1024
 msgid ""
 "Make gkrellm a topmost window (restart gkrellm for this to take effect)."
 msgstr ""
 "Naredi gkrellm kot najgornje okno (za ta učinek znova zaženite gkrellm)."
 
-#: ../src/gui.c:1113 ../src/hostname.c:400
+#: ../src/gui.c:1033 ../src/hostname.c:400
 msgid "gkrellmd server disconnect"
 msgstr "prekini strežnik gkrellmd"
 
 # src/gui.c:851
 # src/gui.c:860
-#: ../src/gui.c:1121
+#: ../src/gui.c:1041
 msgid "Krell and LED updates per second."
 msgstr "Osveževanje krel-a in LED-a na sekundo"
 
 # src/gui.c:856
 # src/gui.c:865
-#: ../src/gui.c:1127
+#: ../src/gui.c:1047
 msgid "GKrellM width"
 msgstr "Širina GKrellM-a"
 
 # src/gui.c:860
 # src/gui.c:869
-#: ../src/gui.c:1131
+#: ../src/gui.c:1051
 msgid "Properties"
 msgstr "Lastnosti"
 
 # src/gui.c:863
 # src/gui.c:872
-#: ../src/gui.c:1134
+#: ../src/gui.c:1054
 msgid "Set sticky state"
 msgstr "Nastavi lepljivi položaj"
 
-#: ../src/gui.c:1137
+#: ../src/gui.c:1057
 msgid "Set on top of other windows of the same type"
 msgstr "Postavi na vrh drugih oken enakega tipa"
 
-#: ../src/gui.c:1140
+#: ../src/gui.c:1060
 msgid "Set below other windows of the same type"
 msgstr "Postavi pod druga okna enakega tipa"
 
-#: ../src/gui.c:1147
+#: ../src/gui.c:1067
 msgid "Set window type to be a dock or panel"
 msgstr "Nastavi tip okna kot sidro ali ploščo"
 
 # src/gui.c:867
 # src/gui.c:876
-#: ../src/gui.c:1152
+#: ../src/gui.c:1072
 msgid "Use window manager decorations"
 msgstr "Uporabi okrase upravljalca oken"
 
-#: ../src/gui.c:1156
+#: ../src/gui.c:1076
 msgid "Do not include on a taskbar"
 msgstr "Ne vključi v opravilno vrstico"
 
-#: ../src/gui.c:1160
+#: ../src/gui.c:1080
 msgid "Do not include on a pager"
 msgstr "Ne vključi v oknu"
 
 # src/gui.c:876
 # src/gui.c:885
-#: ../src/gui.c:1170
+#: ../src/gui.c:1090
 msgid ""
 "Some of these properties require a standards compliant window manager.\n"
 "You may have to restart gkrellm for them to take effect.\n"
@@ -1687,155 +1600,170 @@ msgstr ""
 
 # src/gui.c:1189
 # src/gui.c:1198
-#: ../src/gui.c:1560
+#: ../src/gui.c:1480
 #, c-format
 msgid "%d total theme alternatives"
 msgstr "%d alternativ v temi"
 
 # src/gui.c:1580 src/gui.c:1612
 # src/gui.c:1589 src/gui.c:1621
-#: ../src/gui.c:1875 ../src/gui.c:1906 ../src/gui.c:2501
+#: ../src/gui.c:1795 ../src/gui.c:1826 ../src/gui.c:2512
 msgid "Theme"
 msgstr "Tema"
 
 # src/gui.c:1584
 # src/gui.c:1593
-#: ../src/gui.c:1879
+#: ../src/gui.c:1799
 msgid "Theme:"
 msgstr "Tema:"
 
 # src/gui.c:1594
 # src/gui.c:1603
-#: ../src/gui.c:1889
+#: ../src/gui.c:1809
 msgid "Author:"
 msgstr "Avtor:"
 
 # src/gui.c:838
 # src/gui.c:847
-#: ../src/gui.c:1934
+#: ../src/gui.c:1854
 msgid "Track Gtk theme changes for similarly named themes"
 msgstr "Zasledi spremembe Gtk tem pri sorodno imenovanih temah"
 
-#: ../src/gui.c:1941
+#: ../src/gui.c:1861
 msgid "Default"
 msgstr "Privzeto"
 
-#: ../src/gui.c:1956
+#: ../src/gui.c:1876
 msgid "Scale"
 msgstr "Skala"
 
 # src/gui.c:1632
 # src/gui.c:1641
-#: ../src/gui.c:1962
+#: ../src/gui.c:1882
 msgid "Fonts"
 msgstr "Pisave"
 
 # src/gui.c:1635
 # src/gui.c:1644
-#: ../src/gui.c:1965
+#: ../src/gui.c:1885
 msgid "Large font"
 msgstr "Velika pisava"
 
 # src/gui.c:1647 src/gui.c:1661 src/gui.c:1674
 # src/gui.c:1656 src/gui.c:1670 src/gui.c:1683
-#: ../src/gui.c:1977 ../src/gui.c:1991 ../src/gui.c:2004
+#: ../src/gui.c:1897 ../src/gui.c:1911 ../src/gui.c:1924
 msgid "Browse"
 msgstr "Išči"
 
 # src/gui.c:1649
 # src/gui.c:1658
-#: ../src/gui.c:1979
+#: ../src/gui.c:1899
 msgid "Normal font"
 msgstr "Običajna pisava"
 
 # src/gui.c:1663
 # src/gui.c:1672
-#: ../src/gui.c:1993
+#: ../src/gui.c:1913
 msgid "Small font"
 msgstr "Majhna pisava"
 
 # src/gui.c:1691
 # src/gui.c:1700
-#: ../src/gui.c:2008
+#: ../src/gui.c:1928
 #, c-format
 msgid "Untar your theme tar files in %s/%s"
 msgstr "Razpakiraj teme iz datotek .tar  v %s/%s"
 
 # src/gui.c:1700
 # src/gui.c:1709
-#: ../src/gui.c:2017
+#: ../src/gui.c:1937
 msgid "Download themes from the GKrellM theme site at www.muhri.net"
 msgstr "Teme potegni dol s strani s temami na www.muhri.net"
 
 # src/gui.c:1948
 # src/gui.c:1960
-#: ../src/gui.c:2311 ../src/gui.c:2499
+#: ../src/gui.c:2231 ../src/gui.c:2508
 msgid "Configuration"
 msgstr "Konfiguracija"
 
 # src/gui.c:1976
 # src/gui.c:1988
-#: ../src/gui.c:2339
+#: ../src/gui.c:2259
 msgid "General"
 msgstr "Splošno"
 
 # src/gui.c:1981
 # src/gui.c:1993
-#: ../src/gui.c:2344
+#: ../src/gui.c:2264
 msgid "Builtins"
 msgstr "Vgrajene funcije"
 
 # src/gui.c:2001 src/plugins.c:1482
 # src/gui.c:2013 src/plugins.c:1482
-#: ../src/gui.c:2364 ../src/plugins.c:1721
+#: ../src/gui.c:2284 ../src/plugins.c:1721
 msgid "Plugins"
 msgstr "Dodatki"
 
 # src/gui.c:2006
 # src/gui.c:2018
-#: ../src/gui.c:2369
+#: ../src/gui.c:2289
 msgid "Themes"
 msgstr "Teme"
 
-# src/gui.c:2011
-# src/gui.c:2023
-#: ../src/gui.c:2374
-msgid "About"
-msgstr "O"
-
 # src/plugins.c:1288
 # src/plugins.c:1288
-#: ../src/gui.c:2399
+#: ../src/gui.c:2314
 msgid "Monitors"
 msgstr "Prikazi"
 
+#: ../src/gui.c:2404
+msgid ""
+"GKrellM is a single process stack of system monitors which supports applying "
+"themes to match its appearance to your window manager, Gtk, or any other "
+"theme."
+msgstr ""
+
+#: ../src/gui.c:2467 ../src/main.c:1827
+msgid "GKrellM"
+msgstr ""
+
+#: ../src/gui.c:2468
+msgid "About GKrellM"
+msgstr ""
+
 # src/gui.c:2108 src/gui.c:2119
 # src/gui.c:2120 src/gui.c:2131
-#: ../src/gui.c:2497
+#: ../src/gui.c:2506
 #, fuzzy
 #| msgid "/Quit"
 msgid "Quit"
 msgstr "/Izhod"
 
-#: ../src/gui.c:2502
+# src/gui.c:2011
+# src/gui.c:2023
+#: ../src/gui.c:2510
+msgid "About"
+msgstr "O"
+
+#: ../src/gui.c:2513
 msgid "Reload Theme"
 msgstr ""
 
 # src/gui.c:1580 src/gui.c:1612
 # src/gui.c:1589 src/gui.c:1621
-#: ../src/gui.c:2504
+#: ../src/gui.c:2515
 #, fuzzy
 #| msgid "Theme"
 msgid "Next Theme"
 msgstr "Tema"
 
-#: ../src/gui.c:2506
+#: ../src/gui.c:2517
 msgid "Previous Theme"
 msgstr ""
 
 # src/gui.c:1189
 # src/gui.c:1198
-#: ../src/gui.c:2508
+#: ../src/gui.c:2519
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Next Theme Alternative"
@@ -1843,17 +1771,17 @@ msgstr "%d alternativ v temi"
 
 # src/gui.c:1189
 # src/gui.c:1198
-#: ../src/gui.c:2510
+#: ../src/gui.c:2521
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Previous Theme Alternative"
 msgstr "%d alternativ v temi"
 
-#: ../src/gui.c:2512
+#: ../src/gui.c:2523
 msgid "Scale Theme Up"
 msgstr ""
 
-#: ../src/gui.c:2514
+#: ../src/gui.c:2525
 msgid "Scale Theme Down"
 msgstr ""
 
@@ -2749,10 +2677,6 @@ msgid ""
 "     0x8000  battery\n"
 "     0x20000 plugin \n"
 "\n"
-msgstr ""
-
-#: ../src/main.c:1827
-msgid "GKrellM"
 msgstr ""
 
 #: ../src/main.c:2020
@@ -3758,6 +3682,75 @@ msgstr "Opozorilo: zastava -w se ignorira, ko je nastavljen zasidrani tip okna"
 #: ../src/sysdeps/linux.c:4083
 msgid "Use nvclock for NVIDIA GPU temperatures"
 msgstr ""
+
+#, fuzzy, c-format
+#~| msgid ""
+#~| "GKrellM %d.%d.%d%s\n"
+#~| "GNU Krell Monitors\n"
+#~| "\n"
+#~| "Copyright (c) 1999-2021 by Bill Wilson\n"
+#~| "billw@gkrellm.net\n"
+#~| "https://gkrellm.srcbox.net\n"
+#~| "\n"
+#~| "Released under the GNU General Public License"
+#~ msgid ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) %s by Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Released under the GNU General Public License"
+#~ msgstr ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) 1999-2021 by Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Izdano pod GNU General Public License"
+
+# src/gui.c:615
+# src/gui.c:624
+#~ msgid ""
+#~ "Mac OS X code was contributed by:\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "and\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Kodo za Mac OS X je prispeval:\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "in\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+# src/gui.c:625
+# src/gui.c:634
+#~ msgid ""
+#~ "FreeBSD system dependent code was contributed by:\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Sistemsko odvisno kodo za FreeBSD je prispeval:\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+# src/gui.c:633
+# src/gui.c:642
+#~ msgid ""
+#~ "NetBSD system dependent code was contributed by:\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+#~ msgstr ""
+#~ "Sistemsko odvisno kodo za NETBSD je prispeval:\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+
+# src/gui.c:641
+# src/gui.c:650
+#~ msgid ""
+#~ "Solaris system dependent code was contributed by:\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
+#~ msgstr ""
+#~ "Sistemsko odvisno kodo za Solaris je prispeval:\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
 
 # src/chart.c:2132 src/chart.c:2137 src/chart.c:2143
 # src/chart.c:2132 src/chart.c:2137 src/chart.c:2143

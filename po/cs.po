@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-27 11:33+0100\n"
+"POT-Creation-Date: 2024-12-27 11:55+0100\n"
 "PO-Revision-Date: 2004-12-08 23:26+0100\n"
 "Last-Translator: Jan Hornyák <pav@oook.cz>\n"
 "Language-Team: Czech <cs@li.org>\n"
@@ -177,7 +177,7 @@ msgstr "\t$c    nabíjení (ano/ne).\n"
 msgid "<h>Mouse Button Actions:\n"
 msgstr "<h>Kliknutí myší:\n"
 
-#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:1041 ../src/inet.c:1824
+#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:961 ../src/inet.c:1824
 #: ../src/mail.c:3837 ../src/mail.c:3840 ../src/mem.c:1287
 msgid "<b>\tLeft "
 msgstr "<b>\tLevé "
@@ -198,7 +198,7 @@ msgid ""
 msgstr " tlačítko také střídá režimy zobrazení.\n"
 
 #: ../src/battery.c:1164 ../src/clock.c:727 ../src/cpu.c:1374
-#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:1066 ../src/gui.c:1926
+#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:986 ../src/gui.c:1846
 #: ../src/mail.c:4184 ../src/mem.c:1309 ../src/proc.c:917 ../src/sensors.c:2820
 #: ../src/sensors.c:2855 ../src/uptime.c:276
 msgid "Options"
@@ -259,7 +259,7 @@ msgid "Alerts check for percent capacity remaining."
 msgstr ""
 
 #: ../src/battery.c:1251 ../src/clock.c:805 ../src/cpu.c:1493
-#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1176 ../src/gui.c:2007
+#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1096 ../src/gui.c:1927
 #: ../src/inet.c:2047 ../src/mail.c:4252 ../src/mem.c:1438 ../src/net.c:3254
 #: ../src/proc.c:988 ../src/sensors.c:2901
 msgid "Info"
@@ -448,7 +448,7 @@ msgstr "Procesor"
 msgid "Percent Usage"
 msgstr "Procent využití"
 
-#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:1001 ../src/inet.c:1812
+#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:921 ../src/inet.c:1812
 #: ../src/mem.c:1256 ../src/net.c:3039 ../src/proc.c:894
 msgid "<h>Chart Labels\n"
 msgstr "<h>Popisky grafu\n"
@@ -820,7 +820,7 @@ msgstr ""
 "připojení / odpojení jednotky.\n"
 "\n"
 
-#: ../src/fs.c:2486 ../src/gui.c:1023 ../src/mem.c:1263
+#: ../src/fs.c:2486 ../src/gui.c:943 ../src/mem.c:1263
 msgid "<h>Panel Labels\n"
 msgstr "<h>Jmenovky panelů\n"
 
@@ -914,90 +914,11 @@ msgstr "%s - příkaz"
 msgid "comment"
 msgstr "komentář"
 
-#: ../src/gui.c:760
-#, fuzzy, c-format
-#| msgid ""
-#| "GKrellM %d.%d.%d%s\n"
-#| "GNU Krell Monitors\n"
-#| "\n"
-#| "Copyright (c) 1999-2021 by Bill Wilson\n"
-#| "billw@gkrellm.net\n"
-#| "https://gkrellm.srcbox.net\n"
-#| "\n"
-#| "Released under the GNU General Public License"
-msgid ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) %s by Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Released under the GNU General Public License"
-msgstr ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) 1999-2021 Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Šířeno pod GNU General Public License"
-
-#: ../src/gui.c:777
-msgid ""
-"Mac OS X code was contributed by:\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"and\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Podporu pro Mac OS X vytvořili:\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"a\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-#: ../src/gui.c:787
-msgid ""
-"FreeBSD system dependent code was contributed by:\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Kód specifický pro FreeBSD přispěl:\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-#: ../src/gui.c:795
-msgid ""
-"DragonFly system dependent code was contributed by:\n"
-"Joerg Sonnenberger <joerg@bec.de>"
-msgstr ""
-
-#: ../src/gui.c:803
-msgid ""
-"NetBSD system dependent code was contributed by:\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-msgstr ""
-"Kód specifický pro NetBSD přispěl:\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-
-#: ../src/gui.c:811
-msgid ""
-"Solaris system dependent code was contributed by:\n"
-"Daisuke Yabuki <dxy@acm.org>"
-msgstr ""
-"Kód specifický pro Solaris přispěl:\n"
-"Daisuke Yabuki <dxy@acm.org>"
-
-#: ../src/gui.c:819
-msgid ""
-"Windows system dependent code was contributed by:\n"
-"Bill Nalen <bill@nalens.com>\n"
-"Stefan Gehn <stefan+gkrellm@srcbox.net>\n"
-msgstr ""
-
-#: ../src/gui.c:987
+#: ../src/gui.c:907
 msgid "<h>Krells\n"
 msgstr "<h>Krely\n"
 
-#: ../src/gui.c:988
+#: ../src/gui.c:908
 msgid ""
 "Krells are the horizontally moving indicators below each chart and\n"
 "on meter style monitors.  Depending on the monitor, they show fast\n"
@@ -1007,11 +928,11 @@ msgstr ""
 "na monitorech. V závislosti na typu monitoru ukazují rychle se měnící\n"
 "hodnoty dat, procento nějaké kapacity, nebo něco jiného.\n"
 
-#: ../src/gui.c:992
+#: ../src/gui.c:912
 msgid "<h>Charts\n"
 msgstr "<h>Grafy\n"
 
-#: ../src/gui.c:993
+#: ../src/gui.c:913
 msgid ""
 "The default for most charts is to automatically adjust the number of\n"
 "grid lines drawn and the resolution per grid so drawn data will be\n"
@@ -1025,87 +946,87 @@ msgstr ""
 "rozlišení mřížky ve vlastnostech grafu. Některé kombinace samoškálovacích\n"
 "režimů mohou poskytovat nejlepší výsledky.\n"
 
-#: ../src/gui.c:999 ../src/gui.c:1037 ../src/sensors.c:2892
+#: ../src/gui.c:919 ../src/gui.c:957 ../src/sensors.c:2892
 msgid "See the README or do a \"man gkrellm\" for more information.\n"
 msgstr "Více informací najdete v README nebo v \"man gkrellm\".\n"
 
-#: ../src/gui.c:1002
+#: ../src/gui.c:922
 msgid "Chart label format strings place text on charts using position codes:\n"
 msgstr "Řetězce pro umístění jmenovek do grafů:\n"
 
-#: ../src/gui.c:1003
+#: ../src/gui.c:923
 msgid "\t\\t    top left\n"
 msgstr "\t\\t    vlevo nahoře\n"
 
-#: ../src/gui.c:1004
+#: ../src/gui.c:924
 msgid "\t\\b    bottom left\n"
 msgstr "\t\\b    vlevo dole\n"
 
-#: ../src/gui.c:1005
+#: ../src/gui.c:925
 msgid "\t\\n    next line\n"
 msgstr "\t\\n    další řádek\n"
 
-#: ../src/gui.c:1006
+#: ../src/gui.c:926
 msgid "\t\\N    next line only if last string had visible characters\n"
 msgstr ""
 "\t\\N    další řádek pouze, pokud následující řetězec obsahuje viditelné "
 "znaky\n"
 
-#: ../src/gui.c:1007
+#: ../src/gui.c:927
 msgid "\t\\p    previous line\n"
 msgstr "\t\\p    předchozí řádek\n"
 
-#: ../src/gui.c:1008
+#: ../src/gui.c:928
 msgid "\t\\c    center the text\n"
 msgstr "\t\\c    vystředit text\n"
 
-#: ../src/gui.c:1009
+#: ../src/gui.c:929
 msgid "\t\\C    begin drawing text at the center\n"
 msgstr "\t\\C    začít vykreslování textu na středu\n"
 
-#: ../src/gui.c:1010
+#: ../src/gui.c:930
 msgid "\t\\r    right justify\n"
 msgstr "\t\\r    zarovnání vpravo\n"
 
-#: ../src/gui.c:1011
+#: ../src/gui.c:931
 msgid "\t\\f    use alternate font for the next string\n"
 msgstr "\t\\f    použít odlišné písmo pro následující řetězec\n"
 
-#: ../src/gui.c:1012
+#: ../src/gui.c:932
 msgid "\t\\w    use the following string to define a field width\n"
 msgstr "\t\\w    následující řetězec definuje šířku pole\n"
 
-#: ../src/gui.c:1013
+#: ../src/gui.c:933
 msgid "\t\\a    draw left justified in the defined field width\n"
 msgstr "\t\\a    vykresli zarovnané vlevo v definované šířce\n"
 
-#: ../src/gui.c:1014
+#: ../src/gui.c:934
 msgid "\t\\e    draw right justified in the defined field width\n"
 msgstr "\t\\e    vykresli zarovnané vpravo v definované šířce\n"
 
-#: ../src/gui.c:1015
+#: ../src/gui.c:935
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
 msgstr "\t\\.     no-op. Vhodné pro rozdělení textu do dvou řetězců.\n"
 
-#: ../src/gui.c:1016
+#: ../src/gui.c:936
 msgid ""
 "\t\\D0   bottom of charts first data view (D2 for second data view ...)\n"
 msgstr "\t\\D0   spodek grafů, první datové zobrazení (D2 pro druhé...)\n"
 
-#: ../src/gui.c:1017
+#: ../src/gui.c:937
 msgid "\t\\D1   top of charts first data view (D3 for second data view ...)\n"
 msgstr "\t\\D1   vršek grafů, první datové zobrazení (D3 pro druhé...)\n"
 
-#: ../src/gui.c:1019
+#: ../src/gui.c:939
 msgid "\tText drawn on charts cannot use Pango markup and changing the color\n"
 msgstr ""
 
-#: ../src/gui.c:1020
+#: ../src/gui.c:940
 msgid ""
 "\tused for a chart default or alternate font requires editing the theme.\n"
 msgstr ""
 
-#: ../src/gui.c:1024
+#: ../src/gui.c:944
 msgid ""
 "\tMost panel labels can use Pango markup to customize the font or\n"
 "\ttext color.  If the Pango markup string requires quote characters some\n"
@@ -1113,7 +1034,7 @@ msgid ""
 "\tquotes.  For example, to set a big colored CPU label, use markup:\n"
 msgstr ""
 
-#: ../src/gui.c:1031
+#: ../src/gui.c:951
 msgid ""
 "<h>\n"
 "Commands\n"
@@ -1121,7 +1042,7 @@ msgstr ""
 "<h>\n"
 "Příkazy\n"
 
-#: ../src/gui.c:1032
+#: ../src/gui.c:952
 msgid ""
 "\tMany monitors can be configured to launch commands.  Just enter the\n"
 "\tcommand where you see a \"command\" entry and also a comment if you\n"
@@ -1137,7 +1058,7 @@ msgstr ""
 "\tmyší.\n"
 "\n"
 
-#: ../src/gui.c:1040 ../src/mail.c:3836
+#: ../src/gui.c:960 ../src/mail.c:3836
 msgid ""
 "<h>\n"
 "Mouse Button Actions:\n"
@@ -1145,92 +1066,92 @@ msgstr ""
 "<h>\n"
 "Kliknutí myší:\n"
 
-#: ../src/gui.c:1042
+#: ../src/gui.c:962
 msgid "clicking on charts will toggle a display of some extra info.\n"
 msgstr "zapíná a vypíná zobrazování extra informací.\n"
 
-#: ../src/gui.c:1043 ../src/gui.c:1045
+#: ../src/gui.c:963 ../src/gui.c:965
 msgid "<b>\tRight "
 msgstr "<b>\tPravé"
 
-#: ../src/gui.c:1044
+#: ../src/gui.c:964
 msgid "clicking on charts brings up a chart configuration window.\n"
 msgstr "na grafu otevírá okno s vlastnostmi grafu.\n"
 
-#: ../src/gui.c:1046
+#: ../src/gui.c:966
 msgid "clicking on many panels opens its monitor configuration window.\n"
 msgstr "na panelech otvírá okno s nastavením monitoru.\n"
 
-#: ../src/gui.c:1075
+#: ../src/gui.c:995
 msgid "Hostname display"
 msgstr "Zobrazit jméno počítače"
 
-#: ../src/gui.c:1081
+#: ../src/gui.c:1001
 msgid "Short hostname"
 msgstr "Krátké"
 
-#: ../src/gui.c:1086
+#: ../src/gui.c:1006
 msgid "System name display"
 msgstr "Zobrazit jméno systému"
 
-#: ../src/gui.c:1091
+#: ../src/gui.c:1011
 msgid "Remember screen location at exit and move to it at next startup"
 msgstr "Zapamatovat si pozici na obrazovce mezi spuštěními"
 
-#: ../src/gui.c:1097
+#: ../src/gui.c:1017
 msgid "Allow multiple instances"
 msgstr "Povolit vícenásobné spuštění"
 
-#: ../src/gui.c:1104
+#: ../src/gui.c:1024
 msgid ""
 "Make gkrellm a topmost window (restart gkrellm for this to take effect)."
 msgstr "Udržovat vždy na vrchu (projeví se po restartu GKrellM)"
 
-#: ../src/gui.c:1113 ../src/hostname.c:400
+#: ../src/gui.c:1033 ../src/hostname.c:400
 msgid "gkrellmd server disconnect"
 msgstr "gkrellmd server odpojen"
 
-#: ../src/gui.c:1121
+#: ../src/gui.c:1041
 msgid "Krell and LED updates per second."
 msgstr "Počet překreslení krellů a LED za vteřinu."
 
-#: ../src/gui.c:1127
+#: ../src/gui.c:1047
 msgid "GKrellM width"
 msgstr "Šírka GKrellM"
 
-#: ../src/gui.c:1131
+#: ../src/gui.c:1051
 msgid "Properties"
 msgstr "Vlastnosti"
 
-#: ../src/gui.c:1134
+#: ../src/gui.c:1054
 msgid "Set sticky state"
 msgstr "Přichytit (zobrazovat na všech virtuálních plochách)"
 
-#: ../src/gui.c:1137
+#: ../src/gui.c:1057
 msgid "Set on top of other windows of the same type"
 msgstr "Vždy nad ostatními okny stejného typu"
 
-#: ../src/gui.c:1140
+#: ../src/gui.c:1060
 msgid "Set below other windows of the same type"
 msgstr "Vždy pod ostatními okny stejného typu"
 
-#: ../src/gui.c:1147
+#: ../src/gui.c:1067
 msgid "Set window type to be a dock or panel"
 msgstr "Nastavit typ okna na dock nebo panel"
 
-#: ../src/gui.c:1152
+#: ../src/gui.c:1072
 msgid "Use window manager decorations"
 msgstr "Zobrazovat dekorate správce oken"
 
-#: ../src/gui.c:1156
+#: ../src/gui.c:1076
 msgid "Do not include on a taskbar"
 msgstr "Nezobrazovat v taskbaru"
 
-#: ../src/gui.c:1160
+#: ../src/gui.c:1080
 msgid "Do not include on a pager"
 msgstr "Nezobrazovat v pageru"
 
-#: ../src/gui.c:1170
+#: ../src/gui.c:1090
 msgid ""
 "Some of these properties require a standards compliant window manager.\n"
 "You may have to restart gkrellm for them to take effect.\n"
@@ -1238,129 +1159,144 @@ msgstr ""
 "Některé z těchto vlastností vyžadují podporu ve správci oken.\n"
 "Možná budete muset restartovat gkrellm aby se projevili.\n"
 
-#: ../src/gui.c:1560
+#: ../src/gui.c:1480
 #, c-format
 msgid "%d total theme alternatives"
 msgstr "%d alternativ v tomto tématu"
 
-#: ../src/gui.c:1875 ../src/gui.c:1906 ../src/gui.c:2501
+#: ../src/gui.c:1795 ../src/gui.c:1826 ../src/gui.c:2512
 msgid "Theme"
 msgstr "Téma"
 
-#: ../src/gui.c:1879
+#: ../src/gui.c:1799
 msgid "Theme:"
 msgstr "Téma:"
 
-#: ../src/gui.c:1889
+#: ../src/gui.c:1809
 msgid "Author:"
 msgstr "Autor:"
 
-#: ../src/gui.c:1934
+#: ../src/gui.c:1854
 msgid "Track Gtk theme changes for similarly named themes"
 msgstr "Načíst téma stejného jména při změně Gtk tématu"
 
-#: ../src/gui.c:1941
+#: ../src/gui.c:1861
 msgid "Default"
 msgstr "Výchozí"
 
-#: ../src/gui.c:1956
+#: ../src/gui.c:1876
 msgid "Scale"
 msgstr "Zvětšení"
 
-#: ../src/gui.c:1962
+#: ../src/gui.c:1882
 msgid "Fonts"
 msgstr "Písma"
 
-#: ../src/gui.c:1965
+#: ../src/gui.c:1885
 msgid "Large font"
 msgstr "Velké písmo"
 
-#: ../src/gui.c:1977 ../src/gui.c:1991 ../src/gui.c:2004
+#: ../src/gui.c:1897 ../src/gui.c:1911 ../src/gui.c:1924
 msgid "Browse"
 msgstr "Listovat"
 
-#: ../src/gui.c:1979
+#: ../src/gui.c:1899
 msgid "Normal font"
 msgstr "Normální písmo"
 
-#: ../src/gui.c:1993
+#: ../src/gui.c:1913
 msgid "Small font"
 msgstr "Malé písmo"
 
-#: ../src/gui.c:2008
+#: ../src/gui.c:1928
 #, c-format
 msgid "Untar your theme tar files in %s/%s"
 msgstr "Roztarujte tar soubory s tématy do %s/%s"
 
-#: ../src/gui.c:2017
+#: ../src/gui.c:1937
 msgid "Download themes from the GKrellM theme site at www.muhri.net"
 msgstr "Témata ke stažení jsou na GKrellM theme site na www.muhri.net"
 
-#: ../src/gui.c:2311 ../src/gui.c:2499
+#: ../src/gui.c:2231 ../src/gui.c:2508
 msgid "Configuration"
 msgstr "Konfigurace"
 
-#: ../src/gui.c:2339
+#: ../src/gui.c:2259
 msgid "General"
 msgstr "Obecné"
 
-#: ../src/gui.c:2344
+#: ../src/gui.c:2264
 msgid "Builtins"
 msgstr "Zabudované"
 
-#: ../src/gui.c:2364 ../src/plugins.c:1721
+#: ../src/gui.c:2284 ../src/plugins.c:1721
 msgid "Plugins"
 msgstr "Pluginy"
 
-#: ../src/gui.c:2369
+#: ../src/gui.c:2289
 msgid "Themes"
 msgstr "Témata"
 
-#: ../src/gui.c:2374
-msgid "About"
-msgstr "O programu"
-
-#: ../src/gui.c:2399
+#: ../src/gui.c:2314
 msgid "Monitors"
 msgstr "Monitory"
 
-#: ../src/gui.c:2497
+#: ../src/gui.c:2404
+msgid ""
+"GKrellM is a single process stack of system monitors which supports applying "
+"themes to match its appearance to your window manager, Gtk, or any other "
+"theme."
+msgstr ""
+
+#: ../src/gui.c:2467 ../src/main.c:1827
+msgid "GKrellM"
+msgstr ""
+
+#: ../src/gui.c:2468
+msgid "About GKrellM"
+msgstr ""
+
+#: ../src/gui.c:2506
 #, fuzzy
 #| msgid "/Quit"
 msgid "Quit"
 msgstr "/Konec"
 
-#: ../src/gui.c:2502
+#: ../src/gui.c:2510
+msgid "About"
+msgstr "O programu"
+
+#: ../src/gui.c:2513
 msgid "Reload Theme"
 msgstr ""
 
-#: ../src/gui.c:2504
+#: ../src/gui.c:2515
 #, fuzzy
 #| msgid "Theme"
 msgid "Next Theme"
 msgstr "Téma"
 
-#: ../src/gui.c:2506
+#: ../src/gui.c:2517
 msgid "Previous Theme"
 msgstr ""
 
-#: ../src/gui.c:2508
+#: ../src/gui.c:2519
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Next Theme Alternative"
 msgstr "%d alternativ v tomto tématu"
 
-#: ../src/gui.c:2510
+#: ../src/gui.c:2521
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Previous Theme Alternative"
 msgstr "%d alternativ v tomto tématu"
 
-#: ../src/gui.c:2512
+#: ../src/gui.c:2523
 msgid "Scale Theme Up"
 msgstr ""
 
-#: ../src/gui.c:2514
+#: ../src/gui.c:2525
 msgid "Scale Theme Down"
 msgstr ""
 
@@ -2037,10 +1973,6 @@ msgid ""
 "     0x8000  battery\n"
 "     0x20000 plugin \n"
 "\n"
-msgstr ""
-
-#: ../src/main.c:1827
-msgid "GKrellM"
 msgstr ""
 
 #: ../src/main.c:2020
@@ -2780,6 +2712,67 @@ msgstr "Varování: -w přepínač je ignorován pokud je nastaven typ dokován�
 #: ../src/sysdeps/linux.c:4083
 msgid "Use nvclock for NVIDIA GPU temperatures"
 msgstr ""
+
+#, fuzzy, c-format
+#~| msgid ""
+#~| "GKrellM %d.%d.%d%s\n"
+#~| "GNU Krell Monitors\n"
+#~| "\n"
+#~| "Copyright (c) 1999-2021 by Bill Wilson\n"
+#~| "billw@gkrellm.net\n"
+#~| "https://gkrellm.srcbox.net\n"
+#~| "\n"
+#~| "Released under the GNU General Public License"
+#~ msgid ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) %s by Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Released under the GNU General Public License"
+#~ msgstr ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) 1999-2021 Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Šířeno pod GNU General Public License"
+
+#~ msgid ""
+#~ "Mac OS X code was contributed by:\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "and\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Podporu pro Mac OS X vytvořili:\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "a\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+#~ msgid ""
+#~ "FreeBSD system dependent code was contributed by:\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Kód specifický pro FreeBSD přispěl:\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+#~ msgid ""
+#~ "NetBSD system dependent code was contributed by:\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+#~ msgstr ""
+#~ "Kód specifický pro NetBSD přispěl:\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+
+#~ msgid ""
+#~ "Solaris system dependent code was contributed by:\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
+#~ msgstr ""
+#~ "Kód specifický pro Solaris přispěl:\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
 
 #~ msgid "/Control/-"
 #~ msgstr "/Ovládání/-"

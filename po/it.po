@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-27 11:33+0100\n"
+"POT-Creation-Date: 2024-12-27 11:55+0100\n"
 "PO-Revision-Date: 2006-09-29 02:48+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128@baslug.org>\n"
 "Language-Team: Italian <kde-i18n-it@mail.kde.org>\n"
@@ -182,7 +182,7 @@ msgstr "\t$c    stato di sotto carica (booleano).\n"
 msgid "<h>Mouse Button Actions:\n"
 msgstr "<h>Azioni dei pulsanti del mouse:\n"
 
-#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:1041 ../src/inet.c:1824
+#: ../src/battery.c:1144 ../src/fs.c:2503 ../src/gui.c:961 ../src/inet.c:1824
 #: ../src/mail.c:3837 ../src/mail.c:3840 ../src/mem.c:1287
 msgid "<b>\tLeft "
 msgstr "<b>\tSinistro "
@@ -206,7 +206,7 @@ msgstr ""
 " un clic sul pannello della batteria cambia anche la visualizzazione.\n"
 
 #: ../src/battery.c:1164 ../src/clock.c:727 ../src/cpu.c:1374
-#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:1066 ../src/gui.c:1926
+#: ../src/disk.c:1445 ../src/fs.c:2538 ../src/gui.c:986 ../src/gui.c:1846
 #: ../src/mail.c:4184 ../src/mem.c:1309 ../src/proc.c:917 ../src/sensors.c:2820
 #: ../src/sensors.c:2855 ../src/uptime.c:276
 msgid "Options"
@@ -267,7 +267,7 @@ msgid "Alerts check for percent capacity remaining."
 msgstr ""
 
 #: ../src/battery.c:1251 ../src/clock.c:805 ../src/cpu.c:1493
-#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1176 ../src/gui.c:2007
+#: ../src/disk.c:1536 ../src/fs.c:2580 ../src/gui.c:1096 ../src/gui.c:1927
 #: ../src/inet.c:2047 ../src/mail.c:4252 ../src/mem.c:1438 ../src/net.c:3254
 #: ../src/proc.c:988 ../src/sensors.c:2901
 msgid "Info"
@@ -456,7 +456,7 @@ msgstr "CPU"
 msgid "Percent Usage"
 msgstr "Utilizzo percentuale"
 
-#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:1001 ../src/inet.c:1812
+#: ../src/cpu.c:1343 ../src/disk.c:1412 ../src/gui.c:921 ../src/inet.c:1812
 #: ../src/mem.c:1256 ../src/net.c:3039 ../src/proc.c:894
 msgid "<h>Chart Labels\n"
 msgstr "<h>Etichette del grafico\n"
@@ -836,7 +836,7 @@ msgstr ""
 "suo monitor potrebbe essere creato col montaggio abilitato anche solo\n"
 "per avere la comodità del montaggio/smontaggio.\n"
 
-#: ../src/fs.c:2486 ../src/gui.c:1023 ../src/mem.c:1263
+#: ../src/fs.c:2486 ../src/gui.c:943 ../src/mem.c:1263
 msgid "<h>Panel Labels\n"
 msgstr "<h>Etichette del pannello\n"
 
@@ -932,90 +932,11 @@ msgstr "comando %s"
 msgid "comment"
 msgstr "commento"
 
-#: ../src/gui.c:760
-#, fuzzy, c-format
-#| msgid ""
-#| "GKrellM %d.%d.%d%s\n"
-#| "GNU Krell Monitors\n"
-#| "\n"
-#| "Copyright (c) 1999-2021 by Bill Wilson\n"
-#| "billw@gkrellm.net\n"
-#| "https://gkrellm.srcbox.net\n"
-#| "\n"
-#| "Released under the GNU General Public License"
-msgid ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) %s by Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Released under the GNU General Public License"
-msgstr ""
-"GKrellM %d.%d.%d%s\n"
-"GNU Krell Monitors\n"
-"\n"
-"Copyright (c) 1999-2021 di Bill Wilson\n"
-"billw@gkrellm.net\n"
-"https://gkrellm.srcbox.net\n"
-"\n"
-"Rilasciato sotto la GNU General Public License"
-
-#: ../src/gui.c:777
-msgid ""
-"Mac OS X code was contributed by:\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"and\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Codice per Mac OS X su contributo di:\n"
-"Ben Hines <bhines@alumni.ucsd.edu>\n"
-"and\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-#: ../src/gui.c:787
-msgid ""
-"FreeBSD system dependent code was contributed by:\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-msgstr ""
-"Codice dipendente da FreeBSD su contributo di:\n"
-"Hajimu UMEMOTO <ume@mahoroba.org>"
-
-#: ../src/gui.c:795
-msgid ""
-"DragonFly system dependent code was contributed by:\n"
-"Joerg Sonnenberger <joerg@bec.de>"
-msgstr ""
-
-#: ../src/gui.c:803
-msgid ""
-"NetBSD system dependent code was contributed by:\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-msgstr ""
-"Codice dipendente da NetBSD su contributo di:\n"
-"Anthony Mallet <anthony.mallet@useless-ficus.net>"
-
-#: ../src/gui.c:811
-msgid ""
-"Solaris system dependent code was contributed by:\n"
-"Daisuke Yabuki <dxy@acm.org>"
-msgstr ""
-"Codice dipendente da Solaris su contributo di:\n"
-"Daisuke Yabuki <dxy@acm.org>"
-
-#: ../src/gui.c:819
-msgid ""
-"Windows system dependent code was contributed by:\n"
-"Bill Nalen <bill@nalens.com>\n"
-"Stefan Gehn <stefan+gkrellm@srcbox.net>\n"
-msgstr ""
-
-#: ../src/gui.c:987
+#: ../src/gui.c:907
 msgid "<h>Krells\n"
 msgstr "<h>I Krell\n"
 
-#: ../src/gui.c:988
+#: ../src/gui.c:908
 msgid ""
 "Krells are the horizontally moving indicators below each chart and\n"
 "on meter style monitors.  Depending on the monitor, they show fast\n"
@@ -1025,11 +946,11 @@ msgstr ""
 "contatore dei monitor. In funzione del monitor, mostrano indici di\n"
 "velocità di risposta, percentuali di alcune capacità, o qualcos'altro.\n"
 
-#: ../src/gui.c:992
+#: ../src/gui.c:912
 msgid "<h>Charts\n"
 msgstr "<h>I grafici\n"
 
-#: ../src/gui.c:993
+#: ../src/gui.c:913
 msgid ""
 "The default for most charts is to automatically adjust the number of\n"
 "grid lines drawn and the resolution per grid so drawn data will be\n"
@@ -1047,92 +968,92 @@ msgstr ""
 "di modalità di ridimensionamento automatico possono dare risultati "
 "migliori.\n"
 
-#: ../src/gui.c:999 ../src/gui.c:1037 ../src/sensors.c:2892
+#: ../src/gui.c:919 ../src/gui.c:957 ../src/sensors.c:2892
 msgid "See the README or do a \"man gkrellm\" for more information.\n"
 msgstr ""
 "Vedere il README o eseguire \"man gkrellm\" per maggiori informazioni\n"
 
-#: ../src/gui.c:1002
+#: ../src/gui.c:922
 msgid "Chart label format strings place text on charts using position codes:\n"
 msgstr ""
 "La stringa di formattazione dell'etichetta del grafico inserisce il testo\n"
 "sul grafico secondo dei codici di posizione:\n"
 
-#: ../src/gui.c:1003
+#: ../src/gui.c:923
 msgid "\t\\t    top left\n"
 msgstr "\t\\t    alto sinistro\n"
 
-#: ../src/gui.c:1004
+#: ../src/gui.c:924
 msgid "\t\\b    bottom left\n"
 msgstr "\t\\b    basso sinistro\n"
 
-#: ../src/gui.c:1005
+#: ../src/gui.c:925
 msgid "\t\\n    next line\n"
 msgstr "\t\\n    prossima linea\n"
 
-#: ../src/gui.c:1006
+#: ../src/gui.c:926
 msgid "\t\\N    next line only if last string had visible characters\n"
 msgstr "\t\\N    prossima linea se l'ultima stringa aveva caratteri visibili\n"
 
-#: ../src/gui.c:1007
+#: ../src/gui.c:927
 msgid "\t\\p    previous line\n"
 msgstr "\t\\p    linea precedente\n"
 
-#: ../src/gui.c:1008
+#: ../src/gui.c:928
 msgid "\t\\c    center the text\n"
 msgstr "\t\\c    centra il testo\n"
 
-#: ../src/gui.c:1009
+#: ../src/gui.c:929
 msgid "\t\\C    begin drawing text at the center\n"
 msgstr "\t\\C    inizia a scrivere dal centro\n"
 
-#: ../src/gui.c:1010
+#: ../src/gui.c:930
 msgid "\t\\r    right justify\n"
 msgstr "\t\\r    giustificato a destra\n"
 
-#: ../src/gui.c:1011
+#: ../src/gui.c:931
 msgid "\t\\f    use alternate font for the next string\n"
 msgstr "\t\\f    usa fonte alternativa per la prossima stringa\n"
 
-#: ../src/gui.c:1012
+#: ../src/gui.c:932
 msgid "\t\\w    use the following string to define a field width\n"
 msgstr "\t\\w    usa la stringa seguente per definire la larghezza del campo\n"
 
-#: ../src/gui.c:1013
+#: ../src/gui.c:933
 msgid "\t\\a    draw left justified in the defined field width\n"
 msgstr "\t\\a    scrivi giustificato a sinistra nella larghezza definita\n"
 
-#: ../src/gui.c:1014
+#: ../src/gui.c:934
 msgid "\t\\e    draw right justified in the defined field width\n"
 msgstr "\t\\e    scrivi giustificato a destra nella larghezza definita\n"
 
-#: ../src/gui.c:1015
+#: ../src/gui.c:935
 msgid "\t\\.     no-op.  Used to break a string into two strings.\n"
 msgstr "\t\\.    no-op.  Usato per dividere una stringa in due.\n"
 
-#: ../src/gui.c:1016
+#: ../src/gui.c:936
 msgid ""
 "\t\\D0   bottom of charts first data view (D2 for second data view ...)\n"
 msgstr ""
 "\t\\D0   parte inferiore della vista del primo dato del grafico (D2 per il "
 "secondo dato ...)\n"
 
-#: ../src/gui.c:1017
+#: ../src/gui.c:937
 msgid "\t\\D1   top of charts first data view (D3 for second data view ...)\n"
 msgstr ""
 "\t\\D1    parte superiore della vista del primo dato del grafico (D3 per il "
 "secondo dato ...)\n"
 
-#: ../src/gui.c:1019
+#: ../src/gui.c:939
 msgid "\tText drawn on charts cannot use Pango markup and changing the color\n"
 msgstr ""
 
-#: ../src/gui.c:1020
+#: ../src/gui.c:940
 msgid ""
 "\tused for a chart default or alternate font requires editing the theme.\n"
 msgstr ""
 
-#: ../src/gui.c:1024
+#: ../src/gui.c:944
 msgid ""
 "\tMost panel labels can use Pango markup to customize the font or\n"
 "\ttext color.  If the Pango markup string requires quote characters some\n"
@@ -1140,7 +1061,7 @@ msgid ""
 "\tquotes.  For example, to set a big colored CPU label, use markup:\n"
 msgstr ""
 
-#: ../src/gui.c:1031
+#: ../src/gui.c:951
 msgid ""
 "<h>\n"
 "Commands\n"
@@ -1148,7 +1069,7 @@ msgstr ""
 "<h>\n"
 "Comandi\n"
 
-#: ../src/gui.c:1032
+#: ../src/gui.c:952
 msgid ""
 "\tMany monitors can be configured to launch commands.  Just enter the\n"
 "\tcommand where you see a \"command\" entry and also a comment if you\n"
@@ -1164,7 +1085,7 @@ msgstr ""
 "\tquando muoverai il mouse nell'area del pannello del monitor.\n"
 "\n"
 
-#: ../src/gui.c:1040 ../src/mail.c:3836
+#: ../src/gui.c:960 ../src/mail.c:3836
 msgid ""
 "<h>\n"
 "Mouse Button Actions:\n"
@@ -1172,101 +1093,101 @@ msgstr ""
 "<h>\n"
 "Azioni dei pulsanti del mouse:\n"
 
-#: ../src/gui.c:1042
+#: ../src/gui.c:962
 msgid "clicking on charts will toggle a display of some extra info.\n"
 msgstr ""
 "facendo clic sui grafici la vista commuterà su alcune informazioni\n"
 "\t\taggiuntive.\n"
 
-#: ../src/gui.c:1043 ../src/gui.c:1045
+#: ../src/gui.c:963 ../src/gui.c:965
 msgid "<b>\tRight "
 msgstr "<b>\tDestro "
 
-#: ../src/gui.c:1044
+#: ../src/gui.c:964
 msgid "clicking on charts brings up a chart configuration window.\n"
 msgstr ""
 "facendo clic sui grafici apparirà una finestra per la configurazione\n"
 "\t\tdel grafico.\n"
 
-#: ../src/gui.c:1046
+#: ../src/gui.c:966
 msgid "clicking on many panels opens its monitor configuration window.\n"
 msgstr ""
 "Su molti pannelli, facendo clic si apre una finestra per la\n"
 "\t\tconfigurazione del monitor.\n"
 
-#: ../src/gui.c:1075
+#: ../src/gui.c:995
 msgid "Hostname display"
 msgstr "Visualizza il nome dell'host"
 
-#: ../src/gui.c:1081
+#: ../src/gui.c:1001
 msgid "Short hostname"
 msgstr "Nome host breve"
 
-#: ../src/gui.c:1086
+#: ../src/gui.c:1006
 msgid "System name display"
 msgstr "Visualizza il nome del sistema"
 
-#: ../src/gui.c:1091
+#: ../src/gui.c:1011
 msgid "Remember screen location at exit and move to it at next startup"
 msgstr ""
 "Ricorda la posizione sullo schermo all'uscita e riprendila al prossimo avvio"
 
-#: ../src/gui.c:1097
+#: ../src/gui.c:1017
 msgid "Allow multiple instances"
 msgstr "Consenti istanze multiple"
 
-#: ../src/gui.c:1104
+#: ../src/gui.c:1024
 msgid ""
 "Make gkrellm a topmost window (restart gkrellm for this to take effect)."
 msgstr ""
 "Poni la finestra di gkrellm al livello più alto (avrà effetto al riavvio)."
 
-#: ../src/gui.c:1113 ../src/hostname.c:400
+#: ../src/gui.c:1033 ../src/hostname.c:400
 msgid "gkrellmd server disconnect"
 msgstr "disconnessione del server gkrellmd"
 
-#: ../src/gui.c:1121
+#: ../src/gui.c:1041
 msgid "Krell and LED updates per second."
 msgstr "Aggiornamenti di Krell e LED per secondo."
 
-#: ../src/gui.c:1127
+#: ../src/gui.c:1047
 msgid "GKrellM width"
 msgstr "Larghezza di GKrellM"
 
-#: ../src/gui.c:1131
+#: ../src/gui.c:1051
 msgid "Properties"
 msgstr "Proprietà"
 
-#: ../src/gui.c:1134
+#: ../src/gui.c:1054
 #, fuzzy
 msgid "Set sticky state"
 msgstr "Rendi la finestra \"appiccicata\""
 
-#: ../src/gui.c:1137
+#: ../src/gui.c:1057
 msgid "Set on top of other windows of the same type"
 msgstr "Poni la finestra sopra le altre dello stesso tipo"
 
-#: ../src/gui.c:1140
+#: ../src/gui.c:1060
 msgid "Set below other windows of the same type"
 msgstr "Poni la finestra sotto le altre dello stesso tipo"
 
-#: ../src/gui.c:1147
+#: ../src/gui.c:1067
 msgid "Set window type to be a dock or panel"
 msgstr "Utilizza il tipo di finestra usata per dock e pannelli"
 
-#: ../src/gui.c:1152
+#: ../src/gui.c:1072
 msgid "Use window manager decorations"
 msgstr "Usa le decorazioni del gestore di finestre"
 
-#: ../src/gui.c:1156
+#: ../src/gui.c:1076
 msgid "Do not include on a taskbar"
 msgstr "Non includere in una taskbar"
 
-#: ../src/gui.c:1160
+#: ../src/gui.c:1080
 msgid "Do not include on a pager"
 msgstr "Non includere su un pager"
 
-#: ../src/gui.c:1170
+#: ../src/gui.c:1090
 msgid ""
 "Some of these properties require a standards compliant window manager.\n"
 "You may have to restart gkrellm for them to take effect.\n"
@@ -1274,129 +1195,144 @@ msgstr ""
 "Alcune di queste proprietà richiedono un gestore di finestre compatibile.\n"
 "Potrebbe essere necessario riavviare gkrellm per renderle effettive.\n"
 
-#: ../src/gui.c:1560
+#: ../src/gui.c:1480
 #, c-format
 msgid "%d total theme alternatives"
 msgstr "%d alternative totali del tema"
 
-#: ../src/gui.c:1875 ../src/gui.c:1906 ../src/gui.c:2501
+#: ../src/gui.c:1795 ../src/gui.c:1826 ../src/gui.c:2512
 msgid "Theme"
 msgstr "Tema"
 
-#: ../src/gui.c:1879
+#: ../src/gui.c:1799
 msgid "Theme:"
 msgstr "Tema:"
 
-#: ../src/gui.c:1889
+#: ../src/gui.c:1809
 msgid "Author:"
 msgstr "Autore:"
 
-#: ../src/gui.c:1934
+#: ../src/gui.c:1854
 msgid "Track Gtk theme changes for similarly named themes"
 msgstr "Traccia i cambiamenti del tema GTK per temi con nome simile"
 
-#: ../src/gui.c:1941
+#: ../src/gui.c:1861
 msgid "Default"
 msgstr "Predefinito"
 
-#: ../src/gui.c:1956
+#: ../src/gui.c:1876
 msgid "Scale"
 msgstr "Scala"
 
-#: ../src/gui.c:1962
+#: ../src/gui.c:1882
 msgid "Fonts"
 msgstr "Fonti"
 
-#: ../src/gui.c:1965
+#: ../src/gui.c:1885
 msgid "Large font"
 msgstr "Caratteri grandi"
 
-#: ../src/gui.c:1977 ../src/gui.c:1991 ../src/gui.c:2004
+#: ../src/gui.c:1897 ../src/gui.c:1911 ../src/gui.c:1924
 msgid "Browse"
 msgstr "Naviga"
 
-#: ../src/gui.c:1979
+#: ../src/gui.c:1899
 msgid "Normal font"
 msgstr "Carattere normali"
 
-#: ../src/gui.c:1993
+#: ../src/gui.c:1913
 msgid "Small font"
 msgstr "Carattere piccolo"
 
-#: ../src/gui.c:2008
+#: ../src/gui.c:1928
 #, c-format
 msgid "Untar your theme tar files in %s/%s"
 msgstr "Estrai i file tar del tuo tema in %s/%s"
 
-#: ../src/gui.c:2017
+#: ../src/gui.c:1937
 msgid "Download themes from the GKrellM theme site at www.muhri.net"
 msgstr "Scarica temi dal sito dei temi di GKrellM www.muhri.net"
 
-#: ../src/gui.c:2311 ../src/gui.c:2499
+#: ../src/gui.c:2231 ../src/gui.c:2508
 msgid "Configuration"
 msgstr "Configurazione"
 
-#: ../src/gui.c:2339
+#: ../src/gui.c:2259
 msgid "General"
 msgstr "Generale"
 
-#: ../src/gui.c:2344
+#: ../src/gui.c:2264
 msgid "Builtins"
 msgstr "Funzionalità integrate"
 
-#: ../src/gui.c:2364 ../src/plugins.c:1721
+#: ../src/gui.c:2284 ../src/plugins.c:1721
 msgid "Plugins"
 msgstr "Funzionalità aggiunte da plugin"
 
-#: ../src/gui.c:2369
+#: ../src/gui.c:2289
 msgid "Themes"
 msgstr "Temi"
 
-#: ../src/gui.c:2374
-msgid "About"
-msgstr "Informazioni"
-
-#: ../src/gui.c:2399
+#: ../src/gui.c:2314
 msgid "Monitors"
 msgstr "Monitor"
 
-#: ../src/gui.c:2497
+#: ../src/gui.c:2404
+msgid ""
+"GKrellM is a single process stack of system monitors which supports applying "
+"themes to match its appearance to your window manager, Gtk, or any other "
+"theme."
+msgstr ""
+
+#: ../src/gui.c:2467 ../src/main.c:1827
+msgid "GKrellM"
+msgstr ""
+
+#: ../src/gui.c:2468
+msgid "About GKrellM"
+msgstr ""
+
+#: ../src/gui.c:2506
 #, fuzzy
 #| msgid "/Quit"
 msgid "Quit"
 msgstr "/Esci"
 
-#: ../src/gui.c:2502
+#: ../src/gui.c:2510
+msgid "About"
+msgstr "Informazioni"
+
+#: ../src/gui.c:2513
 msgid "Reload Theme"
 msgstr ""
 
-#: ../src/gui.c:2504
+#: ../src/gui.c:2515
 #, fuzzy
 #| msgid "Theme"
 msgid "Next Theme"
 msgstr "Tema"
 
-#: ../src/gui.c:2506
+#: ../src/gui.c:2517
 msgid "Previous Theme"
 msgstr ""
 
-#: ../src/gui.c:2508
+#: ../src/gui.c:2519
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Next Theme Alternative"
 msgstr "%d alternative totali del tema"
 
-#: ../src/gui.c:2510
+#: ../src/gui.c:2521
 #, fuzzy
 #| msgid "%d total theme alternatives"
 msgid "Previous Theme Alternative"
 msgstr "%d alternative totali del tema"
 
-#: ../src/gui.c:2512
+#: ../src/gui.c:2523
 msgid "Scale Theme Up"
 msgstr ""
 
-#: ../src/gui.c:2514
+#: ../src/gui.c:2525
 msgid "Scale Theme Down"
 msgstr ""
 
@@ -2087,10 +2023,6 @@ msgid ""
 "     0x8000  battery\n"
 "     0x20000 plugin \n"
 "\n"
-msgstr ""
-
-#: ../src/main.c:1827
-msgid "GKrellM"
 msgstr ""
 
 #: ../src/main.c:2020
@@ -2848,6 +2780,67 @@ msgstr ""
 #: ../src/sysdeps/linux.c:4083
 msgid "Use nvclock for NVIDIA GPU temperatures"
 msgstr ""
+
+#, fuzzy, c-format
+#~| msgid ""
+#~| "GKrellM %d.%d.%d%s\n"
+#~| "GNU Krell Monitors\n"
+#~| "\n"
+#~| "Copyright (c) 1999-2021 by Bill Wilson\n"
+#~| "billw@gkrellm.net\n"
+#~| "https://gkrellm.srcbox.net\n"
+#~| "\n"
+#~| "Released under the GNU General Public License"
+#~ msgid ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) %s by Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Released under the GNU General Public License"
+#~ msgstr ""
+#~ "GKrellM %d.%d.%d%s\n"
+#~ "GNU Krell Monitors\n"
+#~ "\n"
+#~ "Copyright (c) 1999-2021 di Bill Wilson\n"
+#~ "billw@gkrellm.net\n"
+#~ "https://gkrellm.srcbox.net\n"
+#~ "\n"
+#~ "Rilasciato sotto la GNU General Public License"
+
+#~ msgid ""
+#~ "Mac OS X code was contributed by:\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "and\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Codice per Mac OS X su contributo di:\n"
+#~ "Ben Hines <bhines@alumni.ucsd.edu>\n"
+#~ "and\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+#~ msgid ""
+#~ "FreeBSD system dependent code was contributed by:\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+#~ msgstr ""
+#~ "Codice dipendente da FreeBSD su contributo di:\n"
+#~ "Hajimu UMEMOTO <ume@mahoroba.org>"
+
+#~ msgid ""
+#~ "NetBSD system dependent code was contributed by:\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+#~ msgstr ""
+#~ "Codice dipendente da NetBSD su contributo di:\n"
+#~ "Anthony Mallet <anthony.mallet@useless-ficus.net>"
+
+#~ msgid ""
+#~ "Solaris system dependent code was contributed by:\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
+#~ msgstr ""
+#~ "Codice dipendente da Solaris su contributo di:\n"
+#~ "Daisuke Yabuki <dxy@acm.org>"
 
 #~ msgid "/Control/-"
 #~ msgstr "/Controllo/-"
