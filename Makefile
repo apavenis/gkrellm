@@ -305,3 +305,15 @@ msgmerge:
 
 po-check:
 	(cd po && $(MAKE) check)
+
+# Create source archive
+dist:
+	git archive --prefix=gkrellm-$(VERSION)/ -o gkrellm-$(VERSION).tar.bz2 HEAD
+
+# Create git release tag
+tag:
+	git tag -a -m "GKrellM $(VERSION)" gkrellm-$(VERSION)
+
+release:
+	! git tag -n1 gkrellm-$(VERSION) 2>&1 | grep '^gkrellm-$(VERSION)' > /dev/null
+	$(MAKE) dist tag
