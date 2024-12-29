@@ -89,7 +89,7 @@ BINMODE = 755
 #GTOP_LIBS_D = -L$(GTOP_PREFIX)/lib -lgtop -lgtop_common -lgtop_sysdeps
 #export GTOP_INCLUDE GTOP_LIBS GTOP_LIBS_D
 
-VERSION = 2.3.11
+include common.mk
 
 INSTALLROOT ?= $(DESTDIR)$(PREFIX)
 

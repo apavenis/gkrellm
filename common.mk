@@ -1,5 +1,10 @@
 # makefile variables and rules shared by both gkrellm and gkrellmd
 
+GKRELLM_VERSION_MAJOR = 2
+GKRELLM_VERSION_MINOR = 3
+GKRELLM_VERSION_PATCH = 11
+VERSION = $(GKRELLM_VERSION_MAJOR).$(GKRELLM_VERSION_MINOR).$(GKRELLM_VERSION_PATCH)
+
 ifdef CROSS
 	# enforce overriding tools for mxe cross builds (http://mxe.cc)
 	CC = $(CROSS)gcc
