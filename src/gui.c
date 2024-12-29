@@ -2455,7 +2455,7 @@ gk_show_about_dialog()
 
 	static const gchar *version = G_STRINGIFY(GKRELLM_VERSION_MAJOR) "."
 		G_STRINGIFY(GKRELLM_VERSION_MINOR) "."
-		G_STRINGIFY(GKRELLM_VERSION_REV) GKRELLM_EXTRAVERSION;
+		G_STRINGIFY(GKRELLM_VERSION_REV);
 
 	gtk_show_about_dialog(
 		GTK_WINDOW(gkrellm_get_top_window()),

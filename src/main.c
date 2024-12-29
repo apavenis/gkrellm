@@ -2193,9 +2193,8 @@ main(gint argc, gchar **argv)
 			_GK.test += 1;
 		else if (!strcmp(s, "version") || !strcmp(s, "v"))
 			{
-			g_print("%s %d.%d.%d%s\n", PACKAGE, GKRELLM_VERSION_MAJOR,
-					GKRELLM_VERSION_MINOR, GKRELLM_VERSION_REV,
-					GKRELLM_EXTRAVERSION);
+			g_print("%s %d.%d.%d\n", PACKAGE, GKRELLM_VERSION_MAJOR,
+					GKRELLM_VERSION_MINOR, GKRELLM_VERSION_REV);
 			exit(0);
 			}
 		else if (strcmp(s, "help") == 0 || strcmp(s, "h") == 0)
