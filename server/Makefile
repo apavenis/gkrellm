@@ -218,9 +218,14 @@ uninstall_windows: uninstall
 	$(RM) $(LIBDIR)/libgkrellmd.a
 
 clean:
-	$(RM) *.o *~ *.bak configure.h configure.log gkrellmd gkrellmd.exe \
+	$(RM) \
+		*.o \
 		$(SERVICE_FILE) \
-		libgkrellmd.a core
+		configure.h \
+		configure.log \
+		gkrellmd \
+		gkrellmd.exe \
+		libgkrellmd.a
 
 SYSDEPS = ../src/sysdeps/bsd-common.c ../src/sysdeps/bsd-net-open.c \
 	../src/sysdeps/darwin.c \

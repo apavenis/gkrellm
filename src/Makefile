@@ -255,8 +255,14 @@ uninstall_windows: uninstall
 	$(RM) $(LIBDIR)/libgkrellmd.a
 
 clean:
-	$(RM) *.o *~ *.bak configure.h configure.mk configure.log gkrellm gkrellm.exe \
-		libgkrellm.a sysdeps/*.o core
+	$(RM) \
+		*.o \
+		configure.h \
+		configure.log \
+		configure.mk \
+		gkrellm \
+		gkrellm.exe \
+		libgkrellm.a
 
 IMAGES = \
 	../pixmaps/frame_top.xpm \
