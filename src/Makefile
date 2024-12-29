@@ -352,7 +352,7 @@ winops-win32.o: winops-win32.c $(GKRELLM_H)
 
 win32-plugin.o: win32-plugin.c win32-plugin.h
 win32-libgkrellm.o: win32-libgkrellm.c win32-plugin.h
-win32-resource.o: win32-resource.rc win32-resource.h
+win32-resource.o: win32-resource.rc
 	$(WINDRES) $< -o $@
 
 libgkrellm.a: win32-libgkrellm.o
