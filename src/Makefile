@@ -1,5 +1,7 @@
 include ../common.mk
 
+VPATH = $(SHARED_PATH)
+
 PACKAGE ?= gkrellm
 
 INSTALLDIR ?= $(INSTALLROOT)/bin

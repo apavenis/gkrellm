@@ -40,8 +40,6 @@ STRIP ?=
 LINK_FLAGS ?= -Wl,-E
 
 SHARED_PATH = ../shared
-# Make GNU Make search for sources somewhere else as well
-VPATH = $(SHARED_PATH)
 
 %.o: %.c
 	$(CC) -c -Wall $(FLAGS) $(CFLAGS) $(CPPFLAGS) $< -o $@

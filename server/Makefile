@@ -1,5 +1,7 @@
 include ../common.mk
 
+VPATH = $(SHARED_PATH)
+
 PACKAGE_D ?= gkrellmd
 
 SINSTALLDIR ?= $(INSTALLROOT)/bin
