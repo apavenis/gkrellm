@@ -2380,6 +2380,17 @@ gkrellm_open_config_window(GkrellmMonitor *mon)
 	gtk_tree_view_set_cursor(treeview, path, NULL, FALSE);
 	}
 
+#if defined(WIN32)
+static gchar*
+gk_win32_get_executable_path()
+{
+	wchar_t module_filename[MAX_PATH];
+	if (!GetModuleFileNameW(NULL, module_filename, MAX_PATH))
+		return NULL;
+	return g_utf16_to_utf8(module_filename, -1, NULL, NULL, NULL);
+}
+#endif
+
 static void
 gk_show_about_dialog()
 	{
@@ -2457,13 +2468,21 @@ gk_show_about_dialog()
 		G_STRINGIFY(GKRELLM_VERSION_MINOR) "."
 		G_STRINGIFY(GKRELLM_VERSION_REV);
 
+#if defined(WIN32)
+	// On Windows use icon embedded into executable
+	const gchar *logo_icon_name = gk_win32_get_executable_path();
+#else
+	// On Unix use XDG icon by name
+	static const gchar *logo_icon_name = "gkrellm";
+#endif
+
 	gtk_show_about_dialog(
 		GTK_WINDOW(gkrellm_get_top_window()),
 		"authors", authors,
 		"comments", comments,
 		"copyright", copyright,
 		"license", license,
-		"logo-icon-name", "gkrellm",
+		"logo-icon-name", logo_icon_name,
 		"program-name", _("GKrellM"),
 		"title", _("About GKrellM"),
 		"translator-credits", translator_credits,
@@ -2471,6 +2490,10 @@ gk_show_about_dialog()
 		"website", "https://gkrellm.srcbox.net",
 		"wrap-license", TRUE,
 		NULL);
+
+#if defined(WIN32)
+	g_free(logo_icon_name);
+#endif
 	}
 
 static const char *ui_items_no_config = "\
