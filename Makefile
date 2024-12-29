@@ -133,7 +133,7 @@ gkrellm.pc: Makefile
 	echo 'prefix=$(INSTALLROOT)' > gkrellm.pc
 	echo 'Name: GKrellM' >> gkrellm.pc
 	echo 'Description: Extensible GTK system monitoring application' >> gkrellm.pc
-	echo 'Version: $(VERSION)' >> gkrellm.pc
+	echo 'Version: $(GKRELLM_VERSION)' >> gkrellm.pc
 	echo 'Requires: gtk+-2.0 >= 2.24' >> gkrellm.pc
 	echo 'Cflags: -I$(INCLUDEDIR)' >> gkrellm.pc
 	echo '$(GKRELLM_PC_EXTRA)' >> gkrellm.pc
@@ -308,12 +308,12 @@ po-check:
 
 # Create source archive
 dist:
-	git archive --prefix=gkrellm-$(VERSION)/ -o gkrellm-$(VERSION).tar.bz2 HEAD
+	git archive --prefix=gkrellm-$(GKRELLM_VERSION)/ -o gkrellm-$(GKRELLM_VERSION).tar.bz2 HEAD
 
 # Create git release tag
 tag:
-	git tag -a -m "GKrellM $(VERSION)" gkrellm-$(VERSION)
+	git tag -a -m "GKrellM $(GKRELLM_VERSION)" gkrellm-$(GKRELLM_VERSION)
 
 release:
-	! git tag -n1 gkrellm-$(VERSION) 2>&1 | grep '^gkrellm-$(VERSION)' > /dev/null
+	! git tag -n1 gkrellm-$(GKRELLM_VERSION) 2>&1 | grep '^gkrellm-$(GKRELLM_VERSION)' > /dev/null
 	$(MAKE) dist tag
