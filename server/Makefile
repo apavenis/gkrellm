@@ -33,7 +33,7 @@ ifeq ($(HAVE_LIBSENSORS),1)
     SENSORS_LIBS ?= -lsensors
 endif
 
-GKRELLMD_INCLUDES = gkrellmd.h $(SHARED_PATH)/log.h
+GKRELLMD_INCLUDES = gkrellmd.h gkrellmd-version.h $(SHARED_PATH)/log.h
 
 PKG_MODULES := "glib-2.0 >= 2.32" gmodule-2.0 gthread-2.0
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
@@ -224,6 +224,7 @@ clean:
 		configure.h \
 		configure.log \
 		gkrellmd \
+		gkrellmd-version.h \
 		gkrellmd.exe \
 		libgkrellmd.a
 
@@ -234,7 +235,7 @@ SYSDEPS = ../src/sysdeps/bsd-common.c ../src/sysdeps/bsd-net-open.c \
 	../src/sysdeps/openbsd.c ../src/sysdeps/sensors-common.c \
 	../src/sysdeps/solaris.c ../src/sysdeps/win32.c 
 
-GKRELLMD_H = gkrellmd.h gkrellmd-private.h $(SHARED_PATH)/log.h
+GKRELLMD_H = gkrellmd.h gkrellmd-private.h gkrellmd-version.h $(SHARED_PATH)/log.h
 
 main.o:		main.c $(GKRELLMD_H)
 monitor.o:	monitor.c $(GKRELLMD_H) 

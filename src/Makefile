@@ -41,7 +41,7 @@ DUMMY_VAR := $(shell ./configure $(CONFIGURE_ARGS))
 # pull in variables set by configure script
 include configure.mk
 
-GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h $(SHARED_PATH)/log.h
+GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h gkrellm-version.h $(SHARED_PATH)/log.h
 
 PKG_MODULES := "gtk+-2.0 >= 2.24" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
@@ -261,6 +261,7 @@ clean:
 		configure.log \
 		configure.mk \
 		gkrellm \
+		gkrellm-version.h \
 		gkrellm.exe \
 		libgkrellm.a
 
@@ -321,7 +322,7 @@ SYSDEPS_SRC = sysdeps/bsd-common.c sysdeps/bsd-net-open.c sysdeps/freebsd.c \
 	sysdeps/solaris.c sysdeps/darwin.c sysdeps/sensors-common.c \
 	sysdeps/dragonfly.c sysdeps/win32.c sysdeps/win32-sensors.c
 
-GKRELLM_H = gkrellm.h gkrellm-private.h $(SHARED_PATH)/log.h
+GKRELLM_H = gkrellm.h gkrellm-private.h gkrellm-version.h $(SHARED_PATH)/log.h
 GKRELLM_H_SYS = $(GKRELLM_H) gkrellm-public-proto.h gkrellm-sysdeps.h
 
 main.o:      main.c $(GKRELLM_H)
