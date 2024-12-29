@@ -263,7 +263,8 @@ clean:
 		gkrellm \
 		gkrellm-version.h \
 		gkrellm.exe \
-		libgkrellm.a
+		libgkrellm.a \
+		win32-resource.rc
 
 IMAGES = \
 	../pixmaps/frame_top.xpm \

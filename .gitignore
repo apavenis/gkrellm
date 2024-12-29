@@ -8,5 +8,7 @@ gkrellm.pc
 server/gkrellmd
 server/gkrellmd-version.h
 server/gkrellmd.service
+server/win32-resource.rc
 src/gkrellm
 src/gkrellm-version.h
+src/win32-resource.rc

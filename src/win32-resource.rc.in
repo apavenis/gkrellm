@@ -5,8 +5,8 @@ LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 1 VERSIONINFO
-    FILEVERSION     2,3,11,0
-    PRODUCTVERSION  0,0,0,0
+    FILEVERSION     @GKRELLM_VERSION_MAJOR@,@GKRELLM_VERSION_MINOR@,@GKRELLM_VERSION_PATCH@,0
+    PRODUCTVERSION  @GKRELLM_VERSION_MAJOR@,@GKRELLM_VERSION_MINOR@,@GKRELLM_VERSION_PATCH@,0
     FILEOS          VOS_NT_WINDOWS32
     FILETYPE        VFT_APP
 BEGIN
@@ -16,12 +16,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", ""
             VALUE "FileDescription", "GKrellM"
-            VALUE "FileVersion", "2.3.11"
+            VALUE "FileVersion", "@GKRELLM_VERSION@"
             VALUE "InternalName", "gkrellm"
             VALUE "LegalCopyright", "Copyright (C) 1999-2021 Bill Wilson"
             VALUE "OriginalFilename", "gkrellm.exe"
             VALUE "ProductName", "GKrellM"
-            VALUE "ProductVersion", "2.3.11"
+            VALUE "ProductVersion", "@GKRELLM_VERSION@"
         END
     END
     BLOCK "VarFileInfo"

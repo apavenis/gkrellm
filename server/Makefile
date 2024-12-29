@@ -226,7 +226,8 @@ clean:
 		gkrellmd \
 		gkrellmd-version.h \
 		gkrellmd.exe \
-		libgkrellmd.a
+		libgkrellmd.a \
+		win32-resource.rc
 
 SYSDEPS = ../src/sysdeps/bsd-common.c ../src/sysdeps/bsd-net-open.c \
 	../src/sysdeps/darwin.c \
