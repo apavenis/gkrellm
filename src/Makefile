@@ -321,9 +321,8 @@ SYSDEPS_SRC = sysdeps/bsd-common.c sysdeps/bsd-net-open.c sysdeps/freebsd.c \
 	sysdeps/solaris.c sysdeps/darwin.c sysdeps/sensors-common.c \
 	sysdeps/dragonfly.c sysdeps/win32.c sysdeps/win32-sensors.c
 
-GKRELLM_H = gkrellm.h gkrellm-private.h
-GKRELLM_H_SYS = gkrellm.h gkrellm-public-proto.h gkrellm-private.h \
-	gkrellm-sysdeps.h
+GKRELLM_H = gkrellm.h gkrellm-private.h $(SHARED_PATH)/log.h
+GKRELLM_H_SYS = $(GKRELLM_H) gkrellm-public-proto.h gkrellm-sysdeps.h
 
 main.o:      main.c $(GKRELLM_H)
 alerts.o:    alerts.c $(GKRELLM_H)
@@ -351,7 +350,7 @@ pixops.o:    pixops.c $(GKRELLM_H)
 client.o:    client.c $(GKRELLM_H)
 utils.o:     utils.c $(GKRELLM_H)
 sysdeps-unix.o: sysdeps-unix.c $(GKRELLM_H_SYS) $(SYSDEPS_SRC)
-log.o: $(SHARED_PATH)/log.c $(SHARED_PATH)/log.h $(GKRELLM_H)
+log.o: $(SHARED_PATH)/log.c $(GKRELLM_H)
 deprecated.o: deprecated.c $(GKRELLM_H)
 
 winops-x11.o: winops-x11.c $(GKRELLM_H)
