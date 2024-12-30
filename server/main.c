@@ -951,8 +951,11 @@ socksetup(int af)
 #ifdef IPV6_V6ONLY
 		if (r->ai_family == AF_INET6)
 			{
+#if defined(WIN32)
+			const char on = 1;
+#else
 			const int on = 1;
-
+#endif
 			if (setsockopt(*s, IPPROTO_IPV6, IPV6_V6ONLY, &on, sizeof(on)) < 0)
 				{
 				g_warning("gkrellmd: setsockopt (IPV6_V6ONLY) failed\n");
