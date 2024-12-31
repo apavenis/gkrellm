@@ -8,6 +8,7 @@ INSTALLDIR ?= $(INSTALLROOT)/bin
 MANDIR ?= $(INSTALLROOT)/share/man/man1
 MENUDIR ?= $(INSTALLROOT)/share/applications
 ICONDIR ?= $(INSTALLROOT)/share/icons
+METAINFODIR ?= $(INSTALLROOT)/share/metainfo
 
 X11_LIBS ?= -L/usr/X11R6/lib -lX11 -lSM -lICE
 MATH_LIB ?= -lm
@@ -214,6 +215,8 @@ install-data:
 	$(INSTALL) -c -m 644 gkrellm-48.png $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
 	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/64x64/apps
 	$(INSTALL) -c -m 644 gkrellm-64.png $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
+	$(INSTALL) -d -m 755 $(METAINFODIR)
+	$(INSTALL) -c -m 644 ../data/net.srcbox.gkrellm.metainfo.xml $(METAINFODIR)/
 
 uninstall-data:
 	$(RM) $(MENUDIR)/gkrellm.desktop
@@ -222,6 +225,7 @@ uninstall-data:
 	$(RM) $(ICONDIR)/hicolor/32x32/apps/gkrellm.png
 	$(RM) $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
 	$(RM) $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
+	$(RM) $(METAINFODIR)/net.srcbox.gkrellm.metainfo.xml
 
 uninstall: uninstall_bin uninstall_inc uninstall_man uninstall-data
 
