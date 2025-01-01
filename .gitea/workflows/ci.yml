@@ -14,20 +14,23 @@ jobs:
       fail-fast: false
       matrix:
         container:
-          - gkrellm-dev
-          - gkrellm-alpine
+          - gkrellm-dev # Debian
+          - gkrellm-alpine # Alpine
         build_options:
-          - without-gnutls=1
-          - without-ssl=1
-          - without-ssl=1 without-gnutls=1
-          - without-libsensors=1
+          - without-gnutls=1 all # OpenSSL only
+          - without-ssl=1 all # GnuTLS only
+          - without-ssl=1 without-gnutls=1 all # No SSL
+          - without-libsensors=1 all
+        include:
+          - container: gkrellm-mxe
+            build_options: CROSS=x86_64-w64-mingw32.shared- windows
     runs-on: ubuntu-latest
     container: git.srcbox.net/stefan/${{ matrix.container }}:latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build
-        run: make -j$(nproc) all ${{ matrix.build_options }}
+        run: make -j$(nproc) ${{ matrix.build_options }}
       - name: Dump build configuration
         run: |
           cat src/configure.log
