@@ -2470,7 +2470,7 @@ gk_show_about_dialog()
 
 #if defined(WIN32)
 	// On Windows use icon embedded into executable
-	const gchar *logo_icon_name = gk_win32_get_executable_path();
+	gchar *logo_icon_name = gk_win32_get_executable_path();
 #else
 	// On Unix use XDG icon by name
 	static const gchar *logo_icon_name = "gkrellm";
