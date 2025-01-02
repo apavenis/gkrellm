@@ -553,7 +553,7 @@ GtkTreeSelection *gkrellm_gtk_scrolled_selection(GtkTreeView *treeview,
 gchar		*gkrellm_homedir(void);
 gboolean	gkrellm_dup_string(gchar **, gchar *);
 gboolean	gkrellm_locale_dup_string(gchar **dst, gchar *src, gchar **locale);
-gchar		*gkrellm_dup_token(gchar **string, gchar *delimeters);
+gchar		*gkrellm_dup_token(gchar **string, gchar *delimiters);
 gchar		*gkrellm_make_config_file_name(gchar *, gchar *);
 gchar		*gkrellm_make_data_file_name(gchar *, gchar *);
 struct tm	*gkrellm_get_current_time(void);

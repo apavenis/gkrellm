@@ -48,12 +48,12 @@ typedef struct
     */
     void        (*gkrellmd_free_glist_and_data)(GList **list_head);
     gboolean    (*gkrellmd_getline_from_gstring)(GString **, gchar *, gint);
-    gchar *     (*gkrellmd_dup_token)(gchar **string, gchar *delimeters);
+    gchar *     (*gkrellmd_dup_token)(gchar **string, gchar *delimiters);
     gboolean    (*gkrellmd_dup_string)(gchar **dst, gchar *src);
     
     void		(*gkrellm_free_glist_and_data)(GList **list_head);
     gboolean	(*gkrellm_getline_from_gstring)(GString **, gchar *, gint);
-    gchar*      (*gkrellm_dup_token)(gchar **string, gchar *delimeters);
+    gchar*      (*gkrellm_dup_token)(gchar **string, gchar *delimiters);
     gboolean    (*gkrellm_dup_string)(gchar **dst, gchar *src);
     
     

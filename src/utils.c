@@ -66,11 +66,11 @@ any(gchar c, gchar *s)
   |  found token.  If there is no next token, return an empty dupped string
   |  (not a NULL pointer) and leave *string unchanged.
   |  Unlike strtok(): args are not modified, gkrellm_token() can be used on
-  |  constant strings, delimeter identity is not lost, and it's thread safe.
+  |  constant strings, delimiter identity is not lost, and it's thread safe.
   |  Only the caller's initial string pointer is modified.
   */
 gchar *
-gkrellm_dup_token(gchar **string, gchar *delimeters)
+gkrellm_dup_token(gchar **string, gchar *delimiters)
 	{
 	gchar			*str, *s, *delims;
 	gboolean		quoted = FALSE;
@@ -79,7 +79,7 @@ gkrellm_dup_token(gchar **string, gchar *delimeters)
 		return g_strdup("");
 
 	str = *string;
-	delims = delimeters ? delimeters : " \t\n";
+	delims = delimiters ? delimiters : " \t\n";
 	while (any(*str, delims))
 		++str;
 
