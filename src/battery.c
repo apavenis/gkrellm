@@ -1264,7 +1264,7 @@ static GkrellmMonitor	monitor_battery =
 	create_battery_tab,		/* The config tab create function	*/
 	NULL,				/* Apply the config function		*/
 
-	save_battery_config,	/* Save user conifg			*/
+	save_battery_config,	/* Save user config			*/
 	load_battery_config,	/* Load user config			*/
 	BAT_CONFIG_KEYWORD,	/* config keyword			*/
 

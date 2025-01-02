@@ -2929,7 +2929,7 @@ static GkrellmMonitor	monitor_config_sensors =
 	create_sensors_tab,	/* The config tab create function	*/
 	sensors_apply,
 
-	save_sensors_config, /* Save user conifg			*/
+	save_sensors_config, /* Save user config			*/
 	load_sensors_config, /* Load user config			*/
 	SENSOR_CONFIG_KEYWORD,	/* config keyword			*/
 

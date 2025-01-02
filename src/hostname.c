@@ -561,7 +561,7 @@ static GkrellmMonitor	monitor_host =
 	NULL,		/* The config tab create function	*/
 	NULL,		/* Instant apply */
 
-	save_host_config,	/* Save user conifg			*/
+	save_host_config,	/* Save user config			*/
 	load_host_config,	/* Load user config			*/
 	HOST_CONFIG_KEYWORD, /* config keyword			*/
 

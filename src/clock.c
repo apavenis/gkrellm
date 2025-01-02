@@ -830,7 +830,7 @@ static GkrellmMonitor	monitor_clock =
 	create_clock_tab,	/* The config tab create function	*/
 	NULL,				/* Instant apply	*/
 
-	save_clock_cal_config,	/* Save user conifg			*/
+	save_clock_cal_config,	/* Save user config			*/
 	load_clock_cal_config,	/* Load user config			*/
 	CLOCK_CONFIG_KEYWORD, /* config keyword			*/
 
@@ -869,7 +869,7 @@ static GkrellmMonitor	monitor_cal =
 	NULL,			/* The config tab create function	*/
 	NULL,			/* Apply the config function		*/
 
-	NULL,			/* Save user conifg			*/
+	NULL,			/* Save user config			*/
 	NULL,			/* Load user config			*/
 	NULL,			/* config keyword			*/
 

@@ -302,7 +302,7 @@ static GkrellmMonitor	monitor_uptime =
 	create_uptime_tab,	/* The config tab create function	*/
 	NULL, 				/* Instant config			*/
 
-	save_uptime_config,	/* Save user conifg			*/
+	save_uptime_config,	/* Save user config			*/
 	load_uptime_config,	/* Load user config			*/
 	UPTIME_CONFIG_KEYWORD, /* config keyword			*/
 

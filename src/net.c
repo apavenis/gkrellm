@@ -3274,7 +3274,7 @@ static GkrellmMonitor	monitor_net =
 	create_net_tab,		/* The config tab create function	*/
 	NULL,				/* Instant apply */
 
-	save_net_config,	/* Save user conifg			*/
+	save_net_config,	/* Save user config			*/
 	load_net_config,	/* Load user config			*/
 	NET_CONFIG_KEYWORD,	/* config keyword			*/
 
@@ -3339,7 +3339,7 @@ static GkrellmMonitor	monitor_timer =
 	NULL,				/* The config tab create function	*/
 	NULL,				/* Apply the config function		*/
 
-	NULL,				/* Save user conifg			*/
+	NULL,				/* Save user config			*/
 	NULL,				/* Load user config			*/
 	NULL,				/* config keyword			*/
 

@@ -2064,7 +2064,7 @@ static GkrellmMonitor	monitor_inet =
 	create_inet_tab,	/* The config tab create function	*/
 	NULL,				/* Instant apply	*/
 
-	save_inet_config,	/* Save user conifg			*/
+	save_inet_config,	/* Save user config			*/
 	load_inet_config,	/* Load user config			*/
 	"inet",				/* config keyword			*/
 

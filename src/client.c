@@ -1414,7 +1414,7 @@ client_monitor_setup(gchar *line)
 			break;
 			}
 		}
-	/* The client mode init work of a plugin must be defered since they
+	/* The client mode init work of a plugin must be deferred since they
 	|  aren't loaded yet.  Set up so they will can get an "available" flag.
 	*/
 	if (!found_builtin)

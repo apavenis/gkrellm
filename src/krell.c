@@ -109,7 +109,7 @@ gkrellm_update_krell(GkrellmPanel *p, GkrellmKrell *k, gulong value)
 	/* If the krell has depth, pick the frame to display as function of
 	|  ema.  Depth == 2 means display frame 0 at xnew == 0, and frame 1
 	|  everywhere else.  Depth > 2 means same thing for frame 0,
-	|  diplay frame depth - 1 at xnew == full_scale, and display other
+	|  display frame depth - 1 at xnew == full_scale, and display other
 	|  frames in between at xnew proportional to ema/full_scale.
 	*/
 	d = k->depth;

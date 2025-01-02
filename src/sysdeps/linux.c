@@ -234,7 +234,7 @@ linux_read_proc_stat(void)
 					rblk = rb1;
 					wblk = wb1;
 					}
-				/* floppys and CDroms don't show up in /proc/partitions.
+				/* floppies and cdroms don't show up in /proc/partitions.
 				*/
 				if (have_partition_stats)
 					{

@@ -1458,7 +1458,7 @@ static GkrellmMonitor	monitor_mem =
 	create_meminfo_tab, /* The config tab create function	*/
 	NULL, 				/* Instant apply */
 
-	save_meminfo_config, /* Save user conifg			*/
+	save_meminfo_config, /* Save user config			*/
 	load_meminfo_config, /* Load user config			*/
 	MEM_CONFIG_KEYWORD, /* config keyword			*/
 
@@ -1497,7 +1497,7 @@ static GkrellmMonitor	monitor_swap =
 	NULL,			/* The update function		*/
 	NULL,			/* The config tab create function	*/
 	NULL,			/* Apply the config function		*/
-	NULL,			/* Save user conifg			*/
+	NULL,			/* Save user config			*/
 	NULL,			/* Load user config			*/
 	NULL,			/* config keyword			*/
 	NULL,			/* Undef 2	*/

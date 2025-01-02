@@ -1014,7 +1014,7 @@ static GkrellmMonitor	monitor_proc =
 	create_proc_tab,	/* The config tab create function	*/
 	NULL,				/* Instant apply */
 
-	save_proc_config,	/* Save user conifg			*/
+	save_proc_config,	/* Save user config			*/
 	load_proc_config,	/* Load user config			*/
 	PROC_CONFIG_KEYWORD, /* config keyword			*/
 

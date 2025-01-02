@@ -1549,7 +1549,7 @@ static GkrellmMonitor	monitor_disk =
 	create_disk_tab,	/* The config tab create function	*/
 	NULL,				/* Instant apply */
 
-	save_disk_config,	/* Save user conifg			*/
+	save_disk_config,	/* Save user config			*/
 	load_disk_config,	/* Load user config			*/
 	DISK_CONFIG_KEYWORD, /* config keyword			*/
 

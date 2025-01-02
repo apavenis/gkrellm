@@ -158,7 +158,7 @@ typedef struct _MBMSharedSensor
 	double ssHigh;            // highest readout
 	long ssCount;             // total number of readout
 	char sspadding2[4];       // padding of 4 byte
-	long double ssTotal;      // total amout of all readouts
+	long double ssTotal;      // total amount of all readouts
 	char sspadding3[6];       // padding of 6 byte
 	double ssAlarm1;          // temp & fan: high alarm; voltage: % off;
 	double ssAlarm2;          // temp: low alarm
@@ -303,7 +303,7 @@ gkrellm_sys_sensors_mbm_init(void)
 /* ======================================================================== */
 // SpeedFan
 
-// Strucure of the shared block
+// Structure of the shared block
 #pragma pack(push, 1)
 typedef struct _SFSharedMemory
 {
@@ -435,7 +435,7 @@ gkrellm_sys_sensors_sf_init(void)
 /**
  * ucFahrenheit and ucDeltaToTjMax represent boolean values. 0 = false, 1 = true.
  * If ucFahrenheit is set, the temperature is reported in Fahrenheit.
- * If ucDeltaToTjMax is set, the temperature reported respresents the distance
+ * If ucDeltaToTjMax is set, the temperature reported represents the distance
  * from TjMax.
  *
  * Information and struct taken from

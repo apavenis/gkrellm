@@ -4276,7 +4276,7 @@ static GkrellmMonitor	monitor_mail =
 	create_mail_tab,	/* The config tab create function	*/
 	NULL,				/* Instant apply		*/
 
-	save_mail_config,	/* Save user conifg			*/
+	save_mail_config,	/* Save user config			*/
 	load_mail_config,	/* Load user config			*/
 	"mail",				/* config keyword			*/
 

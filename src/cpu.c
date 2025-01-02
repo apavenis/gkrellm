@@ -1529,7 +1529,7 @@ static GkrellmMonitor	monitor_cpu =
 	create_cpu_tab,		/* The config tab create function	*/
 	NULL,				/* Apply the config function		*/
 
-	save_cpu_config,	/* Save user conifg			*/
+	save_cpu_config,	/* Save user config			*/
 	load_cpu_config,	/* Load user config			*/
 	CPU_CONFIG_KEYWORD,	/* config keyword			*/
 

@@ -930,7 +930,7 @@ swapmode(unsigned long long *retavail, unsigned long long *retfree)
 		 * blocks from the next, and so on up to nswap blocks.
 		 *
 		 * The list of free space joins adjacent free blocks,
-		 * ignoring device boundries.  If we want to keep track
+		 * ignoring device boundaries.  If we want to keep track
 		 * of this information per device, we'll just have to
 		 * extract it ourselves.
 		 */

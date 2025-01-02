@@ -2598,7 +2598,7 @@ static GkrellmMonitor	monitor_fs =
 	fs_tab_create,		/* The config tab create function	*/
 	NULL,				/* Instant config */
 
-	fs_config_save,		/* Save user conifg			*/
+	fs_config_save,		/* Save user config			*/
 	fs_config_load,		/* Load user config			*/
 	FS_CONFIG_KEYWORD,	/* config keyword			*/
 
