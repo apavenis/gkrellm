@@ -112,7 +112,6 @@ static void
 load_font(const gchar *font_string, PangoFontDescription **gk_font, const gchar *fallback_font)
 	{
 	PangoFontDescription	*font_desc = NULL;
-	gint		i;
 
 	if (font_string)
 		font_desc = pango_font_description_from_string(font_string);
