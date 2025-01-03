@@ -40,7 +40,7 @@ and touch up fuzzy translations.
 4) Make and install GKrellM with i18n enabled
 ---------------------------------------------
 If make is run from this directory instead of the top level dir, you must
-explicitely enable i18n in all the below examples by adding enable_nls=1
+explicitly enable i18n in all the below examples by adding enable_nls=1
 to the make command:
 
 	make enable_nls=1

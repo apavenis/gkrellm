@@ -192,7 +192,7 @@ GKrellM Changelog
 	  o Ville Skytta patch: add gcrypt.h for mail monitor gnutls support.
 	  o Add test for "charged" when checking linux battery charging state.
 	  o Stop pumping extra "float_factor" lines into user-config.
-	  o Add omitted substition variables: $L for disk, $H for some others.
+	  o Add omitted substitution variables: $L for disk, $H for some others.
 	  o make fs monitor panels adjust height according to changes in text
 	    extents with panel format string Pango markup changes (and fs
 	    labels can now use markup).
@@ -422,7 +422,7 @@ GKrellM Changelog
 	* Minimize Pango drawing to get CPU usage down:
 	  1) Draw chart text on a caching text layer.
 	  2) Add a "scroll text" api to text decals where a Pango string is
-	     drawn on a pixmap which can be srolled by setting the decal offset.
+	     drawn on a pixmap which can be scrolled by setting the decal offset.
 	  See the plugins and themes changelog for more info.
 	* linux.c reads temperatures from the hddtemp daemon so disk temperature
 	  display can be consistent with other sensors (and detected by gkrellmd).
@@ -919,7 +919,7 @@ I got a very needed translation update just after releasing 2.1.7:
 	* Battery monitor can display multiple batteries.
 	* Cleaned up some theme scaling rough edges:  Margins are scaled.  Panel
 	  background borders are scaled.  Krell yoff values from gkrellmrc are
-	  scaled (yoff values set programatically are not).
+	  scaled (yoff values set programmatically are not).
 	* Bill Nalen <nalenb--at--towers.com> Windows changes:
 	  Changed system tray icon response for left mouse button.
 	* Bugfixes:
@@ -1091,7 +1091,7 @@ I got a very needed translation update just after releasing 2.1.7:
 	* David Bustos <bustos--at--caltech.edu> patched solaris.c so Solaris version
 	  will compile.  Also changes in server directory so gkrellmd will compile
 	  under Solaris.
-	* Translation uprades to 2.0.0 strings and utf-8:
+	* Translation upgrades to 2.0.0 strings and utf-8:
 	  o fr.po from Jerome UZEL <jerome.uzel--at--wanadoo.fr>
 
 2.0.0-pre1.1 Wed Jul 31, 2002
@@ -1102,7 +1102,7 @@ I got a very needed translation update just after releasing 2.1.7:
 	* Initialized sysdeps/darwin.c
 	* Fixed sysdeps/gtop.c so gtop version can compile.
 	* Makefile updates and no more Makefile links.
-	* Translation uprades to 2.0.0 strings and utf-8:
+	* Translation upgrades to 2.0.0 strings and utf-8:
 	  o pl.po from Przemyslaw Sulek <pbs--at--linux.net.pl>
 	  o sl.po from Simon Cahuk <simon.cahuk--at--uni-mb.si>
 	  o sv.po from Christian Rose <menthos--at--menthos.com>
@@ -1639,7 +1639,7 @@ I got a very needed translation update just after releasing 2.1.7:
 	* Added gravity to plugin placement so multiple plugins requesting
 	  placement at the same location can have more placement control.
 	* Bugfixes:
-	  o hostname visiblity did not stick.
+	  o hostname visibility did not stick.
 	  o `libgtop-config --libs` for libgtop-1.1.2.1-solaris at least does not
 	    provide -lXau for some reason, so added it to Makefile.
 	  o fs/mem/swap format strings yielding string widths less than 1/3 decal
@@ -1735,7 +1735,7 @@ I got a very needed translation update just after releasing 2.1.7:
 0.9.7 Thu Mar 23, 2000
 	* Added -m2 option so 2 button mice can side frame shut with left button.
 	  Also, middle and right buttons now open/shut secondary FS monitors,
-	  toggle the inet charts, and toggle tha apm display.
+	  toggle the inet charts, and toggle the apm display.
 	* Patch from Jason Kasper <j_dot_kasper--at--usa.net>: Added option to run
 	  in withdrawn mode for the Blackbox slit.
 	* Theme alternatives: themes can have multiple alternate image sets
@@ -1975,7 +1975,7 @@ I got a very needed translation update just after releasing 2.1.7:
 	* New demonstration theme: small
 
 0.5.3	Sun Jul 25
-	* Changed names of backgound images to make their purpose more clear.
+	* Changed names of background images to make their purpose more clear.
 	* Fixed register_new_interface() bug which created a bogus PPP monitor
 	  when dummy or lo interfaces were present in /proc/dev/route.
 
