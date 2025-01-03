@@ -2,6 +2,7 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+- Use a sans-serif font and slightly bigger font sizes by default
 - Add native GnuTLS support mail check via SSL/TLS and require GnuTLS 3.3 or newer (#29)
 - Add and install a systemd service unit for gkrellmd
 - Install gkrellmd configuration file in standard "install" make target

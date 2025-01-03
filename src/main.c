@@ -101,31 +101,6 @@ static gboolean	no_transparency,
 
 static void		apply_frame_transparency(gboolean force);
 
-
-#define	N_FALLBACK_FONTS	3
-
-static gchar	*fail_large_font[N_FALLBACK_FONTS] =
-{
-"Serif 10",
-"Ariel 10",
-"fixed"
-};
-
-static gchar	*fail_normal_font[N_FALLBACK_FONTS] =
-{
-"Serif 9",
-"Ariel 9",
-"fixed"
-};
-
-static gchar	*fail_small_font[N_FALLBACK_FONTS] =
-{
-"Serif 8",
-"Ariel 8",
-"fixed"
-};
-
-
 static gchar	*intro_msg =
 N_(	"You can configure your monitors by right clicking on\n"
 	"the top frame of GKrellM or by hitting the F1 key\n"
@@ -134,25 +109,21 @@ N_(	"You can configure your monitors by right clicking on\n"
 
 
 static void
-load_font(gchar *font_string, PangoFontDescription **gk_font,
-				gchar **fallback_fonts)
+load_font(const gchar *font_string, PangoFontDescription **gk_font, const gchar *fallback_font)
 	{
 	PangoFontDescription	*font_desc = NULL;
 	gint		i;
 
 	if (font_string)
 		font_desc = pango_font_description_from_string(font_string);
-	gkrellm_debug(DEBUG_GUI, "load_font: %s %p\n", font_string, font_desc);
+	gkrellm_debug(DEBUG_GUI, "load_font: %s => %p\n", font_string, font_desc);
 
 	if (!font_desc)
 		{
-		for (i = 0; !font_desc && i < N_FALLBACK_FONTS; ++i)
-			{
-			font_desc = pango_font_description_from_string(fallback_fonts[i]);
-			gkrellm_debug(DEBUG_GUI, "load_font trying fallback: %s\n",
-						fallback_fonts[i]);
-			}
+		font_desc = pango_font_description_from_string(fallback_font);
+		gkrellm_debug(DEBUG_GUI, "load_font fallback: %s => %p\n", fallback_font, font_desc);
 		}
+
 	if (*gk_font)
 		pango_font_description_free(*gk_font);
 	*gk_font = font_desc;
@@ -161,9 +132,9 @@ load_font(gchar *font_string, PangoFontDescription **gk_font,
 static void
 setup_fonts(void)
 	{
-	load_font(_GK.large_font_string, &_GK.large_font, fail_large_font);
-	load_font(_GK.normal_font_string, &_GK.normal_font, fail_normal_font);
-	load_font(_GK.small_font_string, &_GK.small_font, fail_small_font);
+	load_font(_GK.large_font_string, &_GK.large_font, "Sans 11");
+	load_font(_GK.normal_font_string, &_GK.normal_font, "Sans 10");
+	load_font(_GK.small_font_string, &_GK.small_font, "Sans 9");
 	if (!_GK.large_font || !_GK.normal_font || !_GK.small_font)
 		{
 		g_print(_("Error: Could not load all fonts.\n"));
