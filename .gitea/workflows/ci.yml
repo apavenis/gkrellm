@@ -26,6 +26,8 @@ jobs:
             build_options: CROSS=x86_64-w64-mingw32.shared- windows
     runs-on: ubuntu-latest
     container: git.srcbox.net/stefan/${{ matrix.container }}:latest
+    env:
+      CFLAGS: "-std=gnu99 -Werror -Wno-unused-result"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
