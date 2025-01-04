@@ -1,7 +1,7 @@
 #include "windows.h"
 
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
-105 ICON "gkrellm.ico"
+105 ICON "../data/icons/gkrellm.ico"
 
 LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
 1 VERSIONINFO

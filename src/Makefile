@@ -204,17 +204,17 @@ uninstall_man:
 
 install-data:
 	$(INSTALL) -d -m 755 $(MENUDIR)
-	$(INSTALL) -c -m 644 gkrellm.desktop $(MENUDIR)/
+	$(INSTALL) -c -m 644 ../data/gkrellm.desktop $(MENUDIR)/
 	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/16x16/apps
-	$(INSTALL) -c -m 644 gkrellm-16.png $(ICONDIR)/hicolor/16x16/apps/gkrellm.png
+	$(INSTALL) -c -m 644 ../data/icons/16/gkrellm.png $(ICONDIR)/hicolor/16x16/apps/
 	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/24x24/apps
-	$(INSTALL) -c -m 644 gkrellm-24.png $(ICONDIR)/hicolor/24x24/apps/gkrellm.png
+	$(INSTALL) -c -m 644 ../data/icons/24/gkrellm.png $(ICONDIR)/hicolor/24x24/apps/
 	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/32x32/apps
-	$(INSTALL) -c -m 644 gkrellm-32.png $(ICONDIR)/hicolor/32x32/apps/gkrellm.png
+	$(INSTALL) -c -m 644 ../data/icons/32/gkrellm.png $(ICONDIR)/hicolor/32x32/apps/
 	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/48x48/apps
-	$(INSTALL) -c -m 644 gkrellm-48.png $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
+	$(INSTALL) -c -m 644 ../data/icons/48/gkrellm.png $(ICONDIR)/hicolor/48x48/apps/
 	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/64x64/apps
-	$(INSTALL) -c -m 644 gkrellm-64.png $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
+	$(INSTALL) -c -m 644 ../data/icons/64/gkrellm.png $(ICONDIR)/hicolor/64x64/apps/
 	$(INSTALL) -d -m 755 $(METAINFODIR)
 	$(INSTALL) -c -m 644 ../data/net.srcbox.gkrellm.metainfo.xml $(METAINFODIR)/
 
