@@ -216,7 +216,7 @@ install-data:
 	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/64x64/apps
 	$(INSTALL) -c -m 644 ../data/icons/64/gkrellm.png $(ICONDIR)/hicolor/64x64/apps/
 	$(INSTALL) -d -m 755 $(METAINFODIR)
-	$(INSTALL) -c -m 644 ../data/net.srcbox.gkrellm.metainfo.xml $(METAINFODIR)/
+	$(INSTALL) -c -m 644 ../data/net.srcbox.gkrellm.GKrellM.metainfo.xml $(METAINFODIR)/
 
 uninstall-data:
 	$(RM) $(MENUDIR)/gkrellm.desktop
@@ -225,7 +225,7 @@ uninstall-data:
 	$(RM) $(ICONDIR)/hicolor/32x32/apps/gkrellm.png
 	$(RM) $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
 	$(RM) $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
-	$(RM) $(METAINFODIR)/net.srcbox.gkrellm.metainfo.xml
+	$(RM) $(METAINFODIR)/net.srcbox.gkrellm.GKrellM.metainfo.xml
 
 uninstall: uninstall_bin uninstall_inc uninstall_man uninstall-data
 
