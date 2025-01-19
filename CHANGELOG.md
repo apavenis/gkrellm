@@ -1,5 +1,8 @@
 # GKrellM Changelog
 
+## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
+
+
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
 - Use a sans-serif font and slightly bigger font sizes by default
