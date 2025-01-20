@@ -116,19 +116,11 @@ endif
 
 # Darwin target for systems that still have libkvm
 darwin: 
-ifeq ($(HAVE_SSL),1)
 	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellm
-else
-	$(MAKE) \
-		EXTRAOBJS= \
-		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm -lmd5" \
-		LINK_FLAGS="-Wl,-bind_at_load" \
-		gkrellm
-endif
 
 # Mac OS X target with X11-based Gtk+
 darwin9: 
