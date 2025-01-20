@@ -2,6 +2,7 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+- Fix gkrellm build on glib < 2.68
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
