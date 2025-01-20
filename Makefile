@@ -160,8 +160,8 @@ install_gkrellm.pc: gkrellm.pc
 
 install_darwin install_darwin9 install_macosx: install_gkrellm.pc
 	(cd po && ${MAKE} install)
-	(cd src && ${MAKE} install)
-	(cd server && ${MAKE} install)
+	(cd src && ${MAKE} install_macosx)
+	(cd server && ${MAKE} install_macosx)
 
 install_freebsd: install_gkrellm.pc
 	(cd po && ${MAKE} install)

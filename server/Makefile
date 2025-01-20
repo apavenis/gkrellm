@@ -188,24 +188,27 @@ uninstall_cfg:
 
 uninstall: uninstall_bin uninstall_inc uninstall_man uninstall_cfg uninstall-service
 
+# install rules common to all unix systems
+install_unix: install_bin install_inc install_man install_cfg
+
 install_darwin install_darwin9 install_macosx:
-	$(MAKE) install
+	$(MAKE) install_unix
 
 install_freebsd:
-	$(MAKE) install
+	$(MAKE) install_unix
 	chgrp kmem $(SINSTALLDIR)/$(PACKAGE_D)
 	chmod g+s $(SINSTALLDIR)/$(PACKAGE_D)
 
 install_netbsd:
-	$(MAKE) SMANDIR="$(INSTALLROOT)/man/man1" install
+	$(MAKE) SMANDIR="$(INSTALLROOT)/man/man1" install_unix
 
 install_openbsd:
-	$(MAKE) install
+	$(MAKE) install_unix
 	chgrp kmem $(SINSTALLDIR)/$(PACKAGE_D)
 	chmod g+sx $(SINSTALLDIR)/$(PACKAGE_D)
 
 install_solaris:
-	$(MAKE) install INSTALL=/usr/ucb/install
+	$(MAKE) INSTALL=/usr/ucb/install install_unix
 	chgrp sys $(SINSTALLDIR)/$(PACKAGE_D)
 	chmod g+s $(SINSTALLDIR)/$(PACKAGE_D)  
 
