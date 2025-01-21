@@ -9,7 +9,7 @@
 - Use a sans-serif font and slightly bigger font sizes by default
 - Add native GnuTLS support mail check via SSL/TLS and require GnuTLS 3.3 or newer (#29)
 - Add and install a systemd service unit for gkrellmd
-- Install gkrellmd configuration file in standard "install" make target
+- Install gkrellmd configuration file in standard `make install` target
 - Require and always use `getaddrinfo()` function. In a previous release this
   was already done on Linux. Now it also applies to other platforms like BSD,
   macOS, Solaris and Windows.
