@@ -12,3 +12,7 @@ indent_style = tab
 [*.{html,md,xml,yaml,yml}]
 indent_size = 2
 indent_style = space
+
+[meson{.format,.build,.options}]
+indent_size = 2
+indent_style = space
