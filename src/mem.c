@@ -202,7 +202,7 @@ force_meminfo_update(void)
 	return force;
 	}
 
-static gint
+static void
 format_meminfo_data(MeminfoMeter *mm, gchar *src_string, gchar *buf, gint size)
 	{
 	gulong		t, u, f, ur, fr;
@@ -211,11 +211,11 @@ format_meminfo_data(MeminfoMeter *mm, gchar *src_string, gchar *buf, gint size)
 	gboolean	raw;
 
 	if (!buf || size < 1)
-		return -1;
+		return;
 	--size;
 	*buf = '\0';
 	if (!src_string)
-		return -1;
+		return;
 	label = mm->label;
 	t = MEG(mm->total);
 	u = MEG(mm->used);
@@ -291,7 +291,6 @@ format_meminfo_data(MeminfoMeter *mm, gchar *src_string, gchar *buf, gint size)
 		buf += len;
 		}
 	*buf = '\0';
-	return t + u + 1;		/* A way to know if decal text changed. */
 	}
 
 static gint
