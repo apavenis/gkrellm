@@ -566,8 +566,8 @@ gkrellm_motion(GtkWidget *widget, GdkEventMotion *ev, gpointer data)
 void
 gkrellm_menu_popup(void)
 	{
-            gtk_menu_popup(GTK_MENU(gtk_ui_manager_get_widget(ui_manager, "/popup")), NULL, NULL, NULL, NULL,
-					0, gtk_get_current_event_time());
+	gtk_menu_popup(GTK_MENU(gtk_ui_manager_get_widget(ui_manager, "/popup")),
+		NULL, NULL, NULL, NULL, 0, gtk_get_current_event_time());
 	}
 
 static void

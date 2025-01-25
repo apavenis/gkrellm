@@ -1732,19 +1732,27 @@ gkrellm_net_save_data(void)
 
 		fputs("[daily]\n", f);
 		for (i = 0; i < N_DAY_STATS; ++i)
+			{
 			fprintf(f, "\"%s\" %.0f %.0f %d\n", net->day_stats[i].date,
 					net->day_stats[i].rx, net->day_stats[i].tx,
 					net->day_stats[i].connect_time);
+			}
+
 		fputs("[weekly]\n", f);
 		for (i = 0; i < N_WEEK_STATS; ++i)
+			{
 			fprintf(f, "\"%s\" %.0f %.0f %d\n", net->week_stats[i].date,
 					net->week_stats[i].rx, net->week_stats[i].tx,
 					net->week_stats[i].connect_time);
+			}
+
 		fputs("[monthly]\n", f);
-			for (i = 0; i < N_MONTH_STATS; ++i)
-		fprintf(f, "\"%s\" %.0f %.0f %d\n", net->month_stats[i].date,
+		for (i = 0; i < N_MONTH_STATS; ++i)
+			{
+			fprintf(f, "\"%s\" %.0f %.0f %d\n", net->month_stats[i].date,
 					net->month_stats[i].rx, net->month_stats[i].tx,
 					net->month_stats[i].connect_time);
+			}
 		fclose(f);
 		}
 	}

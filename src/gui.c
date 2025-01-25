@@ -1541,9 +1541,8 @@ gkrellm_load_theme_config(void)
 				{
 				if (*s == '/' || s[1] == ':')
 					_GK.theme_path = g_strdup(s);
-			  	else
-					_GK.theme_path = g_strdup_printf("%s/%s/%s",
-							gkrellm_homedir(), GKRELLM_THEMES_DIR, s);
+				else
+					_GK.theme_path = g_strdup_printf("%s/%s/%s", gkrellm_homedir(), GKRELLM_THEMES_DIR, s);
 				}
 			for (i = 0; fgets(buf, sizeof(buf), f); ++i)
 				{

@@ -527,7 +527,7 @@ sensor_read_temperature(Sensor *sensor, gfloat *temp, gchar *units)
 		{
 		if (show_units)
 			*units = units_fahrenheit ? 'F':'C';
-	   	else
+		else
 			*units = '\0';
 		}
 	if (sensor)

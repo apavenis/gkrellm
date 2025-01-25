@@ -307,8 +307,8 @@ draw_decal_label(MeminfoMeter *mm, gint draw_to_screen)
 		gkrellm_decal_text_set_offset(d, mm->x_label, 0);
 		gkrellm_draw_decal_text(mm->panel, d, mm->label, 0);
 		}
-    else
-        {
+	else
+		{
 		ts_save = d->text_style;
 		d->text_style = *gkrellm_meter_alt_textstyle(mm->style_id);
 
