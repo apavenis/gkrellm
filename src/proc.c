@@ -35,9 +35,6 @@
 #include "gkrellm-private.h"
 #include "gkrellm-sysdeps.h"
 
-#include <math.h>
-
-
 typedef struct
 	{
 	gchar			*panel_label;
