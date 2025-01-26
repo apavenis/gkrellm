@@ -1,9 +1,8 @@
 # Makefile for locale directory
 
 PACKAGE ?= gkrellm
-CWD = po
 MSGFMT = msgfmt
-SUB_DIRS = 
+
 FILES_PO:=$(wildcard *.po)
 FILES_MO:=$(FILES_PO:.po=.mo)
 
@@ -18,10 +17,8 @@ do_nls:=1
 endif
 
 ifeq ($(do_nls),1)
-all: mo-files
 
-mo-files: $(FILES_MO)
-
+all: $(FILES_MO)
 
 messages:
 	xgettext -k_ -kN_ ../src/*.c ../src/sysdeps/*.c -o gkrellm.pot
@@ -56,14 +53,15 @@ messages:
 
 merge:
 
+check:
+
 install:
 
 uninstall:
 
 endif
 
-
 clean:
 	$(RM) $(FILES_MO)
 
-.PHONY: update install uninstall
+.PHONY: all messages merge check install uninstall clean
