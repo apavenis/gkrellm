@@ -148,7 +148,7 @@ uninstall:
 	(cd server && ${MAKE} uninstall)
 	$(RM) $(PKGCONFIGDIR)/gkrellm.pc
 
-install_gkrellm.pc: gkrellm.pc
+install_gkrellm.pc:
 	$(INSTALL) -d $(PKGCONFIGDIR)
 	$(INSTALL) -m $(INCLUDEMODE) -c gkrellm.pc $(PKGCONFIGDIR)
 
