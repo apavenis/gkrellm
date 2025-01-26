@@ -37,7 +37,6 @@ check:
 		done
 
 install:
-	$(MAKE) all
 	for f in $(FILES_MO) ; do mkdir -p \
 		$(INSTALL_PREFIX)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES ; \
 		cp $$f $(INSTALL_PREFIX)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES/$(PACKAGE).mo ; done
