@@ -22,8 +22,10 @@ endif
 export CC
 export PKG_CONFIG
 
-PREFIX ?= /usr/local
 INSTALLROOT ?= $(DESTDIR)$(PREFIX)
+ifeq ($(INSTALLROOT),)
+	INSTALLROOT = /usr/local
+endif
 
 BINMODE ?= 755
 BINEXT ?=

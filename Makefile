@@ -91,12 +91,6 @@ BINMODE = 755
 
 include common.mk
 
-INSTALLROOT ?= $(DESTDIR)$(PREFIX)
-
-ifeq ($(INSTALLROOT),)
-	INSTALLROOT = /usr/local
-endif
-
 INSTALLDIR = $(INSTALLROOT)/bin
 SINSTALLDIR ?= $(INSTALLDIR)
 MANDIR ?= $(INSTALLROOT)/share/man/man1
