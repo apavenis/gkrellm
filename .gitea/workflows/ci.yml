@@ -13,27 +13,51 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        container:
-          - gkrellm-dev # Debian
-          - gkrellm-alpine # Alpine
-        build_options:
-          - without-gnutls=1 all # OpenSSL only
-          - without-ssl=1 all # GnuTLS only
-          - without-ssl=1 without-gnutls=1 all # No SSL
-          - without-libsensors=1 all
         include:
-          - container: gkrellm-mxe
-            build_options: CROSS=x86_64-w64-mingw32.shared- windows
+          - name: alpine-openssl
+            container: gkrellm-alpine:3.20
+            build_args: without-gnutls=1 all
+
+          - name: alpine-gnutls
+            container: gkrellm-alpine:3.20
+            build_args: without-ssl=1 all
+
+          - name: debian-openssl
+            container: gkrellm-debian:bookworm
+            build_args: without-gnutls=1 all
+            install_args: install
+
+          - name: debian-gnutls
+            container: gkrellm-debian:bookworm
+            build_args: without-ssl=1 all
+
+          - name: debian-nossl
+            container: gkrellm-debian:bookworm
+            build_args: without-ssl=1 without-gnutls=1 all
+
+          - name: windows
+            container: gkrellm-mxe:latest
+            build_args: CROSS=x86_64-w64-mingw32.shared- windows
+            install_args: CROSS=x86_64-w64-mingw32.shared- install_windows
+
     runs-on: ubuntu-latest
-    container: git.srcbox.net/stefan/${{ matrix.container }}:latest
+    container: git.srcbox.net/stefan/${{ matrix.container }}
     env:
       CFLAGS: "-std=gnu99 -Werror -Wno-unused-result"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Build
-        run: make -j$(nproc) ${{ matrix.build_options }}
-      - name: Dump build configuration
-        run: |
-          cat src/configure.log
-          cat src/configure.h
+        run: make -j$(nproc) ${{ matrix.build_args }}
+
+      - name: Install
+        if: ${{ matrix.install_args }}
+        run: make DESTDIR=/tmp/dist PREFIX=/gkrellm ${{ matrix.install_args }}
+
+      - name: Upload Installation
+        if: ${{ matrix.install_args }}
+        uses: christopherhx/gitea-upload-artifact@v4
+        with:
+          name: gkrellm-${{ matrix.name }}
+          path: /tmp/dist
