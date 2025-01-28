@@ -1,5 +1,7 @@
 # Makefile for locale directory
 
+include ../common.mk
+
 PACKAGE ?= gkrellm
 MSGFMT = msgfmt
 
@@ -9,14 +11,7 @@ FILES_MO:=$(FILES_PO:.po=.mo)
 LOCALEDIR ?= /usr/share/locale
 MSGFMT_OPT ?= -f -v -o
 
-ifeq ($(enable_nls),yes)
-do_nls:=1
-endif
 ifeq ($(enable_nls),1)
-do_nls:=1
-endif
-
-ifeq ($(do_nls),1)
 
 all: $(FILES_MO)
 

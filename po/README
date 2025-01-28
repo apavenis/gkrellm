@@ -8,7 +8,7 @@ In the gkrellm po directory, create the .po template (.pot):
 
 	xgettext -k_ -kN_  ../src/*.c  ../src/sysdeps/*.c -o gkrellm.pot
 or
-	make enable_nls=1 messages
+	make messages
 
 
 2) Update or create .po files
@@ -18,7 +18,7 @@ If there are any existing translations, XX.po files, then merge them:
 	msgmerge --no-fuzzy-matching XX.po  gkrellm.pot > XX.po.new
 	mv XX.po.new XX.po
 or
-	make enable_nls=1 merge
+	make merge
 
 or, if this is a new translation, copy the template:
 
@@ -39,21 +39,15 @@ and touch up fuzzy translations.
 
 4) Make and install GKrellM with i18n enabled
 ---------------------------------------------
-If make is run from this directory instead of the top level dir, you must
-explicitly enable i18n in all the below examples by adding enable_nls=1
-to the make command:
+Build as usual with
 
-	make enable_nls=1
+	make all
 
 And for the install step:
 
-	make install enable_nls=1
+	make install
 
-i18n will be automatically enabled when make is run from the top level dir.
-
-
-In either case, a make install will for each XX.po file create a XX.mo file
-and copy it to:
+A make install will for each XX.po file create a XX.mo file and copy it to:
 
 	$LOCALEDIR/XX/LC_MESSAGES/gkrellm.mo
 

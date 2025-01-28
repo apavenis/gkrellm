@@ -66,9 +66,6 @@ endif
 ifeq ($(enable_nls),1)
     FLAGS += -DENABLE_NLS -DLOCALEDIR=\"$(LOCALEDIR)\"
 endif
-ifeq ($(enable_nls),yes)
-    FLAGS += -DENABLE_NLS -DLOCALEDIR=\"$(LOCALEDIR)\"
-endif
 
 ifneq ($(PACKAGE_D),gkrellmd)
     FLAGS += -DPACKAGE_D=\"$(PACKAGE_D)\"

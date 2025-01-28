@@ -10,6 +10,8 @@
   This is not a recommended installation way. Package builders are advised to always
   set PREFIX during build for the installation prefix and only use DESTDIR for
   installing into a packaging/staging area.
+- Fix enabling i18n support in make rules by default. Ensure that
+  `make enable_nls=0` disables i18n during build and installation.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 

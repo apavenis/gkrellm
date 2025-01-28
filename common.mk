@@ -48,6 +48,8 @@ LINK_FLAGS ?= -Wl,-E
 
 SHARED_PATH = ../shared
 
+enable_nls ?= 1
+
 %.o: %.c
 	$(CC) -c -Wall $(FLAGS) $(CFLAGS) $(CPPFLAGS) $< -o $@
 
