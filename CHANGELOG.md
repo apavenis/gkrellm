@@ -4,6 +4,12 @@
 
 - Fix gkrellm build on glib < 2.68
 - Do not install systemd service file in macOS, *BSD and Solaris install targets
+- Fix `make install` building some but not all files. The install targets should
+  now only copy files and create directories.
+- Fix regression which made `make install DESTDIR=/foo` install into `/foo/usr/local/`.
+  This is not a recommended installation way. Package builders are advised to always
+  set PREFIX during build for the installation prefix and only use DESTDIR for
+  installing into a packaging/staging area.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
