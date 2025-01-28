@@ -58,13 +58,13 @@ BINMODE = 755
 #------------------
 #SYS_LIBS=-lkvm
 #EXTRAOBJS =
-#MANDIR = $(INSTALLROOT)/man/man1
+#MANDIR = $(PREFIX)/man/man1
 
 # NetBSD
 #------------------
 #SYS_LIBS=-lkvm -lpthread
 #EXTRAOBJS =
-#MANDIR = $(INSTALLROOT)/man/man1
+#MANDIR = $(PREFIX)/man/man1
 
 # OpenBSD
 #------------------
@@ -91,24 +91,11 @@ BINMODE = 755
 
 include common.mk
 
-INSTALLDIR = $(INSTALLROOT)/bin
-SINSTALLDIR ?= $(INSTALLDIR)
-MANDIR ?= $(INSTALLROOT)/share/man/man1
-SMANDIR ?= $(MANDIR)
-MANMODE = 644
-MANDIRMODE = 755
-INCLUDEDIR = $(INSTALLROOT)/include
-INCLUDEMODE = 644
-INCLUDEDIRMODE = 755
 INSTALL ?= $(shell which install)
-PKGCONFIGDIR ?= $(INSTALLROOT)/lib/pkgconfig
-LOCALEDIR ?= $(INSTALLROOT)/share/locale
 
 OS_RELEASE=$(shell uname -r)
 
 export SYS_LIBS EXTRAOBJS BINMODE
-export INSTALLDIR SINSTALLDIR INCLUDEDIR INCLUDEMODE INCLUDEDIRMODE LOCALEDIR
-export MANDIR SMANDIR MANDIRMODE MANMODE
 export OS_RELEASE
 
 debug=0
@@ -122,7 +109,7 @@ all gkrellm: gkrellm.pc
 	(cd server && ${MAKE} all)
 
 gkrellm.pc: Makefile
-	echo 'prefix=$(INSTALLROOT)' > gkrellm.pc
+	echo 'prefix=$(PREFIX)' > gkrellm.pc
 	echo 'Name: GKrellM' >> gkrellm.pc
 	echo 'Description: Extensible GTK system monitoring application' >> gkrellm.pc
 	echo 'Version: $(GKRELLM_VERSION)' >> gkrellm.pc
@@ -147,8 +134,8 @@ uninstall:
 	$(RM) $(PKGCONFIGDIR)/gkrellm.pc
 
 install_gkrellm.pc:
-	$(INSTALL) -d $(PKGCONFIGDIR)
-	$(INSTALL) -m $(INCLUDEMODE) -c gkrellm.pc $(PKGCONFIGDIR)
+	$(INSTALL) -d $(DESTDIR)$(PKGCONFIGDIR)
+	$(INSTALL) -m $(INCLUDEMODE) -c gkrellm.pc $(DESTDIR)$(PKGCONFIGDIR)
 
 install_darwin install_darwin9 install_macosx: install_gkrellm.pc
 	(cd po && ${MAKE} install)

@@ -4,11 +4,9 @@ VPATH = $(SHARED_PATH)
 
 PACKAGE ?= gkrellm
 
-INSTALLDIR ?= $(INSTALLROOT)/bin
-MANDIR ?= $(INSTALLROOT)/share/man/man1
-MENUDIR ?= $(INSTALLROOT)/share/applications
-ICONDIR ?= $(INSTALLROOT)/share/icons
-METAINFODIR ?= $(INSTALLROOT)/share/metainfo
+MENUDIR ?= $(PREFIX)/share/applications
+ICONDIR ?= $(PREFIX)/share/icons
+METAINFODIR ?= $(PREFIX)/share/metainfo
 
 X11_LIBS ?= -L/usr/X11R6/lib -lX11 -lSM -lICE
 MATH_LIB ?= -lm
@@ -170,51 +168,51 @@ install-strip:
 	$(MAKE) STRIP="-s" install
 
 install_bin:
-	$(INSTALL) -d -m $(INSTALLDIRMODE) $(INSTALLDIR)
-	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE)$(BINEXT) $(INSTALLDIR)/$(PACKAGE)$(BINEXT)
+	$(INSTALL) -d -m $(INSTALLDIRMODE) $(DESTDIR)$(INSTALLDIR)
+	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE)$(BINEXT) $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)$(BINEXT)
 
 uninstall_bin:
-	$(RM) $(INSTALLDIR)/$(PACKAGE)$(BINEXT)
+	$(RM) $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)$(BINEXT)
 
 install_inc:
-	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(INCLUDEDIR)/gkrellm2
-	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLM_INCLUDES) $(INCLUDEDIR)/gkrellm2
+	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
+	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLM_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm2/
 
 # FIXME: may remove too many files, overlaps with uninstall_inc from server
 uninstall_inc:
-	$(RM) -r $(INCLUDEDIR)/gkrellm2
+	$(RM) -r $(DESTDIR)$(INCLUDEDIR)/gkrellm2
 
 install_man:
-	$(INSTALL) -d -m $(MANDIRMODE) $(MANDIR)
-	$(INSTALL) -c -m $(MANMODE) ../gkrellm.1 $(MANDIR)/$(PACKAGE).1
+	$(INSTALL) -d -m $(MANDIRMODE) $(DESTDIR)$(MANDIR)
+	$(INSTALL) -c -m $(MANMODE) ../gkrellm.1 $(DESTDIR)$(MANDIR)/$(PACKAGE).1
 
 uninstall_man:
-	$(RM) $(MANDIR)/$(PACKAGE).1
+	$(RM) $(DESTDIR)$(MANDIR)/$(PACKAGE).1
 
 install-data:
-	$(INSTALL) -d -m 755 $(MENUDIR)
-	$(INSTALL) -c -m 644 ../data/gkrellm.desktop $(MENUDIR)/
-	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/16x16/apps
-	$(INSTALL) -c -m 644 ../data/icons/16/gkrellm.png $(ICONDIR)/hicolor/16x16/apps/
-	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/24x24/apps
-	$(INSTALL) -c -m 644 ../data/icons/24/gkrellm.png $(ICONDIR)/hicolor/24x24/apps/
-	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/32x32/apps
-	$(INSTALL) -c -m 644 ../data/icons/32/gkrellm.png $(ICONDIR)/hicolor/32x32/apps/
-	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/48x48/apps
-	$(INSTALL) -c -m 644 ../data/icons/48/gkrellm.png $(ICONDIR)/hicolor/48x48/apps/
-	$(INSTALL) -d -m 755 $(ICONDIR)/hicolor/64x64/apps
-	$(INSTALL) -c -m 644 ../data/icons/64/gkrellm.png $(ICONDIR)/hicolor/64x64/apps/
-	$(INSTALL) -d -m 755 $(METAINFODIR)
-	$(INSTALL) -c -m 644 ../data/net.srcbox.gkrellm.GKrellM.metainfo.xml $(METAINFODIR)/
+	$(INSTALL) -d -m 755 $(DESTDIR)$(MENUDIR)
+	$(INSTALL) -c -m 644 ../data/gkrellm.desktop $(DESTDIR)$(MENUDIR)/
+	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/16x16/apps
+	$(INSTALL) -c -m 644 ../data/icons/16/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/16x16/apps/
+	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/24x24/apps
+	$(INSTALL) -c -m 644 ../data/icons/24/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/24x24/apps/
+	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/32x32/apps
+	$(INSTALL) -c -m 644 ../data/icons/32/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/32x32/apps/
+	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/48x48/apps
+	$(INSTALL) -c -m 644 ../data/icons/48/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/48x48/apps/
+	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps
+	$(INSTALL) -c -m 644 ../data/icons/64/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps/
+	$(INSTALL) -d -m 755 $(DESTDIR)$(METAINFODIR)
+	$(INSTALL) -c -m 644 ../data/net.srcbox.gkrellm.GKrellM.metainfo.xml $(DESTDIR)$(METAINFODIR)/
 
 uninstall-data:
-	$(RM) $(MENUDIR)/gkrellm.desktop
-	$(RM) $(ICONDIR)/hicolor/16x16/apps/gkrellm.png
-	$(RM) $(ICONDIR)/hicolor/24x24/apps/gkrellm.png
-	$(RM) $(ICONDIR)/hicolor/32x32/apps/gkrellm.png
-	$(RM) $(ICONDIR)/hicolor/48x48/apps/gkrellm.png
-	$(RM) $(ICONDIR)/hicolor/64x64/apps/gkrellm.png
-	$(RM) $(METAINFODIR)/net.srcbox.gkrellm.GKrellM.metainfo.xml
+	$(RM) $(DESTDIR)$(MENUDIR)/gkrellm.desktop
+	$(RM) $(DESTDIR)$(ICONDIR)/hicolor/16x16/apps/gkrellm.png
+	$(RM) $(DESTDIR)$(ICONDIR)/hicolor/24x24/apps/gkrellm.png
+	$(RM) $(DESTDIR)$(ICONDIR)/hicolor/32x32/apps/gkrellm.png
+	$(RM) $(DESTDIR)$(ICONDIR)/hicolor/48x48/apps/gkrellm.png
+	$(RM) $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps/gkrellm.png
+	$(RM) $(DESTDIR)$(METAINFODIR)/net.srcbox.gkrellm.GKrellM.metainfo.xml
 
 uninstall: uninstall_bin uninstall_inc uninstall_man uninstall-data
 
@@ -223,29 +221,29 @@ install_darwin install_darwin9 install_macosx:
 
 install_freebsd:
 	$(MAKE) install
-	chgrp kmem $(INSTALLDIR)/$(PACKAGE)
-	chmod g+s $(INSTALLDIR)/$(PACKAGE)
+	chgrp kmem $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
+	chmod g+s $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
 
 install_netbsd:
-	$(MAKE) MANDIR="$(INSTALLROOT)/man/man1" install
+	$(MAKE) MANDIR="$(PREFIX)/man/man1" install
 
 install_openbsd:
 	$(MAKE) install
-	chgrp kmem $(INSTALLDIR)/$(PACKAGE)
-	chmod g+sx $(INSTALLDIR)/$(PACKAGE)
+	chgrp kmem $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
+	chmod g+sx $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
 
 install_solaris:
 	$(MAKE) install INSTALL=/usr/ucb/install
-	chgrp sys $(INSTALLDIR)/$(PACKAGE)
-	chmod g+s $(INSTALLDIR)/$(PACKAGE)  
+	chgrp sys $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
+	chmod g+s $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
 
 install_windows: windows
 	$(MAKE) BINEXT=".exe" install_bin install_inc
-	$(INSTALL) -d -m $(LIBDIRMODE) $(LIBDIR)
-	$(INSTALL) -c -m $(BINMODE) libgkrellm.a $(LIBDIR)
+	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
+	$(INSTALL) -c -m $(BINMODE) libgkrellm.a $(DESTDIR)$(LIBDIR)/
 
 uninstall_windows: uninstall
-	$(RM) $(LIBDIR)/libgkrellmd.a
+	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.a
 
 clean:
 	$(RM) \

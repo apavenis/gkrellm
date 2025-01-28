@@ -4,15 +4,11 @@ VPATH = $(SHARED_PATH)
 
 PACKAGE_D ?= gkrellmd
 
-SINSTALLDIR ?= $(INSTALLROOT)/bin
-
-CFGDIR ?= $(INSTALLROOT)/etc
+CFGDIR ?= $(PREFIX)/etc
 CFGDIRMODE ?= 755
 CFGMODE ?= 644
 
-SMANDIR ?= $(INSTALLROOT)/share/man/man1
-
-SERVICE_DIR ?= $(INSTALLROOT)/lib/systemd/system
+SERVICE_DIR ?= $(PREFIX)/lib/systemd/system
 SERVICE_DIR_MODE ?= 755
 SERVICE_FILE = $(PACKAGE_D).service
 SERVICE_FILE_MODE ?= 644
@@ -143,11 +139,11 @@ $(SERVICE_FILE): $(SERVICE_FILE).in
 	sed -e 's#@SINSTALLDIR@#$(SINSTALLDIR)#g' $(SERVICE_FILE).in > $@
 
 install-service:
-	$(INSTALL) -d -m $(SERVICE_DIR_MODE) $(SERVICE_DIR)
-	$(INSTALL) -c -m $(SERVICE_FILE_MODE) $(SERVICE_FILE) $(SERVICE_DIR)/$(SERVICE_FILE)
+	$(INSTALL) -d -m $(SERVICE_DIR_MODE) $(DESTDIR)$(SERVICE_DIR)
+	$(INSTALL) -c -m $(SERVICE_FILE_MODE) $(SERVICE_FILE) $(DESTDIR)$(SERVICE_DIR)/$(SERVICE_FILE)
 
 uninstall-service:
-	$(RM) -f $(SERVICE_DIR)/$(SERVICE_FILE)
+	$(RM) -f $(DESTDIR)$(SERVICE_DIR)/$(SERVICE_FILE)
 
 install: install_bin install_inc install_man install_cfg install-service
 
@@ -155,33 +151,33 @@ install-strip:
 	$(MAKE) STRIP="-s" install
 
 install_bin:
-	$(INSTALL) -d -m $(INSTALLDIRMODE) $(SINSTALLDIR)
-	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE_D)$(BINEXT) $(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
+	$(INSTALL) -d -m $(INSTALLDIRMODE) $(DESTDIR)$(SINSTALLDIR)
+	$(INSTALL) -c $(STRIP) -m $(BINMODE) $(PACKAGE_D)$(BINEXT) $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
 
 uninstall_bin:
-	$(RM) $(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
+	$(RM) $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
 
 install_inc:
-	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(INCLUDEDIR)/gkrellm2
-	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLMD_INCLUDES) $(INCLUDEDIR)/gkrellm2
+	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
+	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLMD_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
 
 # FIXME: may remove too many files, overlaps with uninstall_inc from client
 uninstall_inc:
-	$(RM) -r $(INCLUDEDIR)/gkrellm2
+	$(RM) -r $(DESTDIR)$(INCLUDEDIR)/gkrellm2
 
 install_man:
-	$(INSTALL) -d -m $(MANDIRMODE) $(SMANDIR)
-	$(INSTALL) -c -m $(MANMODE) ../gkrellmd.1 $(SMANDIR)/$(PACKAGE_D).1
+	$(INSTALL) -d -m $(MANDIRMODE) $(DESTDIR)$(SMANDIR)
+	$(INSTALL) -c -m $(MANMODE) ../gkrellmd.1 $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).1
 
 uninstall_man:
-	$(RM) $(SMANDIR)/$(PACKAGE_D).1
+	$(RM) $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).1
 
 install_cfg:
-	$(INSTALL) -d -m $(CFGDIRMODE) $(CFGDIR)
-	$(INSTALL) -c -m $(CFGMODE) gkrellmd.conf $(CFGDIR)/gkrellmd.conf
+	$(INSTALL) -d -m $(CFGDIRMODE) $(DESTDIR)$(CFGDIR)
+	$(INSTALL) -c -m $(CFGMODE) gkrellmd.conf $(DESTDIR)$(CFGDIR)/gkrellmd.conf
 
 uninstall_cfg:
-	$(RM) $(CFGDIR)/gkrellmd.conf
+	$(RM) $(DESTDIR)$(CFGDIR)/gkrellmd.conf
 
 uninstall: uninstall_bin uninstall_inc uninstall_man uninstall_cfg uninstall-service
 
@@ -193,29 +189,29 @@ install_darwin install_darwin9 install_macosx:
 
 install_freebsd:
 	$(MAKE) install_unix
-	chgrp kmem $(SINSTALLDIR)/$(PACKAGE_D)
-	chmod g+s $(SINSTALLDIR)/$(PACKAGE_D)
+	chgrp kmem $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
+	chmod g+s $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
 
 install_netbsd:
-	$(MAKE) SMANDIR="$(INSTALLROOT)/man/man1" install_unix
+	$(MAKE) SMANDIR="$(PREFIX)/man/man1" install_unix
 
 install_openbsd:
 	$(MAKE) install_unix
-	chgrp kmem $(SINSTALLDIR)/$(PACKAGE_D)
-	chmod g+sx $(SINSTALLDIR)/$(PACKAGE_D)
+	chgrp kmem $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
+	chmod g+sx $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
 
 install_solaris:
 	$(MAKE) INSTALL=/usr/ucb/install install_unix
-	chgrp sys $(SINSTALLDIR)/$(PACKAGE_D)
-	chmod g+s $(SINSTALLDIR)/$(PACKAGE_D)  
+	chgrp sys $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
+	chmod g+s $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
 
 install_windows: install_inc install_cfg
 	$(MAKE) BINEXT=".exe" install_bin
-	$(INSTALL) -d -m $(LIBDIRMODE) $(LIBDIR)
-	$(INSTALL) -c -m $(BINMODE) libgkrellmd.a $(LIBDIR)
+	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
+	$(INSTALL) -c -m $(BINMODE) libgkrellmd.a $(DESTDIR)$(LIBDIR)
 
 uninstall_windows: uninstall
-	$(RM) $(LIBDIR)/libgkrellmd.a
+	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.a
 
 clean:
 	$(RM) \
