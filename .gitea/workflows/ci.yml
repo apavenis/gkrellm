@@ -44,6 +44,8 @@ jobs:
     container: git.srcbox.net/stefan/${{ matrix.container }}
     env:
       CFLAGS: "-std=gnu99 -Werror -Wno-unused-result"
+      DESTDIR: "/tmp/dist"
+      PREFIX: "/gkrellm"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -53,7 +55,7 @@ jobs:
 
       - name: Install
         if: ${{ matrix.install_args }}
-        run: make DESTDIR=/tmp/dist PREFIX=/gkrellm ${{ matrix.install_args }}
+        run: make ${{ matrix.install_args }}
 
       - name: Upload Installation
         if: ${{ matrix.install_args }}

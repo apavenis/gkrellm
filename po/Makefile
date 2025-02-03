@@ -30,12 +30,12 @@ check:
 
 install:
 	for f in $(FILES_MO) ; do mkdir -p \
-		$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES ; \
-		cp $$f $(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES/$(PACKAGE).mo ; done
+		$(DESTDIR)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES ; \
+		cp $$f $(DESTDIR)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES/$(PACKAGE).mo ; done
 
 uninstall:
 	for f in $(FILES_MO) ; do \
-		$(RM) $(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES/$(PACKAGE).mo ; done
+		$(RM) $(DESTDIR)$(LOCALEDIR)/`basename $$f .mo`/LC_MESSAGES/$(PACKAGE).mo ; done
 
 %.mo: %.po
 	$(MSGFMT) $(MSGFMT_OPT) $@ $<

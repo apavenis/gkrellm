@@ -6,12 +6,13 @@
 - Do not install systemd service file in macOS, *BSD and Solaris install targets
 - Fix `make install` building some but not all files. The install targets should
   now only copy files and create directories.
-- Fix regression which made `make install DESTDIR=/foo` install into `/foo/usr/local/`.
-  This is not a recommended installation way. Package builders are advised to always
-  set PREFIX during build for the installation prefix and only use DESTDIR for
-  installing into a packaging/staging area.
 - Fix enabling i18n support in make rules by default. Ensure that
   `make enable_nls=0` disables i18n during build and installation.
+- Fix handling of PREFIX and DESTDIR variables in build rules. DESTDIR is only
+  used install/uninstall targets now and does not show up in built files
+  (i.e. binaries as well as generated configuration files) anymore. This also
+  updates the INSTALL file regarding use of make variables for adjusting
+  install locations.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 

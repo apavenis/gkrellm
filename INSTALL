@@ -84,7 +84,7 @@ Note: install_solaris makes gkrellm setgid sys so it can be run non-root, ie:
 Windows (needs Windows XP or newer)
 ---------------------------------------
   make windows
-  make INSTALLROOT=C:\gkrellm install_windows
+  make PREFIX=C:\gkrellm install_windows
 
 See:
   http://www.srcbox.net/projects/gkrellm/
@@ -115,38 +115,48 @@ re-run the make without any link flags, eg:
 ==========================================================================
 Customizing the install directory locations
 -------------------------------------------
-The default install is under the INSTALLROOT /usr/local, and this is the
-default directory install tree:
+The default install ends up under /usr/local, and this is the default directory
+install tree:
 
-/usr/local                        INSTALLROOT
+/usr/local                         installation root
           /bin/                    both gkrellm and gkrellmd
+          /etc/                    gkrellmd default configuration
           /include/gkrellm2/       development include files
-          /share/locale/XX/        LC_MESSAGES/gkrellm.mo (XX is cs, de, ...)
-          /man/man1/               gkrellm.1 and gkrellmd.1
           /lib/pkgconfig/          gkrellm.pc
+          /lib/systemd/system/     gkrellmd systemd service unit
+          /share/applications/     gkrellm.desktop
+          /share/icons/hicolor/XX/apps/  gkrellm application icon (XX is 16x16, 32x32, ...)
+          /share/locale/XX/        LC_MESSAGES/gkrellm.mo (XX is cs, de, ...)
+          /share/man/man1/         gkrellm.1 and gkrellmd.1
+          /share/metainfo/         gkrellm AppStream MetaInfo
 
-The INSTALLROOT and/or individual install directory locations may be changed.
-For example, use INSTALLROOT to install everything under /usr:
+The installation root and/or individual install directory locations can be
+controlled via the following make variables:
 
-    make install INSTALLROOT=/usr
+- PREFIX: installation root
+- ICONDIR: path for application icons (default: PREFIX/share/icons)
+- INCLUDEDIR: development include files (default: PREFIX/include)
+- INSTALLDIR: prefix for gkrellm binary (default: PREFIX/bin)
+- LOCALEDIR: path for compiled i18n files (default: PREFIX/share/locale)
+- MANDIR: path for gkrellm manual (default: PREFIX/share/man/man1)
+- MENUDIR: path for desktop file (default: PREFIX/share/applications)
+- METAINFODIR: path for AppStream MetaInfo file (default: PREFIX/share/metainfo)
+- PKGCONFIGDIR: path for pkg-config development file (default: PREFIX/lib/pkgconfig)
+- SINSTALLDIR: path for gkrellmd binary (default: PREFIX/bin)
+- SMANDIR: path for gkrellmd manual (default: PREFIX/share/man/man1)
 
-For package maintainers convenience, INSTALLROOT may be constructed from
-DESTDIR and PREFIX.  So if INSTALLROOT is not specified, you can then
-set either or both of DESTDIR and PREFIX to construct your effective
-INSTALLROOT.  For example, a /foo/usr INSTALLROOT would result from:
+For package maintainers the make rules support a PREFIX and DESTDIR variable
+to construct the effective installation prefix.
 
-    make install DESTDIR=/foo PREFIX=/usr
+For example to install everything under /usr and put the server into the sbin
+directory instead of the default bin directory:
 
-For finer grained control of individual install directories, use INSTALLDIR
-(for gkrellm), INCLUDEDIR, MANDIR (for gkrellm.1), LOCALEDIR, SINSTALLDIR
-(for gkrellmd), and SMANDIR (for gkrellmd.1).  When a DIR variable is given,
-INSTALLROOT is ignored for that directory and the complete directory path
-must be given.
+    make all PREFIX=/usr SBINDIR=/usr/sbin
 
-For example, this command installs under /usr for all except the gkrellmd
-server which is put in /opt/sbin:
+During packaging the installation can be installed into a staging area by
+setting DESTDIR in addition to the previous variables:
 
-    make install INSTALLROOT=/usr SINSTALLDIR=/opt/sbin
+    make install DESTDIR=/tmp/packaging PREFIX=/usr SBINDIR=/usr/sbin
 
 The install of i18n translation files is additionally sensitive to the
 environment variable LOCALEDIR if it set.  A command line LOCALEDIR takes
@@ -173,8 +183,7 @@ This installs gkrellmd into /usr/local/bin and gkrellmd.1 into
 /usr/local/share/man/man1, but if you want to install somewhere else,
 do for example:
 
-    make SMANDIR=/usr/share/man/man1 SINSTALLDIR=/usr/bin install
-    make INSTALLROOT=/usr install
+    make PREFIX=/usr SMANDIR=/usr/share/man/man8 SINSTALLDIR=/usr/sbin install
 
 
 ==========================================================================

@@ -22,22 +22,40 @@ endif
 export CC
 export PKG_CONFIG
 
-INSTALLROOT ?= $(DESTDIR)$(PREFIX)
-ifeq ($(INSTALLROOT),)
-	INSTALLROOT = /usr/local
+PREFIX ?= $(INSTALLROOT)
+ifeq ($(PREFIX),)
+	PREFIX = /usr/local
 endif
 
 BINMODE ?= 755
 BINEXT ?=
 
+# Installation path for gkrellm binary
+INSTALLDIR ?= $(PREFIX)/bin
+
+# Installation path for gkrellmd binary
+SINSTALLDIR ?= $(PREFIX)/bin
+
 INSTALLDIRMODE ?= 755
 
-INCLUDEDIR ?= $(INSTALLROOT)/include
+# Installation path for gkrellm2 include dir and include files
+INCLUDEDIR ?= $(PREFIX)/include
 INCLUDEMODE ?= 644
 INCLUDEDIRMODE ?= 755
 
-LIBDIR ?= $(INSTALLROOT)/lib
+LIBDIR ?= $(PREFIX)/lib
 LIBDIRMODE ?= 755
+
+LOCALEDIR ?= $(PREFIX)/share/locale
+
+# Installation path for pkg-config development file
+PKGCONFIGDIR ?= $(PREFIX)/lib/pkgconfig
+
+# Installation path for gkrellm manual
+MANDIR ?= $(PREFIX)/share/man/man1
+
+# Installation path for gkrellmd manual
+SMANDIR ?= $(PREFIX)/share/man/man1
 
 MANMODE ?= 644
 MANDIRMODE ?= 755
