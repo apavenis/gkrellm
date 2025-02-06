@@ -77,7 +77,6 @@ then
 	echo "Found"
 	echo 'Defining HAVE_SSL' 1>& 5
 	echo '#define HAVE_SSL 1' >> configure.h
-	echo 'HAVE_SSL=1' >> configure.mk
 	echo "SSL_LIBS=${OPENSSL_LIBS}" >> configure.mk
 	echo "SSL_INCLUDE=${OPENSSL_INCLUDE}" >> configure.mk
 	without_gnutls="yes"
@@ -122,7 +121,6 @@ then
 	echo 'Defining HAVE_GNUTLS' 1>& 5
 	echo '#define HAVE_GNUTLS 1' >> configure.h
 	echo '#define HAVE_SSL 1' >> configure.h
-	echo 'HAVE_SSL=1' >> configure.mk
 	echo "SSL_LIBS=${GNUTLS_LIBS}" >> configure.mk
 	echo "SSL_INCLUDE=${GNUTLS_INCLUDE}" >> configure.mk
 else
