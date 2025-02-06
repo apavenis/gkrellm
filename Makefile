@@ -1,10 +1,8 @@
 # To make GKrellM for different systems, you can simply:
 # For Linux:
 #	make
-# For FreeBSD 2.X:
-#	make freebsd2
-# For FreeBSD 3.X or later:
-#	make freebsd
+# For FreeBSD:
+#	gmake freebsd
 # For NetBSD 1.5 - 1.6.X
 #	make netbsd1
 # For NetBSD 2.X
@@ -40,19 +38,6 @@
 # Default
 #--------
 BINMODE = 755
-
-# FreeBSD 2.X
-#------------
-#SYS_LIBS = -lkvm
-#EXTRAOBJS =
-#BINMODE = 4111
-
-
-# FreeBSD 3.X or later
-#---------------------
-#SYS_LIBS = -lkvm -ldevstat
-#EXTRAOBJS =
-#BINMODE = 4111
 
 # NetBSD 1.5 - 1.6.X
 #------------------
@@ -178,17 +163,10 @@ clean:
 	(cd server && ${MAKE} clean)
 	$(RM) gkrellm.pc
 
-freebsd2:	gkrellm.pc
-	(cd po && ${MAKE} all)
-	(cd src && ${MAKE} freebsd2)
-	(cd server && ${MAKE} \
-		EXTRAOBJS= SYS_LIBS="-lkvm -lmd" gkrellmd )
-
-freebsd3 freebsd4 freebsd5 freebsd: gkrellm.pc
+freebsd: gkrellm.pc
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} freebsd)
-	(cd server && ${MAKE} \
-		EXTRAOBJS= SYS_LIBS="-lkvm -ldevstat -lmd" gkrellmd )
+	(cd server && ${MAKE} freebsd)
 
 darwin: gkrellm.pc
 	(cd po && ${MAKE} all)
