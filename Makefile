@@ -101,7 +101,9 @@ export debug
 
 GKRELLM_PC_EXTRA=
 
-all gkrellm: gkrellm.pc
+all: gkrellm
+
+gkrellm: gkrellm.pc
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} all)
 	(cd server && ${MAKE} all)
