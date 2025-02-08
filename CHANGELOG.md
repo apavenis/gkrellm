@@ -15,6 +15,7 @@
   install locations.
 - Removed non-working make target for static builds of gkrellm and gkrellmd,
   on Linux glibc requires dynamic linking for a long time.
+- Apply patches from FreeBSD gkrellm2 port & clean up freebsd make targets
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
