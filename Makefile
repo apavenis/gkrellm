@@ -91,8 +91,6 @@ BINMODE = 755
 
 include common.mk
 
-INSTALL ?= $(shell which install)
-
 OS_RELEASE=$(shell uname -r)
 
 export SYS_LIBS EXTRAOBJS BINMODE
