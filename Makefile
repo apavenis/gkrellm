@@ -31,54 +31,10 @@
 # to, for example, /usr/bin and /usr/include:
 #    make install INSTALLDIR=/usr/bin INCLUDEDIR=/usr/include
 #
-# ------------------------------------------------------------------
-#  If you want to override the default behaviour for the above simple "make"
-#  steps, then uncomment and edit the appropriate lines below.
-#
-# Default
-#--------
-BINMODE = 755
-
-# NetBSD 1.5 - 1.6.X
-#------------------
-#SYS_LIBS=-lkvm
-#EXTRAOBJS =
-#MANDIR = $(PREFIX)/man/man1
-
-# NetBSD
-#------------------
-#SYS_LIBS=-lkvm -lpthread
-#EXTRAOBJS =
-#MANDIR = $(PREFIX)/man/man1
-
-# OpenBSD
-#------------------
-#SYS_LIBS=-lkvm -lpthread
-#EXTRAOBJS =
-#BINMODE=2755
-
-# Solaris 2.x
-#------------
-#SYS_LIBS = -lkstat -lkvm -ldevinfo
-#BINMODE=2755
-#LOCALEDIR = /usr/local/share/locale
-
-# "make gtop1.0" defaults.  If you don't have gnome or libgtop 1.1.x
-# installed, uncomment and edit these if necessary for a libgtop install.
-# Or, see below about specifying them on the command line.  These are not
-# used if you "make gnome-gtop" or "make gtop".
-#-----------------------------------
-#GTOP_PREFIX = /usr
-#GTOP_INCLUDE = -I$(GTOP_PREFIX)/include
-#GTOP_LIBS = -L$(GTOP_PREFIX)/lib -lgtop -lgtop_common -lgtop_sysdeps -lXau
-#GTOP_LIBS_D = -L$(GTOP_PREFIX)/lib -lgtop -lgtop_common -lgtop_sysdeps
-#export GTOP_INCLUDE GTOP_LIBS GTOP_LIBS_D
 
 include common.mk
 
 OS_RELEASE=$(shell uname -r)
-
-export SYS_LIBS EXTRAOBJS BINMODE
 export OS_RELEASE
 
 debug=0
