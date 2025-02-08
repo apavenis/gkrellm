@@ -13,6 +13,8 @@
   (i.e. binaries as well as generated configuration files) anymore. This also
   updates the INSTALL file regarding use of make variables for adjusting
   install locations.
+- Removed non-working make target for static builds of gkrellm and gkrellmd,
+  on Linux glibc requires dynamic linking for a long time.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 

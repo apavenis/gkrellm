@@ -91,10 +91,6 @@ gkrellm$(BINEXT): $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(UNIXOBJS) $(EXTRAOBJS) -o $@ \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
-static: $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
-	$(CC) $(OBJS) $(UNIXOBJS) $(EXTRAOBJS) -o gkrellm.static -static \
-		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
-
 freebsd2:
 ifeq ($(HAVE_SSL),1)
 	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm" gkrellm
