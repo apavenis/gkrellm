@@ -36,16 +36,10 @@ Linux
   make install
 
 
-FreeBSD 2.x
+FreeBSD
 -----------
-  make freebsd2
-  make install_freebsd
-
-
-FreeBSD 3.x and 4.x or later
-----------------------------
-  make freebsd
-  make install_freebsd
+  gmake freebsd
+  gmake install_freebsd
 
 
 NetBSD 2.X, 3.X and later
@@ -178,7 +172,7 @@ directory:
     make install
 
 If not on Linux, remember to specify a make target as for a top level
-make.  That is, use "make freebsd", etc and "make install_freebsd", etc.
+make.  That is, use "gmake freebsd", etc and "gmake install_freebsd", etc.
 This installs gkrellmd into /usr/local/bin and gkrellmd.1 into
 /usr/local/share/man/man1, but if you want to install somewhere else,
 do for example:

@@ -77,12 +77,6 @@ gkrellmd$(BINEXT): $(OBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(EXTRAOBJS) -o $@ \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
-freebsd2:
-	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm -lmd" gkrellmd
-
-freebsd3 freebsd:
-	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm -ldevstat -lmd" gkrellmd
-
 # Darwin target for systems that still have libkvm
 darwin: 
 	$(MAKE) \
@@ -98,6 +92,9 @@ darwin9:
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellmd
+
+freebsd:
+	$(MAKE) EXTRAOBJS= SYS_LIBS="-ldevstat" gkrellmd
 
 # Same as darwin9
 macosx: darwin9

@@ -91,20 +91,6 @@ gkrellm$(BINEXT): $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(UNIXOBJS) $(EXTRAOBJS) -o $@ \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
-freebsd2:
-ifeq ($(HAVE_SSL),1)
-	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm" gkrellm
-else
-	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm -lmd" gkrellm
-endif
-
-freebsd3 freebsd:
-ifeq ($(HAVE_SSL),1)
-	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm -ldevstat" gkrellm
-else
-	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm -ldevstat -lmd" gkrellm
-endif
-
 # Darwin target for systems that still have libkvm
 darwin: 
 	$(MAKE) \
@@ -120,6 +106,9 @@ darwin9:
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellm
+
+freebsd:
+	$(MAKE) EXTRAOBJS= SYS_LIBS="-ldevstat" gkrellm
 
 # Mac OS X target with Quartz-based Gtk+ (experimental)
 macosx: 
