@@ -76,10 +76,6 @@
 #include "sysdeps/solaris.c"
 #endif
 
-#if defined(USE_LIBGTOP)
-#include "sysdeps/gtop.c"
-#endif
-
 #if defined(WIN32)
 #include "sysdeps/win32.c"
 #endif

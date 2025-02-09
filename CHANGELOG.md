@@ -18,6 +18,8 @@
 - Apply patches from FreeBSD gkrellm2 port & clean up freebsd make targets
 - Add pkg-config file for gkrellmd plugins which only depends on Glib instead
   of Gtk+
+- Removed non-working gtop backend which is not used on any of the currently
+  supported operating systems
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 

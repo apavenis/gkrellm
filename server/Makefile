@@ -40,10 +40,9 @@ PKG_LIB := $(shell $(PKG_CONFIG) --libs $(PKG_MODULES))
 
 FLAGS = -O2 $(PKG_INCLUDE)
 
-FLAGS += $(GTOP_INCLUDE) $(PTHREAD_INC) -I.. -I$(SHARED_PATH) -DGSEAL_ENABLED -DGTK_DISABLE_DEPRECATED -DGKRELLM_SERVER
+FLAGS += $(PTHREAD_INC) -I.. -I$(SHARED_PATH) -DGSEAL_ENABLED -DGTK_DISABLE_DEPRECATED -DGKRELLM_SERVER
 
-LIBS = $(PKG_LIB)
-LIBS += $(GTOP_LIBS_D) $(SYS_LIBS) $(SENSORS_LIBS)
+LIBS = $(PKG_LIB) $(SYS_LIBS) $(SENSORS_LIBS)
 
 ifeq ($(debug),1)
     FLAGS += -g
@@ -239,7 +238,7 @@ clean:
 
 SYSDEPS = ../src/sysdeps/bsd-common.c ../src/sysdeps/bsd-net-open.c \
 	../src/sysdeps/darwin.c \
-	../src/sysdeps/freebsd.c ../src/sysdeps/gtop.c \
+	../src/sysdeps/freebsd.c \
 	../src/sysdeps/linux.c ../src/sysdeps/netbsd.c ../src/sysdeps/dragonfly.c \
 	../src/sysdeps/openbsd.c ../src/sysdeps/sensors-common.c \
 	../src/sysdeps/solaris.c ../src/sysdeps/win32.c 

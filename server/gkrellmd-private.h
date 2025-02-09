@@ -63,12 +63,6 @@
 #define	NI_WITHSCOPEID	0
 #endif
 
-#if !defined(__FreeBSD__) && !defined(__linux__) && !defined(__NetBSD__) \
-    && !defined(__OpenBSD__) && !defined(__solaris__) && !defined(WIN32) \
-    && !defined(__APPLE__) && !defined(__DragonFly__)
-#define  USE_LIBGTOP
-#endif
-
 #define DEBUG_SYSDEP		0x1
 #define DEBUG_SERVER		0x2
 #define DEBUG_MAIL			0x10
