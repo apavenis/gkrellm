@@ -256,24 +256,3 @@ utilizes kvm to get a value for proc.n_forks. It imposes a few restrictions:
 
 Functionalities not supported currently are: Battery, CPU/Motherboard 
 sensor, Net Timer (PPP) and swap in/out chart.
-
-
-==========================================================================
-libgtop install notes:
-----------------------
-If you have libgtop (plus development libs) installed, you can make
-a version that uses libgtop to read system data.   A libgtop version
-will not have a disk, internet, or battery monitor because libgtop does not
-report these stats.
-
---If you have gnome (plus libgnome-dev) and either libgtop 1.1.x or 1.0.x:
-	make gnome-gtop
-	make install
-
---If you have libgtop 1.1.x:
-	make gtop
-	make install
-
---If you have libgtop 1.0.x edit the top level Makefile to uncomment GTOP lines
-	make gtop1.0
-	make install

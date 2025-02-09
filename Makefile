@@ -17,13 +17,6 @@
 # 	make macosx
 # For Solaris 2.x (8 tested so far):
 #	make solaris
-# For libgtop if you have version 1.1.x installed:
-#	make gtop
-# For libgtop if you have version 1.0.x installed in /usr/include & /usr/lib,
-# uncomment GTOP lines below:
-#	make gtop1.0
-# or, eg. if libgtop 1.0 is installed in /opt/gnome/include & /opt/gnome/lib
-#	make gtop1.0 GTOP_PREFIX=/opt/gnome
 #
 # Then:
 #	make install
@@ -165,31 +158,6 @@ else
 		CFLAGS="-Wno-implicit-int" \
 		SYS_LIBS="-lkstat -lkvm -ldevinfo -lsocket -lnsl" LINK_FLAGS="" gkrellmd )
 endif
-
-gnome-gtop:
-	(cd po && ${MAKE} all)
-	(cd src && ${MAKE} GTOP_PREFIX="\`gnome-config --prefix libgtop\`" \
-		GTOP_INCLUDE="\`gnome-config --cflags libgtop\`" \
-		GTOP_LIBS="\`gnome-config --libs libgtop\`" \
-		SYS_LIBS= gkrellm )
-	(cd server && ${MAKE} GTOP_PREFIX="\`gnome-config --prefix libgtop\`" \
-		GTOP_INCLUDE="\`gnome-config --cflags libgtop\`" \
-		GTOP_LIBS_D="\`gnome-config --libs libgtop\`" \
-		SYS_LIBS= gkrellmd )
-
-gtop:
-	(cd po && ${MAKE} all)
-	(cd src && ${MAKE} GTOP_INCLUDE="\`libgtop-config --cflags\`" \
-		GTOP_LIBS="\`libgtop-config --libs\`" \
-		SYS_LIBS="-lXau" gkrellm )
-	(cd server && ${MAKE} GTOP_INCLUDE="\`libgtop-config --cflags\`" \
-		GTOP_LIBS_D="\`libgtop-config --libs\`" \
-		SYS_LIBS= gkrellmd )
-
-gtop1.0:
-	(cd po && ${MAKE} all)
-	(cd src && ${MAKE} gkrellm )
-	(cd server && ${MAKE} gkrellmd )
 
 windows:
 	(cd po && ${MAKE} LOCALEDIR="share/locale" all)

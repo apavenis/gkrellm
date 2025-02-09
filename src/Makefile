@@ -49,10 +49,10 @@ ifndef PKG_INCLUDE
 endif
 PKG_LIB := $(shell $(PKG_CONFIG) --libs $(PKG_MODULES))
 
-FLAGS = -O2 -I.. -I$(SHARED_PATH) $(PKG_INCLUDE) $(GTOP_INCLUDE) $(PTHREAD_INC)\
+FLAGS = -O2 -I.. -I$(SHARED_PATH) $(PKG_INCLUDE) $(PTHREAD_INC)\
  ${SSL_INCLUDE} ${NTLM_INCLUDE} -DGSEAL_ENABLED -DGTK_DISABLE_DEPRECATED -DGKRELLM_CLIENT
 
-LIBS = $(PKG_LIB) $(GTOP_LIBS) $(X11_LIBS) $(SYS_LIBS) $(SSL_LIBS) $(SENSORS_LIBS)\
+LIBS = $(PKG_LIB) $(X11_LIBS) $(SYS_LIBS) $(SSL_LIBS) $(SENSORS_LIBS)\
  $(NTLM_LIBS) $(MATH_LIB)
 
 ifeq ($(debug),1)
@@ -140,7 +140,7 @@ netbsd2: gkrellm.pc
 		gkrellm
 
 openbsd: gkrellm.pc
-	$(MAKE) GTOP_LIBS= SYS_LIBS="-lkvm -pthread" gkrellm
+	$(MAKE) SYS_LIBS="-lkvm -pthread" gkrellm
 
 solaris: gkrellm.pc
 	$(MAKE) CFLAGS="-Wno-implicit-int" \
@@ -315,7 +315,7 @@ IMAGES = \
 	../pixmaps/bg_separator.xpm
 
 SYSDEPS_SRC = sysdeps/bsd-common.c sysdeps/bsd-net-open.c sysdeps/freebsd.c \
-	sysdeps/gtop.c sysdeps/linux.c sysdeps/netbsd.c sysdeps/openbsd.c \
+	sysdeps/linux.c sysdeps/netbsd.c sysdeps/openbsd.c \
 	sysdeps/solaris.c sysdeps/darwin.c sysdeps/sensors-common.c \
 	sysdeps/dragonfly.c sysdeps/win32.c sysdeps/win32-sensors.c
 
