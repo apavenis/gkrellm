@@ -85,14 +85,23 @@ OBJS =	main.o alerts.o battery.o base64.o clock.o cpu.o disk.o fs.o \
 
 UNIXOBJS = winops-x11.o
 
-all:	gkrellm$(BINEXT)
+all: gkrellm$(BINEXT) gkrellm.pc
 
 gkrellm$(BINEXT): $(OBJS) $(UNIXOBJS) $(EXTRAOBJS)
 	$(CC) $(OBJS) $(UNIXOBJS) $(EXTRAOBJS) -o $@ \
 		$(LDFLAGS) $(LIBS) $(LINK_FLAGS)
 
+gkrellm.pc: Makefile
+	echo 'prefix=$(PREFIX)' > $@
+	echo 'Name: GKrellM' >> $@
+	echo 'Description: Extensible system monitoring application' >> $@
+	echo 'Version: $(GKRELLM_VERSION)' >> $@
+	echo 'Requires: gtk+-2.0 >= 2.24' >> $@
+	echo 'Cflags: -I$(INCLUDEDIR)' >> $@
+	echo '$(GKRELLM_PC_EXTRA)' >> $@
+
 # Darwin target for systems that still have libkvm
-darwin: 
+darwin: gkrellm.pc
 	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
@@ -100,18 +109,18 @@ darwin:
 		gkrellm
 
 # Mac OS X target with X11-based Gtk+
-darwin9: 
+darwin9: gkrellm.pc
 	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellm
 
-freebsd:
+freebsd: gkrellm.pc
 	$(MAKE) EXTRAOBJS= SYS_LIBS="-ldevstat" gkrellm
 
 # Mac OS X target with Quartz-based Gtk+ (experimental)
-macosx: 
+macosx: gkrellm.pc
 	$(MAKE) \
 		EXTRAOBJS="winops-gtk-mac.o" \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
@@ -120,23 +129,25 @@ macosx:
 		UNIXOBJS="" \
 		gkrellm
 
-netbsd1:
+netbsd1: gkrellm.pc
 	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm" \
 		X11_LIBS="-L/usr/X11R6/lib -lX11 -lSM -lICE -Wl,-R/usr/X11R6/lib" \
 		gkrellm
-netbsd2:
+
+netbsd2: gkrellm.pc
 	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm -pthread" \
 		X11_LIBS="-L/usr/X11R6/lib -lX11 -lSM -lICE -R/usr/X11R6/lib" \
 		gkrellm
 
-openbsd:
+openbsd: gkrellm.pc
 	$(MAKE) GTOP_LIBS= SYS_LIBS="-lkvm -pthread" gkrellm
 
-solaris:
+solaris: gkrellm.pc
 	$(MAKE) CFLAGS="-Wno-implicit-int" \
 		SYS_LIBS="-lkstat -lkvm -ldevinfo" gkrellm
 
-windows: libgkrellm.a
+windows: GKRELLM_PC_EXTRA:=Libs: -L$${prefix}/lib -Wl,-Bstatic,-lgkrellm,-Bdynamic
+windows: libgkrellm.a gkrellm.pc
 	$(MAKE) \
 		BINEXT=.exe \
 		CFLAGS="${CFLAGS} -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -DWIN32_LEAN_AND_MEAN" \
@@ -147,7 +158,7 @@ windows: libgkrellm.a
 		UNIXOBJS= \
 		gkrellm.exe
 
-install: install_bin install_inc install_man install-data
+install: install_bin install_inc install_man install-data install_pkgconfig
 
 install-strip:
 	$(MAKE) STRIP="-s" install
@@ -199,7 +210,14 @@ uninstall-data:
 	$(RM) $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps/gkrellm.png
 	$(RM) $(DESTDIR)$(METAINFODIR)/net.srcbox.gkrellm.GKrellM.metainfo.xml
 
-uninstall: uninstall_bin uninstall_inc uninstall_man uninstall-data
+install_pkgconfig:
+	$(INSTALL) -d $(DESTDIR)$(PKGCONFIGDIR)
+	$(INSTALL) -m $(INCLUDEMODE) -c gkrellm.pc $(DESTDIR)$(PKGCONFIGDIR)
+
+uninstall_pkgconfig:
+	$(RM) $(DESTDIR)$(PKGCONFIGDIR)/gkrellm.pc
+
+uninstall: uninstall_bin uninstall_inc uninstall_man uninstall-data uninstall_pkgconfig
 
 install_darwin install_darwin9 install_macosx:
 	$(MAKE) install
@@ -223,12 +241,12 @@ install_solaris:
 	chmod g+s $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
 
 install_windows:
-	$(MAKE) BINEXT=.exe install_bin install_inc
+	$(MAKE) BINEXT=.exe install_bin install_inc install_pkgconfig
 	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
 	$(INSTALL) -c -m $(BINMODE) libgkrellm.a $(DESTDIR)$(LIBDIR)/
 
 uninstall_windows:
-	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc
+	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc uninstall_pkgconfig
 	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.a
 
 clean:
@@ -240,6 +258,7 @@ clean:
 		gkrellm \
 		gkrellm-version.h \
 		gkrellm.exe \
+		gkrellm.pc \
 		libgkrellm.a \
 		win32-resource.rc
 
