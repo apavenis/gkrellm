@@ -138,14 +138,14 @@ solaris:
 
 windows: libgkrellm.a
 	$(MAKE) \
-		BINEXT=".exe" \
+		BINEXT=.exe \
 		CFLAGS="${CFLAGS} -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -DWIN32_LEAN_AND_MEAN" \
 		LINK_FLAGS="-mwindows -Wl,--dynamicbase -Wl,--nxcompat" \
 		EXTRAOBJS="${EXTRAOBJS} winops-win32.o win32-plugin.o win32-resource.o" \
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
-		X11_LIBS="" \
-		UNIXOBJS="" \
-		all
+		X11_LIBS= \
+		UNIXOBJS= \
+		gkrellm.exe
 
 install: install_bin install_inc install_man install-data
 
@@ -222,12 +222,13 @@ install_solaris:
 	chgrp sys $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
 	chmod g+s $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
 
-install_windows: windows
-	$(MAKE) BINEXT=".exe" install_bin install_inc
+install_windows:
+	$(MAKE) BINEXT=.exe install_bin install_inc
 	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
 	$(INSTALL) -c -m $(BINMODE) libgkrellm.a $(DESTDIR)$(LIBDIR)/
 
-uninstall_windows: uninstall
+uninstall_windows:
+	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc
 	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.a
 
 clean:

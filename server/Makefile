@@ -121,12 +121,12 @@ endif
 
 windows: libgkrellmd.a
 	$(MAKE) \
-		BINEXT=".exe" \
+		BINEXT=.exe \
 		CFLAGS="${CFLAGS} -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -DWIN32_LEAN_AND_MEAN" \
 		LINK_FLAGS="-mconsole -Wl,--dynamicbase -Wl,--nxcompat" \
 		EXTRAOBJS="${EXTRAOBJS} win32-resource.o win32-plugin.o" \
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
-		all
+		gkrellmd.exe
 
 $(SERVICE_FILE): $(SERVICE_FILE).in
 	sed -e 's#@SINSTALLDIR@#$(SINSTALLDIR)#g' $(SERVICE_FILE).in > $@
@@ -198,12 +198,13 @@ install_solaris:
 	chgrp sys $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
 	chmod g+s $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)
 
-install_windows: install_inc install_cfg
-	$(MAKE) BINEXT=".exe" install_bin
+install_windows:
+	$(MAKE) BINEXT=.exe install_bin install_inc install_cfg
 	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
 	$(INSTALL) -c -m $(BINMODE) libgkrellmd.a $(DESTDIR)$(LIBDIR)
 
-uninstall_windows: uninstall
+uninstall_windows:
+	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc uninstall_cfg
 	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.a
 
 clean:
