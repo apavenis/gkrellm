@@ -51,11 +51,15 @@ LOCALEDIR ?= $(PREFIX)/share/locale
 # Installation path for pkg-config development file
 PKGCONFIGDIR ?= $(PREFIX)/lib/pkgconfig
 
+# man-page section for gkrellm manual installation
+MANSECTION ?= 1
 # Installation path for gkrellm manual
-MANDIR ?= $(PREFIX)/share/man/man1
+MANDIR ?= $(PREFIX)/share/man/man$(MANSECTION)
 
+# man-page section for gkrellmd manual installation
+SMANSECTION ?= 1
 # Installation path for gkrellmd manual
-SMANDIR ?= $(PREFIX)/share/man/man1
+SMANDIR ?= $(PREFIX)/share/man/man$(SMANSECTION)
 
 MANMODE ?= 644
 MANDIRMODE ?= 755

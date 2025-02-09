@@ -176,10 +176,10 @@ uninstall_inc:
 
 install_man:
 	$(INSTALL) -d -m $(MANDIRMODE) $(DESTDIR)$(SMANDIR)
-	$(INSTALL) -c -m $(MANMODE) ../gkrellmd.1 $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).1
+	$(INSTALL) -c -m $(MANMODE) ../gkrellmd.1 $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)
 
 uninstall_man:
-	$(RM) $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).1
+	$(RM) $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)
 
 install_cfg:
 	$(INSTALL) -d -m $(CFGDIRMODE) $(DESTDIR)$(CFGDIR)

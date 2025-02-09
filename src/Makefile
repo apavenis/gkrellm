@@ -180,10 +180,10 @@ uninstall_inc:
 
 install_man:
 	$(INSTALL) -d -m $(MANDIRMODE) $(DESTDIR)$(MANDIR)
-	$(INSTALL) -c -m $(MANMODE) ../gkrellm.1 $(DESTDIR)$(MANDIR)/$(PACKAGE).1
+	$(INSTALL) -c -m $(MANMODE) ../gkrellm.1 $(DESTDIR)$(MANDIR)/$(PACKAGE).$(MANSECTION)
 
 uninstall_man:
-	$(RM) $(DESTDIR)$(MANDIR)/$(PACKAGE).1
+	$(RM) $(DESTDIR)$(MANDIR)/$(PACKAGE).$(MANSECTION)
 
 install-data:
 	$(INSTALL) -d -m 755 $(DESTDIR)$(MENUDIR)

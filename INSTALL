@@ -133,11 +133,13 @@ controlled via the following make variables:
 - INSTALLDIR: prefix for gkrellm binary (default: PREFIX/bin)
 - LOCALEDIR: path for compiled i18n files (default: PREFIX/share/locale)
 - MANDIR: path for gkrellm manual (default: PREFIX/share/man/man1)
+- MANSECTION: man-page section for gkrellm manual (default: 1, also applies to default MANDIR path)
 - MENUDIR: path for desktop file (default: PREFIX/share/applications)
 - METAINFODIR: path for AppStream MetaInfo file (default: PREFIX/share/metainfo)
 - PKGCONFIGDIR: path for pkg-config development file (default: PREFIX/lib/pkgconfig)
 - SINSTALLDIR: path for gkrellmd binary (default: PREFIX/bin)
 - SMANDIR: path for gkrellmd manual (default: PREFIX/share/man/man1)
+- SMANSECTION: man-page section for gkrellmd manual (default: 1, also applies to default SMANDIR path)
 
 For package maintainers the make rules support a PREFIX and DESTDIR variable
 to construct the effective installation prefix.
@@ -177,7 +179,7 @@ This installs gkrellmd into /usr/local/bin and gkrellmd.1 into
 /usr/local/share/man/man1, but if you want to install somewhere else,
 do for example:
 
-    make PREFIX=/usr SMANDIR=/usr/share/man/man8 SINSTALLDIR=/usr/sbin install
+    make PREFIX=/usr SMANSECTION=8 SINSTALLDIR=/usr/sbin install
 
 
 ==========================================================================

@@ -20,6 +20,9 @@
   of Gtk+
 - Removed non-working gtop backend which is not used on any of the currently
   supported operating systems
+- man-page sections of gkrellm/gkrellmd are now configurable via the
+  MANSECTION and SMANSECTION make variables to allow packagers to install
+  gkrellmd as a system binary (i.e. to sbin and with man-page section 8)
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
