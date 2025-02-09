@@ -6,6 +6,7 @@ configure.log
 configure.mk
 server/gkrellmd
 server/gkrellmd-version.h
+server/gkrellmd.pc
 server/gkrellmd.service
 server/win32-resource.rc
 src/gkrellm
