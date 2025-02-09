@@ -44,26 +44,17 @@ GKRELLM_PC_EXTRA=
 
 all: gkrellm
 
-gkrellm: gkrellm.pc
+gkrellm:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} all)
 	(cd server && ${MAKE} all)
 
-gkrellm.pc: Makefile
-	echo 'prefix=$(PREFIX)' > gkrellm.pc
-	echo 'Name: GKrellM' >> gkrellm.pc
-	echo 'Description: Extensible GTK system monitoring application' >> gkrellm.pc
-	echo 'Version: $(GKRELLM_VERSION)' >> gkrellm.pc
-	echo 'Requires: gtk+-2.0 >= 2.24' >> gkrellm.pc
-	echo 'Cflags: -I$(INCLUDEDIR)' >> gkrellm.pc
-	echo '$(GKRELLM_PC_EXTRA)' >> gkrellm.pc
-
-install: install_gkrellm.pc
+install:
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install)
 	(cd server && ${MAKE} install)
 
-install-strip: install_gkrellm.pc
+install-strip:
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install-strip)
 	(cd server && ${MAKE} install-strip)
@@ -72,38 +63,33 @@ uninstall:
 	(cd po && ${MAKE} uninstall)
 	(cd src && ${MAKE} uninstall)
 	(cd server && ${MAKE} uninstall)
-	$(RM) $(PKGCONFIGDIR)/gkrellm.pc
 
-install_gkrellm.pc:
-	$(INSTALL) -d $(DESTDIR)$(PKGCONFIGDIR)
-	$(INSTALL) -m $(INCLUDEMODE) -c gkrellm.pc $(DESTDIR)$(PKGCONFIGDIR)
-
-install_darwin install_darwin9 install_macosx: install_gkrellm.pc
+install_darwin install_darwin9 install_macosx:
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install_macosx)
 	(cd server && ${MAKE} install_macosx)
 
-install_freebsd: install_gkrellm.pc
+install_freebsd:
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install_freebsd)
 	(cd server && ${MAKE} install_freebsd)
 
-install_netbsd: install_gkrellm.pc
+install_netbsd:
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install_netbsd)
 	(cd server && ${MAKE} install_netbsd)
 
-install_openbsd: install_gkrellm.pc
+install_openbsd:
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install_openbsd)
 	(cd server && ${MAKE} install_openbsd)
 
-install_solaris: install_gkrellm.pc
+install_solaris:
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install_solaris)
 	(cd server && ${MAKE} install_solaris)
 
-install_windows: windows install_gkrellm.pc
+install_windows: windows
 	(cd po && ${MAKE} install)
 	(cd src && ${MAKE} install_windows)
 	(cd server && ${MAKE} install_windows)
@@ -117,41 +103,40 @@ clean:
 	(cd po && ${MAKE} clean)
 	(cd src && ${MAKE} clean)
 	(cd server && ${MAKE} clean)
-	$(RM) gkrellm.pc
 
-freebsd: gkrellm.pc
+freebsd:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} freebsd)
 	(cd server && ${MAKE} freebsd)
 
-darwin: gkrellm.pc
+darwin:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} darwin)
 	(cd server && ${MAKE} darwin)
 
-darwin9: gkrellm.pc
+darwin9:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} darwin9)
 	(cd server && ${MAKE} darwin9)
 
-macosx: gkrellm.pc
+macosx:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} macosx)
 	(cd server && ${MAKE} macosx)
 
-netbsd1: gkrellm.pc
+netbsd1:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} netbsd1)
 	(cd server && ${MAKE} \
 		EXTRAOBJS= SYS_LIBS="-lkvm" gkrellmd )
 
-netbsd2: gkrellm.pc
+netbsd2:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} netbsd2)
 	(cd server && ${MAKE} \
 		EXTRAOBJS= SYS_LIBS="-lkvm -pthread" gkrellmd )
 
-openbsd: gkrellm.pc
+openbsd:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} \
 		PTHREAD_INC=-I${PREFIX}/include EXTRAOBJS= \
@@ -160,7 +145,7 @@ openbsd: gkrellm.pc
 		PTHREAD_INC=-I${PREFIX}/include EXTRAOBJS= \
 		SYS_LIBS="-lkvm -pthread" gkrellmd )
 
-solaris: gkrellm.pc
+solaris:
 	(cd po && ${MAKE} MSGFMT_OPT="-v -o" \
 		LOCALEDIR=/usr/local/share/locale all)
 ifeq ($(OS_RELEASE),5.8)
@@ -181,7 +166,7 @@ else
 		SYS_LIBS="-lkstat -lkvm -ldevinfo -lsocket -lnsl" LINK_FLAGS="" gkrellmd )
 endif
 
-gnome-gtop: gkrellm.pc
+gnome-gtop:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} GTOP_PREFIX="\`gnome-config --prefix libgtop\`" \
 		GTOP_INCLUDE="\`gnome-config --cflags libgtop\`" \
@@ -192,7 +177,7 @@ gnome-gtop: gkrellm.pc
 		GTOP_LIBS_D="\`gnome-config --libs libgtop\`" \
 		SYS_LIBS= gkrellmd )
 
-gtop: gkrellm.pc
+gtop:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} GTOP_INCLUDE="\`libgtop-config --cflags\`" \
 		GTOP_LIBS="\`libgtop-config --libs\`" \
@@ -201,13 +186,12 @@ gtop: gkrellm.pc
 		GTOP_LIBS_D="\`libgtop-config --libs\`" \
 		SYS_LIBS= gkrellmd )
 
-gtop1.0: gkrellm.pc
+gtop1.0:
 	(cd po && ${MAKE} all)
 	(cd src && ${MAKE} gkrellm )
 	(cd server && ${MAKE} gkrellmd )
 
-windows: GKRELLM_PC_EXTRA:=Libs: -L$${prefix}/lib -Wl,-Bstatic,-lgkrellm,-Bdynamic
-windows: gkrellm.pc
+windows:
 	(cd po && ${MAKE} LOCALEDIR="share/locale" all)
 	(cd src && ${MAKE} LOCALEDIR="share/locale" windows )
 	(cd server && ${MAKE} LOCALEDIR="share/locale" windows)

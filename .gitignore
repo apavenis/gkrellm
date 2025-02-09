@@ -4,11 +4,12 @@
 configure.h
 configure.log
 configure.mk
-gkrellm.pc
 server/gkrellmd
 server/gkrellmd-version.h
+server/gkrellmd.pc
 server/gkrellmd.service
 server/win32-resource.rc
 src/gkrellm
 src/gkrellm-version.h
+src/gkrellm.pc
 src/win32-resource.rc
