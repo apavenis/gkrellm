@@ -185,10 +185,14 @@ do for example:
 ==========================================================================
 Other make flags:
 -----------------
-To compile a binary with debugging symbols (-g compiler option):
 
-	make debug=1
+The following flags can be provided to "make" to further configure some build
+types:
 
+- "debug=1" enables debug symbols (disabled by default)
+- "enable_nls=0" disables i18n/nls support (enabled by default)
+- "optimize=0" disables code optimization (enabled by default)
+- "profile=1" enables debug symbols & profiling (disabled by default)
 
 
 ============================================================================

@@ -49,34 +49,15 @@ ifndef PKG_INCLUDE
 endif
 PKG_LIB := $(shell $(PKG_CONFIG) --libs $(PKG_MODULES))
 
-FLAGS = -O2 -I.. -I$(SHARED_PATH) $(PKG_INCLUDE) $(PTHREAD_INC)\
- ${SSL_INCLUDE} ${NTLM_INCLUDE} -DGSEAL_ENABLED -DGTK_DISABLE_DEPRECATED -DGKRELLM_CLIENT
+FLAGS += -DGKRELLM_CLIENT -DGSEAL_ENABLED -DGTK_DISABLE_DEPRECATED
+FLAGS += $(PKG_INCLUDE) $(PTHREAD_INC) ${SSL_INCLUDE} ${NTLM_INCLUDE}
 
 LIBS = $(PKG_LIB) $(X11_LIBS) $(SYS_LIBS) $(SSL_LIBS) $(SENSORS_LIBS)\
  $(NTLM_LIBS) $(MATH_LIB)
 
-ifeq ($(debug),1)
-    FLAGS += -g
-endif
-ifeq ($(debug),yes)
-    FLAGS += -g
-endif
-
-ifeq ($(profile),1)
-    FLAGS += -g -pg
-endif
-ifeq ($(profile),yes)
-    FLAGS += -g -pg
-endif
-
-ifeq ($(enable_nls),1)
-    FLAGS += -DENABLE_NLS -DLOCALEDIR=\"$(LOCALEDIR)\"
-endif
-
 ifneq ($(PACKAGE),gkrellm)
     FLAGS += -DPACKAGE=\"$(PACKAGE)\"
 endif
-
 
 OBJS =	main.o alerts.o battery.o base64.o clock.o cpu.o disk.o fs.o \
 	hostname.o inet.o mail.o mem.o net.o proc.o sensors.o uptime.o \

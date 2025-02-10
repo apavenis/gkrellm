@@ -30,9 +30,6 @@ include common.mk
 OS_RELEASE=$(shell uname -r)
 export OS_RELEASE
 
-debug=0
-export debug
-
 GKRELLM_PC_EXTRA=
 
 all: gkrellm

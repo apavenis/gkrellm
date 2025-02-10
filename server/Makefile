@@ -38,29 +38,10 @@ ifndef PKG_INCLUDE
 endif
 PKG_LIB := $(shell $(PKG_CONFIG) --libs $(PKG_MODULES))
 
-FLAGS = -O2 $(PKG_INCLUDE)
-
-FLAGS += $(PTHREAD_INC) -I.. -I$(SHARED_PATH) -DGSEAL_ENABLED -DGTK_DISABLE_DEPRECATED -DGKRELLM_SERVER
+FLAGS += -DGKRELLM_SERVER -DGSEAL_ENABLED -DGTK_DISABLE_DEPRECATED
+FLAGS += $(PKG_INCLUDE) $(PTHREAD_INC)
 
 LIBS = $(PKG_LIB) $(SYS_LIBS) $(SENSORS_LIBS)
-
-ifeq ($(debug),1)
-    FLAGS += -g
-endif
-ifeq ($(debug),yes)
-    FLAGS += -g
-endif
-
-ifeq ($(profile),1)
-    FLAGS += -g -pg
-endif
-ifeq ($(profile),yes)
-    FLAGS += -g -pg
-endif
-
-ifeq ($(enable_nls),1)
-    FLAGS += -DENABLE_NLS -DLOCALEDIR=\"$(LOCALEDIR)\"
-endif
 
 ifneq ($(PACKAGE_D),gkrellmd)
     FLAGS += -DPACKAGE_D=\"$(PACKAGE_D)\"

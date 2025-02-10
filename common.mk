@@ -70,7 +70,29 @@ LINK_FLAGS ?= -Wl,-E
 
 SHARED_PATH = ../shared
 
+FLAGS = -I.. -I$(SHARED_PATH)
+
+# optimized build. Enabled by default
+optimize ?= 1
+ifeq ($(optimize),1)
+    FLAGS += -O2
+endif
+
+# debug build. Disabled by default
+ifeq ($(debug),1)
+    FLAGS += -g
+endif
+
+# profile build. Disabled by default
+ifeq ($(profile),1)
+    FLAGS += -g -pg
+endif
+
+# i18n support. Enabled by default
 enable_nls ?= 1
+ifeq ($(enable_nls),1)
+    FLAGS += -DENABLE_NLS -DLOCALEDIR=\"$(LOCALEDIR)\"
+endif
 
 %.o: %.c
 	$(CC) -c -Wall $(FLAGS) $(CFLAGS) $(CPPFLAGS) $< -o $@
