@@ -57,10 +57,6 @@ static void	set_grid_resolution_spin_button(GkrellmChart *, gint);
 
 static GList	*chart_list;
 
-// #define DEBUG1
-// #define DEBUG2
-// #define DEBUG3
-
 /* ----------------------------------------------------------------------- */
 
 static gint
