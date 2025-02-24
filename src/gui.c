@@ -2453,7 +2453,7 @@ gk_show_about_dialog()
 		"Jan Hornyák <pav@oook.cz>\n" // cs.po
 		"Jérôme UZEL <jerome.uzel@wanadoo.fr>\n" // fr.po
 		"Michał Smoczyk <msmoczyk@wp.pl>\n" // pl.po
-		"Phantom X <megaphantomx at bol dot com dot br>\n" // pt_BR.po
+		"Phantom X <megaphantomx at hotmail dot com>\n" // pt_BR.po
 		"Roman Savochenko <rom_as@altlinux.ru>\n" // ru.po, uk.po
 		"Simon Cahuk <simon.cahuk@uni-mb.si>\n" // sl.po
 		"Stefan Gehn <stefan+gkrellm@srcbox.net>\n" // de.po
