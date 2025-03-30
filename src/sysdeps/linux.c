@@ -1339,6 +1339,8 @@ gkrellm_sys_mem_read_data(void)
 				tagged_format_meminfo(buf + 10, &swap_used);
 			else if (!strncmp(buf, "Slab:", 5))
 				tagged_format_meminfo(buf + 6, &slab);
+			else if (!strncmp(buf, "Shmem:", 6))
+				tagged_format_meminfo(buf + 7, &shared);
 			}
 		else if (buf[0] == 'B' && !strncmp(buf, "Buffers:", 8))
 			tagged_format_meminfo(buf + 9, &buffers);
