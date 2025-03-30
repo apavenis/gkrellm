@@ -1498,8 +1498,6 @@ void      gkrellm_client_plugin_get_setup(gchar *key_name, void (*setup_func_cb)
   {callbacks->gkrellm_client_plugin_get_setup(key_name, setup_func_cb);}
 void      gkrellm_client_plugin_serve_data_connect(GkrellmMonitor *mon, gchar *key_name, void (*func_cb)(gchar *line))
   {callbacks->gkrellm_client_plugin_serve_data_connect(mon, key_name, func_cb);}
-/*void      gkrellm_client_plugin_reconnect_connect(gchar *key_name, void (*func_cb)())
-  {callbacks->gkrellm_client_plugin_reconnect_connect(key_name, func_cb);}*/
 
 
 //---------------------------------------------------------------------------

@@ -606,8 +606,6 @@ void		gkrellm_client_plugin_get_setup(gchar *key_name,
 void		gkrellm_client_plugin_serve_data_connect(GkrellmMonitor *mon,
 					gchar *key_name,
 					GkrellmClientDataFunc func_cb);
-void		gkrellm_client_plugin_reconnect_connect(gchar *key_name,
-					void (*func_cb)());
 gboolean	gkrellm_client_send_to_server(gchar *key_name, gchar *line);
 gboolean	gkrellm_client_check_server_version(gint major,
 					gint minor, gint rev);

@@ -416,7 +416,6 @@ void win32_init_callbacks(void)
     gkrellm_callbacks.gkrellm_client_mode = gkrellm_client_mode;
     gkrellm_callbacks.gkrellm_client_plugin_get_setup = gkrellm_client_plugin_get_setup;
     gkrellm_callbacks.gkrellm_client_plugin_serve_data_connect = gkrellm_client_plugin_serve_data_connect;
-    //gkrellm_callbacks.gkrellm_client_plugin_reconnect_connect = gkrellm_client_plugin_reconnect_connect;
 
 
     //---------------------------------------------------------------------------
