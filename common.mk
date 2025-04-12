@@ -71,7 +71,7 @@ LINK_FLAGS ?= -Wl,-E
 SHARED_PATH = ../shared
 
 # C standard that gkrellm code targets. Can be overridden
-STD_FLAGS ?= -std=gnu11
+STD_FLAGS ?= -std=gnu99
 
 # Warning flags. Can be overridden
 WARN_FLAGS ?= -Wall
