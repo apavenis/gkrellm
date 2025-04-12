@@ -13,20 +13,21 @@
   (i.e. binaries as well as generated configuration files) anymore. This also
   updates the INSTALL file regarding use of make variables for adjusting
   install locations.
-- Removed non-working make target for static builds of gkrellm and gkrellmd,
+- Remove non-working make target for static builds of gkrellm and gkrellmd,
   on Linux glibc requires dynamic linking for a long time.
 - Apply patches from FreeBSD gkrellm2 port & clean up freebsd make targets
 - Add pkg-config file for gkrellmd plugins which only depends on Glib instead
   of Gtk+
-- Removed non-working gtop backend which is not used on any of the currently
+- Remove non-working gtop backend which is not used on any of the currently
   supported operating systems
-- man-page sections of gkrellm/gkrellmd are now configurable via the
+- Manual page sections of gkrellm/gkrellmd are now configurable via the
   MANSECTION and SMANSECTION make variables to allow packagers to install
-  gkrellmd as a system binary (i.e. to sbin and with man-page section 8)
-- Added support for `optimize=0` make variable value to disable the default
+  gkrellmd as a system binary and switch the section from 1 to 8 accordingly.
+  In the future this behavior will likely become the default.
+- Add support for `optimize=0` make variable value to disable the default
   optimization flags (helpful for packagers to provide a different set of flags).
 - Update Brazilian Portuguese translation (patch by Phantom X, https://git.srcbox.net/gkrellm/gkrellm/pulls/63)
-- Fixed shared memory value on Linux >= 2.6 always being zero
+- Fix shared memory value on Linux >= 2.6 always being zero
 - Build with C99 standard by default so newer compilers that default to C23 do
   not run into build issues.
 
