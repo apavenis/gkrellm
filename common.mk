@@ -70,7 +70,13 @@ LINK_FLAGS ?= -Wl,-E
 
 SHARED_PATH = ../shared
 
-FLAGS = -I.. -I$(SHARED_PATH)
+# C standard that gkrellm code targets. Can be overridden
+STD_FLAGS ?= -std=gnu11
+
+# Warning flags. Can be overridden
+WARN_FLAGS ?= -Wall
+
+FLAGS = $(STD_FLAGS) $(WARN_FLAGS) -I.. -I$(SHARED_PATH)
 
 # optimized build. Enabled by default
 optimize ?= 1
@@ -95,7 +101,7 @@ ifeq ($(enable_nls),1)
 endif
 
 %.o: %.c
-	$(CC) -c -Wall $(FLAGS) $(CFLAGS) $(CPPFLAGS) $< -o $@
+	$(CC) -c $(FLAGS) $(CFLAGS) $(CPPFLAGS) $< -o $@
 
 %-version.h: %-version.h.in
 	sed \

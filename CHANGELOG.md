@@ -27,6 +27,8 @@
   optimization flags (helpful for packagers to provide a different set of flags).
 - Update Brazilian Portuguese translation (patch by Phantom X, https://git.srcbox.net/gkrellm/gkrellm/pulls/63)
 - Fixed shared memory value on Linux >= 2.6 always being zero
+- Build with -std=gnu11 by default so newer compilers that default to C23 do not
+  run into build issues.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
