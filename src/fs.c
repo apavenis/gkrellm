@@ -578,9 +578,8 @@ static void
 accumulate_pipe_gstring(FSmon *fs)
 	{
 	gchar	buf[512];
-	gint	n;
 
-	n = fread(buf, 1, sizeof(buf) - 1, fs->launch_mount.pipe);
+	size_t n = fread(buf, 1, sizeof(buf) - 1, fs->launch_mount.pipe);
 	buf[n] = '\0';
 	if (n > 0)
 		{
@@ -589,6 +588,7 @@ accumulate_pipe_gstring(FSmon *fs)
 		else
 			fs->pipe_gstring = g_string_new(buf);
 		}
+
 	if (feof(fs->launch_mount.pipe))
 		{
 		pclose(fs->launch_mount.pipe);
