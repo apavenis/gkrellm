@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     container: git.srcbox.net/stefan/${{ matrix.container }}
     env:
-      CFLAGS: "-std=gnu99 -Werror -Wno-unused-result"
+      CFLAGS: "-Werror -Wno-unused-result"
       DESTDIR: "/tmp/dist"
       PREFIX: "/gkrellm"
     steps:
