@@ -112,7 +112,11 @@ static GList	*fs_mon_list,
 				*mounts_list;
 static GList	*fstab_list;
 
-static gint		uid;
+#if defined(WIN32)
+static short uid; // nothing comparable available on windows
+#else
+static uid_t uid; // only real root is allowed to mount/umount always
+#endif
 
 static GkrellmFsGetMountsListFunc get_mounts_list;
 static GkrellmFsGetUsageFunc get_fsusage;
@@ -171,11 +175,12 @@ static gchar *remote_fs_types[]	=
 static gboolean
 setup_fs_interface(void)
     {
-#ifdef WIN32
-	uid = 0; /* nothing comparable available on windows */
+#if defined(WIN32)
+	uid = 0; // nothing comparable available on windows
 #else
-	uid = getuid();	/* only real root is allowed to mount/umount always */
+	uid = getuid(); // only real root is allowed to mount/umount always
 #endif
+
 	if (!get_fsusage && !_GK.client_mode && gkrellm_sys_fs_init())
 		{
 		get_fsusage = gkrellm_sys_fs_get_fsusage;
