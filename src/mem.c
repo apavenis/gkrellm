@@ -396,7 +396,7 @@ format_chart_text(MeminfoChart *mc, gchar *buf, gint size)
 					}
 				}
 			if (blocks >= 0)
-				len = gkrellm_format_size_abbrev(buf, size, (gfloat) blocks,
+				len = gkrellm_format_size_abbrev(buf, (size_t) size, (double) blocks,
 						&swap_blocks_abbrev[0], tbl_size);
 			++s;
 			}

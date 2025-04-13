@@ -364,7 +364,7 @@ format_fs_data(FSmon *fs, gchar *src_string, gchar *buf, gint size)
 	gint		len;
 	gchar		*s;
 	gchar		tbuf[32], ubuf[32], abuf[32];
-	gfloat		bsize, val;
+	double		val;
 	GkrellmSizeAbbrev *tbl;
 	size_t		tbl_size;
 
@@ -378,18 +378,18 @@ format_fs_data(FSmon *fs, gchar *src_string, gchar *buf, gint size)
 	b = fs->blocks;
 	u = fs->blocks - fs->bfree;
 	a = fs->bavail;					/* Can be negative on BSD	*/
-	bsize = (gfloat) fs->bsize;
+	const double bsize = (double) fs->bsize;
 
 	tbl = binary_units ? &fs_binary_abbrev[0] : &fs_decimal_abbrev[0];
 	tbl_size = binary_units
 			? (sizeof(fs_binary_abbrev) / sizeof(GkrellmSizeAbbrev))
 			: (sizeof(fs_decimal_abbrev) / sizeof(GkrellmSizeAbbrev));
 
-	gkrellm_format_size_abbrev(tbuf, sizeof(tbuf), (gfloat) b * bsize,
+	gkrellm_format_size_abbrev(tbuf, sizeof(tbuf), (double) b * bsize,
 				tbl, tbl_size);
-	gkrellm_format_size_abbrev(ubuf, sizeof(ubuf), (gfloat) u * bsize,
+	gkrellm_format_size_abbrev(ubuf, sizeof(ubuf), (double) u * bsize,
 				tbl, tbl_size);
-	gkrellm_format_size_abbrev(abuf, sizeof(abuf), (gfloat) a * bsize,
+	gkrellm_format_size_abbrev(abuf, sizeof(abuf), (double) a * bsize,
 				tbl, tbl_size);
 
 	for (s = src_string; *s != '\0' && size > 0; ++s)
@@ -415,7 +415,7 @@ format_fs_data(FSmon *fs, gchar *src_string, gchar *buf, gint size)
 					break;
 				case 'U':
 					if (u + a > 0)
-						val = 100.0 * (gfloat) u / (gfloat) (u + a);
+						val = 100.0 * (double) u / (double) (u + a);
 					else
 						val = 0;
 					len = snprintf(buf, size, "%.0f%%", val);
@@ -425,7 +425,7 @@ format_fs_data(FSmon *fs, gchar *src_string, gchar *buf, gint size)
 					break;
 				case 'F':
 					if (u + a > 0)
-						val = 100.0 * (gfloat) a / (gfloat) (u + a);
+						val = 100.0 * (double) a / (double) (u + a);
 					else
 						val = 0;
 					len = snprintf(buf, size, "%.0f%%", val);

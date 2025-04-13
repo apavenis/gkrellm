@@ -455,8 +455,8 @@ void	gkrellm_free_glist_and_data(GList **);
 GList	*gkrellm_string_in_list(GList *, gchar *);
 gint	gkrellm_string_position_in_list(GList *list, gchar *s);
 gboolean gkrellm_make_home_subdir(gchar *, gchar **);
-gint	gkrellm_format_size_abbrev(gchar *, size_t, gfloat,
-						GkrellmSizeAbbrev *, size_t);
+int gkrellm_format_size_abbrev(char *buf, size_t buflen, double size,
+			const GkrellmSizeAbbrev *tbl, size_t tbl_size);
 
 /* sensors.c */
 void		gkrellm_sensors_create_decals(GkrellmPanel *, gint,

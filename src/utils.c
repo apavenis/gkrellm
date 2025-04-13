@@ -270,20 +270,19 @@ gkrellm_gtk_entry_get_text(GtkWidget **entry)
   |  rates, and disk capacities, contrary to what many people think.
   |  Take a look at http://www.pcguide.com/intro/fun/bindec.htm
   */
-gint
-gkrellm_format_size_abbrev(gchar *buf, size_t buflen, gfloat size,
-		GkrellmSizeAbbrev *tbl, size_t tbl_size)
+int
+gkrellm_format_size_abbrev(char *buf, size_t buflen, double size,
+			const GkrellmSizeAbbrev *tbl, size_t tbl_size)
 	{
-	gfloat	abs_size;
-	gint	i;
-	int		ret;
+	double abs_size = (size < 0.0) ? -size : size;
 
-	abs_size = (size < 0.0) ? -size : size;
-
-	for (i = 0; i < tbl_size - 1; ++i)
+	size_t i = 0;
+	for (; i < tbl_size - 1; ++i)
+		{
 		if (abs_size < tbl[i].limit)
 			break;
-	ret = snprintf(buf, buflen, tbl[i].format, size / tbl[i].divisor);
+		}
+	int ret = snprintf(buf, buflen, tbl[i].format, size / tbl[i].divisor);
 	if (ret < 0 || ret >= buflen)
 		return 0;
 	return ret;

@@ -673,14 +673,14 @@ stats_model_create(NetMon *net, NetStat *ns, gint n_stats)
 		{
 		if (i > 0 && !strncmp(ns->date, "---", 3))
 			continue;
-		gkrellm_format_size_abbrev(rx, sizeof(rx), (gfloat) ns->rx,
+		gkrellm_format_size_abbrev(rx, sizeof(rx), (double) ns->rx,
 					&stats_bytes_abbrev[0],
 					sizeof(stats_bytes_abbrev) / sizeof(GkrellmSizeAbbrev));
-		gkrellm_format_size_abbrev(tx, sizeof(tx), (gfloat) ns->tx,
+		gkrellm_format_size_abbrev(tx, sizeof(tx), (double) ns->tx,
 					&stats_bytes_abbrev[0],
 					sizeof(stats_bytes_abbrev) / sizeof(GkrellmSizeAbbrev));
 		gkrellm_format_size_abbrev(total, sizeof(total),
-					(gfloat) (ns->rx + ns->tx),
+					(double) (ns->rx + ns->tx),
 					&stats_bytes_abbrev[0],
 					sizeof(stats_bytes_abbrev) / sizeof(GkrellmSizeAbbrev));
 		minutes = ns->connect_time / 60;
@@ -1344,12 +1344,12 @@ format_net_data(NetMon *net, gchar *src_string, gchar *buf, gint size)
 					}
 				}
 			if (bytes >= 0)
-				len = gkrellm_format_size_abbrev(buf, size, (gfloat) bytes,
+				len = gkrellm_format_size_abbrev(buf, (size_t) size, (double) bytes,
 					&current_bytes_abbrev[0],
 					sizeof(current_bytes_abbrev) / sizeof(GkrellmSizeAbbrev));
 			else if (fbytes >= 0)
 				{
-				len = gkrellm_format_size_abbrev(buf, size, (gfloat) fbytes,
+				len = gkrellm_format_size_abbrev(buf, (size_t) size, (double) fbytes,
 					&total_bytes_abbrev[0],
 					sizeof(total_bytes_abbrev) /sizeof(GkrellmSizeAbbrev));
 				if (!day && !week && !month)

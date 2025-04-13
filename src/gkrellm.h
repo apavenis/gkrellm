@@ -191,9 +191,9 @@
 
 typedef struct
 	{
-	gfloat	limit,
-			divisor;
-	gchar	*format;
+	double limit;
+	double divisor;
+	const char *format;
 	}
 	GkrellmSizeAbbrev;
 
