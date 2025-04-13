@@ -1669,13 +1669,12 @@ cb_alert_config(GkrellmAlert *ap, FSmon *fs)
 	FSmon			*fs_test;
 	GdkPixbuf       *pixbuf;
 	gchar           node[2];
-	gint            i;
 
 	if (!gkrellm_config_window_shown())
 		return;
 	model = gtk_tree_view_get_model(treeview);
 	pixbuf = ap->activated ? gkrellm_alert_pixbuf() : NULL;
-	for (i = 0; i < 2; ++i)
+	for (char i = 0; i < 2; ++i)
 		{
 		node[0] = '0' + i;      /* toplevel Primary or Secondary node */
 		node[1] = '\0';
