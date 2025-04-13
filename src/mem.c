@@ -205,29 +205,25 @@ force_meminfo_update(void)
 static void
 format_meminfo_data(MeminfoMeter *mm, gchar *src_string, gchar *buf, gint size)
 	{
-	gulong		t, u, f, ur, fr;
-	gchar		*s, *label;
-	gint		len;
-	gboolean	raw;
-
 	if (!buf || size < 1)
 		return;
 	--size;
 	*buf = '\0';
 	if (!src_string)
 		return;
-	label = mm->label;
-	t = MEG(mm->total);
-	u = MEG(mm->used);
-	f = t - u;
 
-	fr = MEG(mem.free);
-	ur = u + MEG(mem.shared + mem.buffers + mem.cached);
+	const char *label = mm->label;
+	const gulong t = MEG(mm->total);
+	const gulong u = MEG(mm->used);
+	const gulong f = t - u;
 
-	for (s = src_string; *s != '\0' && size > 0; ++s)
+	const gulong fr = MEG(mem.free);
+	const gulong ur = u + MEG(mem.shared + mem.buffers + mem.cached);
+
+	for (const char *s = src_string; *s != '\0' && size > 0; ++s)
 		{
-		len = 1;
-		raw = FALSE;
+		int len = 1;
+		gboolean raw = FALSE;
 		if (*s == '$' && *(s + 1) != '\0')
 			{
 			if (*(s + 2) == 'r')  /* print raw free/used */
@@ -354,6 +350,7 @@ static GkrellmSizeAbbrev	swap_blocks_abbrev[] =
 	{ MB_SIZE(20),		MB_SIZE(1),		"%.1fM" }
 	};
 
+static const size_t swap_blocks_abbrev_size = sizeof(swap_blocks_abbrev) / sizeof(GkrellmSizeAbbrev);
 
 static gchar    *text_format,
 				*text_format_locale;
@@ -361,31 +358,42 @@ static gchar    *text_format,
 static void
 format_chart_text(MeminfoChart *mc, gchar *buf, gint size)
 	{
-	GkrellmChart	*cp;
-	gchar	c, *s;
-	size_t	tbl_size;
-	gint	len, in_blocks, out_blocks, blocks;
-
 	--size;
 	*buf = '\0';
-	cp = mc->chart;
-	in_blocks = gkrellm_get_current_chartdata(mc->in_cd);
-	out_blocks = gkrellm_get_current_chartdata(mc->out_cd);
-	tbl_size = sizeof(swap_blocks_abbrev) / sizeof(GkrellmSizeAbbrev);
-	for (s = text_format_locale; *s != '\0' && size > 0; ++s)
+
+	GkrellmChart *cp = mc->chart;
+	const int in_blocks = gkrellm_get_current_chartdata(mc->in_cd);
+	const int out_blocks = gkrellm_get_current_chartdata(mc->out_cd);
+	for (const char *s = text_format_locale; *s != '\0' && size > 0; ++s)
 		{
-		len = 1;
+		int len = 1;
 		if (*s == '$' && *(s + 1) != '\0')
 			{
-			blocks = -1;
-			if ((c = *(s + 1)) == 'T')
-				blocks = in_blocks + out_blocks;
+			const char c = *(s + 1);
+			if (c == 'T')
+				{
+				len = gkrellm_format_size_abbrev(buf, (size_t) size,
+					(double) (in_blocks + out_blocks),
+					&swap_blocks_abbrev[0], swap_blocks_abbrev_size);
+				}
 			else if (c == 'M')
-				blocks = gkrellm_get_chart_scalemax(cp);
+				{
+				len = gkrellm_format_size_abbrev(buf, (size_t) size,
+					(double) gkrellm_get_chart_scalemax(cp),
+					&swap_blocks_abbrev[0], swap_blocks_abbrev_size);
+				}
 			else if (c == 'i')
-				blocks = in_blocks;
+				{
+				len = gkrellm_format_size_abbrev(buf, (size_t) size,
+					(double) in_blocks,
+					&swap_blocks_abbrev[0], swap_blocks_abbrev_size);
+				}
 			else if (c == 'o')
-				blocks = out_blocks;
+				{
+				len = gkrellm_format_size_abbrev(buf, (size_t) size,
+					(double) out_blocks,
+					&swap_blocks_abbrev[0], swap_blocks_abbrev_size);
+				}
 			else
 				{
 				*buf = *s;
@@ -395,9 +403,6 @@ format_chart_text(MeminfoChart *mc, gchar *buf, gint size)
 					++len;
 					}
 				}
-			if (blocks >= 0)
-				len = gkrellm_format_size_abbrev(buf, (size_t) size, (double) blocks,
-						&swap_blocks_abbrev[0], tbl_size);
 			++s;
 			}
 		else
