@@ -357,7 +357,7 @@ static GkrellmSizeAbbrev	fs_binary_abbrev[] =
 	{ TiB_SIZE(100),	TiB_SIZE(1),	"%.1fT" }
 	};
 
-static gint
+static void
 format_fs_data(FSmon *fs, gchar *src_string, gchar *buf, gint size)
 	{
 	gint64		b, u, a;
@@ -369,11 +369,11 @@ format_fs_data(FSmon *fs, gchar *src_string, gchar *buf, gint size)
 	size_t		tbl_size;
 
 	if (!buf || size < 1)
-		return -1;
+		return;
 	--size;
 	*buf = '\0';
 	if (!src_string)
-		return -1;
+		return;
 
 	b = fs->blocks;
 	u = fs->blocks - fs->bfree;
@@ -451,7 +451,6 @@ format_fs_data(FSmon *fs, gchar *src_string, gchar *buf, gint size)
 		buf += len;
 		}
 	*buf = '\0';
-	return u + 1;
 	}
 
   /* Draw the fs label or toggle the fs total blocks and blocks avail.
