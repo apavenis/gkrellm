@@ -62,8 +62,6 @@
 
 #define	DEFAULT_FORMAT	_("$t - $f free")
 
-#define MEG(x)	((gulong)(((x) + (1 << 19)) >> 20))
-
 typedef struct
 	{
 	GkrellmPanel *panel;
@@ -202,6 +200,20 @@ force_meminfo_update(void)
 	return force;
 	}
 
+static GkrellmSizeAbbrev meminfo_abbrev[] =
+	{
+	{ MiB_SIZE(10),     MiB_SIZE(1),    "%.2fM" },
+	{ GiB_SIZE(1),      MiB_SIZE(1),    "%.0fM" },
+	{ GiB_SIZE(10),     GiB_SIZE(1),    "%.2fG" },
+	{ GiB_SIZE(100),    GiB_SIZE(1),    "%.1fG" },
+	{ TiB_SIZE(1),      GiB_SIZE(1),    "%.0fG" },
+	{ TiB_SIZE(10),     TiB_SIZE(1),    "%.2fT" },
+	{ TiB_SIZE(100),    TiB_SIZE(1),    "%.1fT" }
+	};
+
+static const ssize_t meminfo_abbrev_size =
+	sizeof(meminfo_abbrev) / sizeof(GkrellmSizeAbbrev);
+
 static void
 format_meminfo_data(MeminfoMeter *mm, gchar *src_string, gchar *buf, gint size)
 	{
@@ -213,12 +225,13 @@ format_meminfo_data(MeminfoMeter *mm, gchar *src_string, gchar *buf, gint size)
 		return;
 
 	const char *label = mm->label;
-	const gulong t = MEG(mm->total);
-	const gulong u = MEG(mm->used);
-	const gulong f = t - u;
 
-	const gulong fr = MEG(mem.free);
-	const gulong ur = u + MEG(mem.shared + mem.buffers + mem.cached);
+	const guint64 total_bytes = mm->total;
+	const guint64 used_bytes = mm->used;
+	const guint64 free_bytes = total_bytes - used_bytes;
+
+	const guint64 free_bytes_raw = mem.free;
+	const guint64 used_bytes_raw = used_bytes + mem.shared + mem.buffers + mem.cached;
 
 	for (const char *s = src_string; *s != '\0' && size > 0; ++s)
 		{
@@ -234,35 +247,59 @@ format_meminfo_data(MeminfoMeter *mm, gchar *src_string, gchar *buf, gint size)
 					len = snprintf(buf, size, "%s", label);
 					break;
 				case 't':
-					len = snprintf(buf, size, "%ldM", t);
+					len = gkrellm_format_size_abbrev(buf, size,
+						(double) total_bytes,
+						meminfo_abbrev, meminfo_abbrev_size);
 					break;
 				case 'u':
-					len = snprintf(buf, size, "%ldM", raw ? ur : u);
+					len = gkrellm_format_size_abbrev(buf, size,
+						(double) (raw ? used_bytes_raw : used_bytes),
+						meminfo_abbrev, meminfo_abbrev_size);
 					break;
 				case 'U':
-					if (t > 0)
-						len = snprintf(buf, size, "%ld%%",
-							100 * (raw ? ur : u) / t);
+					if (total_bytes > 0)
+						{
+						const unsigned int used_percent = 100ull *
+							(raw ? used_bytes_raw : used_bytes) / total_bytes;
+						len = snprintf(buf, size, "%u%%", used_percent);
+						}
 					break;
 				case 'f':
-					len = snprintf(buf, size, "%ldM", raw ? fr : f);
+					len = gkrellm_format_size_abbrev(buf, size,
+						(double) (raw ? free_bytes_raw : free_bytes),
+						meminfo_abbrev, meminfo_abbrev_size);
 					break;
 				case 'F':
-					if (t > 0)
-						len = snprintf(buf, size, "%ld%%",
-							100 * (raw ? fr : f) / t);
+					if (total_bytes > 0)
+						{
+						const unsigned int free_percent = 100ull *
+							(raw ? free_bytes_raw : free_bytes) / total_bytes;
+						len = snprintf(buf, size, "%u%%", free_percent);
+						}
 					break;
 				case 's':
 					if (mm == &mem)
-						len = snprintf(buf, size, "%ldM", MEG(mem.shared));
+						{
+						len = gkrellm_format_size_abbrev(buf, size,
+							(double) (mem.shared),
+							meminfo_abbrev, meminfo_abbrev_size);
+						}
 					break;
 				case 'b':
 					if (mm == &mem)
-						len = snprintf(buf, size, "%ldM",MEG(mem.buffers));
+						{
+						len = gkrellm_format_size_abbrev(buf, size,
+							(double) (mem.buffers),
+							meminfo_abbrev, meminfo_abbrev_size);
+						}
 					break;
 				case 'c':
 					if (mm == &mem)
-						len = snprintf(buf, size, "%ldM", MEG(mem.cached));
+						{
+						len = gkrellm_format_size_abbrev(buf, size,
+							(double) (mem.cached),
+							meminfo_abbrev, meminfo_abbrev_size);
+						}
 					break;
 				case 'H':
 						len = snprintf(buf, size, "%s",

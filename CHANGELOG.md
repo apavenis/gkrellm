@@ -30,6 +30,8 @@
 - Fix shared memory value on Linux >= 2.6 always being zero
 - Build with C99 standard by default so newer compilers that default to C23 do
   not run into build issues.
+- Automatically use MiB/GiB/TiB units for displaying memory values instead of
+  fixed MiB units.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
