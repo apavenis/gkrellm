@@ -1038,7 +1038,7 @@ cb_panel_press(GtkWidget *widget, GdkEventButton *ev, FSmon *fs)
 		fs->mouse_entered = TRUE;
 		gkrellm_config_modified();
 		}
-	x_fs_motion = ev->x;
+	x_fs_motion = (int) ev->x;
 	fs_draw_decal_text(fs, 1);
 	gkrellm_draw_panel_layers(fs->panel);
 	fs_in_motion = fs;
@@ -1072,8 +1072,8 @@ cb_panel_motion(GtkWidget *widget, GdkEventButton *ev)
 	gkrellm_decal_scroll_text_get_size(d, &w, NULL);
 	if (w > d->w)
 		{
-		x_delta = ev->x - x_fs_motion;
-		x_fs_motion = ev->x;
+		x_delta = (int) ev->x - x_fs_motion;
+		x_fs_motion = (int) ev->x;
 		d->x_off += x_delta;
 		if (d->x_off < -w)
 			d->x_off = -w;
