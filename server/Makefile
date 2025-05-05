@@ -118,8 +118,8 @@ windows: libgkrellmd.a gkrellmd.pc
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
 		gkrellmd.exe
 
-$(SERVICE_FILE): $(SERVICE_FILE).in
-	sed -e 's#@SINSTALLDIR@#$(SINSTALLDIR)#g' $(SERVICE_FILE).in > $@
+$(SERVICE_FILE): ../data/gkrellmd.service.in
+	sed -e 's#@SINSTALLDIR@#$(SINSTALLDIR)#g' ../data/gkrellmd.service.in > $@
 
 install-service:
 	$(INSTALL) -d -m $(SERVICE_DIR_MODE) $(DESTDIR)$(SERVICE_DIR)
