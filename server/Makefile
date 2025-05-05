@@ -164,7 +164,7 @@ uninstall_man:
 
 install_cfg:
 	$(INSTALL) -d -m $(CFGDIRMODE) $(DESTDIR)$(CFGDIR)
-	$(INSTALL) -c -m $(CFGMODE) gkrellmd.conf $(DESTDIR)$(CFGDIR)/gkrellmd.conf
+	$(INSTALL) -c -m $(CFGMODE) ../data/gkrellmd.conf $(DESTDIR)$(CFGDIR)/gkrellmd.conf
 
 uninstall_cfg:
 	$(RM) $(DESTDIR)$(CFGDIR)/gkrellmd.conf
