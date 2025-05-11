@@ -833,13 +833,18 @@ gkrellm_sys_disk_init(void)
 void
 gkrellm_sys_proc_read_data(void)
 	{
-	FILE	*f;
+	static FILE	*f;
 	gchar	buf[160];
 	gint	n_running = 0, n_processes = 0;
 	gulong	n_forks = 0;
 	gfloat	fload = 0;
 
-	if ((f = fopen(PROC_LOADAVG_FILE, "r")) != NULL)
+	if (!f) {
+		f = fopen(PROC_LOADAVG_FILE, "r");
+		setvbuf(f, NULL, _IONBF, 0);
+	}
+
+	if (f)
 		{
 		/* sscanf(buf, "%f") might fail to convert because for some locales
 		|  commas are used for decimal points.
@@ -849,7 +854,7 @@ gkrellm_sys_proc_read_data(void)
 			locale_fix(buf);
 		sscanf(buf,"%f %*f %*f %d/%d %lu", &fload,
 						&n_running, &n_processes, &n_forks);
-		fclose(f);
+		rewind(f);
 		gkrellm_proc_assign_data(n_processes, n_running, n_forks, fload);
 		}
 	}
