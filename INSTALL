@@ -7,16 +7,6 @@ GKrellM is in the Debian archives, you can install using apt-get:
   apt-get install gkrellm
 
 
-
-RedHat package installation:
-============================
-Fresh install:
-  rpm -i gkrellm-X.Y.Z-1.i386.rpm
-or, upgrade
-  rpm -U gkrellm-X.Y.Z-1.i386.rpm
-
-
-
 Installation from source:
 =========================
 First untar the tarball:
@@ -193,42 +183,6 @@ types:
 - "enable_nls=0" disables i18n/nls support (enabled by default)
 - "optimize=0" disables code optimization (enabled by default)
 - "profile=1" enables debug symbols & profiling (disabled by default)
-
-
-============================================================================
-Making a RPM package from the source tarball:
----------------------------------------------
-
-Copy the gkrellm.spec file from inside the tarball to:
-
-    /usr/src/RPM_DIR/SPECS
-
-where you should substitute for "RPM_DIR" something like "redhat", "RPMS", or
-whatever is appropriate for your distribution.
-Make this "RPM_DIR" substitution in the steps below.
-Also, it's possible some distributions will require an edit of the
-gkrellm.spec "Requires" line.  For example, on Mandrake you may have
-to change it to:
-Requires:	gtk+2.0 >= 2.0, glib2 >= 2.0
-
-If your rpm can't handle tar.bz2 files, you need to convert the source tarball
-gkrellm-X.Y.Z.tar.bz2 into a gkrellm-X.Y.Z.tar.gz with an untar and tar.
-
-Copy the gkrellm source tarball to:
-
-    /usr/src/RPM_DIR/SOURCES
-
-Then make the RPMs:
-
-    cd /usr/src/RPM_DIR/SPECS
-    rpm -ba --clean gkrellm.spec
-
-Then you should have for a GKrellM version X.Y.Z the RPM packages:
-
-    /usr/src/RPM_DIR/RPMS/$ARCH/gkrellm-X.Y.Z-1.rpm
-    /usr/src/RPM_DIR/SRPMS/gkrellm-X.Y.Z-1.src.rpm
-
-
 
 
 ==========================================================================

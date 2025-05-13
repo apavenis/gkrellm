@@ -32,6 +32,8 @@
   not run into build issues.
 - Automatically use MiB/GiB/TiB units for displaying memory values instead of
   fixed MiB units.
+- Remove outdated gkrellm.spec related build instructions for building RPM packages.
+  Linux distributions based on RPM have their own variants.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
