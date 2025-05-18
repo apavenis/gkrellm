@@ -53,11 +53,7 @@
 // Following two are used to determine number of logged in users and
 // pagefile usage via NT-APIs
 #include <subauth.h>
-#include <ntsecapi.h>
-
-#if _WIN32_WINNT >= 0x501 // Windows XP or newer
 #include <wtsapi32.h>
-#endif // _WIN32_WINNT >= 0x501
 
 
 // ----------------------------------------------------------------------------
@@ -84,39 +80,6 @@ typedef struct _SYSTEM_PAGEFILE_INFORMATION
 	UNICODE_STRING  FileName;
 	}
 	SYSTEM_PAGEFILE_INFORMATION;
-
-
-// ----------------------------------------------------------------------------
-/* Structs and typedefs used to determine the number of logged in users.
- * These should be in ntsecapi.h but are missing in MinGW currently, they
- * are present in the headers provided by mingw-w64.
- * Docs: http://msdn.microsoft.com/en-us/library/aa378290(VS.85).aspx
- */ 
-#if defined(__MINGW32__) && !defined(__MINGW64_VERSION_MAJOR)
-typedef struct _SECURITY_LOGON_SESSION_DATA
-	{
-	ULONG Size;
-	LUID LogonId;
-	LSA_UNICODE_STRING UserName;
-	LSA_UNICODE_STRING LogonDomain;
-	LSA_UNICODE_STRING AuthenticationPackage;
-	ULONG LogonType;
-	ULONG Session;
-	PSID Sid;
-	LARGE_INTEGER LogonTime;
-	LSA_UNICODE_STRING LogonServer;
-	LSA_UNICODE_STRING DnsDomainName;
-	LSA_UNICODE_STRING Upn;
-	}
-	SECURITY_LOGON_SESSION_DATA;
-#endif
-
-// Definitions for function pointers (functions resolved manually at runtime)
-typedef NTSTATUS (NTAPI *pfLsaEnumerateLogonSessions)(
-		ULONG *LogonSessionCount, LUID **LogonSessionList);
-typedef NTSTATUS (NTAPI *pfLsaGetLogonSessionData)(
-		LUID *LogonId, SECURITY_LOGON_SESSION_DATA **ppLogonSessionData);
-typedef NTSTATUS (NTAPI *pfLsaFreeReturnBuffer)(VOID *Buffer);
 
 
 // ----------------------------------------------------------------------------
@@ -935,12 +898,6 @@ gkrellm_sys_disk_cleanup(void)
 // Counters for proc monitor interface
 static PDH_HCOUNTER processCounter = NULL;
 static PDH_HCOUNTER waitQueueCounter = NULL;
-// Library handle for secur32.dll, lib is loaded at runtime
-static HINSTANCE hSecur32 = NULL;
-// Function pointers to various functions from secur32.dll
-static pfLsaEnumerateLogonSessions pfLELS = NULL;
-static pfLsaFreeReturnBuffer pfLFRB = NULL;
-static pfLsaGetLogonSessionData pfLGLSD = NULL;
 
 #if 0
 // We need to subtract 1 on Win2k, the "idle process" seems to be counted
@@ -1015,7 +972,6 @@ gkrellm_sys_proc_read_users(void)
 	// Number of interactive users
 	gint n_users = 0;
 
-#if _WIN32_WINNT >= 0x501 // Windows XP or newer
 	BOOL ret;
 	WTS_SESSION_INFOW *pSessionList = NULL;
 	DWORD sessionListCount = 0;
@@ -1044,87 +1000,6 @@ gkrellm_sys_proc_read_users(void)
 			}
 		WTSFreeMemory(pSessionList);
 		}
-#else // TODO: Remove this code-branch if nobody wants win2k-support anymore 
-	// Return value for Lsa functions
-	NTSTATUS ntstatus;
-	// Arguments for LsaEnumerateLogonSessions()
-	ULONG numSessions = 0;
-	PLUID pSessions = NULL;
-	// Argument for LsaGetLogonSessionData()
-	SECURITY_LOGON_SESSION_DATA *pSessionData;
-	wchar_t acc_name[256];
-	wchar_t acc_dom[256];
-	DWORD dwSize;
-	SID_NAME_USE sid_type;
-
-	/* Silently fail if secur32.dll is missing functions that we use */
-	if ((pfLELS == NULL) || (pfLFRB == NULL) || (pfLGLSD == NULL))
-		return;
-
-	gkrellm_debug(DEBUG_SYSDEP, "Getting number of logged in users\n");
-
-	ntstatus = pfLELS(&numSessions, &pSessions);
-	if (NT_SUCCESS(ntstatus))
-		{
-		gkrellm_debug(DEBUG_SYSDEP, "Found %lu user-sessions\n", numSessions);
-		for (i = 0; i < (int)numSessions; i++)
-			{
-			//gkrellm_debug(DEBUG_SYSDEP, "Fetching session-data for session %d\n", i);
-			pSessionData = NULL;
-
-			ntstatus = pfLGLSD(&pSessions[i], &pSessionData);
-			if (NT_SUCCESS(ntstatus) && (pSessionData != NULL))
-				{
-				if ((SECURITY_LOGON_TYPE)pSessionData->LogonType == Interactive
-					&& (pSessionData->UserName.Buffer != NULL))
-					{
-					gkrellm_debug(DEBUG_SYSDEP, "Interactive User %d; '%ls'\n",
-							i, pSessionData->UserName.Buffer);
-
-					dwSize = 256;
-					if (LookupAccountSidW(NULL, pSessionData->Sid,
-							acc_name, &dwSize,
-							acc_dom, &dwSize,
-							&sid_type))
-						{
-						if (sid_type == 1)
-							{
-							n_users++;
-							}
-						else
-							{
-							gkrellm_debug(DEBUG_SYSDEP,
-									"SID type %d is not a normal account\n",
-									(int)sid_type);
-							}
-						}
-					else
-						{
-							win32_warning(NTDLL,
-									GetLastError(),
-									"Looking up user account id failed");
-						}
-					}
-				}
-			else
-				{
-				win32_warning(NTDLL, ntstatus,
-					"Could not get session-data for session %d", i);
-				}
-
-			// Free session-data provided by OS, even if function returned
-			// an error before
-			pfLFRB(pSessionData);
-			}
-		}
-	else
-		{
-		win32_warning(NTDLL, ntstatus, "Could not enumerate user-sessions\n");
-		}
-
-	// Free LUID list provided by OS, even if function returned an error before
-	pfLFRB(pSessions);
-#endif
 
 	gkrellm_proc_assign_users(n_users);
 	}
@@ -1164,42 +1039,6 @@ gkrellm_sys_proc_init(void)
 	if (!add_counter(counter_path, &waitQueueCounter))
 		return FALSE;
 
-	// Dynamically load secur32.dll and lookup functions.
-	// Needed to determine number of logged in users
-	hSecur32 = LoadLibraryW(L"secur32.dll");
-	if (hSecur32 != NULL)
-		{
-		gkrellm_debug(DEBUG_SYSDEP, "Loaded secur32.dll\n");
-
-		pfLELS = (pfLsaEnumerateLogonSessions)GetProcAddress(hSecur32,
-			"LsaEnumerateLogonSessions");
-		if (pfLELS == NULL)
-			{
-			g_warning("Could not get address for " \
-			"LsaEnumerateLogonSessions() in secur32.dll\n");
-			}
-
-		pfLFRB = (pfLsaFreeReturnBuffer)GetProcAddress(hSecur32,
-			"LsaFreeReturnBuffer");
-		if (pfLFRB == NULL)
-			{
-			g_warning("Could not get address for " \
-				"LsaFreeReturnBuffer() in secur32.dll\n");
-			}
-
-		pfLGLSD = (pfLsaGetLogonSessionData)GetProcAddress(hSecur32,
-			"LsaGetLogonSessionData");
-		if (pfLGLSD == NULL)
-			{
-			g_warning("Could not get address for " \
-				"LsaGetLogonSessionData() in secur32.dll\n");
-			}
-		}
-	else
-		{
-		win32_warning(NULL, GetLastError(), "Could not load secur32.dll\n");
-		}
-
 	// Determine OS for proper load-average computation
 	// (wait-queue value on win2k is off by one)
 #if 0
@@ -1221,13 +1060,6 @@ static void
 gkrellm_sys_proc_cleanup(void)
 	{
 	gkrellm_debug(DEBUG_SYSDEP, "Cleanup process monitoring\n");
-	// Unload secur32.dll and invalidate function pointers
-	pfLELS = NULL;
-	pfLFRB = NULL;
-	pfLGLSD = NULL;
-	if (hSecur32 != NULL)
-		FreeLibrary(hSecur32);
-	hSecur32 = NULL;
 	}
 
 
