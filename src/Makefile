@@ -131,7 +131,7 @@ windows: GKRELLM_PC_EXTRA:=Libs: -L$${prefix}/lib -Wl,-Bstatic,-lgkrellm,-Bdynam
 windows: libgkrellm.a gkrellm.pc
 	$(MAKE) \
 		BINEXT=.exe \
-		CFLAGS="${CFLAGS} -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -DWIN32_LEAN_AND_MEAN" \
+		CFLAGS="${CFLAGS} -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -DWIN32_LEAN_AND_MEAN" \
 		LINK_FLAGS="-mwindows -Wl,--dynamicbase -Wl,--nxcompat" \
 		EXTRAOBJS="${EXTRAOBJS} winops-win32.o win32-plugin.o win32-resource.o" \
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
