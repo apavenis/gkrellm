@@ -901,6 +901,18 @@ hmac_md5(unsigned char *password,  size_t pass_len,
 	g_checksum_free(checksum);
 	}
 
+
+static gboolean
+append_crlf(char *buf, const size_t max_len)
+	{
+	const size_t buf_len = strlen(buf);
+	if (buf_len + 3 > max_len)
+		return FALSE;
+	strcpy(buf + buf_len, "\r\n");
+	return TRUE;
+	}
+
+
 /* authenticate as per RFC2195 */
 static int
 do_cram_md5(ConnInfo *conn, char *command, Mailbox  *mbox, char *strip)
@@ -970,10 +982,9 @@ do_cram_md5(ConnInfo *conn, char *command, Mailbox  *mbox, char *strip)
 
 	to64frombits((guchar *) buf1, (guchar *) reply, strlen(reply));
 
-	len = strlen(buf1);
-	if (len + 3 > sizeof(buf1))
+	if (!append_crlf(buf1, sizeof(buf1)))
 		return FALSE;
-	strcpy(buf1 + len, "\r\n");
+
 	server_command(conn, mbox, buf1);
 	return TRUE;
 	}
@@ -1000,10 +1011,10 @@ do_ntlm(ConnInfo *conn, char *command, Mailbox *mbox)
 		dumpSmbNtlmAuthRequest(stdout, &request);
 	memset(msgbuf, 0, sizeof(msgbuf));
 	to64frombits((guchar *) msgbuf, (guchar *) &request, SmbLength(&request));
-	len = strlen(msgbuf);
-	if (len + 3 > sizeof(msgbuf))
+
+	if (!append_crlf(msgbuf, sizeof(msgbuf)))
 		return FALSE;
-	strcpy(msgbuf + len, "\r\n");
+
 	server_command(conn, mbox, msgbuf);
 
 	if (!server_response(conn, mbox, "+ "))
@@ -1026,10 +1037,10 @@ do_ntlm(ConnInfo *conn, char *command, Mailbox *mbox)
 		dumpSmbNtlmAuthResponse(stdout, &response);
 	memset(msgbuf, 0, sizeof msgbuf);
 	to64frombits((guchar *)msgbuf, (guchar *) &response, SmbLength(&response));
-	len = strlen(msgbuf);
-	if (len + 3 > sizeof(msgbuf))
+
+	if (!append_crlf(msgbuf, sizeof(msgbuf)))
 		return FALSE;
-	strcpy(msgbuf + len, "\r\n");
+
 	server_command(conn, mbox, msgbuf);
 	return TRUE;
 	}
