@@ -899,13 +899,6 @@ gkrellm_sys_disk_cleanup(void)
 static PDH_HCOUNTER processCounter = NULL;
 static PDH_HCOUNTER waitQueueCounter = NULL;
 
-#if 0
-// We need to subtract 1 on Win2k, the "idle process" seems to be counted
-// as waiting on win2k (not on winxp though)
-// TODO: check on vista, win2k3, win2k8 etc.
-static long proc_load_correction_val = 0;
-#endif
-
 void
 gkrellm_sys_proc_read_data(void)
 	{
@@ -934,11 +927,8 @@ gkrellm_sys_proc_read_data(void)
 	if (!get_formatted_counter_value(waitQueueCounter, "wait queue size",
 			PDH_FMT_LONG, &value))
 		return;
-#if 0
-	num_waiting = (value.longValue + proc_load_correction_val);
-#else
+
 	num_waiting = value.longValue;
-#endif
 
 	//fload - is the system load average, an exponential moving average over a
 	//period of a minute of n_running. It measures how heavily a system is
@@ -1010,9 +1000,6 @@ gkrellm_sys_proc_init(void)
 	wchar_t system_name[PDH_MAX_COUNTER_NAME];
 	wchar_t counter_name[PDH_MAX_COUNTER_NAME];
 	wchar_t counter_path[128+128+3];
-#if 0
-	OSVERSIONINFOEXW vi;
-#endif
 
 	gkrellm_debug(DEBUG_SYSDEP, "INIT process monitoring\n");
 
@@ -1038,20 +1025,6 @@ gkrellm_sys_proc_init(void)
 			system_name, counter_name);
 	if (!add_counter(counter_path, &waitQueueCounter))
 		return FALSE;
-
-	// Determine OS for proper load-average computation
-	// (wait-queue value on win2k is off by one)
-#if 0
-	memset(&vi, 0, sizeof(OSVERSIONINFOEXW));
-	vi.dwOSVersionInfoSize = sizeof(OSVERSIONINFOEXW);
-	if (GetVersionExW((OSVERSIONINFOW *)(&vi)))
-		{
-		gkrellm_debug(DEBUG_SYSDEP, "major %ld; minor %ld\n",
-				vi.dwMajorVersion, vi.dwMinorVersion);
-		if ((vi.dwMajorVersion == 5) && (vi.dwMinorVersion == 0))
-			proc_load_correction_val = -1;
-		}
-#endif
 
 	return TRUE;
 	}
