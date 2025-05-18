@@ -2513,8 +2513,7 @@ gkrellm_save_user_config(void)
 	/* windows rename() does not allow overwriting existing files! */
 	g_unlink(config);
 #endif
-	i = g_rename(config_new, config);
-	if (i != 0)
+	if (g_rename(config_new, config) != 0)
 		{
 		g_warning("Cannot rename new config file %s to %s.\n", config_new, config);
 		g_free(config);
