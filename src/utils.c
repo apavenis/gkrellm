@@ -283,7 +283,7 @@ gkrellm_format_size_abbrev(char *buf, size_t buflen, double size,
 			break;
 		}
 	int ret = snprintf(buf, buflen, tbl[i].format, size / tbl[i].divisor);
-	if (ret < 0 || ret >= buflen)
+	if (ret < 0 || (size_t)ret >= buflen)
 		return 0;
 	return ret;
 	}
