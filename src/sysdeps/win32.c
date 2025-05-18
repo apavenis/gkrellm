@@ -1659,34 +1659,6 @@ gchar *gkrellm_sys_get_system_name(void)
 		else if (vi.dwMinorVersion == 3)
 			g_strlcpy(sysname, isWks ? "Windows 8.1" : "Windows Server 2012 R2", sizeof(sysname));
 		}
-	else if (vi.dwMajorVersion == 5)
-		{
-		// Windows 5.x aka 2000, XP, Server 2003
-
-		if (vi.dwMinorVersion == 0)
-			{
-			g_strlcpy(sysname, isWks ? "Windows 2000 Professional" : "Windows 2000 Server", sizeof(sysname));
-			}
-		else if (vi.dwMinorVersion == 1)
-			{
-			if (vi.wSuiteMask & VER_SUITE_PERSONAL)
-				g_strlcpy(sysname, "Windows XP Home Edition", sizeof(sysname));
-			else
-				g_strlcpy(sysname, "Windows XP Professional", sizeof(sysname));
-			}
-		else if (vi.dwMinorVersion == 2)
-			{
-			if (GetSystemMetrics(SM_SERVERR2))
-				g_strlcpy(sysname, "Windows Server 2003 R2", sizeof(sysname));
-			else if (vi.wSuiteMask == VER_SUITE_STORAGE_SERVER)
-				g_strlcpy(sysname, "Windows Storage Server 2003", sizeof(sysname));
-			else if (   vi.wProductType == VER_NT_WORKSTATION
-					  && si.wProcessorArchitecture == PROCESSOR_ARCHITECTURE_AMD64)
-				g_strlcpy(sysname, "Windows XP Professional x64", sizeof(sysname));
-			else
-				g_strlcpy(sysname, "Windows Server 2003", sizeof(sysname));
-			}
-		}
 
 	return sysname;
 	}
