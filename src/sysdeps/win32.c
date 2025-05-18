@@ -50,6 +50,8 @@
 #include <pdh.h>
 #include <pdhmsg.h>
 
+#include <psapi.h>
+
 // Following two are used to determine number of logged in users and
 // pagefile usage via NT-APIs
 #include <subauth.h>
@@ -1040,27 +1042,6 @@ gkrellm_sys_proc_cleanup(void)
 /* Memory/Swap monitor interface */
 /* ===================================================================== */
 
-typedef struct _PERFORMANCE_INFORMATION {
-	DWORD cb;
-	SIZE_T CommitTotal;
-	SIZE_T CommitLimit;
-	SIZE_T CommitPeak;
-	SIZE_T PhysicalTotal;
-	SIZE_T PhysicalAvailable;
-	SIZE_T SystemCache;
-	SIZE_T KernelTotal;
-	SIZE_T KernelPaged;
-	SIZE_T KernelNonpaged;
-	SIZE_T PageSize;
-	DWORD HandleCount;
-	DWORD ProcessCount;
-	DWORD ThreadCount;
-} PERFORMANCE_INFORMATION;
-
-typedef BOOL (WINAPI *pfGetPerformanceInfo)(PERFORMANCE_INFORMATION *, DWORD);
-
-static HINSTANCE hPsapi = NULL;
-static pfGetPerformanceInfo pGPI = NULL;
 static DWORD page_size = 1;
 static HINSTANCE hNtdll = NULL;
 static pfZwQuerySystemInformation pZwQSI = NULL;
@@ -1070,44 +1051,17 @@ gkrellm_sys_mem_read_data(void)
 	{
 	gkrellm_debug(DEBUG_SYSDEP, "Checking memory utilization\n");
 
-	guint64 total = 0;
-	guint64 used  = 0;
-	guint64 avail = 0;
-	guint64 cache = 0;
 
-	if (pGPI)
+	PERFORMANCE_INFORMATION pi;
+	if (GetPerformanceInfo(&pi, sizeof(PERFORMANCE_INFORMATION)) != TRUE)
 		{
-		PERFORMANCE_INFORMATION pi;
-
-		// See http://msdn.microsoft.com/en-us/library/ms684824(VS.85).aspx
-		// for the confusing description of PERFORMANCE_INFORMATION
-		//
-		// total   = PhysicalTotal
-		// used    = PhysicalTotal - PhysicalAvailable
-		// NOTE: (avail value is not exactly correct but we can't know better)
-		// avail   = PhysicalAvailable - SystemCache
-		// cache   = SystemCache
-
-		if (pGPI(&pi, sizeof(PERFORMANCE_INFORMATION)))
-			{
-			total = pi.PhysicalTotal * pi.PageSize;
-			used  = (pi.PhysicalTotal - pi.PhysicalAvailable) * pi.PageSize;
-			avail = (pi.PhysicalAvailable - pi.SystemCache) * pi.PageSize;
-			cache = pi.SystemCache * pi.PageSize;
-			}
+		return;
 		}
-	else
-		{
-		MEMORYSTATUSEX ms;
-		ms.dwLength = sizeof(ms);
 
-		if (GlobalMemoryStatusEx(&ms))
-			{
-			total = ms.ullTotalPhys;
-			used  = ms.ullTotalPhys - ms.ullAvailPhys;
-			avail = ms.ullAvailPhys;
-			}
-		}
+	const guint64 total = pi.PhysicalTotal * pi.PageSize;
+	const guint64 used = (pi.PhysicalTotal - pi.PhysicalAvailable) * pi.PageSize;
+	const guint64 avail = (pi.PhysicalAvailable - pi.SystemCache) * pi.PageSize;
+	const guint64 cache = pi.SystemCache * pi.PageSize;
 
 	gkrellm_mem_assign_data(total, used, avail, 0, 0, cache);
 	}
@@ -1183,22 +1137,6 @@ gkrellm_sys_mem_init(void)
 	GetSystemInfo(&si);
 	page_size = si.dwPageSize;
 
-	hPsapi = LoadLibraryW(L"psapi.dll");
-	if (hPsapi)
-		{
-		gkrellm_debug(DEBUG_SYSDEP, "Loaded psapi.dll\n");
-		pGPI = (pfGetPerformanceInfo)GetProcAddress(hPsapi, "GetPerformanceInfo");
-		if (pGPI == NULL)
-			{
-			gkrellm_debug(DEBUG_SYSDEP, "No GetPerformanceInfo() in " \
-					"psapi.dll, cache-memory will stay at 0!\n");
-			}
-		}
-	else
-		{
-		win32_warning(NULL, GetLastError(), "Could not load PSAPI.DLL");
-		}
-
 	hNtdll = LoadLibraryW(L"ntdll.dll");
 	if (hNtdll)
 		{
@@ -1222,10 +1160,6 @@ static void
 gkrellm_sys_mem_cleanup(void)
 	{
 	gkrellm_debug(DEBUG_SYSDEP, "Cleanup memory monitoring\n");
-	pGPI = NULL;
-	if (hPsapi != NULL)
-		FreeLibrary(hPsapi);
-	hPsapi = NULL;
 	
 	pZwQSI = NULL;
 	if (hNtdll != NULL)
