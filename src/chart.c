@@ -681,11 +681,10 @@ gkrellm_alloc_chartdata(GkrellmChart *cp)
 	{
 	GList			*list;
 	GkrellmChartdata *cd;
-	size_t			w;
 
 	if (!cp)
 		return;
-	w = (size_t) cp->w;
+	int w = cp->w;
 	for (list = cp->cd_list; list; list = list->next)
 		{
 		cd = (GkrellmChartdata *) list->data;
@@ -1009,7 +1008,7 @@ gkrellm_draw_chart_text(GkrellmChart *cp, gint style_id, gchar *str)
 	GkrellmTextRun	*tr;
 	GkrellmTextstyle *ts, *ts_default, *ts_alt;
 	gchar			c, *s, *t;
-	gint			h, text_length, field_width, fw;
+	gint			h, field_width, fw;
 	gint			offset;
 	gint			xx, x, y, center, shadow;
 	gboolean		right, set_fw, fw_right;
@@ -1050,6 +1049,7 @@ gkrellm_draw_chart_text(GkrellmChart *cp, gint style_id, gchar *str)
 	y = 2 - cp->y_ink;
 	h = fw = 0;
 	tr = NULL;
+	size_t text_length = 0;
 	for (list = cp->text_run_list, s = str; *s; s += text_length)
 		{
 		if (!list)
