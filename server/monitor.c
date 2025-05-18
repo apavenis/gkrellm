@@ -233,7 +233,8 @@ static GkrellmdMonitor cpu_monitor =
 	"cpu",
 	update_cpu,
 	serve_cpu_data,
-	serve_cpu_setup
+	serve_cpu_setup,
+	NULL
 	};
 
 
@@ -314,6 +315,7 @@ static GkrellmdMonitor proc_monitor =
 	"proc",
 	update_proc,
 	serve_proc_data,
+	NULL,
 	NULL
 	};
 
@@ -618,7 +620,8 @@ static GkrellmdMonitor disk_monitor =
 	"disk",
 	update_disk,
 	serve_disk_data,
-	serve_disk_setup
+	serve_disk_setup,
+	NULL
 	};
 
 
@@ -850,7 +853,8 @@ static GkrellmdMonitor inet_monitor =
 	"inet",
 	update_inet,
 	serve_inet_data,
-	serve_inet_setup
+	serve_inet_setup,
+	NULL
 	};
 
 
@@ -1171,7 +1175,8 @@ static GkrellmdMonitor net_monitor =
 	"net",
 	update_net,
 	serve_net_data,
-	serve_net_setup
+	serve_net_setup,
+	NULL
 	};
 
 
@@ -1286,6 +1291,7 @@ static GkrellmdMonitor mem_monitor =
 	"mem",
 	update_mem,
 	serve_mem_data,
+	NULL,
 	NULL
 	};
 
@@ -1604,7 +1610,8 @@ static GkrellmdMonitor fs_monitor =
 	"fs",
 	update_fs,
 	serve_fs_data,
-	serve_fs_setup
+	serve_fs_setup,
+	NULL
 	};
 
 
@@ -1783,7 +1790,8 @@ static GkrellmdMonitor battery_monitor =
 	"battery",
 	update_battery,
 	serve_battery_data,
-	serve_battery_setup
+	serve_battery_setup,
+	NULL
 	};
 
 static GkrellmdMonitor *
@@ -2011,7 +2019,8 @@ static GkrellmdMonitor sensors_monitor =
 	"sensors",
 	update_sensors,
 	serve_sensors_data,
-	serve_sensors_setup
+	serve_sensors_setup,
+	NULL
 	};
 
 static GkrellmdMonitor *
@@ -2066,6 +2075,7 @@ static GkrellmdMonitor uptime_monitor =
 	"uptime",
 	update_uptime,
 	serve_uptime_data,
+	NULL,
 	NULL
 	};
 
