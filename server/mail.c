@@ -660,7 +660,8 @@ static GkrellmdMonitor mail_monitor =
 	"mail",
 	update_mail,
 	serve_mail_data,
-	serve_mail_setup
+	serve_mail_setup,
+	NULL
 	};
 
 GkrellmdMonitor *
