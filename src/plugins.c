@@ -1502,7 +1502,6 @@ cb_place_button(GtkWidget *widget, gpointer data)
 	GSList			*group;
 	GList			*list;
 	GkrellmMonitor	*mon;
-	gint			i;
 
 	if (gkrellm_demo_mode())
 		return;
@@ -1526,7 +1525,9 @@ cb_place_button(GtkWidget *widget, gpointer data)
 		vbox1 = gkrellm_gtk_framed_vbox(hbox, _("Builtin Monitors"),
 				3, FALSE, 4, 3);
 		group = NULL;
-		for (i = 0, list = gkrellm_monitor_list; list; list = list->next)
+
+		int monitor_button_id = 0;
+		for (list = gkrellm_monitor_list; list; list = list->next)
 			{
 			mon = (GkrellmMonitor *) list->data;
 			mon->privat->button_id = -1;
@@ -1540,10 +1541,10 @@ cb_place_button(GtkWidget *widget, gpointer data)
 				g_signal_connect(G_OBJECT(button), "clicked",
 						G_CALLBACK(cb_place), NULL);
 				gtk_box_pack_start(GTK_BOX(vbox1), button, FALSE, FALSE, 0);
-				if (i < N_BUILTIN_MONITORS)
+				if (monitor_button_id < N_BUILTIN_MONITORS)
 					{
-					builtin_button[i] = button;
-					mon->privat->button_id = i++;
+					builtin_button[monitor_button_id] = button;
+					mon->privat->button_id = monitor_button_id++;
 					}
 				group = gtk_radio_button_get_group(GTK_RADIO_BUTTON(button));
 				}

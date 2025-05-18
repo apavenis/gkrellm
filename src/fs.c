@@ -1279,7 +1279,6 @@ fs_create(GtkWidget *vbox, gint first_create)
 	{
 	GList	*list;
 	FSmon	*fs;
-	gint	i;
 
 	if (fs_main_vbox == NULL)
 		{
@@ -1293,11 +1292,13 @@ fs_create(GtkWidget *vbox, gint first_create)
 		secondary_monitors_shown = FALSE;
 		}
 	n_fs_monitors = 0;
-	for (i = 0, list = fs_mon_list; list; ++i, list = list->next)
+	int fs_monitor_index = 0;
+	for (list = fs_mon_list; list; list = list->next)
 		{
 		fs = (FSmon *)list->data;
 		fs_monitor_create(fs->secondary ? fs_secondary_vbox : fs_main_vbox,fs,
-					i, first_create);
+					fs_monitor_index, first_create);
+		++fs_monitor_index;
 		}
 	if (g_list_length(fs_mon_list) == 0)
 		gkrellm_spacers_hide(mon_fs);

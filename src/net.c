@@ -1534,9 +1534,9 @@ net_chart_reorder(NetMon *new_net)
 	{
 	NetMon		*net;
 	GList		*list;
-	gint		i;
 
-	for (i = 0, list = net_mon_list; list; list = list->next)
+	int i = 0;
+	for (list = net_mon_list; list; list = list->next)
 		{
 		net = (NetMon *) list->data;
 		if (net->parent_vbox != new_net->parent_vbox)

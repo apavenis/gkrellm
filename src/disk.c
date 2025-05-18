@@ -1431,7 +1431,6 @@ create_disk_tab(GtkWidget *tab_vbox)
 	GtkCellRenderer	*renderer;
 	GList			*list;
 	DiskMon			*disk;
-	gint			i;
 
 	check_for_new_disks();
 	if (n_disks == 0)
@@ -1525,7 +1524,7 @@ create_disk_tab(GtkWidget *tab_vbox)
 						GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 	gtk_widget_show(launch_vbox);
 	gtk_widget_realize(launch_vbox);
-	for (i = 0, list = disk_mon_list; list; list = list->next, ++i)
+	for (list = disk_mon_list; list; list = list->next)
 		{
 		disk = (DiskMon *) list->data;
 		if (disk->enabled)
@@ -1536,7 +1535,7 @@ create_disk_tab(GtkWidget *tab_vbox)
 	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Info"));
 	text = gkrellm_gtk_scrolled_text_view(vbox, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-	for (i = 0; i < sizeof(disk_info_text)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < sizeof(disk_info_text)/sizeof(gchar *); ++i)
 		gkrellm_gtk_text_view_append(text, _(disk_info_text[i]));
 	}
 

@@ -353,7 +353,6 @@ add_disk(const gchar *name, gint order, gint device_number, gint unit_number)
 	{
 	DiskData	*disk;
 	GList		*list;
-	gint		i;
 
 	disk = g_new0(DiskData, 1);
 	disk->name = g_strdup(name);
@@ -363,10 +362,14 @@ add_disk(const gchar *name, gint order, gint device_number, gint unit_number)
 	disk->unit_number = unit_number;
 	if (order >= 0)
 		{
-		for (i = 0, list = disk_list; list; list = list->next, ++i)
+		int disk_pos = 0;
+		for (list = disk_list; list; list = list->next)
+			{
 			if (disk->order < ((DiskData *) list->data)->order)
 				break;
-		disk_list = g_list_insert(disk_list, disk, i);
+			++disk_pos;
+			}
+		disk_list = g_list_insert(disk_list, disk, disk_pos);
 		}
 	else
 		disk_list = g_list_append(disk_list, disk);

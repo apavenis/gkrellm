@@ -1066,9 +1066,8 @@ save_inet_config(FILE *f)
 	InetMon		*in;
 	gchar		buf[128];
 	gchar		*l0, *l1;
-	gint		i;
 
-	for (i = 0, list = inet_mon_list; list; list = list->next, ++i)
+	for (list = inet_mon_list; list; list = list->next)
 		{
 		in = (InetMon *) list->data;
 		l0 = (*in->label0) ? in->label0: "NONE";
@@ -1844,7 +1843,6 @@ create_inet_tab(GtkWidget *tab_vbox)
 	GtkCellRenderer	*renderer;
 	GList			*list;
 	InetMon			*in;
-	gint			i;
 
 	row_reference = NULL;
 
@@ -2037,7 +2035,7 @@ create_inet_tab(GtkWidget *tab_vbox)
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 	gtk_widget_show(launch_vbox);
 	gtk_widget_realize(launch_vbox);
-	for (i = 0, list = inet_mon_list; list; list = list->next, ++i)
+	for (list = inet_mon_list; list; list = list->next)
 		{
 		in = (InetMon *) list->data;
 		add_launch_entry(launch_vbox, in);
@@ -2047,7 +2045,7 @@ create_inet_tab(GtkWidget *tab_vbox)
 	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Info"));
 	text = gkrellm_gtk_scrolled_text_view(vbox, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-	for (i = 0; i < sizeof(inet_info_text)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < sizeof(inet_info_text)/sizeof(gchar *); ++i)
 		gkrellm_gtk_text_view_append(text, _(inet_info_text[i]));
 
 	reset_entries();

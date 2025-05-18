@@ -1279,15 +1279,16 @@ cb_enable(GtkWidget *button, gpointer data)
     {
 	GList		*list;
 	CpuMon		*cpu;
-	gint		i;
 	gboolean	enabled, rebuild_temps = FALSE, rebuild_fans = FALSE;
 
 	enabled = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(button));
 	any_cpu_enabled = any_real_cpu_enabled = FALSE;
-	for (i = 0, list = cpu_mon_list; list; ++i, list = list->next)
+
+	int cpu_index = 0;
+	for (list = cpu_mon_list; list; list = list->next)
 		{
 		cpu = (CpuMon *) list->data;
-		if (   i == GPOINTER_TO_INT(data)
+		if (   cpu_index == GPOINTER_TO_INT(data)
 		    && gkrellm_chart_enable_visibility(cpu->chart,
 						enabled, &cpu->enabled)
 		   )
@@ -1313,6 +1314,7 @@ cb_enable(GtkWidget *button, gpointer data)
 			if (!cpu->is_composite)
 				any_real_cpu_enabled = TRUE;
 			}
+		++cpu_index;
 		}
 	if (rebuild_temps || rebuild_fans)
 		gkrellm_sensors_rebuild(rebuild_temps, rebuild_fans, FALSE);
@@ -1363,8 +1365,6 @@ create_cpu_tab(GtkWidget *tab_vbox)
 	GList		*list;
 	CpuMon		*cpu;
 	gchar		buf[128];
-	gint		i;
-
 
 	tabs = gtk_notebook_new();
 	gtk_notebook_set_tab_pos(GTK_NOTEBOOK(tabs), GTK_POS_TOP);
@@ -1412,17 +1412,19 @@ create_cpu_tab(GtkWidget *tab_vbox)
 		vbox2 = gkrellm_gtk_scrolled_vbox(vbox1, NULL,
 					GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 
-		for (i = 0, list = cpu_mon_list; list; list = list->next, ++i)
+		int cpu_index = 0;
+		for (list = cpu_mon_list; list; list = list->next)
 			{
 			cpu = (CpuMon *) list->data;
-			if (i == 0)
+			if (cpu_index == 0)
 				snprintf(buf, sizeof(buf), _("Composite CPU."));
 			else
 				snprintf(buf, sizeof(buf), _("%s"), cpu->name);
 
 			gkrellm_gtk_check_button_connected(vbox2, NULL, cpu->enabled,
 					FALSE, FALSE, 0,
-					cb_enable, GINT_TO_POINTER(i), buf);
+					cb_enable, GINT_TO_POINTER(cpu_index), buf);
+			++cpu_index;
 			}
 		}
 
@@ -1472,16 +1474,19 @@ create_cpu_tab(GtkWidget *tab_vbox)
 	vbox1 = gkrellm_gtk_scrolled_vbox(vbox1, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 	table = gkrellm_gtk_launcher_table_new(vbox1, n_cpus);
-	for (i = 0, list = cpu_mon_list; list; list = list->next, ++i)
+
+	int cpu_index = 0;
+	for (list = cpu_mon_list; list; list = list->next)
 		{
 		cpu = (CpuMon *) list->data;
 		snprintf(buf, sizeof(buf), _("%s"), cpu->name);
-		gkrellm_gtk_config_launcher(table, i,  &cpu->launch_entry,
+		gkrellm_gtk_config_launcher(table, cpu_index, &cpu->launch_entry,
 				&cpu->tooltip_entry, buf, &cpu->launch);
 		g_signal_connect(G_OBJECT(cpu->launch_entry), "changed",
 				G_CALLBACK(cb_launch_entry), cpu);
 		g_signal_connect(G_OBJECT(cpu->tooltip_entry), "changed",
 				G_CALLBACK(cb_launch_entry), cpu);
+		++cpu_index;
 		}
 
 	hbox = gtk_hbox_new(FALSE, 0);
@@ -1493,7 +1498,7 @@ create_cpu_tab(GtkWidget *tab_vbox)
 	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Info"));
 	text = gkrellm_gtk_scrolled_text_view(vbox, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-	for (i = 0; i < sizeof(cpu_info_text)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < sizeof(cpu_info_text)/sizeof(gchar *); ++i)
 		{
 		if (nice_time_unsupported && strstr(cpu_info_text[i], "nice"))
 			continue;
