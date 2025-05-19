@@ -533,9 +533,7 @@ gkrellm_sys_disk_cleanup(void)
 #include <netinet/in.h>
 #include <netinet/in_systm.h>
 #include <netinet/ip.h>
-#ifdef INET6
 #include <netinet/ip6.h>
-#endif /* INET6 */
 #include <netinet/in_pcb.h>
 #include <netinet/ip_icmp.h>
 #include <netinet/icmp_var.h>
@@ -597,9 +595,7 @@ gkrellm_sys_disk_cleanup(void)
 		if (inp->inp_gencnt > oxig->xig_gen)
 			continue;
 	if ((inp->inp_vflag & INP_IPV4) == 0
-#ifdef INET6
 		    && (inp->inp_vflag & INP_IPV6) == 0
-#endif /* INET6 */
 			)
 			continue;
                 /*
@@ -617,7 +613,6 @@ gkrellm_sys_disk_cleanup(void)
 			     tcp.family=AF_INET;
 			     gkrellm_inet_log_tcp_port_data(&tcp);
             }
-#ifdef INET6
 			else if (inp->inp_vflag & INP_IPV6) {
 			     tcp.local_port=ntohs(inp->inp_lport);
     			 memcpy(&(tcp.remote_addr6),&(inp->in6p_faddr),sizeof(struct in6_addr));
@@ -625,7 +620,6 @@ gkrellm_sys_disk_cleanup(void)
 			     tcp.family=AF_INET6;
 			     gkrellm_inet_log_tcp_port_data(&tcp);
 			} /* else nothing printed now */
-#endif /* INET6 */
 }
 free(buf);
 }
