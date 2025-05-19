@@ -1421,9 +1421,7 @@ static void win32_read_tcp_data(void)
 				tcp.family             = AF_INET;
 				tcp.local_port         = htons(tcprow->dwLocalPort);
 				tcp.remote_addr.s_addr = tcprow->dwRemoteAddr;
-#if defined(INET6)
 				memset(&tcp.remote_addr6, 0, sizeof(struct in6_addr));
-#endif
 				tcp.remote_port        = htons(tcprow->dwRemotePort);
 				tcp.is_udp             = FALSE;
 
@@ -1445,7 +1443,6 @@ static void win32_read_tcp_data(void)
 		}
 	}
 
-#if defined(INET6)
 static void win32_read_tcp6_data(void)
 	{
 	PMIB_TCP6TABLE pTcpTable = NULL;
@@ -1503,14 +1500,11 @@ static void win32_read_tcp6_data(void)
 					"Could not fetch list of IPv6 TCP connections");
 		}
 	}
-#endif
 
 void gkrellm_sys_inet_read_tcp_data(void)
 	{
 	win32_read_tcp_data();
-#if defined(INET6)
 	win32_read_tcp6_data();
-#endif
 	}
 
 
