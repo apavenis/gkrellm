@@ -559,7 +559,7 @@ I want the gkrellm namespace to be cleaned up.  I'm defining
 that to mean that if you do a "nm -u plugin.so" the undefined symbols
 expected to link to gkrellm will be only GK and gkrellm_XXX symbols.
 Starting with 1.0.4 gkrellm_private_proto.h is no longer included
-by gkrellm.h and it is not installed in the include directory.  I 
+by gkrellm.h and it is not installed in the include directory.  I
 have temporarily moved some symbols affecting a few plugins
 from private to public proto.h.  I hope I moved enough so
 that all current plugins I know of will still compile.  The plan is
@@ -596,7 +596,7 @@ reading functions for special purpose sensor monitoring plugins.
 <li> You can run <b>gkrellm -p plugin-under-test.so</b> to load the plugin
 	you are working on in the current directory.  Should be a development
 	time saver.
-</li>	
+</li>
 <li>
 I am changing the way top and bottom margins are specified in panels.
 Previously labels and decals were margined by using the top and
@@ -664,7 +664,7 @@ this requirement in your header file after you include gkrellm.h:
     #error This plugin requires GKrellM version >= 1.0.3
     #endif
 	</font></pre>
-	
+
 Notice that in 1.0.3 you can now use GKRELLM_VERSION_MAJOR instead of just
 VERSION_MAJOR.
 Similarly, if you want to clean out ugly #ifdef'ed code sections
@@ -725,7 +725,7 @@ If there is a very strong reason to bias it down, give it gravity 15.
 If you want placement with respect to another plugin that has gravity,
 then give yours a gravity value just above or below the gravity for the
 other plugin.  Many plugins can just pass this by and be fine with the
-default zero gravity.  
+default zero gravity.
 <p>
 <li>Cleaned out all GK.debug usage from GKrellM source so it is now solely for
 plugin use.   You can run "gkrellm -debug" or "gkrellm -debugN" where N is
@@ -930,7 +930,7 @@ next time.
 	would be a candidate to be placed after MON_MAIL because it has the
 	similarity and it is likely to be enabled at the same time as the builtin
 	mail monitor.
-	The others are probably OK being placed before any particular monitor. 
+	The others are probably OK being placed before any particular monitor.
 	The powerbook_pmu plugin does
 	not need to be placed after the builtin MON_APM because it will not
 	be enabled at the same time the builtin apm monitor is enabled.
@@ -975,7 +975,7 @@ function to a create event function which can be repeatedly called.
 
 <pre><font size="-1">
 -------------------------------------------------------------------
-Coding style change: create_plugin() 
+Coding style change: create_plugin()
 
 -------------The old style--------------:
 

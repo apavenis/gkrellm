@@ -40,7 +40,7 @@
 kstat_ctl_t *kc;
 kvm_t *kd = NULL;
 
-struct nlist nl[] = { 
+struct nlist nl[] = {
     { "mpid" },
     { 0 }
 };
@@ -51,8 +51,8 @@ extern void solaris_list_harddisks(void);
 void
 gkrellm_sys_main_init(void)
 {
-    /* 
-     * Most of stats (cpu, proc, disk, memory, net and uptime) are 
+    /*
+     * Most of stats (cpu, proc, disk, memory, net and uptime) are
      * unavailable if kstat_open() failed. So we just exit in that case.
      */
     if ((kc = kstat_open()) == NULL) {
@@ -61,18 +61,18 @@ gkrellm_sys_main_init(void)
     }
 
     /*
-     * kvm is utilized solely for getting a value for proc.n_forks 
+     * kvm is utilized solely for getting a value for proc.n_forks
      * from kernel variable called mpid. Even if kvm_open() fails,
      * we proceed without it.
      */
-    if ((kd = kvm_open(NULL, NULL, NULL, O_RDONLY, NULL)) != NULL) { 
+    if ((kd = kvm_open(NULL, NULL, NULL, O_RDONLY, NULL)) != NULL) {
         kvm_nlist(kd, nl);
     }
 
     /*
      * a function called by the following requires sys gid privilege.
      * the following function should be performed here just for that reason.
-     */ 
+     */
     solaris_list_harddisks();
 
     if (setgid(getgid()) != 0) {
@@ -106,7 +106,7 @@ gkrellm_sys_cpu_read_data(void)
     }
 
     for (ksp = kc->kc_chain; ksp; ksp = ksp->ks_next) {
-        if (strcmp(ksp->ks_module, "cpu_stat")) 
+        if (strcmp(ksp->ks_module, "cpu_stat"))
             continue;
         if (kstat_read(kc, ksp, &cs) == -1) {
             perror("kstat_read");
@@ -122,7 +122,7 @@ gkrellm_sys_cpu_read_data(void)
 }
 
 /*
- * note: on some SPARC systems, you can monitor temperature of CPUs 
+ * note: on some SPARC systems, you can monitor temperature of CPUs
  * with kstat (unix::temperature:[min/max/state/trend...])
  */
 
@@ -135,10 +135,10 @@ gkrellm_sys_cpu_init() {
     if(kstat_chain_update(kc) == -1) {
         perror("kstat_chain_update");
         return FALSE;
-    } 
+    }
 
     for (ksp = kc->kc_chain; ksp; ksp = ksp->ks_next) {
-        if (strcmp(ksp->ks_module, "cpu_stat")) 
+        if (strcmp(ksp->ks_module, "cpu_stat"))
             continue;
         if (kstat_read(kc, ksp, NULL) != -1) {
             gkrellm_cpu_add_instance(ksp->ks_instance);
@@ -167,7 +167,7 @@ gkrellm_sys_proc_read_data(void)
 {
 
     double avenrun[LOADAVG_NSTATS], fload = 0;
-    guint   n_processes = 0, n_forks = 0; 
+    guint   n_processes = 0, n_forks = 0;
     int last_pid;
     extern kstat_ctl_t *kc;
     kstat_t *ksp;
@@ -189,7 +189,7 @@ gkrellm_sys_proc_read_data(void)
     ksp = kstat_lookup(kc, "unix", -1, "system_misc");
     if (ksp && kstat_read(kc, ksp, NULL) >= 0) {
         knp = (kstat_named_t *)kstat_data_lookup(ksp, "nproc");
-        if (knp) { 
+        if (knp) {
             n_processes = knp->value.ui32;
         }
     }
@@ -218,7 +218,7 @@ gkrellm_sys_proc_read_users(void)
     while ((utmpp = getutent()) != NULL) {
         if (utmpp->ut_type == USER_PROCESS && utmpp->ut_name[0] != '\0')
             n_users++;
-    }    
+    }
     gkrellm_proc_assign_users(n_users);
 }
 
@@ -259,7 +259,7 @@ static gint lookup_name_to_major(name_to_major_t *, int);
 static gint get_major(gchar *);
 static gint get_devname(gint, gchar *);
 static gint get_minor(gint);
-static gint get_instance(gint); 
+static gint get_instance(gint);
 
 typedef struct {
     char name[8];
@@ -296,7 +296,7 @@ gkrellm_sys_disk_read_data(void)
         return;
     }
     for (ksp = kc->kc_chain; ksp; ksp = ksp->ks_next) {
-        if (ksp->ks_type != KSTAT_TYPE_IO || 
+        if (ksp->ks_type != KSTAT_TYPE_IO ||
             strcmp(ksp->ks_class, "disk")) {
             continue;
         }
@@ -363,7 +363,7 @@ lookup_name_to_major(name_to_major_t *name_to_major, gint type) {
         maj = strtok(NULL, "\n");
         if (maj == NULL)
             continue;
-        majnum = (gint) atol(maj); 
+        majnum = (gint) atol(maj);
 
         if (name2major) {
             if (strcmp(name_to_major->name, name) == 0) {
@@ -375,7 +375,7 @@ lookup_name_to_major(name_to_major_t *name_to_major, gint type) {
             if (name_to_major->major == majnum) {
                 strcpy(name_to_major->name, name);
                 fclose(fp);
-                return 0; 
+                return 0;
             }
         }
     }
@@ -422,22 +422,22 @@ get_instance(gint minor) {
 }
 #endif
 
-/* 
+/*
  * An sd instance could be a cdrom or a harddrive. You can't simply tell,
- * from contents of kstat, which type of device an sd device is 
+ * from contents of kstat, which type of device an sd device is
  * (well, maybe you could, but at least i can't.)
- * It, however, doesn't make much sense to count cdrom read/write as 
- * "Disk" activity. So I'd like to exclude removable media's from 
- * monitoring target. In order to do this, I try to open a physical 
+ * It, however, doesn't make much sense to count cdrom read/write as
+ * "Disk" activity. So I'd like to exclude removable media's from
+ * monitoring target. In order to do this, I try to open a physical
  * device of a corresponding sd instance. If it's succeeded, I assume
  * it's a hard drive. If I get ENXIO or EBUSY, I'll guess it's CDROM.
- * If you come up with a better (simpler or safer) way to tell it's 
- * a removable media or a hard drive, please drop me an e-mail at 
- * Daisuke Yabuki <dxy@acm.org>. 
- * I don't know any other driver which handle both hard drive and 
+ * If you come up with a better (simpler or safer) way to tell it's
+ * a removable media or a hard drive, please drop me an e-mail at
+ * Daisuke Yabuki <dxy@acm.org>.
+ * I don't know any other driver which handle both hard drive and
  * removable media, by the way. I hope it wouldn't do any harm on
- * other type of devices, i.e. ssd, or IDE drivers. 
- */ 
+ * other type of devices, i.e. ssd, or IDE drivers.
+ */
 static gint
 check_media_type(kstat_t *ksp) {
     gint fd;
@@ -506,13 +506,13 @@ check_media_type(kstat_t *ksp) {
     }
 
     return -1; /* shouldn't be reached */
-} 
+}
 
 static gint
 isharddisk(kstat_t *ksp) {
-    if (ksp->ks_type != KSTAT_TYPE_IO) 
+    if (ksp->ks_type != KSTAT_TYPE_IO)
         return 0;
-    if (strncmp(ksp->ks_class, "disk", 4)) 
+    if (strncmp(ksp->ks_class, "disk", 4))
         return 0; /* excluding nfs etc. */
     if (!strcmp(ksp->ks_module, "fd"))
         return 0; /* excluding fd */
@@ -521,7 +521,7 @@ isharddisk(kstat_t *ksp) {
     return 1;
 }
 
-/* 
+/*
  * creating a preliminary list of drives, which should be a complete
  * list of drives available on the system. the list is not supposed to
  * contain nfs, fd, cdrom, cdrw etc.
@@ -536,7 +536,7 @@ solaris_list_harddisks(void) {
         perror("kstat_chain_update");
         return;
     }
-    
+
     for (ksp = kc->kc_chain; ksp; ksp = ksp->ks_next) {
         if(isharddisk(ksp)) {
              drive = g_new0(probed_harddisk, 1);
@@ -568,7 +568,7 @@ gkrellm_sys_inet_read_tcp_data() {
     mib2_tcpConnEntry_t *tp;
 #if defined(INET6)
     mib2_tcp6ConnEntry_t *tp6;
-#endif 
+#endif
 
     char buf[512];
     int i, flags, getcode, num_ent;
@@ -615,7 +615,7 @@ gkrellm_sys_inet_read_tcp_data() {
                  toa->PRIM_type != T_OPTMGMT_ACK ||
                  toa->MGMT_flags != T_SUCCESS) {
              break;
-        } 
+        }
 
         if (ctlbuf.len >= sizeof (struct T_error_ack) &&
                  tea->PRIM_type == T_ERROR_ACK) {
@@ -628,7 +628,7 @@ gkrellm_sys_inet_read_tcp_data() {
                  toa->PRIM_type == T_OPTMGMT_ACK &&
                  toa->MGMT_flags == T_SUCCESS) {
              return;
-        } 
+        }
 
         /* prepare for receiving data */
         databuf.maxlen = mibhdr->len;
@@ -667,13 +667,13 @@ gkrellm_sys_inet_read_tcp_data() {
                     continue;
                 tcp.local_port          = tp6->tcp6ConnLocalPort;
                 tcp.remote_port         = tp6->tcp6ConnRemPort;
-                memcpy(&tcp.remote_addr6, &tp6->tcp6ConnRemAddress, 
+                memcpy(&tcp.remote_addr6, &tp6->tcp6ConnRemAddress,
             sizeof(struct in6_addr));
                 tcp.family              = AF_INET6;
                 tcp_status = (tp6->tcp6ConnState == MIB2_TCP_established);
                 if (tcp_status == TCP_ALIVE)
                     gkrellm_inet_log_tcp_port_data(&tcp);
-            }  
+            }
         }
 #endif /* INET6 */
 
@@ -697,10 +697,10 @@ gkrellm_sys_inet_init(void)
 #include <sys/sockio.h>
 
 /*
- * FIXME: I haven't tested Net timer (and never will), but I believe it's 
- * not going to work. Name of the lock file is different from one on Linux. 
- * If you need this functionality, feel free to modify my code. 
- */ 
+ * FIXME: I haven't tested Net timer (and never will), but I believe it's
+ * not going to work. Name of the lock file is different from one on Linux.
+ * If you need this functionality, feel free to modify my code.
+ */
 
 void
 gkrellm_sys_net_read_data(void)
@@ -720,13 +720,13 @@ gkrellm_sys_net_read_data(void)
             kstat_read(kc, ksp, NULL);
 
             knp = kstat_data_lookup(ksp, "rbytes");
-            if (knp == NULL) 
+            if (knp == NULL)
                 continue;
 
             rx = knp->value.ui32;
 
             knp = kstat_data_lookup(ksp, "obytes");
-            if (knp == NULL) 
+            if (knp == NULL)
                 continue;
 
             tx = knp->value.ui32;
@@ -744,7 +744,7 @@ gkrellm_sys_net_read_data(void)
 void
 gkrellm_sys_net_sync(void)
     {
-    GList *list;    
+    GList *list;
     int numifs, numifreqs;
     int i, sockfd;
     size_t bufsize;
@@ -752,9 +752,9 @@ gkrellm_sys_net_sync(void)
     struct ifreq ifr, *ifrp;
     struct ifconf ifc;
 
-    if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0) 
+    if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0)
     return;
-    
+
     if (ioctl(sockfd, SIOCGIFNUM, (char *)&numifs) < 0) {
         perror("SIOCGIFNUM");
         close(sockfd);
@@ -769,7 +769,7 @@ gkrellm_sys_net_sync(void)
         return;
     }
 
-    ifc.ifc_len = bufsize; 
+    ifc.ifc_len = bufsize;
     ifc.ifc_buf = buf;
 
     if (ioctl(sockfd, SIOCGIFCONF, (char *)&ifc) < 0) {
@@ -786,7 +786,7 @@ gkrellm_sys_net_sync(void)
     }
     g_message("\n");
 #endif
-    
+
     ifrp = ifc.ifc_req;
     numifreqs = ifc.ifc_len / sizeof(struct ifreq);
 
@@ -794,7 +794,7 @@ gkrellm_sys_net_sync(void)
         {
         memset((char *)&ifr, 0, sizeof(ifr));
         strncpy(ifr.ifr_name, ifrp->ifr_name, sizeof(ifr.ifr_name));
-        if (!strncmp(ifr.ifr_name, "lo", 2)) 
+        if (!strncmp(ifr.ifr_name, "lo", 2))
             continue;
         if (ioctl(sockfd, SIOCGIFFLAGS, &ifr) < 0)
             {
@@ -849,7 +849,7 @@ gkrellm_sys_mem_read_data() {
     static gulong pageshift = 0, physpages = 0;
     extern kstat_ctl_t *kc;
     kstat_t *ksp;
-    kstat_named_t *knp;  
+    kstat_named_t *knp;
 
     struct anoninfo ai;
 
@@ -887,9 +887,9 @@ gkrellm_sys_mem_read_data() {
     swap_used  <<= pageshift;
 
     /* NEED TO BE COMPLETED
-     * mem.x_used, mem.shared, mem.buffers, mem.cached 
-     * swap_chart.page_in, swap_chart.page_out (for swap pages in/out chart) 
-     */ 
+     * mem.x_used, mem.shared, mem.buffers, mem.cached
+     * swap_chart.page_in, swap_chart.page_out (for swap pages in/out chart)
+     */
 
 }
 
@@ -942,7 +942,7 @@ gkrellm_sys_fs_get_fstab_list(){
             continue;
         gkrellm_fs_add_to_fstab_list(
                 vfsbuf.vfs_mountp  ? vfsbuf.vfs_mountp  : "",
-                vfsbuf.vfs_special ? vfsbuf.vfs_special : "",               
+                vfsbuf.vfs_special ? vfsbuf.vfs_special : "",
                 vfsbuf.vfs_fstype  ? vfsbuf.vfs_fstype  : "",
                 vfsbuf.vfs_mntopts ? vfsbuf.vfs_mntopts : "");
     }
@@ -950,7 +950,7 @@ gkrellm_sys_fs_get_fstab_list(){
     fclose(fp);
 }
 
-void 
+void
 gkrellm_sys_fs_get_mounts_list(void){
     FILE *fp;
     struct mnttab mntbuf;
@@ -959,7 +959,7 @@ gkrellm_sys_fs_get_mounts_list(void){
         return;
 
     while (getmntent(fp, &mntbuf) == 0) {
-        if (strcmp(mntbuf.mnt_fstype, "ufs") && 
+        if (strcmp(mntbuf.mnt_fstype, "ufs") &&
                                   strcmp(mntbuf.mnt_fstype, "nfs"))
             continue;
         gkrellm_fs_add_to_mounts_list(
@@ -980,7 +980,7 @@ gkrellm_sys_fs_get_fsusage(gpointer fs, gchar *dir){
                     (glong) st.f_bfree, (glong) st.f_bsize);
     } else {
         gkrellm_fs_assign_fsusage_data(fs, 0, 0, 0, 0);
-    } 
+    }
 }
 
 static void
@@ -1009,13 +1009,13 @@ void
 gkrellm_sys_battery_read_data(void)
 {
 }
- 
+
 gboolean
 gkrellm_sys_battery_init(void)
 {
       return FALSE;
 }
- 
+
 /* ===================================================================== */
 /* Uptime monitor interface */
 
@@ -1045,20 +1045,20 @@ gkrellm_sys_uptime_init(void) {
     ksp = kstat_lookup(kc, "unix", -1, "system_misc");
     if (ksp && kstat_read(kc, ksp, NULL) >= 0) {
         knp = (kstat_named_t *)kstat_data_lookup(ksp, "boot_time");
-        if (knp) { 
+        if (knp) {
             boot = knp->value.ui32;
         }
     }
     if (time(&now) < 0)
         return FALSE;
-    if (now <= boot) 
+    if (now <= boot)
         return FALSE;
 
     base_uptime = now - boot;
     base_uptime += 30;
     gkrellm_uptime_set_base_uptime(base_uptime);
 
-    return (base_uptime == (time_t) 0) ? FALSE : TRUE; 
+    return (base_uptime == (time_t) 0) ? FALSE : TRUE;
 }
 
 

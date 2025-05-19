@@ -455,7 +455,7 @@ gkrellm_sys_disk_read_data(void)
 		{ "_dk_xfer" },
 		{ "" }
 	};
-   
+
 	if (kvmd == NULL)
 		return;
 	if (kvm_nlist(kvmd, nl) < 0 || nl[0].n_type == 0)
@@ -813,7 +813,7 @@ swapmode(unsigned long long *retavail, unsigned long long *retfree)
 	struct rlist head;
 #  if __FreeBSD_version >= 220000
 	struct rlisthdr swaplist;
-#  else 
+#  else
 	struct rlist *swaplist;
 #  endif
 	struct rlist *swapptr;
@@ -977,7 +977,7 @@ swapmode(unsigned long long *retavail, unsigned long long *retfree)
 		avail += xsize;
 		}
 
-	/* 
+	/*
 	 * If only one partition has been set up via swapon(8), we don't
 	 * need to bother with totals.
 	 */
@@ -988,7 +988,7 @@ swapmode(unsigned long long *retavail, unsigned long long *retfree)
 #endif /* __FreeBSD_version >= 400000 */
 
 	/* increase counter, no errors occurs */
-	warning++; 
+	warning++;
 
 	return  (int)(((double)used / (double)avail * 100.0) + 0.5);
 	}
@@ -1023,7 +1023,7 @@ get_bufspace(guint64 *bufspacep)
 		return 0;
 #endif
 	*bufspacep = bufspace;
-	return 1;	
+	return 1;
 	}
 
 #if __FreeBSD_version >= 410000

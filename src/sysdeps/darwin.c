@@ -94,7 +94,7 @@ gkrellm_sys_cpu_read_data(void)
         for (i = 0; i < n_cpus; i++) {
 			gkrellm_cpu_assign_data(i,
 					pinfo[i].cpu_ticks [CPU_STATE_USER],
-					pinfo[i].cpu_ticks [CPU_STATE_NICE],		
+					pinfo[i].cpu_ticks [CPU_STATE_NICE],
 					pinfo[i].cpu_ticks [CPU_STATE_SYSTEM],
 					pinfo[i].cpu_ticks [CPU_STATE_IDLE]);
 		}
@@ -108,7 +108,7 @@ gkrellm_sys_cpu_init(void)
 	mach_msg_type_number_t info_count;
 
 	n_cpus = 0;
-	
+
 	if (host_processor_info (mach_host_self (),
 						  PROCESSOR_CPU_LOAD_INFO,
 						  &n_cpus,
@@ -233,7 +233,7 @@ gkrellm_sys_proc_read_data(void)
 			}
 		}
 #endif
-        
+
 	if (sysctl(oid_proc, 3, NULL, &len, NULL, 0) >= 0)
 		n_processes = len / sizeof(struct kinfo_proc);
 
@@ -254,7 +254,7 @@ gkrellm_sys_proc_read_users(void)
         {
         if (utmpx_entry->ut_type != USER_PROCESS)
             continue; // skip other entries (reboot, runlevel changes etc.)
-        
+
         (void)snprintf(ttybuf, sizeof(ttybuf), "%s/%s",
             _PATH_DEV, utmpx_entry->ut_line);
 
@@ -262,7 +262,7 @@ gkrellm_sys_proc_read_users(void)
             continue; // tty of entry missing, no real user
 
         ++n_users;
-        
+
         }
     endutxent();
 	gkrellm_proc_assign_users(n_users);
@@ -566,7 +566,7 @@ gkrellm_sys_disk_cleanup(void)
 		if (errno != ENOENT)
 			g_warning("sysctl: %s\n", mibvar);
 		return;
-	}        
+	}
 	if ((buf = malloc(len)) == 0) {
 		g_warning("malloc %lu bytes\n", (u_long)len);
 		return;
@@ -626,16 +626,16 @@ gkrellm_sys_disk_cleanup(void)
 			     gkrellm_inet_log_tcp_port_data(&tcp);
 			} /* else nothing printed now */
 #endif /* INET6 */
-}  
+}
 free(buf);
 }
- 
+
  gboolean
  gkrellm_sys_inet_init(void)
  	{
 	return TRUE;
  	}
- 
+
 
 
 /* ===================================================================== */
@@ -680,15 +680,15 @@ gkrellm_sys_mem_read_data(void)
 		for (psize = getpagesize(); psize > 1; psize >>= 1)
 			pshift++;
 	}
-	
+
 	used = (guint64)(vm_info.active_count) << pshift;
-	free = (guint64)vm_info.free_count << pshift;	
+	free = (guint64)vm_info.free_count << pshift;
 	total = (guint64)(vm_info.active_count + vm_info.inactive_count + vm_info.free_count + vm_info.wire_count) << pshift;
 	/* Don't know how to get cached or buffers. */
 	buffers =  (guint64) (vm_info.wire_count) << pshift;
 	cached = (guint64) (vm_info.inactive_count) << pshift;
 	/* shared  0 for now, shared is a PITA */
-        shared = 0;	
+        shared = 0;
 	gkrellm_mem_assign_data(total, used, free, shared, buffers, cached);
 
 	/* Swap is available at same time as mem, so grab values here.
@@ -696,7 +696,7 @@ gkrellm_sys_mem_read_data(void)
 	swapin = vm_info.pageins;
 	swapout = vm_info.pageouts;
 	swap_used = vm_info.pageouts << pshift;
-	
+
 	/* Figure out total swap. This adds up the size of the swapfiles */
 	if (!first_time_done)
 	{

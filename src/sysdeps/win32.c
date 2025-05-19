@@ -1160,7 +1160,7 @@ static void
 gkrellm_sys_mem_cleanup(void)
 	{
 	gkrellm_debug(DEBUG_SYSDEP, "Cleanup memory monitoring\n");
-	
+
 	pZwQSI = NULL;
 	if (hNtdll != NULL)
 		FreeLibrary(hNtdll);

@@ -109,7 +109,7 @@ gkrellm_panel_label_get_position(GkrellmStyle *style, gint *x_position,
   |  krell heights, and decal heights.  Also calculate label extents
   |  and load all this info into a GkrellmLabel structure.
   |  After panel height is calculated, calling routine may want to adjust
-  |  krell or decal y offsets for centering.  
+  |  krell or decal y offsets for centering.
   */
 void
 gkrellm_panel_configure(GkrellmPanel *p, gchar *string, GkrellmStyle *style)

@@ -191,28 +191,28 @@ Solaris install notes:
 ----------------------
 Tested to be built as 32bit application with gcc on UltraSPARC only.
 It should work on both 32bit and 64bit kernel. The Solaris port currently
-utilizes kvm to get a value for proc.n_forks. It imposes a few restrictions: 
+utilizes kvm to get a value for proc.n_forks. It imposes a few restrictions:
 
-1) gkrellm for Solaris should be setgid sys as mentioned above. 
+1) gkrellm for Solaris should be setgid sys as mentioned above.
 
-2) On Solaris, 32bit binary of gkrellm cannot run on 64bit kernel while 
-   maintaining its full functionality and vice versa. 
+2) On Solaris, 32bit binary of gkrellm cannot run on 64bit kernel while
+   maintaining its full functionality and vice versa.
 
-   a) It cannot acquire "number of forks" on a different data model of 
-      the kernel image from its own origin (i.e. binary incompatibility 
+   a) It cannot acquire "number of forks" on a different data model of
+      the kernel image from its own origin (i.e. binary incompatibility
       between 32bit and 64bit). This is caused by restriction of kvm just
       as mentioned above. For more details, refer to kvm_open(3kvm).
-   b) Since a single driver called 'sd' takes control over both hard drives 
-      and cdroms, "Disks" monitor includes not just i/o activity of hard 
-      drives but of CDROM or CD-RW's. I don't like this, so a function 
-      called isharddisk() is implemented in order to exclude i/o activity 
-      of removable media. If you don't use "composite disk" for monitoring 
+   b) Since a single driver called 'sd' takes control over both hard drives
+      and cdroms, "Disks" monitor includes not just i/o activity of hard
+      drives but of CDROM or CD-RW's. I don't like this, so a function
+      called isharddisk() is implemented in order to exclude i/o activity
+      of removable media. If you don't use "composite disk" for monitoring
       and pick drives of your interest, this wouldn't bother you anyway.
 
    Failure of these functions is silently ignored and it proceeds without
-   the failed functionalities. Separate executable should be built for each 
-   data models (32bit and 64bit kernel) to enjoy full functionality 
-   including ones described above. 
+   the failed functionalities. Separate executable should be built for each
+   data models (32bit and 64bit kernel) to enjoy full functionality
+   including ones described above.
 
-Functionalities not supported currently are: Battery, CPU/Motherboard 
+Functionalities not supported currently are: Battery, CPU/Motherboard
 sensor, Net Timer (PPP) and swap in/out chart.

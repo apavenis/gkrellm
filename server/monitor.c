@@ -704,7 +704,7 @@ update_inet(GkrellmdMonitor *mon, gboolean first_update)
 	InetData	*in;
 	static gint	check_tcp;
 
-	
+
 	if (!first_update && !GK.second_tick)
 		return;
 
@@ -1044,7 +1044,7 @@ update_net(GkrellmdMonitor *mon, gboolean first_update)
 			gkrellm_sys_net_check_routes();
 		}
 	gkrellm_sys_net_read_data();
-	
+
 	if (GK.second_tick && !net_use_routed)
 		{
 		for (list = net_list; list; list = list->next)
@@ -2234,7 +2234,7 @@ gkrellmd_update_monitors(void)
 			}
 		gkrellmd_send_to_client(client, serve_gstring->str);
 		serve_gstring = g_string_truncate(serve_gstring, 0);
-		
+
 		if (GK.minute_tick || !client->served)
 			send_time(client);
 		else if (GK.second_tick)

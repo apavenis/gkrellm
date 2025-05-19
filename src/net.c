@@ -233,7 +233,7 @@ static NetMon *
 new_net(gchar *name)
 	{
 	NetMon	*net;
-	
+
 	net = g_new0(NetMon, 1);
 	net->name = g_strdup(name);
 	if (strcmp(name, "lo"))		/* lo is disabled by default */

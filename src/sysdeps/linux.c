@@ -132,7 +132,7 @@ static gint		n_cpus;
 static gulong	swapin,
 				swapout;
 
-  /* CPU, and Disk monitors call this in their update routine. 
+  /* CPU, and Disk monitors call this in their update routine.
   |  Whoever calls it first will read the data for everyone.
   |
   | /proc/stat has cpu entries like:
@@ -652,7 +652,7 @@ linux_read_proc_diskstats(void)
 
 	disk[0] = '\0';
 	part[0] = '\0';
-		
+
 	while ((fgets(buf, sizeof(buf), f)) != NULL)
 		{
 		/* major minor name rio rmerge rsect ruse wio wmerge wsect wuse
@@ -717,7 +717,7 @@ linux_read_proc_partitions_or_sysfs(void)
 	if ((f = fopen(PROC_PARTITIONS_FILE, "r")) != NULL)
 		{
 		fgets(buf, sizeof(buf), f); /* header */
-		fgets(buf, sizeof(buf), f); 
+		fgets(buf, sizeof(buf), f);
 		disk[0] = '\0';
 		part[0] = '\0';
 
@@ -779,7 +779,7 @@ gkrellm_sys_disk_read_data(void)
 	|  from /proc/stat
 	*/
 	if (!have_sysfs_stats && !have_diskstats)
-		linux_read_proc_stat();	
+		linux_read_proc_stat();
 
 	if (have_diskstats)
 		linux_read_proc_diskstats();
@@ -803,7 +803,7 @@ gkrellm_sys_disk_init(void)
 			{
 			if (strstr(buf, "rsect"))
 				have_partition_stats = TRUE;
-			else 
+			else
 				{
 				if (have_sysfs)
 					have_sysfs_stats = TRUE;
@@ -1049,7 +1049,7 @@ gkrellm_sys_net_check_routes(void)
 			}
 		rewind(f);
 		}
-	
+
 	if (f6 || (f6 = fopen(PROC_NET_IPV6ROUTE_FILE, "r")) != NULL)
 		{
 		while (fgets(buf, sizeof(buf), f6))
@@ -1188,7 +1188,7 @@ gkrellm_sys_net_isdn_online(void)
 
 	if (   (f = open("/dev/isdninfo", O_RDONLY)) == -1
 		&& (f = open("/dev/isdn/isdninfo", O_RDONLY)) == -1
-	   ) 
+	   )
 		{
 		if (_GK.debug_level & DEBUG_NET)
 			g_debug("sys_net_isdn__online: no /dev/isdninfo?\n");
@@ -1651,7 +1651,7 @@ get_acpi_battery_file(gchar *dir, gchar *subdir, gchar *name)
 static gboolean
 setup_acpi_battery(gchar *bat)
 	{
-	BatteryFile	*bf; 
+	BatteryFile	*bf;
 	gchar		*info;
 	static gint	id;
 
@@ -1699,7 +1699,7 @@ acpi_setup(void)
 
 	if ((d = opendir(ACPI_BATTERY_DIR)) == NULL)
 		return;
-	
+
 	while ((de = readdir(d)) != NULL)
 		{
 		if (   strcmp(de->d_name, ".")
@@ -1711,7 +1711,7 @@ acpi_setup(void)
 
 	if (!acpi_battery_list)
 		return;
-	
+
 	if ((d = opendir(ACPI_AC_ADAPTOR_DIR)) != NULL)
 		{
 		while ((de = readdir(d)) != NULL)
@@ -1997,7 +1997,7 @@ sysfs_power_data (struct syspower *sp)
 			g_on_line = strtol (buf, NULL, 0);
 		return TRUE;
 		}
-	
+
 	/*
 	 * The rest of this code doesn't know how to handle anything other than
 	 * a battery.
@@ -2634,7 +2634,7 @@ libsensors_init(void)
 				|  2 _signed 16 bit ints. */
 				iodev = (name->bus & 0xFFFF) | (name->addr << 16);
 				busname = name->busname;
-				
+
 				if (sensors_get_label(*name, feature->number, &label) != 0)
 					{
 					if (_GK.debug_level & DEBUG_SENSORS)
@@ -2672,7 +2672,7 @@ libsensors_init(void)
 			  default:
 				snprintf(id_name, sizeof(id_name), "%s@%x/%s",
 					name->prefix, name->addr, main_feature->name);
-			          
+
 			  }
 			/* We need to store both the prefix and the path, but we
 			|  only have one string, so concat them together separated by :
@@ -2684,17 +2684,17 @@ libsensors_init(void)
 			  {
 			  case SENSORS_FEATURE_IN:
 				type = SENSOR_VOLTAGE;
-				feature = sensors_get_subfeature(name, 
+				feature = sensors_get_subfeature(name,
 						main_feature, SENSORS_SUBFEATURE_IN_INPUT);
 			  	break;
 			  case SENSORS_FEATURE_FAN:
 				type = SENSOR_FAN;
-				feature = sensors_get_subfeature(name, 
+				feature = sensors_get_subfeature(name,
 						main_feature, SENSORS_SUBFEATURE_FAN_INPUT);
 				break;
 			  case SENSORS_FEATURE_TEMP:
 				type = SENSOR_TEMPERATURE;
-				feature = sensors_get_subfeature(name, 
+				feature = sensors_get_subfeature(name,
 						main_feature, SENSORS_SUBFEATURE_TEMP_INPUT);
 				break;
 			  default:
@@ -2866,7 +2866,7 @@ libsensors_get_value(char *sensor_path, int id, int iodev, float *value)
 		name.path = NULL;
 
 	result = sensors_get_value(&name, id, &val) == 0;
-	
+
 	if (!result && (_GK.debug_level & DEBUG_SENSORS))
 		{
 			switch (name.bus.type)
@@ -3208,7 +3208,7 @@ sensors_nvidia_smi_read(gboolean setup)
 
 	if (setup && (_GK.debug_level & DEBUG_SENSORS))
 		g_debug("nvidia-smi gpus = %d\n", n);
-	return n;	
+	return n;
 	}
 
 gboolean
@@ -3268,7 +3268,7 @@ gkrellm_sys_sensors_get_temperature(gchar *sensor_path, gint id,
 	if (interface == IBM_ACPI_INTERFACE)
 		{
 		f = fopen(sensor_path, "r");
-		if (f) 
+		if (f)
 			{
 			fgets(buf, sizeof(buf), f);
 			sscanf(buf, "temperatures: %f %f %f %f %f %f %f %f",
@@ -3281,11 +3281,11 @@ gkrellm_sys_sensors_get_temperature(gchar *sensor_path, gint id,
 						&ibm_acpi_temp[IBM_ACPI_BAT2_TEMP],
 						&ibm_acpi_temp[IBM_ACPI_NA2_TEMP]);
 
-			*temp = ibm_acpi_temp[iodev];	
+			*temp = ibm_acpi_temp[iodev];
 			result = TRUE;
 			fclose(f);
 			}
-		return result;	
+		return result;
 		}
 
 	if (interface == HDDTEMP_INTERFACE)
@@ -3432,11 +3432,11 @@ gkrellm_sys_sensors_get_fan(gchar *sensor_path, gint id,
 	if (interface == IBM_ACPI_INTERFACE)
 		{
 		f = fopen(sensor_path, "r");
-		if (f) 
+		if (f)
 			{
 			fgets(buf, sizeof(buf), f);
 			fgets(buf, sizeof(buf), f);
-			sscanf(buf, "speed: %f", &T); 
+			sscanf(buf, "speed: %f", &T);
 			fclose(f);
 			*fan = T;
 			result = TRUE;
@@ -3993,7 +3993,7 @@ gkrellm_sys_sensors_init(void)
 	gkrellm_sys_sensors_hddtemp_check();
 	gkrellm_sys_sensors_mbmon_check(TRUE);
 
-	/* 
+	/*
 	 * IBM ACPI Temperature Sensors
 	 */
 	if ((f = fopen(IBM_ACPI_THERMAL, "r")) != NULL)
@@ -4002,27 +4002,27 @@ gkrellm_sys_sensors_init(void)
 				IBM_ACPI_THERMAL, "IBM ACPI CPU",
 				id, IBM_ACPI_CPU_TEMP, IBM_ACPI_INTERFACE,
 				1.0, 0.0, NULL, "CPU");
-	
+
 		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
 				IBM_ACPI_THERMAL, "IBM ACPI Mini PCI Module",
 				id, IBM_ACPI_PCI_TEMP, IBM_ACPI_INTERFACE,
 				1.0, 0.0, NULL, "PCI");
-	
+
 		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
 				IBM_ACPI_THERMAL, "IBM ACPI HDD",
 				id, IBM_ACPI_HDD_TEMP, IBM_ACPI_INTERFACE,
 				1.0, 0.0, NULL, "HDD");
-	
+
 		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
 				IBM_ACPI_THERMAL, "IBM ACPI GPU",
 				id, IBM_ACPI_GPU_TEMP, IBM_ACPI_INTERFACE,
 				1.0, 0.0, NULL, "GPU");
-	
+
 		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
 				IBM_ACPI_THERMAL, "IBM ACPI Battery 1",
 				id, IBM_ACPI_BAT1_TEMP, IBM_ACPI_INTERFACE,
 				1.0, 0.0, NULL, "BAT1");
-						
+
 		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
 				IBM_ACPI_THERMAL, "IBM ACPI Battery 2",
 				id, IBM_ACPI_BAT2_TEMP, IBM_ACPI_INTERFACE,
@@ -4115,7 +4115,7 @@ gkrellm_sys_sensors_init(void)
 					{
 					// linux <= 2.6.12 had [cg]pu_temperature instead of
 					// sensor[12]_temperature
-                    
+
 					// TODO: read sensorN_location instead of fixed positions
 					if (   sensor_name[6] == '1'
 					    || (strncmp(sensor_name, "cpu", 3)) == 0
@@ -4126,7 +4126,7 @@ gkrellm_sys_sensors_init(void)
 								1.0, 0.0, NULL, "CPU");
 					else if (   sensor_name[6] == '2'
 					         || (strncmp(sensor_name, "gpu", 3)) == 0
-					        ) 
+					        )
 						gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
 								sensor_path, "gpu on die",
 								id, 0, UNINORTH_INTERFACE,

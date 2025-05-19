@@ -68,7 +68,7 @@ button_meter_border = 2,2,2,2
 # ========= Style settings for the monitors. ============
 # Options can be set to apply globally to areas of all similar monitors,
 # or can be set to individually apply only to an area of a specific monitor.
-# This is done with Style lines which can have a global '*' scope name or a 
+# This is done with Style lines which can have a global '*' scope name or a
 # specific monitor name.  Since these theme specifications begin at
 # the monitor area level (see the Themes file), there are Style lines for
 # each area.  There are StyleChart and StylePanel lines for the chart and

@@ -110,7 +110,7 @@ is_multipart_mail(gchar *buf, gchar *separator)
 	gchar *fieldstart;
 	gchar *sepstart;
 	gint  seplen;
-	
+
 	if (strncmp(buf, "Content-Type: ", 14) != 0)
 		return FALSE;
 	if (strncmp(&buf[14], "multipart/", 10) != 0)
@@ -328,12 +328,12 @@ check_maildir(Mailbox *mbox)
   |  And Netscape mail does status with X-Mozilla-Status: xxxS
   |    where S is bitwise or of status flags:
   |    1: read  2: replied  4: marked  8: deleted
-  |  
+  |
   |  Evolution uses status with X-Evolution: 00000000-xxxx where xxxx status is
   |  a bitfield in hexadecimal (see enum _CamelMessageFlags in evolution/camel
   |  source) and most importantly CAMEL_MESSAGE_SEEN = 1<<4.
   */
-  /* test if buf is a status for standard mail, mozilla or evolution 
+  /* test if buf is a status for standard mail, mozilla or evolution
   */
 static gboolean
 is_status(gchar *buf)
@@ -386,7 +386,7 @@ status_is_old(gchar *buf)
 	return FALSE;
 	}
 
-  /* test if a mail is marked as deleted  
+  /* test if a mail is marked as deleted
   |  Evolution uses status with X-Evolution: 00000000-xxxx where xxxx status is
   |  a bitfield in hexadecimal (see enum _CamelMessageFlags in evolution/camel source)
   |  and most importantly CAMEL_MESSAGE_DELETED = 1<<1.

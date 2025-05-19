@@ -193,10 +193,10 @@ gkrellmd_plugin_scan(gchar *path)
 	GkrellmdMonitor	*m = NULL;
 	gchar			*s;
 	gboolean		exists;
-	
+
 	/*if (path != NULL)
 		g_print("Searching for plugins in '%s'\n", path);*/
-	
+
 	if (!path || !*path || (dir = g_dir_open(path, 0, NULL)) == NULL)
 		return;
 	while ((name = (gchar *) g_dir_read_name(dir)) != NULL)

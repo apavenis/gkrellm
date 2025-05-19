@@ -47,7 +47,7 @@ typedef enum
 	BATTERYDISPLAY_RATE,
 	BATTERYDISPLAY_EOM	/* end of modes */
 	}
-	BatteryDisplayMode; 
+	BatteryDisplayMode;
 
 
 typedef struct
@@ -211,11 +211,11 @@ gkrellm_battery_full_cap_fallback(void)
 /* -------------------------------------------------------------- */
 
 
-/* estimate (guess-timate?) battery time remaining, based on the rate of 
+/* estimate (guess-timate?) battery time remaining, based on the rate of
    discharge (and conversely the time to charge based on the rate of charge).
   - some BIOS' only provide battery levels, not any estimate of the time
     remaining
-    
+
   Battery charge/discharge characteristics (or, why dc/dt doesn't really work)
   - the charge/discharge curves of most battery types tend to be very non-
     linear (http://www.google.com/search?q=battery+charge+discharge+curve)
@@ -233,18 +233,18 @@ gkrellm_battery_full_cap_fallback(void)
     final stages of charging are very gradual, with a relatively long
     period at "almost but not quite 100%".
 
-    Unfortunately a linear extrapolation at the beginning of an 
+    Unfortunately a linear extrapolation at the beginning of an
     exponential curve will be a poor approximation to the true expected
-    time to charge, tending to be significantly undervalued. Using an 
+    time to charge, tending to be significantly undervalued. Using an
     exponential model to estimate time to approx. 90-95% (2.5 * exp. time
     constant) seems to give a more reasonable fit. That said, the poor
     relative resolution at higher charge values makes estimating the
-    exponential time constant difficult towards the end of the charge 
-    cycle (the curve's very nearly flat). So, I've settled on a mixed 
+    exponential time constant difficult towards the end of the charge
+    cycle (the curve's very nearly flat). So, I've settled on a mixed
     model - for c < ~70 I use an exponential model, and switch to linear
     above that (or if the charge rate seems to have otherwise "flatlined").
 
-    Empirically, this method seems to give reasonable results [1] - 
+    Empirically, this method seems to give reasonable results [1] -
     certainly  much better than seeing "0:50:00 to full" for a good half an
     hour (i.e. as happens with apmd, which uses a linear model for both
     charging + discharging). Note that a constant-current charger should
@@ -254,23 +254,23 @@ gkrellm_battery_full_cap_fallback(void)
 
     [1] I logged my Compaq Armada M300's capacity (via /proc/apm) over one
     complete discharge/charge cycle (machine was idle the whole time). The
-    discharge curve was linear to approx. 14% when the BIOS alerted of 
+    discharge curve was linear to approx. 14% when the BIOS alerted of
     impending doom; upon plugging in the external power supply the capacity
-    rose exponentially to 100%, with a time constant of approx. 0.8 hr (i.e. 
+    rose exponentially to 100%, with a time constant of approx. 0.8 hr (i.e.
     approx. 2+ hrs to full charge).
 
   Linear rate of change calculation:
-  - in an ideal, continuous world, estimated time to 0(100) would simply 
+  - in an ideal, continuous world, estimated time to 0(100) would simply
     be the remaining capacity divided by the charge rate
        ttl = c / dc(t)/dt
-  - alas, the reported battery capacity is bound to integer values thus 
+  - alas, the reported battery capacity is bound to integer values thus
     c(t) is a discontinuous function. i.e. has fairly large steps. And of
     course then dc/dt is undefined at the discontinuities.
   - to avoid this issue the rate of charge is determined by the deltas from
     the start of the last state change (charge/discharge cycle) (time T)
        ttl(t) = c(t) / ((C - c(t)) / (T - t))    C = charge at time T
-    Furthermore, the rate changes are windowed and filtered to mitigate 
-    c(t) transients (e.g. at the start of discharge) and smooth over 
+    Furthermore, the rate changes are windowed and filtered to mitigate
+    c(t) transients (e.g. at the start of discharge) and smooth over
     discontinuities (and fudge for battery characteristics, ref. above).
 */
 
@@ -283,7 +283,7 @@ gkrellm_battery_full_cap_fallback(void)
 
 /* #define BAT_ESTIMATE_DEBUG */
 
-  /* user-provided nominal battery runtimes, hrs (used to determine initial 
+  /* user-provided nominal battery runtimes, hrs (used to determine initial
   |  discharge, stable, charge rate (%/min))
   */
 static gfloat	estimate_runtime[2] = {0};
@@ -306,8 +306,8 @@ estimate_battery_time_left(Battery *bat)
 	gint			charging = bat->charging ? 1 : (bat->on_line ? 0 : -1);
 
 #ifdef BAT_ESTIMATE_DEBUG
-		fprintf(stderr, "%ld bc?=%d ac?=%d (%+d) bp=%d\t", t, 
-			bat->charging, bat->on_line, charging, 
+		fprintf(stderr, "%ld bc?=%d ac?=%d (%+d) bp=%d\t", t,
+			bat->charging, bat->on_line, charging,
 			bat->percent);
 #endif
 
@@ -357,7 +357,7 @@ estimate_battery_time_left(Battery *bat)
 				rate = (1 - BAT_RATE_SMOOTHING/4) * rate;
 			else
 				rate = BAT_RATE_SMOOTHING *
-						((gdouble) dp / (gdouble) (dt/60)) + 
+						((gdouble) dp / (gdouble) (dt/60)) +
 						(1 - BAT_RATE_SMOOTHING) * rate;
 
 #ifdef BAT_ESTIMATE_DEBUG
@@ -373,7 +373,7 @@ estimate_battery_time_left(Battery *bat)
 	if (charging && rate != 0.0)	/* (dis)charging */
 		{
 		gfloat	eta;
-		gint 	p = charging > 0 ? 100 - bat->percent : 
+		gint 	p = charging > 0 ? 100 - bat->percent :
 						bat->percent - BAT_EMPTY_CAPACITY;
 
 		if (   charging > 0 && estimate_model[1]
@@ -1090,7 +1090,7 @@ cb_estimate_model(GtkWidget *entry, gpointer data)
 	{
 	gint	i = GPOINTER_TO_INT(data);
 
-	estimate_model[i] = 
+	estimate_model[i] =
 			gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(estimate_model_button[i]));
 	reset_estimate = TRUE;
 	update_battery_panels();
@@ -1102,7 +1102,7 @@ cb_poll_interval(GtkWidget *entry, GtkSpinButton *spin)
 	poll_interval = gtk_spin_button_get_value_as_int(spin);
 	}
 
-static void 
+static void
 cb_launch_entry(GtkWidget *widget, gpointer data)
 	{
 	if (!launch_battery)
@@ -1187,24 +1187,24 @@ create_battery_tab(GtkWidget *tab_vbox)
 	gtk_box_pack_start(GTK_BOX(vbox), vbox2, FALSE, FALSE, 0);
 
 	vbox1 = gtk_vbox_new(FALSE, 0);
-	gkrellm_gtk_check_button_connected(vbox2, NULL, 
+	gkrellm_gtk_check_button_connected(vbox2, NULL,
 			enable_estimate, FALSE, FALSE, 2,
-			cb_enable_estimate, vbox1, 
+			cb_enable_estimate, vbox1,
 			_("Display estimated time remaining and time to charge"));
 	gtk_widget_set_sensitive(vbox1, enable_estimate ? TRUE : FALSE);
 	gtk_box_pack_start(GTK_BOX(vbox2), vbox1, FALSE, FALSE, 0);
 
 	vbox1 = gkrellm_gtk_category_vbox(vbox1, NULL, 0, 0, TRUE);
-	gkrellm_gtk_spin_button(vbox1, &estimate_runtime_spin_button[0], 
+	gkrellm_gtk_spin_button(vbox1, &estimate_runtime_spin_button[0],
 			estimate_runtime[0], 0.1, 24, 0.1, 1.0, 1, 55,
 			cb_runtime, GINT_TO_POINTER(1), FALSE,
 			_("Total battery run time in hours"));
-	gkrellm_gtk_spin_button(vbox1, &estimate_runtime_spin_button[1], 
+	gkrellm_gtk_spin_button(vbox1, &estimate_runtime_spin_button[1],
 			estimate_runtime[1], 0.1, 24, 0.1, 1.0, 1, 55,
 			cb_runtime, GINT_TO_POINTER(2), FALSE,
 			_("Total battery charge time in hours"));
 
-	gkrellm_gtk_check_button_connected(vbox1, &estimate_model_button[1], 
+	gkrellm_gtk_check_button_connected(vbox1, &estimate_model_button[1],
             estimate_model[1], FALSE, FALSE, 0,
 			cb_estimate_model, GINT_TO_POINTER(1),
 			_("Exponential charge model"));
@@ -1225,7 +1225,7 @@ create_battery_tab(GtkWidget *tab_vbox)
 				_("Launch Commands"),
 				4, 0, TRUE);
 	table = gkrellm_gtk_launcher_table_new(vbox1, 1);
-	gkrellm_gtk_config_launcher(table, 0, &launch_entry, &tooltip_entry, 
+	gkrellm_gtk_config_launcher(table, 0, &launch_entry, &tooltip_entry,
 					_("Battery"), &launch);
 	g_signal_connect(G_OBJECT(launch_entry), "changed",
 			G_CALLBACK(cb_launch_entry), NULL);

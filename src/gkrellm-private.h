@@ -117,7 +117,7 @@ struct	GkrellmConfig
 				y_position,
 				x_position;
 	gboolean	position_valid;
-	
+
 	gchar		*theme_path;
 	gchar		*config_suffix;		/* Overrides host_configs below */
 	gchar		*command_line_theme;

@@ -408,7 +408,7 @@ gkrellm_sys_disk_read_data(void)
 		if (kvm_read(kvmd, (u_long)d.dk_name, buf, sizeof(buf)) != sizeof(buf))
 			/* fallback to default name if kvm_read failed */
 			sprintf(buf, "%s%c", _("Disk"), 'A' + i);
-	 
+
 		/* It seems impossible to get the read and write transfers
 		 * separately. Its just a matter of choice to put the total in
 		 * the rbytes member but I like the blue color so much.
@@ -446,7 +446,7 @@ gkrellm_sys_disk_init(void)
 
    /* get first disk */
    if (n_disks > 0) {
-      if (kvm_read(kvmd, nl_disk[X_DISKLIST].n_value, 
+      if (kvm_read(kvmd, nl_disk[X_DISKLIST].n_value,
 		   &head, sizeof(head)) != sizeof(head))
 	 n_disks = 0;
 

@@ -344,7 +344,7 @@ gkrellm_check_alert(GkrellmAlert *alert, gfloat value)
 		if (alert->check_low)
 			{
 			if (check_low_alarm_limit(alert, value))
-				{				
+				{
 				stop_alarm(alert, &alert->high);
 				stop_warn(alert, &alert->high);
 				stop_warn(alert, &alert->low);
@@ -1207,7 +1207,7 @@ gkrellm_alert_config_window(GkrellmAlert **ap)
 					alert->step0, alert->step1,
 					alert->digits, w, cb_high_alarm_spin_changed, alert, FALSE,
 					_("High alarm limit"));
-		
+
 			gkrellm_gtk_spin_button(vbox1, &alert->high.warn_limit_spin_button,
 					alert->high.warn_limit, alert->min_low, alert->max_high,
 					alert->step0, alert->step1,
@@ -1491,7 +1491,7 @@ gkrellm_load_alertconfig(GkrellmAlert **ap, gchar *config_line)
 		sscanf(item, "%f %f %f %f",
 				&alert->high.alarm_limit, &alert->high.warn_limit,
 				&alert->low.warn_limit, &alert->low.alarm_limit);
-		
+
 		alert->high.alarm_limit /= _GK.float_factor;
 		alert->high.warn_limit  /= _GK.float_factor;
 		alert->low.warn_limit   /= _GK.float_factor;
@@ -1546,7 +1546,7 @@ gkrellm_load_alertconfig(GkrellmAlert **ap, gchar *config_line)
 
 /* GdkPixbuf RGBA C-Source image dump */
 
-static const guint8 alert_inline[] = 
+static const guint8 alert_inline[] =
 { ""
   /* Pixbuf magic (0x47646b50) */
   "GdkP"
