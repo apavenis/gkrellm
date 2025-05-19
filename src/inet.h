@@ -57,7 +57,7 @@
 #include <sys/socketvar.h>
 #include <sys/sysctl.h>
 #include <net/route.h>
-#if defined(__KAME__) && !defined(INET6)
+#if !defined(INET6)
 #define INET6
 #endif
 #endif  /* __FreeBSD__ */

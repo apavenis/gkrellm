@@ -559,31 +559,16 @@ gkrellm_sys_disk_init(void)
 
 #include "../inet.h"
 
-#if defined(INET6)
 #include <netinet6/ip6_var.h>
-#endif
 #include <netinet/in_pcb.h>
 #include <netinet/ip_var.h>
-#if defined(INET6)
 #include <netinet/ip6.h>
-#endif
 #include <netinet/tcp.h>
 #include <netinet/tcpip.h>
 #include <netinet/tcp_seq.h>
 #include <netinet/tcp_fsm.h>
 #include <netinet/tcp_timer.h>
 #include <netinet/tcp_var.h>
-
-#if __FreeBSD_version < 300000
-#if defined(INET6)
-#include <netinet6/tcp6.h>
-#include <netinet6/in6_pcb.h>
-#include <netinet6/tcp6_timer.h>
-#include <netinet6/tcp6_var.h>
-#endif
-
-#include <nlist.h>
-#endif
 
 
 #if __FreeBSD_version < 300000
@@ -594,17 +579,13 @@ gkrellm_sys_inet_read_tcp_data(void)
 	gint		tcp_status;
 	struct		inpcbhead head;
 	struct		inpcb inpcb, *next;
-#if defined(INET6)
 	struct		in6pcb in6pcb, *prev6, *next6;
 	u_long		off = nl[N_TCB6].n_value;
-#endif
 	static struct nlist nl[] = {
 #define	N_TCB		0
 		{ "_tcb" },
-#if defined(INET6)
 #define	N_TCB6		1
 		{ "_tcb6" },
-#endif
 		{ "" },
 	};
 
@@ -637,7 +618,6 @@ gkrellm_sys_inet_read_tcp_data(void)
 		if (tcp_status == TCP_ALIVE)
 			gkrellm_inet_log_tcp_port_data(&tcp);
 		}
-#if defined(INET6)
 	if (kvm_read(kvmd, off, (char *)&in6pcb,
 		         sizeof(struct in6pcb)) != sizeof(struct in6pcb))
 		return;
@@ -667,7 +647,6 @@ gkrellm_sys_inet_read_tcp_data(void)
 			gkrellm_inet_log_tcp_port_data(&tcp);
 		prev6 = next6;
 		}
-#endif
 	}
 #else
 void
@@ -719,7 +698,6 @@ gkrellm_sys_inet_read_tcp_data(void)
 			if (inp->inp_gencnt > oxig->xig_gen)
 				continue;
 
-#if defined(INET6)
 			if (inp->inp_vflag & INP_IPV4)
 				{
 				tcp.remote_addr.s_addr = inp->inp_faddr.s_addr;
@@ -734,10 +712,6 @@ gkrellm_sys_inet_read_tcp_data(void)
 				}
 			else
 				continue;
-#else
-			tcp.remote_addr.s_addr = inp->inp_faddr.s_addr;
-			tcp.family = AF_INET;
-#endif
 			tcp.remote_port = ntohs(inp->inp_fport);
 			tcp.local_port = ntohs(inp->inp_lport);
 			tcp_status = (tp->t_state == TCPS_ESTABLISHED);
