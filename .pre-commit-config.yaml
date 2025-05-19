@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2025 Stefan Gehn
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-xml
+      - id: trailing-whitespace
