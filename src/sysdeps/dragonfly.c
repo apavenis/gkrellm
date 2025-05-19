@@ -17,7 +17,7 @@
 |  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 |  GNU General Public License for more details.  Version 2 is in the
 |  COPYRIGHT file in the top level directory of this distribution.
-| 
+|
 |  To get a copy of the GNU General Puplic License, write to the Free Software
 |  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
@@ -458,7 +458,7 @@ swapmode(guint64 *retavail, guint64 *retfree)
 	*retfree = avail - used;
 
 	/* increase counter, no errors occurs */
-	warning++; 
+	warning++;
 
 	return  (int)(((double)used / (double)avail * 100.0) + 0.5);
 	}
@@ -485,7 +485,7 @@ get_bufspace(guint64 *bufspacep)
 		   &bufspace, &bufspace_len, 0, 0) < 0)
 		return 0;
 	*bufspacep = bufspace;
-	return 1;	
+	return 1;
 	}
 
 struct mibtab {

@@ -342,7 +342,7 @@ update_host(void)
 				create_hostname(host_vbox, TRUE);
 				}
 			else
-				draw_sysname();				
+				draw_sysname();
 			}
 		recheck_sysname = FALSE;
 		}

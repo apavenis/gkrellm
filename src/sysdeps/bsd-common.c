@@ -332,7 +332,7 @@ static void
 eject_darwin_cdrom(gchar *device)
 	{
     gint    d;
-    
+
     if ((d = open(device, O_RDONLY)) >= 0)
             {
             ioctl(d, DKIOCEJECT);

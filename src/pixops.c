@@ -77,7 +77,7 @@ gkrellm_clone_pixmap(GdkPixmap **dest, GdkPixmap **src)
 		*dest = gdk_pixmap_new(gtk_widget_get_window(gkrellm_get_top_window()),
 					w_src, h_src, -1);
 	gdk_draw_drawable(*dest, _GK.draw1_GC, *src, 0, 0, 0, 0, w_src, h_src);
-	return TRUE;	
+	return TRUE;
 	}
 
 gboolean
@@ -103,7 +103,7 @@ gkrellm_clone_bitmap(GdkBitmap **dest, GdkBitmap **src)
 		*dest = gdk_pixmap_new(gtk_widget_get_window(gkrellm_get_top_window()),
 					w_src, h_src, 1);
 	gdk_draw_drawable(*dest, _GK.bit1_GC, *src, 0, 0, 0, 0, w_src, h_src);
-	return TRUE;	
+	return TRUE;
 	}
 
 static void
@@ -298,19 +298,19 @@ gkrellm_scale_piximage_to_pixbuf(GkrellmPiximage *piximage,
 			b.left, dst_height,
 			0, (double) (b.top * -v_scale + b.top),
 			1.0, v_scale, interp_type);
-				
+
 	if (b.right > 0 && dst_height > 0)	/* right border */
 		gdk_pixbuf_scale(src_pixbuf, dst_pixbuf, w_dst - b.right, b.top,
 			b.right, dst_height,
 			(double) (w_dst - w_src), (double) (b.top * -v_scale + b.top),
 			1.0, v_scale, interp_type);
-				
+
 	if (b.top > 0 && dst_width > 0)	/* top border */
 		gdk_pixbuf_scale(src_pixbuf, dst_pixbuf, b.left, 0,
 			dst_width, b.top,
 			(double) (b.left * -h_scale + b.left), 0,
 			h_scale, 1.0, interp_type);
-				
+
 	if (b.bottom > 0 && dst_width > 0)	/* bottom border */
 		gdk_pixbuf_scale(src_pixbuf, dst_pixbuf, b.left, h_dst - b.bottom,
 			dst_width, b.bottom,

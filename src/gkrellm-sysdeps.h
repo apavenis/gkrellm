@@ -378,7 +378,7 @@ gboolean	gkrellm_sys_sensors_mbmon_get_value(gchar *name, gfloat *value);
 gboolean	gkrellm_sys_sensors_mbmon_port_change(gint port);
 
   /* Config migration helper */
-  
+
 typedef gboolean (*GkrellmSensorsConfigMigrateFunc)(gchar *current_name,
 				gchar *config_name, gint current, gint config);
 

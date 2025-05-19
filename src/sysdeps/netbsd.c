@@ -397,7 +397,7 @@ gkrellm_sys_sensors_init(void)
    gboolean	found_sensors = FALSE;
 
    /* check if some sensor is configured */
-   fd = open(SENSORS_DIR, O_RDONLY); /* never closed */ 
+   fd = open(SENSORS_DIR, O_RDONLY); /* never closed */
    if (fd < 0) return FALSE;
 
    /* iterate through available sensors, until the first invalid */

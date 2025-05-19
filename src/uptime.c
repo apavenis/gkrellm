@@ -100,8 +100,8 @@ draw_upminutes(gint minutes)
 	hours %= 24;
 
 	s = buf1;
-	snprintf(buf1, sizeof(buf1), "%dd %2d:%02d", days, hours, minutes); 
-	snprintf(buf2, sizeof(buf2), "%dd%2d:%02d", days, hours, minutes); 
+	snprintf(buf1, sizeof(buf1), "%dd %2d:%02d", days, hours, minutes);
+	snprintf(buf2, sizeof(buf2), "%dd%2d:%02d", days, hours, minutes);
 	w = w1 = gkrellm_gdk_string_width(ts->font, buf1);
 	if (w1 > decal_uptime->w)
 		{
@@ -121,7 +121,7 @@ draw_upminutes(gint minutes)
 	if (w > decal_uptime->w)
 		{
 		snprintf(buf1, sizeof(buf1), "%dd%2d:", days, hours);
-		s = buf1; 
+		s = buf1;
 		}
 	decal_uptime->x_off = (decal_uptime->w - w) / 2;
 	if (decal_uptime->x_off < 0)

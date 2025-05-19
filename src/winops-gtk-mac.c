@@ -76,7 +76,7 @@ _gkrellm_get_lock(void)
 	if (f_lock)
 		{
 		fprintf(f_lock, "%10d\n", (gint) getpid());
-		fflush(f_lock); 
+		fflush(f_lock);
 		}
 #endif
 	return TRUE;
@@ -133,7 +133,7 @@ gkrellm_winop_options(gint argc, gchar **argv)
 			_("Exiting because multiple instances option is off.\n"));
 		exit(0);
 		}
-	} 
+	}
 
 void
 gkrellm_winop_withdrawn(void)
@@ -184,13 +184,13 @@ gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	{
 	return FALSE;
-	}	
+	}
 
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 	{
 	return FALSE;
-	}	
+	}
 
 void
 gkrellm_winop_apply_rootpixmap_transparency(void)

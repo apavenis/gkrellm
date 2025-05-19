@@ -88,7 +88,7 @@ gkrellm_sys_inet_read_tcp_data(void)
 		&((struct inpcbtable *)nl[X_TCBTABLE].n_value)->inpt_queue.cqh_first;
    next = (struct inpcb *)table.inpt_queue.cqh_first;
    while(next != NULL && next != head) {
-      
+
       if (kvm_read(kvmd, (u_long)next,
 		   (char *)&inpcb, sizeof(inpcb)) == sizeof(inpcb) &&
 	  kvm_read(kvmd, (u_long)inpcb.inp_ppcb,

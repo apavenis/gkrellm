@@ -63,7 +63,7 @@ static gint
 computed_index(GkrellmChart *cp, gint i)
 	{
 	gint	x;
-	
+
 	x = (cp->position + i + 1) % cp->w;
 	return x;
 	}
@@ -278,7 +278,7 @@ chartdata_ycoord(GkrellmChart *cp, GkrellmChartdata *cd, gint yd)
 	{
 	glong	y;
 	guint64	Y;
-	
+
 	if (cp->scale_max <= 0)
 		cp->scale_max = 1;
 
@@ -856,7 +856,7 @@ gkrellm_store_chartdatav(GkrellmChart *cp, gulong total, va_list args)
 		cp->previous_total = total;	  /* Wrap around, this store won't scale */
 	total_diff = total - cp->previous_total;
 	cp->previous_total = total;
-		
+
 	/* Increment position in circular buffer and remember the data
 	|  value to be thrown out.
 	*/
@@ -1181,7 +1181,7 @@ gkrellm_draw_chart_text(GkrellmChart *cp, gint style_id, gchar *str)
 				buf[text_length] = '\0';
 				g_debug("draw_chart_text: [%s] ", buf);
 				}
-			
+
 			offset = cp->baseline_ref - tr->baseline;	/* align baselines */
 			if (_GK.chart_text_no_fill)
 	    		gkrellm_draw_text(cp->pixmap, ts, x, y + offset, s,
@@ -1841,7 +1841,7 @@ gkrellm_chart_create(GtkWidget *vbox, GkrellmMonitor *mon, GkrellmChart *cp,
 	cp->config->chart_cd_list = &cp->cd_list;
 
 	if (!cp->box)
-		{		
+		{
 		cp->box = gtk_vbox_new(FALSE, 0);	/* not a hbox anymore !! */
 		gtk_box_pack_start(GTK_BOX(vbox), cp->box, FALSE, FALSE, 0);
 
@@ -2020,7 +2020,7 @@ set_grid_resolution_spin_button(GkrellmChart *cp, gint res)
 	if (!cp || !cp->config_window || !cp->config->grid_resolution_spin_button)
 		return;
 	spin = GTK_SPIN_BUTTON(cp->config->grid_resolution_spin_button);
-	gtk_spin_button_set_value(spin, (gfloat) res);	
+	gtk_spin_button_set_value(spin, (gfloat) res);
 	}
 
 static void
@@ -2462,7 +2462,7 @@ static const char *auto_res_control_items = "\
 </ui>\
 ";
 
-static GtkActionEntry auto_res_control_entries[] = 
+static GtkActionEntry auto_res_control_entries[] =
 {
     { "ControlAction", NULL, N_("Control"),
       NULL, NULL, G_CALLBACK(NULL) },
@@ -2473,14 +2473,14 @@ static GtkActionEntry auto_res_control_entries[] =
 };
 static guint n_auto_res_control_entries = G_N_ELEMENTS (auto_res_control_entries);
 
-static GtkToggleActionEntry auto_res_control_toggle_entries[] = 
+static GtkToggleActionEntry auto_res_control_toggle_entries[] =
 {
     { "AutoModeStickPeakAction", NULL, N_("Auto mode sticks at peak value"),
       NULL, NULL, G_CALLBACK(cb_auto_stick_control), FALSE },
 };
 static guint n_auto_res_control_toggle_entries = G_N_ELEMENTS (auto_res_control_toggle_entries);
 
-static GtkRadioActionEntry auto_res_control_radio_entries[] = 
+static GtkRadioActionEntry auto_res_control_radio_entries[] =
 {
     { "Seq125Action", NULL, N_("1 2 5"),
       NULL, NULL, 1 },

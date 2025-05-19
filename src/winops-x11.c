@@ -301,7 +301,7 @@ _gkrellm_get_lock(void)
 	if (f_lock)
 		{
 		fprintf(f_lock, "%10d\n", (gint) getpid());
-		fflush(f_lock); 
+		fflush(f_lock);
 		}
 #endif
 	return TRUE;
@@ -332,7 +332,7 @@ gkrellm_winop_update_struts(void)
 	gulong	struts[12] = { 0, };
 	Display	*display;
 	Window	window;
-	gint	width; 
+	gint	width;
 	gint	height;
 
 	if (!_GK.is_dock_type)
@@ -404,7 +404,7 @@ gkrellm_winop_options(gint argc, gchar **argv)
 	if (_GK.dock_type && !_GK.command_line_decorated)
 		{
 		atoms[0] = XInternAtom(display, "_NET_WM_WINDOW_TYPE_DOCK", False);
-    
+
 		XChangeProperty(display, window,
 					XInternAtom(display, "_NET_WM_WINDOW_TYPE", False),
 					XA_ATOM, 32, PropModeReplace, (guchar *) atoms, 1);
@@ -438,7 +438,7 @@ gkrellm_winop_options(gint argc, gchar **argv)
 		XChangeProperty(display, window,
 					XInternAtom(display, "_NET_WM_STATE", False),
 					XA_ATOM, 32, PropModeReplace, (guchar *) atoms, n);
-	} 
+	}
 
 void
 gkrellm_winop_withdrawn(void)
@@ -453,11 +453,11 @@ gkrellm_winop_withdrawn(void)
 
 	if (!_GK.is_dock_type)
 		{
-		XWMHints mywmhints; 
-		mywmhints.initial_state = WithdrawnState; 
+		XWMHints mywmhints;
+		mywmhints.initial_state = WithdrawnState;
 		mywmhints.flags=StateHint;
 
-		XSetWMHints(display, window, &mywmhints); 
+		XSetWMHints(display, window, &mywmhints);
 		}
 	else
 		gkrellm_message_dialog(NULL,
@@ -510,13 +510,13 @@ gkrellm_winop_updated_background(void)
 	guchar	*prop_return = NULL;
 	gint	fmt;
 	gulong	nitems, bytes_after;
-  
+
 	if (!_GK.any_transparency)
 		return FALSE;
 	prop = XInternAtom(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), "_XROOTPMAP_ID", True);
 	if (prop == None)
 		return FALSE;
-  
+
 	XGetWindowProperty(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_ROOT_WINDOW(), prop, 0L, 1L, False,
 			AnyPropertyType, &ret_type, &fmt, &nitems, &bytes_after,
 			&prop_return);
@@ -602,7 +602,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 	cp->bg_sequence_id += 1;
 	return TRUE;
-	}	
+	}
 
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
@@ -634,7 +634,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
         gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 		}
 	return TRUE;
-	}	
+	}
 
 static void
 draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)

@@ -355,7 +355,7 @@ format_cpu_data(CpuMon *cpu, gchar *src_string, gchar *buf, gint size)
 		size -= len;
 		buf += len;
 		}
-	*buf = '\0';	
+	*buf = '\0';
 	}
 
 static void
@@ -776,7 +776,7 @@ load_nice_data_piximages(void)
 				gkrellm_get_gkrellmrc_string("cpu_nice_grid_color");
 	gkrellm_map_color_string(nice_color_string, &nice_color);
 	gkrellm_map_color_string(nice_grid_color_string, &nice_grid_color);
-		
+
 	if (nice_data_piximage)
 		gkrellm_destroy_piximage(nice_data_piximage);
 	if (nice_data_grid_piximage)
@@ -1159,7 +1159,7 @@ fix_panel(CpuMon *cpu)
 	if ((result = adjust_sensors_display(cpu, FALSE)) && cpu->launch.button)
 		{
 		gkrellm_destroy_button(cpu->launch.button);
-		cpu->launch.button = 
+		cpu->launch.button =
 			gkrellm_put_label_in_panel_button(cpu->chart->panel,
 				gkrellm_launch_button_cb, &cpu->launch, cpu->launch.pad);
 		}

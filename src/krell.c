@@ -942,7 +942,7 @@ gkrellm_set_krell_full_scale(GkrellmKrell *k, gint full_scale, gint expand)
 	k->full_scale_expand = (expand <= 0 ) ? 1 : expand;
 	k->full_scale = full_scale * k->full_scale_expand;
 	}
-	
+
 GkrellmKrell *
 gkrellm_create_krell(GkrellmPanel *p, GkrellmPiximage *im, GkrellmStyle *style)
 	{
@@ -1796,18 +1796,18 @@ gkrellm_make_overlay_button(GkrellmPanel *p, void (*func)(), void *data,
 		gdk_colormap_alloc_color(cmap, &gray1, FALSE, TRUE);
 
 		gdk_gc_set_foreground(_GK.draw1_GC, &gray1);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 0, w - 1, 0);		
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 0, 0, h - 1);		
+		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 0, w - 1, 0);
+		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 0, 0, h - 1);
 		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 2 * h - 1, w - 1, 2 * h - 1);
 		gdk_draw_line(pixmap, _GK.draw1_GC, w - 1, 2 * h - 1, w - 1, h);
 
 		gdk_gc_set_foreground(_GK.draw1_GC, &gray0);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h - 1, w - 1, h - 1);		
-		gdk_draw_line(pixmap, _GK.draw1_GC, w - 1, h - 1, w - 1, 0);		
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h, w - 1, h);		
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h, 0, 2 * h - 1);		
+		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h - 1, w - 1, h - 1);
+		gdk_draw_line(pixmap, _GK.draw1_GC, w - 1, h - 1, w - 1, 0);
+		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h, w - 1, h);
+		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h, 0, 2 * h - 1);
 
-		gdk_draw_rectangle(mask, _GK.bit1_GC, TRUE, 0, 0, w, 2 * h);		
+		gdk_draw_rectangle(mask, _GK.bit1_GC, TRUE, 0, 0, w, 2 * h);
 		gdk_draw_rectangle(mask, _GK.bit0_GC, TRUE, 1, 1, w - 2, h - 2);
 		gdk_draw_rectangle(mask, _GK.bit0_GC, TRUE, 1, h + 1, w - 2, h - 2);
 
