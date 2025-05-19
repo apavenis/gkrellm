@@ -182,9 +182,6 @@ gkrellm_sys_net_init(void)
 
 #if defined(__FreeBSD__)
 #include <osreldate.h>
-#if __FreeBSD_version < 300000
-static char	*mnttype[] = INITMOUNTNAMES;
-#endif
 #endif
 
 static void
@@ -283,11 +280,7 @@ gkrellm_sys_fs_get_mounts_list(void)
 		return;
 	for (i = 0; i < mntsize; i++)
 		{
-#if defined(__FreeBSD__) && __FreeBSD_version < 300000
-		type = mnttype[mntbuf[i].f_type];
-#else
 		type = mntbuf[i].f_fstypename;
-#endif
 		dir = mntbuf[i].f_mntonname;
 		dev = mntbuf[i].f_mntfromname;
 		/* Strip trailing / from the directory.

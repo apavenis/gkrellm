@@ -35,6 +35,8 @@
 - Remove outdated gkrellm.spec related build instructions for building RPM packages.
   Linux distributions based on RPM have their own variants.
 - Windows 7 or newer is now required by Windows specific code as well
+- FreeBSD 10 or newer is now required. Support for building on older releases
+  has been removed.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
