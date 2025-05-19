@@ -76,11 +76,8 @@
 #endif	/* __NetBSD__ || __OpenBSD__ */
 
 #if defined(__solaris__)
-/* IPv6 ? */
 #include <netconfig.h>
-#if defined(NC_INET6)
 #define INET6
-#endif
 #endif /* __solaris__ */
 
 

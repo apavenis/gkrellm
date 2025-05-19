@@ -566,9 +566,7 @@ gkrellm_sys_inet_read_tcp_data() {
     static int tcpfd = 0;
 
     mib2_tcpConnEntry_t *tp;
-#if defined(INET6)
     mib2_tcp6ConnEntry_t *tp6;
-#endif
 
     char buf[512];
     int i, flags, getcode, num_ent;
@@ -658,7 +656,6 @@ gkrellm_sys_inet_read_tcp_data() {
             }
         }
 
-#if defined(INET6)
         if (mibhdr->level == MIB2_TCP6 && mibhdr->name == MIB2_TCP6_CONN) {
             tp6 = (mib2_tcp6ConnEntry_t *)databuf.buf;
             num_ent = mibhdr->len / sizeof(mib2_tcp6ConnEntry_t);
@@ -675,7 +672,6 @@ gkrellm_sys_inet_read_tcp_data() {
                     gkrellm_inet_log_tcp_port_data(&tcp);
             }
         }
-#endif /* INET6 */
 
         free(databuf.buf);
     }
