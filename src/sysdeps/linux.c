@@ -900,10 +900,8 @@ gkrellm_sys_proc_init(void)
 
 #define	PROC_NET_TCP_FILE	"/proc/net/tcp"
 #define	PROC_NET_UDP_FILE	"/proc/net/udp"
-#if defined(INET6)
 #define	PROC_NET_TCP6_FILE	"/proc/net/tcp6"
 #define	PROC_NET_UDP6_FILE	"/proc/net/udp6"
-#endif
 
 static void
 inet_read_data(gchar *fname, gboolean is_udp)
@@ -932,7 +930,6 @@ inet_read_data(gchar *fname, gboolean is_udp)
 		}
 	}
 
-#if defined(INET6)
 static void
 inet6_read_data(gchar *fname, gboolean is_udp)
 	{
@@ -962,17 +959,14 @@ inet6_read_data(gchar *fname, gboolean is_udp)
 		fclose(f);
 		}
 	}
-#endif	/* INET6 */
 
 void
 gkrellm_sys_inet_read_tcp_data(void)
 	{
 	inet_read_data(PROC_NET_TCP_FILE, FALSE);
 	inet_read_data(PROC_NET_UDP_FILE, TRUE);
-#if defined(INET6)
 	inet6_read_data(PROC_NET_TCP6_FILE, FALSE);
 	inet6_read_data(PROC_NET_UDP6_FILE, TRUE);
-#endif	/* INET6 */
 	}
 
 gboolean

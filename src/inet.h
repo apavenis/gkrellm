@@ -45,9 +45,7 @@
 #endif
 
 #if defined(__linux__)
-#if defined(IPPROTO_IPV6)
 #define INET6
-#endif
 #endif /* __linux__ */
 
 #if defined(__FreeBSD__) || defined(__DragonFly__)
