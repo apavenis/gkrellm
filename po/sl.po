@@ -1,4 +1,4 @@
-# translation of sl-1.po to 
+# translation of sl-1.po to
 # translation of sl.po to slovenscina
 # Copyright (C) 2002,2003, 2004 Free Software Foundation, Inc.
 # Simon Čahuk <simon.cahuk@uni-mb.si>, 2002.
