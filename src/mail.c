@@ -4264,14 +4264,14 @@ create_mail_tab(GtkWidget *tab_vbox)
 	text = gkrellm_gtk_scrolled_text_view(vbox, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 	if (local_supported)
-		for (i = 0; i < sizeof(mail_info_text0)/sizeof(gchar *); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(mail_info_text0); ++i)
 			gkrellm_gtk_text_view_append(text, _(mail_info_text0[i]));
-	for (i = 0; i < sizeof(mail_info_text1)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(mail_info_text1); ++i)
 		gkrellm_gtk_text_view_append(text, _(mail_info_text1[i]));
 	if (local_supported)
-		for (i = 0; i < sizeof(mail_info_text2)/sizeof(gchar *); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(mail_info_text2); ++i)
 			gkrellm_gtk_text_view_append(text, _(mail_info_text2[i]));
-	for (i = 0; i < sizeof(mail_info_text3)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(mail_info_text3); ++i)
 		gkrellm_gtk_text_view_append(text, _(mail_info_text3[i]));
 	}
 

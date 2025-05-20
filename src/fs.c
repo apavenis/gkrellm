@@ -317,7 +317,6 @@ fs_is_mounted(FSmon *fs)
 	{
 	Mount	*m_fs, *m_mounted;
 	GList	*list;
-	gint	i;
 
 	fs->is_mounted = FALSE;
 	m_fs = &fs->mount;
@@ -328,7 +327,7 @@ fs_is_mounted(FSmon *fs)
 			continue;
 		fs->is_mounted = TRUE;
 		fs->is_nfs_fs = FALSE;
-		for (i = 0; i < (sizeof(remote_fs_types) / sizeof(gchar *)); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(remote_fs_types); ++i)
 			{
 			if (!strcmp(m_mounted->type, remote_fs_types[i]))
 				{
@@ -2517,7 +2516,6 @@ fs_tab_create(GtkWidget *tab_vbox)
 	GtkWidget		*tabs;
 	GtkWidget		*vbox, *vbox1;
 	GtkWidget		*text;
-	gint			i;
 
 	row_reference = NULL;
 	refresh_fstab_list();
@@ -2585,9 +2583,9 @@ fs_tab_create(GtkWidget *tab_vbox)
 	text = gkrellm_gtk_scrolled_text_view(vbox, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 	if (mounting_supported && !_GK.client_mode)
-		for (i = 0; i < sizeof(fs_info_text0)/sizeof(gchar *); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(fs_info_text0); ++i)
 			gkrellm_gtk_text_view_append(text, _(fs_info_text0[i]));
-	for (i = 0; i < sizeof(fs_info_text1)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(fs_info_text1); ++i)
 		gkrellm_gtk_text_view_append(text, _(fs_info_text1[i]));
 	}
 

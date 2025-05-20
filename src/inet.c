@@ -2045,7 +2045,7 @@ create_inet_tab(GtkWidget *tab_vbox)
 	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Info"));
 	text = gkrellm_gtk_scrolled_text_view(vbox, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-	for (size_t i = 0; i < sizeof(inet_info_text)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(inet_info_text); ++i)
 		gkrellm_gtk_text_view_append(text, _(inet_info_text[i]));
 
 	reset_entries();

@@ -1816,9 +1816,7 @@ usage(void)
 	gtk_dialog_run(GTK_DIALOG(dialog));
 	gtk_widget_destroy(dialog);
 #else
-	gint	i;
-
-	for (i = 0; i < (sizeof(usage_string) / sizeof(gchar *)); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(usage_string); ++i)
 		g_print("%s", _(usage_string[i]));
 #endif
 	}

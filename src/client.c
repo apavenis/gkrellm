@@ -75,7 +75,7 @@ static gint		client_input_id,
 static gboolean	server_alive;
 
 static gchar	server_buf[4097]; /* TODO: Use dynamic receive buffer */
-static gint		buf_index;
+static size_t	buf_index;
 
 static gchar	locale_decimal_point;
 static gchar	server_decimal_point = '.';
@@ -1399,12 +1399,11 @@ client_monitor_setup(gchar *line)
 	{
 	MonitorInitFunc func;
 	gchar			buf[64];
-	gint			i;
 	gboolean		found_builtin = FALSE;
 
 	if (!*line || setup_done)
 		return;
-	for (i = 0; i < sizeof(monitor_table) / sizeof(MonitorInitTable); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(monitor_table); ++i)
 		{
 		if (!strcmp(line, monitor_table[i].key))
 			{
@@ -1693,10 +1692,9 @@ gkrellm_getline(gint fd, gchar *buf, gint len)
 	}
 
 static void
-process_server_line(const ClientUpdateTable *table, gint table_size, gchar *line)
+process_server_line(const ClientUpdateTable *table, size_t table_size, gchar *line)
 	{
 	static GkrellmClientDataFunc func;
-	gint			i;
 
 	if (!*line || *line == '#')
 		return;
@@ -1709,7 +1707,7 @@ process_server_line(const ClientUpdateTable *table, gint table_size, gchar *line
 			server_time.tm_sec = atoi(line + 2);
 			return;
 			}
-		for (i = 0; i < table_size; ++i)
+		for (size_t i = 0; i < table_size; ++i)
 			{
 			if (!strcmp(table[i].key, line))
 				{
@@ -1735,7 +1733,6 @@ static gboolean
 read_server_setup(gint fd)
 	{
 	gchar	buf[4097]; /* TODO: Use dynamic receive buffer */
-	gint	table_size;
 	gint	rs;
 	gint	retries = 10;
 
@@ -1746,7 +1743,6 @@ read_server_setup(gint fd)
 	*/
 	locale_sync();
 	_GK.client_server_read_time = time(0);
-	table_size = sizeof(setup_table) / sizeof(ClientUpdateTable);
 
 	gkrellm_free_glist_and_data(&client_plugin_setup_line_list);
 
@@ -1764,7 +1760,7 @@ read_server_setup(gint fd)
 			}
 		if (!strcmp(buf, "</gkrellmd_setup>"))
 			break;
-		process_server_line(&setup_table[0], table_size, buf);
+		process_server_line(&setup_table[0], G_N_ELEMENTS(setup_table), buf);
 		}
 
 	/* Reset any data that is not cumulative.  gkrellmd sends .clear tags
@@ -1774,7 +1770,6 @@ read_server_setup(gint fd)
 
 	/* Read the initial update data
 	*/
-	table_size = sizeof(update_table) / sizeof(ClientUpdateTable);
 	while (1)
 		{
 		rs = gkrellm_getline(fd, buf, sizeof(buf));
@@ -1788,7 +1783,7 @@ read_server_setup(gint fd)
         }
 		if (!strcmp(buf, "</initial_update>"))
 			break;
-		process_server_line(&update_table[0], table_size, buf);
+		process_server_line(&update_table[0], G_N_ELEMENTS(update_table), buf);
 		}
 	setup_done = TRUE;
     return TRUE;
@@ -1816,7 +1811,7 @@ static void
 read_server_input(gpointer data, gint fd, GdkInputCondition condition)
 	{
 	gchar	*line, *eol;
-	gint	count, n, table_size;
+	gint	count, n;
 
 	n = sizeof(server_buf) - buf_index - 1;
 	count = recv(fd, server_buf + buf_index, n, 0);
@@ -1831,12 +1826,11 @@ read_server_input(gpointer data, gint fd, GdkInputCondition condition)
 		_GK.client_server_read_time = _GK.time_now;
 	server_buf[buf_index + count] = '\0';
 	line = server_buf;
-	table_size = sizeof(update_table) / sizeof(ClientUpdateTable);
 	while (*line && (eol = strchr(line, '\n')) != NULL)
 		{
 		*eol = '\0';
 		gkrellm_debug(DEBUG_CLIENT, "%s\n", line);
-		process_server_line(&update_table[0], table_size, line);
+		process_server_line(&update_table[0], G_N_ELEMENTS(update_table), line);
 		line = eol + 1;
 		}
 	if (line != server_buf && *line)

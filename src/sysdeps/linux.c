@@ -446,9 +446,9 @@ static guchar disk_major_status[DISK_MAJOR_STATUS_SIZE];
 static void
 disk_major_status_init(void)
 	{
-	int		i, m;
+	int m;
 
-	for (i = 0; i < sizeof(disk_name_map) / sizeof(struct _disk_name_map); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(disk_name_map); ++i)
 		{
 		if (i >= DISK_MAJOR_STATUS_SIZE)
 			continue;
@@ -571,7 +571,7 @@ static gboolean
 disk_get_device_name(gint major, gint minor, gchar *disk, gchar *partition)
 	{
 	struct _disk_name_map	*dm	= NULL;
-	gint					i, unit = 0;
+	gint					unit = 0;
 	gchar					*p, *d;
 	gboolean				valid_partition_number = FALSE;
 
@@ -612,7 +612,7 @@ disk_get_device_name(gint major, gint minor, gchar *disk, gchar *partition)
 	/* Have a devfs name like ide/host0/bus0/target0/lun0/part1, so construct
 	|  a name based on major, minor numbers and the disk_name_map[].
 	*/
-	for (i = 0; i < sizeof(disk_name_map) / sizeof(struct _disk_name_map); ++i)
+	for (size_t i = 0; i < sizeof(disk_name_map) / sizeof(struct _disk_name_map); ++i)
 		{
 		if (major != disk_name_map[i].major)
 			continue;

@@ -976,7 +976,6 @@ create_general_tab(GtkWidget *tab_vbox)
 #endif
 	GtkWidget		*hbox;
 	GtkWidget		*label, *text;
-	gint			i;
 
 	tabs = gtk_notebook_new();
 	gtk_notebook_set_tab_pos(GTK_NOTEBOOK(tabs), GTK_POS_TOP);
@@ -1097,7 +1096,7 @@ _("Some of these properties require a standards compliant window manager.\n"
 	text = gkrellm_gtk_scrolled_text_view(vbox, NULL,
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 
-	for (i = 0; i < sizeof(general_info_text)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(general_info_text); ++i)
 		gkrellm_gtk_text_view_append(text, _(general_info_text[i]));
 	}
 

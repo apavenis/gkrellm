@@ -1355,7 +1355,6 @@ gkrellm_fs_add_to_mounts_list(gchar *dir, gchar *dev, gchar *type)
 	{
 	GList	*list;
 	Mount	*m;
-	gint	i;
 
 	for (list = mounts_list; list; list = list->next)
 		{
@@ -1376,7 +1375,7 @@ gkrellm_fs_add_to_mounts_list(gchar *dir, gchar *dev, gchar *type)
 		mounts_list_modified = TRUE;
 		serveflag_done_list = g_list_append(serveflag_done_list, &m->changed);
 
-		for (i = 0; i < (sizeof(remote_fs_types) / sizeof(gchar *)); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(remote_fs_types); ++i)
 			{
 			if (!strcmp(m->type, remote_fs_types[i]))
 				{

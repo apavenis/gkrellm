@@ -147,7 +147,6 @@ static gchar	*image_type[] =
 gchar *
 gkrellm_theme_file_exists(char *name, gchar *subdir)
 	{
-	gint			i;
 	static gchar	*path;
 	GStatBuf		st;
 
@@ -157,7 +156,7 @@ gkrellm_theme_file_exists(char *name, gchar *subdir)
 		g_free(path);
 	if (_GK.theme_alternative > 0)
 		{
-		for (i = 0; i < sizeof(image_type) / sizeof(char *); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(image_type); ++i)
 			{
 			if (subdir)
 				path = g_strdup_printf("%s/%s/%s_%d%s", _GK.theme_path, subdir,
@@ -177,7 +176,7 @@ gkrellm_theme_file_exists(char *name, gchar *subdir)
 			path = NULL;
 			}
 		}
-	for (i = 0; i < sizeof(image_type) / sizeof(char *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(image_type); ++i)
 		{
 		if (subdir)
 			path = g_strdup_printf("%s/%s/%s%s", _GK.theme_path, subdir, name,
@@ -1253,10 +1252,9 @@ static void
 clean_base_piximage_table(void)
 	{
 	ImageTable	*ti;
-	gint		i;
 
 	ti = &base_theme_piximages[0];
-	for (i = 0; i < sizeof(base_theme_piximages) / sizeof(ImageTable);
+	for (size_t i = 0; i < G_N_ELEMENTS(base_theme_piximages);
 					++i, ++ti)
 		if (ti->xpm == NULL && ti->im && *(ti->im))	/* Is an optional image */
 			{
@@ -1861,7 +1859,7 @@ gkrellm_init_theme(void)
 	GkrellmMonitor	*mon;
 	GList			*list;
 	GkrellmStyle	*style;
-	gint			i, style_id;
+	gint			style_id;
 
 	_GK.theme_n_alternatives = 0;
 	_GK.frame_top_height = 0;		/* use image height. */
@@ -1922,7 +1920,7 @@ gkrellm_init_theme(void)
 	gkrellm_free_glist_and_data(&_GK.custom_name_list);
 	gkrellm_free_glist_and_data(&_GK.custom_style_list);
 
-	for (i = 0; i < sizeof(base_theme) / sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(base_theme); ++i)
 		parse_gkrellmrc_line(base_theme[i]);
 
 	/* Allow themes to transition to using top/bottom margins. */
@@ -2163,23 +2161,21 @@ static gchar	*default_theme_2[]	=
 static void
 default_theme_config(void)
 	{
-	gint	i;
-
 	_GK.theme_n_alternatives = 5;
 	if (_GK.theme_alternative > _GK.theme_n_alternatives)
 		_GK.theme_alternative = _GK.theme_n_alternatives;
 
-	for (i = 0; i < sizeof(default_theme) / sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(default_theme); ++i)
 		parse_gkrellmrc_line(default_theme[i]);
 
 	if (_GK.theme_alternative == 1 || _GK.theme_alternative == 4)
 		{
-		for (i = 0; i < sizeof(default_theme_1) / sizeof(gchar *); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(default_theme_1); ++i)
 			parse_gkrellmrc_line(default_theme_1[i]);
 		}
 	if (_GK.theme_alternative == 2 || _GK.theme_alternative == 5)
 		{
-		for (i = 0; i < sizeof(default_theme_2) / sizeof(gchar *); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(default_theme_2); ++i)
 			parse_gkrellmrc_line(default_theme_2[i]);
 		}
 	if (_GK.theme_alternative > 2)
@@ -2417,7 +2413,6 @@ gkrellm_save_user_config(void)
 	FILE			*f, *ff;
 	GList			*list;
 	GkrellmMonitor	*mon;
-	gint			i;
 	mode_t			mode;
 	gchar			*config, *config_new;
 
@@ -2440,7 +2435,7 @@ gkrellm_save_user_config(void)
 		"### GKrellM user config.  Auto written, do not edit (usually) ###\n");
 	fprintf(f, "### Version %d.%d.%d ###\n",
 			GKRELLM_VERSION_MAJOR, GKRELLM_VERSION_MINOR, GKRELLM_VERSION_REV);
-	for (i = 0; i < sizeof(user_config) / sizeof(struct _config); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(user_config); ++i)
 		{
 		if (user_config[i].value)
 			fprintf(f, "%s %d\n", user_config[i].option,

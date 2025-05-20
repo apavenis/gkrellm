@@ -3076,7 +3076,6 @@ create_net_tab(GtkWidget *tab_vbox)
 	NetMon			*net;
 	TimerType		*tt;
 	gchar			buf[256];
-	gint			i;
 
 	tabs = gtk_notebook_new();
 	gtk_notebook_set_tab_pos(GTK_NOTEBOOK(tabs), GTK_POS_TOP);
@@ -3264,10 +3263,10 @@ create_net_tab(GtkWidget *tab_vbox)
 				GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 #if !defined(WIN32)
 	if (!_GK.client_mode)
-		for (i = 0; i < sizeof(net_info_text0)/sizeof(gchar *); ++i)
+		for (size_t i = 0; i < G_N_ELEMENTS(net_info_text0); ++i)
 			gkrellm_gtk_text_view_append(text, _(net_info_text0[i]));
 #endif
-	for (i = 0; i < sizeof(net_info_text1)/sizeof(gchar *); ++i)
+	for (size_t i = 0; i < G_N_ELEMENTS(net_info_text1); ++i)
 		gkrellm_gtk_text_view_append(text, _(net_info_text1[i]));
 	}
 
