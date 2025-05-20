@@ -409,11 +409,12 @@ draw_time_left_decal(Battery *bat, gboolean force)
 	GkrellmDecal	*d;
 	gchar			buf[16];
 	gint			x, w, t;
-	int				battery_display_mode = bat->display_mode;
 	static BatteryDisplayMode	last_mode = BATTERYDISPLAY_EOM;
 
 	if (!bat->panel)
 		return;
+
+	BatteryDisplayMode battery_display_mode = bat->display_mode;
 	if (bat->time_left == -1)
 		battery_display_mode = BATTERYDISPLAY_PERCENT;
 	if (last_mode != battery_display_mode)
