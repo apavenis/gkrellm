@@ -956,7 +956,7 @@ do_cram_md5(ConnInfo *conn, char *command, Mailbox  *mbox, char *strip)
 		gkrellm_debug(DEBUG_MAIL, _("could not decode BASE64 challenge\n"));
 		return FALSE;
 		}
-	else if (len < sizeof(msg_id))
+	else if ((size_t)len < sizeof(msg_id))
 		msg_id[len] = 0;
 	else
 		msg_id[sizeof(msg_id) - 1] = 0;
