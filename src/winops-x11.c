@@ -726,7 +726,7 @@ gkrellm_winop_apply_rootpixmap_transparency(void)
 	gdk_window_get_geometry(gtk_widget_get_window(top_window), NULL, NULL, NULL, NULL, &depth_visual);
 	if (   !XGetGeometry(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), root_xpixmap, &root_return,
 				&x_ret, &y_ret, &w_ret, &h_ret, &bw_ret, &depth_ret)
-		|| depth_ret != depth_visual
+		|| (int)depth_ret != depth_visual
 	   )
 		{
 		root_xpixmap = None;
