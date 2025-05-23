@@ -9,7 +9,7 @@
 - Fix enabling i18n support in make rules by default. Ensure that
   `make enable_nls=0` disables i18n during build and installation.
 - Fix handling of PREFIX and DESTDIR variables in build rules. DESTDIR is only
-  used install/uninstall targets now and does not show up in built files
+  used in install/uninstall targets now and does not show up in built files
   (i.e. binaries as well as generated configuration files) anymore. This also
   updates the INSTALL file regarding use of make variables for adjusting
   install locations.
