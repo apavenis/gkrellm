@@ -480,26 +480,29 @@ accept_client(gint fd, struct sockaddr *sa, socklen_t salen)
 	{
 	GkrellmdClient	*client;
 	gchar			buf[64], name[32];
-	gboolean		client_limit;
 	gint			err;
 
 	client = g_new0(GkrellmdClient, 1);
 	client->fd = fd;
 	client->alive = TRUE;
-	client_limit = (g_list_length(gkrellmd_client_list) >= _GK.max_clients);
 
-	if (!allow_host(client, sa, salen) || client_limit)
+	if (!allow_host(client, sa, salen))
 		{
-		if (client_limit)
-			{
-			g_message(_("Too many clients, rejecting %s\n"), client->hostname);
-			gkrellmd_send_to_client(client,
-						"<error>\nClient limit exceeded.\n");
-			}
 		g_free(client->hostname);
 		g_free(client);
 		return NULL;
 		}
+
+	if (g_list_length(gkrellmd_client_list) >= (unsigned int)_GK.max_clients)
+		{
+		g_message(_("Too many clients, rejecting %s\n"), client->hostname);
+		gkrellmd_send_to_client(client, "<error>\nClient limit exceeded.\n");
+
+		g_free(client->hostname);
+		g_free(client);
+		return NULL;
+		}
+
 	err = recv(fd, buf, sizeof(buf), 0);
 	if (err > 0)
 		buf[err] = '\0';
