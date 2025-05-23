@@ -9,12 +9,10 @@
 #	make netbsd2
 # For OpenBSD
 #	make openbsd
-# For Darwin < 9.0 / Mac OS X < 10.4
+# For macOS with X11-based Gtk+
 # 	make darwin
-# For newer Darwin systems
-# 	make darwin9
 # For Mac OS X with Quartz-based Gtk+ (experimental)
-# 	make macosx
+# 	make macos
 # For Solaris 2.x (8 tested so far):
 #	make solaris
 #
@@ -54,10 +52,10 @@ uninstall:
 	(cd src && ${MAKE} uninstall)
 	(cd server && ${MAKE} uninstall)
 
-install_darwin install_darwin9 install_macosx:
+install_darwin install_macos install_macosx:
 	(cd po && ${MAKE} install)
-	(cd src && ${MAKE} install_macosx)
-	(cd server && ${MAKE} install_macosx)
+	(cd src && ${MAKE} install_macos)
+	(cd server && ${MAKE} install_macos)
 
 install_freebsd:
 	(cd po && ${MAKE} install)
@@ -104,15 +102,10 @@ darwin:
 	(cd src && ${MAKE} darwin)
 	(cd server && ${MAKE} darwin)
 
-darwin9:
+macos macosx:
 	(cd po && ${MAKE} all)
-	(cd src && ${MAKE} darwin9)
-	(cd server && ${MAKE} darwin9)
-
-macosx:
-	(cd po && ${MAKE} all)
-	(cd src && ${MAKE} macosx)
-	(cd server && ${MAKE} macosx)
+	(cd src && ${MAKE} macos)
+	(cd server && ${MAKE} macos)
 
 netbsd1:
 	(cd po && ${MAKE} all)
