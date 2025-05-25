@@ -40,7 +40,7 @@ DUMMY_VAR := $(shell ./configure $(CONFIGURE_ARGS))
 # pull in variables set by configure script
 include configure.mk
 
-GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h gkrellm-version.h $(SHARED_PATH)/log.h
+GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h gkrellm-version.h $(SHARED_PATH)/log.h $(SHARED_PATH)/gkrellm-visibility.h
 
 PKG_MODULES := "gtk+-2.0 >= 2.24" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
@@ -310,6 +310,7 @@ SYSDEPS_SRC = \
 	sysdeps/win32.c
 
 GKRELLM_H = \
+	$(SHARED_PATH)/gkrellm-visibility.h \
 	$(SHARED_PATH)/log.h \
 	base64.h \
 	gkrellm-private.h \

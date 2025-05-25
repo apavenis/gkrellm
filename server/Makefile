@@ -29,7 +29,7 @@ ifeq ($(HAVE_LIBSENSORS),1)
     SENSORS_LIBS ?= -lsensors
 endif
 
-GKRELLMD_INCLUDES = gkrellmd.h gkrellmd-version.h $(SHARED_PATH)/log.h
+GKRELLMD_INCLUDES = gkrellmd.h gkrellmd-version.h $(SHARED_PATH)/log.h $(SHARED_PATH)/gkrellm-visibility.h
 
 PKG_MODULES := "glib-2.0 >= 2.32" gmodule-2.0 gthread-2.0
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
@@ -234,6 +234,7 @@ SYSDEPS_SRC = \
 GKRELLMD_H = \
 	../src/gkrellm-sysdeps.h \
 	../src/inet.h \
+	$(SHARED_PATH)/gkrellm-visibility.h \
 	$(SHARED_PATH)/log.h \
 	gkrellmd-private.h \
 	gkrellmd-version.h \

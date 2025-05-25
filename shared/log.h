@@ -34,6 +34,8 @@
 #ifndef GKRELLM_LOG_H
 #define GKRELLM_LOG_H
 
+#include "gkrellm-visibility.h"
+
 #include <glib.h>
 
 G_BEGIN_DECLS
@@ -44,8 +46,8 @@ G_BEGIN_DECLS
  * If a logfile was set @see gkrellm_log_set_filename() the message will
  * be logged into the logfile as well.
  **/
-void gkrellm_debug(guint debug_level, const gchar *format, ...);
-void gkrellm_debugv(guint debug_level, const gchar *format, va_list arg);
+GKRELLM_API void gkrellm_debug(guint debug_level, const gchar *format, ...);
+GKRELLM_API void gkrellm_debugv(guint debug_level, const gchar *format, va_list arg);
 
 G_END_DECLS
 
