@@ -11,3 +11,8 @@ repos:
       - id: check-merge-conflict
       - id: check-xml
       - id: trailing-whitespace
+
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.32.0
+    hooks:
+      - id: typos
