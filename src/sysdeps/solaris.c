@@ -255,12 +255,6 @@ static gint check_media_type(kstat_t *);
 static gint isharddisk(kstat_t *);
 void solaris_list_harddisks(void);                   /* called from main.c */
 
-static gint lookup_name_to_major(name_to_major_t *, int);
-static gint get_major(gchar *);
-static gint get_devname(gint, gchar *);
-static gint get_minor(gint);
-static gint get_instance(gint);
-
 typedef struct {
     char name[8];
 } probed_harddisk;
@@ -328,99 +322,6 @@ gkrellm_sys_disk_init(void)
     return TRUE;
 }
 
-
-  /* Is this needed any longer? */
-static gint
-lookup_name_to_major(name_to_major_t *name_to_major, gint type) {
-    FILE *fp;
-    char line[80];
-    char *name, *maj;
-    gint name2major, major2name;
-    gint majnum;
-
-    name2major = major2name = 0;
-    switch (type) {
-        case NAME2MAJOR:
-            name2major = 1;
-            break;
-        case MAJOR2NAME:
-            major2name = 1;
-            break;
-        default:
-            break;
-    }
-
-    if ((fp = fopen("/etc/name_to_major", "r")) == NULL) {
-        perror("fopen");
-        return -1;
-    }
-
-    while (fgets(line, sizeof(line), fp) != NULL) {
-        name = strtok(line, " \t");
-        if (name == NULL)
-            continue;
-
-        maj = strtok(NULL, "\n");
-        if (maj == NULL)
-            continue;
-        majnum = (gint) atol(maj);
-
-        if (name2major) {
-            if (strcmp(name_to_major->name, name) == 0) {
-                name_to_major->major = majnum;
-                fclose(fp);
-                return 0;
-            }
-        } else if (major2name) {
-            if (name_to_major->major == majnum) {
-                strcpy(name_to_major->name, name);
-                fclose(fp);
-                return 0;
-            }
-        }
-    }
-    fclose(fp);
-    return -1;
-}
-
-#if 0
-  /* Is this needed any longer? */
-static gint
-get_major(gchar *devname) {
-    /* xlation from device name to major (e.g. sd -> 32) */
-    name_to_major_t name_to_major;
-
-    strcpy(name_to_major.name, devname);
-    if (lookup_name_to_major(&name_to_major, NAME2MAJOR) < 0)
-        return -1;
-    return name_to_major.major;
-}
-
-  /* Is this needed any longer? */
-static gint
-get_devname(gint major, gchar *devname) {
-    /* xlation from major to device name (e.g. 118 -> ssd) */
-    name_to_major_t name_to_major;
-
-    name_to_major.major = major;
-    if (lookup_name_to_major(&name_to_major, MAJOR2NAME) < 0)
-        return -1;
-    strcpy(devname, name_to_major.name);
-    return 0;
-}
-
-  /* Is this needed any longer? */
-static gint
-get_minor(gint instance) {
-    return instance << UNIT_SHIFT;
-}
-
-  /* Is this needed any longer? */
-static gint
-get_instance(gint minor) {
-    return minor >> UNIT_SHIFT;
-}
-#endif
 
 /*
  * An sd instance could be a cdrom or a harddrive. You can't simply tell,
@@ -733,77 +634,6 @@ gkrellm_sys_net_read_data(void)
 
 }
 
-#if 0
-/* New way is for above gkrellm_sys_net_read_data() to just assign data
-|  for all net interfaces.
-*/
-void
-gkrellm_sys_net_sync(void)
-    {
-    GList *list;
-    int numifs, numifreqs;
-    int i, sockfd;
-    size_t bufsize;
-    gchar   *buf;
-    struct ifreq ifr, *ifrp;
-    struct ifconf ifc;
-
-    if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0)
-    return;
-
-    if (ioctl(sockfd, SIOCGIFNUM, (char *)&numifs) < 0) {
-        perror("SIOCGIFNUM");
-        close(sockfd);
-        return;
-    }
-
-    bufsize = ((size_t)numifs) * sizeof(struct ifreq);
-    buf = (char *)malloc(bufsize);
-    if (!buf) {
-        perror("malloc");
-        close(sockfd);
-        return;
-    }
-
-    ifc.ifc_len = bufsize;
-    ifc.ifc_buf = buf;
-
-    if (ioctl(sockfd, SIOCGIFCONF, (char *)&ifc) < 0) {
-        perror("SIOCGIFCONF");
-        free(buf);
-        close(sockfd);
-        return;
-    }
-
-#ifdef DEBUG
-    g_message("interfaces probed: ");
-    for (i=0; i < numifs; i++) {
-        g_message("%s ", ifc.ifc_req[i].ifr_name);
-    }
-    g_message("\n");
-#endif
-
-    ifrp = ifc.ifc_req;
-    numifreqs = ifc.ifc_len / sizeof(struct ifreq);
-
-    for (i = 0; i < numifreqs; i++, ifrp++)
-        {
-        memset((char *)&ifr, 0, sizeof(ifr));
-        strncpy(ifr.ifr_name, ifrp->ifr_name, sizeof(ifr.ifr_name));
-        if (!strncmp(ifr.ifr_name, "lo", 2))
-            continue;
-        if (ioctl(sockfd, SIOCGIFFLAGS, &ifr) < 0)
-            {
-            perror("SIOCGIFFLAGS");
-            continue;
-            }
-        if (ifr.ifr_flags & IFF_UP)
-            gkrellm_net_interface_is_up(ifr.ifr_name);
-        }
-    free(buf);
-    close(sockfd);
-    }
-#endif
 
 gboolean
 gkrellm_sys_net_isdn_online(void)
