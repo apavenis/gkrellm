@@ -2,7 +2,7 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
-- Fix gkrellm build on glib < 2.68
+- Fix build on GLib < 2.68
 - Do not install systemd service file in macOS, *BSD and Solaris install targets
 - Fix `make install` building some but not all files. The install targets should
   now only copy files and create directories.
@@ -34,7 +34,7 @@
   fixed MiB units.
 - Remove outdated gkrellm.spec related build instructions for building RPM packages.
   Linux distributions based on RPM have their own variants.
-- GKrellM on Windows now requires Windows 7 or newer (however it is only tested on Windows 10).
+- Windows 7 or newer is now required by Windows specific code as well
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
