@@ -3883,7 +3883,7 @@ sensors_nvclock_init(gboolean enable)
   |  lm_sensor i2c bus address may not be 4 digits, eg: w83782d-i2c-0-2d
   |  and for that we want: w83782d-0-002d
   */
-void
+static void
 sensors_proc_name_fix(gchar *id_name)
 	{
 	gchar	*s;

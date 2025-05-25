@@ -111,35 +111,6 @@ gkrellm_sys_get_system_name(void)
 	}
 #endif
 
-  /* Remove embedded "-i2c-" or "-isa-" from lm_sensors chip names so
-  |  there can be a chance for config name sysfs compatibility.  This function
-  |  here in sensors.c is a kludge.  Give user configs a chance to get
-  |  converted and then move this function to sysdeps/linux.c where it
-  |  belongs.
-  |  Munge names like w83627hf-isa-0290 to w83627hf-0290
-  |                or w83627hf-i2c-0-0290 to w83627hf-0-0290
-  */
-void
-gkrellm_sensors_linux_name_fix(gchar *id_name)
-	{
-#if defined(__linux__)
-	gchar	*s;
-	gint	len, bus = 0;
-	guint	addr = 0;
-
-	len = strlen(id_name) + 1;
-	if ((s = strstr(id_name, "-i2c-")) != NULL)
-		{
-		sscanf(s + 5, "%d-%x", &bus, &addr);
-		snprintf(s, len - (s - id_name), "-%d-%04x", bus, addr);
-		}
-	else if ((s = strstr(id_name, "-isa-")) != NULL)
-		{
-		*(s + 1) = '0';
-		memmove(s + 2, s + 4, strlen(s + 4) + 1);
-		}
-#endif
-	}
 
 #ifdef SENSORS_COMMON
 gint
