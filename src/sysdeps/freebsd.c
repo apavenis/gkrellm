@@ -43,7 +43,6 @@
 #include <osreldate.h>
 
 
-// extern gboolean force_meminfo_update(void);
 #if defined(__i386__) || defined(__amd64__)
 static void scan_for_sensors();
 #endif
@@ -650,15 +649,6 @@ gkrellm_sys_mem_read_data(void)
 	size_t		length_vmt = sizeof(vmt);
 	static int	oid_vmt[] = { CTL_VM, VM_TOTAL };
 	gint		i;
-
-#if 0
-	/* mem.c does a force_meminfo_update() before calling this */
-	/* Collecting meminfo data is expensive under FreeBSD, so
-	|  take extra precautions to minimize reading it.
-	*/
-	if (!GK.ten_second_tick && !force_meminfo_update())
-		return;
-#endif
 
 	if (pshift == 0)
 		{

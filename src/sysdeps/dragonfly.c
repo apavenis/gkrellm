@@ -28,7 +28,6 @@ kvm_t	*kvmd = NULL;
 char	errbuf[_POSIX2_LINE_MAX];
 
 
-// extern gboolean force_meminfo_update(void);
 #if defined(__i386__)
 static void scan_for_sensors();
 #endif
@@ -539,15 +538,6 @@ gkrellm_sys_mem_read_data(void)
 	gint		i;
 	FILE		*f;
 	gchar		buf[160];
-
-#if 0
-	/* mem.c does a force_meminfo_update() before calling this */
-	/* Collecting meminfo data is expensive under FreeBSD, so
-	|  take extra precautions to minimize reading it.
-	*/
-	if (!GK.ten_second_tick && !force_meminfo_update())
-		return;
-#endif
 
 	if (pshift == 0)
 		{
