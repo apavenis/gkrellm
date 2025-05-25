@@ -52,8 +52,7 @@ static gboolean		need_locale_fix,
 static gchar		locale_decimal_point;
 
 
-static gboolean		kernel_2_4,
-					kernel_2_6;
+static gboolean		kernel_2_6;
 
 static gint			os_major,
 					os_minor,
@@ -82,7 +81,6 @@ gkrellm_sys_main_init(void)
 		if (fgets(buf, sizeof(buf), f) != NULL)
 			sscanf(buf, "%d.%d.%d", &os_major, &os_minor, &os_rev);
 		fclose(f);
-		kernel_2_4 = os_release(2, 4, 0);
 		kernel_2_6 = os_release(2, 6, 0);
 		}
 
