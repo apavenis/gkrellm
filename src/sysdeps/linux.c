@@ -51,10 +51,6 @@ static gboolean		need_locale_fix,
 
 static gchar		locale_decimal_point;
 
-
-static gboolean		kernel_2_4,
-					kernel_2_6;
-
 static gint			os_major,
 					os_minor,
 					os_rev;
@@ -82,8 +78,6 @@ gkrellm_sys_main_init(void)
 		if (fgets(buf, sizeof(buf), f) != NULL)
 			sscanf(buf, "%d.%d.%d", &os_major, &os_minor, &os_rev);
 		fclose(f);
-		kernel_2_4 = os_release(2, 4, 0);
-		kernel_2_6 = os_release(2, 6, 0);
 		}
 
 	/* Various stats are in sysfs since 2.5.47, but it may not be mounted.
@@ -187,11 +181,6 @@ linux_read_proc_stat(void)
 			else if (ncpu == 0)
 				gkrellm_cpu_assign_data(0, user, nice, sys, idle);
 			++ncpu;
-			continue;
-			}
-		if (!kernel_2_6 && !strncmp("swap", buf, 4))
-			{
-			sscanf(buf + 5, "%lu %lu", &swapin, &swapout);
 			continue;
 			}
 		if (buf[0] != 'd')
@@ -1357,7 +1346,6 @@ gkrellm_sys_mem_read_data(void)
 	}
 
   /* Kernel >= 2.6 swap page in/out is in /proc/vmstat.
-  |  Kernel <= 2.4 swap page in/out is in /proc/stat read in read_proc_stat().
   |  Swap total/used for all kernels is read in mem_read_data() above.
   */
 void
@@ -1366,7 +1354,7 @@ gkrellm_sys_swap_read_data(void)
 	static FILE		*f;
 	gchar			buf[128];
 
-	if (!f && kernel_2_6)
+	if (!f)
 		f = fopen(PROC_VMSTAT_FILE, "r");
 
 	if (f)
