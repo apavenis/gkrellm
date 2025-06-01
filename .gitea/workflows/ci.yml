@@ -27,11 +27,11 @@ jobs:
       matrix:
         include:
           - name: alpine-openssl
-            container: gkrellm-alpine:3.20
+            container: gkrellm-alpine:3.21
             build_args: without-gnutls=1 all
 
           - name: alpine-gnutls
-            container: gkrellm-alpine:3.20
+            container: gkrellm-alpine:3.21
             build_args: without-ssl=1 all
 
           - name: debian-openssl
