@@ -144,7 +144,7 @@ static gchar	*image_type[] =
 	".png", ".jpg", ".xpm", ".gif"
 	};
 
-gchar *
+static gchar *
 gkrellm_theme_file_exists(char *name, gchar *subdir)
 	{
 	static gchar	*path;

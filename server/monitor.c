@@ -1886,11 +1886,6 @@ gkrellm_sensors_config_migrate_connect(
 	}
 
 void
-gkrellm_sensors_update_volt_order_base(void)
-	{
-	}
-
-void
 gkrellm_sensors_set_group(gpointer sr, gint group)
 	{
 	Sensor	*sensor = (Sensor *) sr;

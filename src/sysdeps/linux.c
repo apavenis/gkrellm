@@ -2801,7 +2801,7 @@ libsensors_init(void)
 	return ((n_sensors_added > 0) ? TRUE : FALSE);
 	}
 
-gboolean
+static gboolean
 libsensors_get_value(char *sensor_path, int id, int iodev, float *value)
 	{
 	char *p;

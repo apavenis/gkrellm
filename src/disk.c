@@ -108,7 +108,7 @@ static GkrellmDiskNameFromDeviceFunc name_from_device;
 static GkrellmDiskOrderFromNameFunc order_from_name;
 
 
-DiskMon *
+static DiskMon *
 lookup_disk_by_device(gint major, gint minor)
 	{
 	DiskMon	*disk;

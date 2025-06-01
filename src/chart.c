@@ -1235,7 +1235,7 @@ gkrellm_draw_chart_label(GkrellmChart *cp, GkrellmTextstyle *ts,
 	return x + w + ts->effect;
 	}
 
-void
+static void
 gkrellm_destroy_chartdata_list(GList **cd_list_head)
 	{
 	GList			*list;

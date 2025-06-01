@@ -710,7 +710,7 @@ gkrellm_monitor_from_id(gint id)
 	return NULL;
 	}
 
-GkrellmMonitor *
+static GkrellmMonitor *
 lookup_monitor_from_name(gchar *name)
 	{
 	GkrellmMonitor	*mon;
@@ -803,7 +803,7 @@ user_placement(GkrellmMonitor *plugin)
 	return FALSE;
 	}
 
-void
+static void
 gkrellm_place_plugin(GList **monitor_list, GkrellmMonitor *plugin)
 	{
 	GkrellmMonitor	*mon;
@@ -875,7 +875,7 @@ gkrellm_place_plugin(GList **monitor_list, GkrellmMonitor *plugin)
 	*monitor_list = g_list_append(*monitor_list, plugin);
 	}
 
-GkrellmMonitor *
+static GkrellmMonitor *
 install_plugin(gchar *plugin_name)
 	{
 	GList					*list;

@@ -251,7 +251,7 @@ draw_sysname(void)
 	}
 
 
-void
+static void
 update_host(void)
 	{
 	gchar						**parts;

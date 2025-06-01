@@ -182,7 +182,7 @@ static gint		mem_pipe[PIPE_SIZE],
 				swap_pipe[PIPE_SIZE];
 static gint		force_update	= TRUE;
 
-gboolean
+static gboolean
 force_meminfo_update(void)
 	{
 	gint	i, force;

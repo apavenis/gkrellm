@@ -73,7 +73,7 @@ gkrellmd_plugin_log(gchar *string1, ...)
 	va_end(args);
 	}
 
-GkrellmdMonitor *
+static GkrellmdMonitor *
 gkrellmd_plugin_install(gchar *plugin_name)
 	{
 	GModule					*module;

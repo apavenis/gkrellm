@@ -1322,7 +1322,7 @@ find_theme_position_in_list(void)
 	theme_position_in_list = list ? list : themes_list;
 	}
 
-gint
+static gint
 theme_compare(Theme *th1, Theme *th2)
 	{
 	return strcmp(th1->name, th2->name);
@@ -2195,7 +2195,7 @@ gkrellm_config_window_shown(void)
 	return config_window ? TRUE : FALSE;
 	}
 
-void
+static void
 create_config_window(void)
 	{
 	GtkWidget			*widget,
