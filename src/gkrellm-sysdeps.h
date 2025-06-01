@@ -311,6 +311,7 @@ void	gkrellm_sys_battery_read_data(void);
 
 typedef void (*GkrellmBatteryReadFunc)(void);
 
+gint gkrellm_battery_full_cap_fallback(void);
 void	gkrellm_battery_client_divert(GkrellmBatteryReadFunc read_func);
 void	gkrellm_battery_assign_data(gint id, gboolean available,
 				gboolean on_line, gboolean charging,

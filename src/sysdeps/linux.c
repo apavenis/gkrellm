@@ -1735,7 +1735,6 @@ acpi_battery_data(BatteryFile *bf)
 	gboolean		on_line, charging, available, have_charging_state;
 	gint			percent = 0, time_left = -1;
 	gint			cur_cap = 0, cur_rate = 0;
-	extern gint		gkrellm_battery_full_cap_fallback(void);
 
 	if (!bf->got_full_cap)	/* get battery capacity */
 		{
