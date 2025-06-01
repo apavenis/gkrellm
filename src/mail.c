@@ -31,6 +31,7 @@
 |  as that of the covered work.
 */
 
+#include "base64.h"
 #include "gkrellm.h"
 #include "gkrellm-private.h"
 
@@ -851,9 +852,6 @@ tcp_connect(ConnInfo *conn, Mailbox *mbox)
 #endif
 	return TRUE;
 	}
-
-extern void to64frombits(unsigned char *, const unsigned char *, int);
-extern int from64tobits(char *, const char *, int);
 
 static void
 hmac_md5(unsigned char *password,  size_t pass_len,
