@@ -447,6 +447,9 @@ gchar	*gkrellm_cpu_get_sensor_panel_label(gint n);
 gboolean gkrellm_cpu_set_sensor(gpointer sr, gint type, gint n);
 void	gkrellm_cpu_draw_sensors(gpointer sr);
 
+/* main.c */
+void gkrellm_motion(GtkWidget *, GdkEventMotion *, gpointer);
+GtkWidget* gkrellm_monitor_vbox(void);
 
 /* utils.c */
 gchar	*gkrellm_cut_quoted_string(gchar *, gchar **);

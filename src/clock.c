@@ -287,8 +287,6 @@ create_calendar_panel(GtkWidget *vbox, gint first_create)
 		/* Help the motion out hack. If starting a move in host panel and mouse
 		|  jerks into the pclock/pcal drawing areas, we stop moving unless:
 		*/
-		extern void gkrellm_motion(GtkWidget *, GdkEventMotion *, gpointer);
-
 		g_signal_connect(G_OBJECT(pcal->drawing_area), "motion-notify-event",
 				G_CALLBACK(gkrellm_motion), NULL);
 

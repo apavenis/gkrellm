@@ -1319,7 +1319,6 @@ replace_plugins(void)
 	{
 	GList			*new_monitor_list, *list;
 	GkrellmMonitor	*mon;
-	extern GtkWidget *gkrellm_monitor_vbox();
 
 	new_monitor_list = NULL;
 	for (list = gkrellm_monitor_list; list; list = list->next)
