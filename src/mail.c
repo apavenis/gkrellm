@@ -34,6 +34,7 @@
 #include "base64.h"
 #include "gkrellm.h"
 #include "gkrellm-private.h"
+#include "gkrellm-sysdeps.h"
 
 #include <utime.h>
 #include <sys/time.h>
