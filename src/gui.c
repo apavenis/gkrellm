@@ -1415,13 +1415,13 @@ static void
 cb_theme_tree_selection_changed(GtkTreeSelection *selection, gpointer data)
 	{
 	GtkTreeIter		iter;
-	GtkTreeModel	*model;
 	gchar			*path;
 
-	if (!gtk_tree_selection_get_selected(selection, &model, &iter))
+	GtkTreeModel *theme_model;
+	if (!gtk_tree_selection_get_selected(selection, &theme_model, &iter))
 		return;
 	gtk_spin_button_set_value(GTK_SPIN_BUTTON(theme_alt_spin_button), 0.0);
-	gtk_tree_model_get(model, &iter, PATH_COLUMN, &path, -1);
+	gtk_tree_model_get(theme_model, &iter, PATH_COLUMN, &path, -1);
 	gtk_entry_set_text(GTK_ENTRY(theme_entry), path);
 	gtk_label_set_text(GTK_LABEL(author_label), get_theme_author(path));
 	if (gkrellm_dup_string(&_GK.theme_path, path))
@@ -1625,7 +1625,6 @@ static void
 cb_load_theme(GtkAction *action, GtkWidget *widget)
 	{
 	GtkTreeIter		iter;
-	GtkTreeModel	*model;
 	GtkTreePath		*path;
 	Theme			*theme;
 	gint			row;
@@ -1685,9 +1684,9 @@ cb_load_theme(GtkAction *action, GtkWidget *widget)
 		if (config_window)
 			{
 			row = g_list_position(themes_list, theme_position_in_list);
-			model = gtk_tree_view_get_model(theme_treeview);
-			gtk_tree_model_iter_nth_child(model, &iter, NULL, row);
-			path = gtk_tree_model_get_path(model, &iter);
+			GtkTreeModel *theme_model = gtk_tree_view_get_model(theme_treeview);
+			gtk_tree_model_iter_nth_child(theme_model, &iter, NULL, row);
+			path = gtk_tree_model_get_path(theme_model, &iter);
 			gtk_tree_view_set_cursor(theme_treeview, path, NULL, FALSE);
 			return;		/* cb_theme_tree_selection_changed -> gkrellm_build()*/
 			}
@@ -1780,7 +1779,6 @@ create_theme_tab(GtkWidget *tabs_vbox)
 	GtkWidget		*entry;
 #endif // !WIN32
 	GtkWidget		*scrolled;
-	GtkTreeModel	*model;
 	GtkCellRenderer	*renderer;
 	gchar			*s;
 
@@ -1815,9 +1813,9 @@ create_theme_tab(GtkWidget *tabs_vbox)
 			GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
 	gtk_box_pack_start(GTK_BOX(vbox1), scrolled, TRUE, TRUE, 0);
 
-	model = theme_create_model();
-	theme_treeview = GTK_TREE_VIEW(gtk_tree_view_new_with_model(model));
-	g_object_unref(G_OBJECT(model));
+	GtkTreeModel *theme_model = theme_create_model();
+	theme_treeview = GTK_TREE_VIEW(gtk_tree_view_new_with_model(theme_model));
+	g_object_unref(G_OBJECT(theme_model));
 	renderer = gtk_cell_renderer_text_new();
 	gtk_tree_view_insert_column_with_attributes(theme_treeview, -1,
 				_("Theme"), renderer,
@@ -2141,11 +2139,11 @@ static void
 cb_tree_selection_changed(GtkTreeSelection *selection, gpointer data)
 	{
 	GtkTreeIter		iter;
-	GtkTreeModel	*model;
+	GtkTreeModel	*tree_model;
 	gint			page;
 	gboolean		instant;
 
-	if (!gtk_tree_selection_get_selected(selection, &model, &iter))
+	if (!gtk_tree_selection_get_selected(selection, &tree_model, &iter))
 		return;
 	if (selected_monitor && selected_monitor->apply_config)
 		{
@@ -2153,7 +2151,7 @@ cb_tree_selection_changed(GtkTreeSelection *selection, gpointer data)
 		(*(selected_monitor->apply_config))();
 		gkrellm_record_state(INTERNAL, NULL);
 		}
-	gtk_tree_model_get(model, &iter,
+	gtk_tree_model_get(tree_model, &iter,
 				MONITOR_COLUMN, &selected_monitor,
 				PAGE_COLUMN, &page,
 				-1);
