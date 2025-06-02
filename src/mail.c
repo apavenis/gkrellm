@@ -3869,7 +3869,6 @@ create_mail_tab(GtkWidget *tab_vbox)
 	GtkTreeModel	*model;
 	GtkCellRenderer	*renderer;
 	GSList			*group;
-	gint			i;
 
 	row_reference = NULL;
 	mh_seq_ignore_button = NULL;
@@ -4047,21 +4046,21 @@ create_mail_tab(GtkWidget *tab_vbox)
 
 	remote_combo_box = gtk_combo_box_text_new();
 	gtk_table_attach_defaults(GTK_TABLE(table), remote_combo_box, 3, 4, 0,1);
-	for (i = 0; auth_strings[i].string != NULL; ++i)
-            gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(remote_combo_box), auth_strings[i].string);
+	for (size_t i = 0; auth_strings[i].string != NULL; ++i)
+		gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(remote_combo_box), auth_strings[i].string);
 	g_signal_connect(G_OBJECT(remote_combo_box), "changed",
 			G_CALLBACK(cb_protocol_selected), NULL);
 
-	i = 1;
+	int table_row = 1;
 
 #ifdef HAVE_SSL
 	label = gtk_label_new(_("Use SSL"));
 	gtk_misc_set_alignment(GTK_MISC(label), 1.0, 0.5);
-	gtk_table_attach_defaults(GTK_TABLE(table), label, 2, 3, i, i+1);
+	gtk_table_attach_defaults(GTK_TABLE(table), label, 2, 3, table_row, table_row+1);
 
 	ssl_combo_box = gtk_combo_box_text_new();
-	gtk_table_attach_defaults(GTK_TABLE(table), ssl_combo_box, 3, 4, i, i+1);
-	++i;
+	gtk_table_attach_defaults(GTK_TABLE(table), ssl_combo_box, 3, 4, table_row, table_row+1);
+	++table_row;
         gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ssl_combo_box), _("No"));
         gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ssl_combo_box), "SSL");
         gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(ssl_combo_box), "STARTTLS");
@@ -4072,21 +4071,21 @@ create_mail_tab(GtkWidget *tab_vbox)
 
 	label = gtk_label_new(_("IMAP folder"));
 	gtk_misc_set_alignment(GTK_MISC(label), 1.0, 0.5);
-	gtk_table_attach_defaults(GTK_TABLE(table), label, 2, 3, i, i+1);
+	gtk_table_attach_defaults(GTK_TABLE(table), label, 2, 3, table_row, table_row+1);
 	imapfolder_entry = gtk_entry_new();
 	gtk_entry_set_max_length(GTK_ENTRY(imapfolder_entry), 255);
 	gtk_table_attach_defaults(GTK_TABLE(table), imapfolder_entry,
-				3, 4, i, i+1);
-	++i;
+				3, 4, table_row, table_row+1);
+	++table_row;
 	gkrellm_gtk_check_button_connected(NULL, &port_button,
 				FALSE, FALSE, FALSE, 0, cb_specify_port, NULL,
 				_("Specify port"));
 	hbox = gtk_hbox_new(TRUE, 0);
-	gtk_table_attach_defaults(GTK_TABLE(table), hbox, 2, 3, i, i+1);
+	gtk_table_attach_defaults(GTK_TABLE(table), hbox, 2, 3, table_row, table_row+1);
 	gtk_box_pack_start(GTK_BOX(hbox), port_button, FALSE, FALSE, 0);
 	port_entry = gtk_entry_new();
 	gtk_entry_set_max_length(GTK_ENTRY(port_entry), 255);
-	gtk_table_attach_defaults(GTK_TABLE(table), port_entry, 3, 4, i, i+1);
+	gtk_table_attach_defaults(GTK_TABLE(table), port_entry, 3, 4, table_row, table_row+1);
 	gtk_widget_set_sensitive(port_entry, FALSE);
 
 	hbox1 = gtk_hbox_new(FALSE, 0);
@@ -4179,9 +4178,11 @@ create_mail_tab(GtkWidget *tab_vbox)
 	button = anim_button[animation_mode];
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(button), TRUE);
 
-	for (i = 0; i < 4; ++i)
-		g_signal_connect(G_OBJECT(anim_button[i]), "toggled",
-					G_CALLBACK(cb_animation_mode), GINT_TO_POINTER(i));
+	for (int ai = 0; ai < 4; ++ai)
+		{
+		g_signal_connect(G_OBJECT(anim_button[ai]), "toggled",
+					G_CALLBACK(cb_animation_mode), GINT_TO_POINTER(ai));
+		}
 
     gkrellm_gtk_check_button_connected(vbox, &enable_cont_anim_button,
 		cont_animation_mode, FALSE, FALSE, 10,
@@ -4211,9 +4212,11 @@ create_mail_tab(GtkWidget *tab_vbox)
 	count_mode_button[2] = button;
 	button = count_mode_button[count_mode];
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(button), TRUE);
-	for (i = 0; i < 3; ++i)
-		g_signal_connect(G_OBJECT(count_mode_button[i]), "toggled",
-					G_CALLBACK(cb_count_mode), GINT_TO_POINTER(i));
+	for (int mi = 0; mi < 3; ++mi)
+		{
+		g_signal_connect(G_OBJECT(count_mode_button[mi]), "toggled",
+					G_CALLBACK(cb_count_mode), GINT_TO_POINTER(mi));
+		}
 
 	if (local_supported)
 	    gkrellm_gtk_check_button_connected(vbox, &check_only_button,
