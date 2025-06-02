@@ -1522,7 +1522,6 @@ enum
 
 static GtkTreeView		*treeview;
 static GtkTreeRowReference *row_reference;
-static GtkTreeSelection	*selection;
 
 static GtkWidget
 				*label_entry,
@@ -1817,7 +1816,7 @@ reset_entries(gboolean level0)
 		gtk_entry_set_text(GTK_ENTRY(umount_entry), "");
 		}
 	change_row_reference(NULL, NULL);
-	gtk_tree_selection_unselect_all(selection);
+	gtk_tree_selection_unselect_all(gtk_tree_view_get_selection(treeview));
 	}
 
 static FSmon *
@@ -2422,7 +2421,7 @@ create_fs_panels_page(GtkWidget *vbox)
 
 	gtk_container_add(GTK_CONTAINER(scrolled), GTK_WIDGET(treeview));
 
-	selection = gtk_tree_view_get_selection(treeview);
+	GtkTreeSelection* selection = gtk_tree_view_get_selection(treeview);
 	gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
 	g_signal_connect(G_OBJECT(selection), "changed",
 				G_CALLBACK(cb_tree_selection_changed), NULL);

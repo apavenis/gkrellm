@@ -1408,7 +1408,6 @@ enum
 
 static GtkTreeView	*treeview;
 static GtkTreeRowReference *row_reference;
-static GtkTreeSelection	*selection;
 
 
 static GtkWidget	*label0_entry,
@@ -1530,7 +1529,7 @@ reset_entries(void)
 	gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(data1_range_button), 0);
 
 	change_row_reference(NULL, NULL);
-	gtk_tree_selection_unselect_all(selection);
+	gtk_tree_selection_unselect_all(gtk_tree_view_get_selection(treeview));
 	}
 
 
@@ -1993,7 +1992,7 @@ create_inet_tab(GtkWidget *tab_vbox)
 
 
 	gtk_container_add(GTK_CONTAINER(scrolled), GTK_WIDGET(treeview));
-	selection = gtk_tree_view_get_selection(treeview);
+	GtkTreeSelection* selection = gtk_tree_view_get_selection(treeview);
 	gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
 	g_signal_connect(G_OBJECT(selection), "changed",
 				G_CALLBACK(cb_tree_selection_changed), NULL);

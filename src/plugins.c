@@ -1706,7 +1706,6 @@ gkrellm_plugins_config_create(GtkWidget *tab_vbox)
 	GtkWidget			*view;
 	GtkTreeModel		*model;
 	GtkCellRenderer		*renderer;
-	GtkTreeSelection	*selection;
 	GtkTreeViewColumn	*column;
 	GtkTextIter			iter;
 	GtkTextBuffer		*buffer;
@@ -1748,7 +1747,7 @@ gkrellm_plugins_config_create(GtkWidget *tab_vbox)
 */
 
 	gtk_container_add(GTK_CONTAINER(scrolled), GTK_WIDGET(treeview));
-	selection = gtk_tree_view_get_selection(treeview);
+	GtkTreeSelection* selection = gtk_tree_view_get_selection(treeview);
 	gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
 	g_signal_connect(G_OBJECT(selection), "changed",
 				G_CALLBACK(cb_tree_selection_changed), NULL);

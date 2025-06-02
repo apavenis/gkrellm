@@ -1118,7 +1118,6 @@ typedef struct
 	Theme;
 
 static GtkTreeView      *theme_treeview;
-static GtkTreeSelection *theme_selection;
 
 static GList		*themes_list;
 static GList		*theme_position_in_list;
@@ -1824,7 +1823,7 @@ create_theme_tab(GtkWidget *tabs_vbox)
 				_("Theme"), renderer,
 				"text", THEME_COLUMN, NULL);
 	gtk_container_add(GTK_CONTAINER(scrolled), GTK_WIDGET(theme_treeview));
-	theme_selection = gtk_tree_view_get_selection(theme_treeview);
+	GtkTreeSelection* theme_selection = gtk_tree_view_get_selection(theme_treeview);
 	gtk_tree_selection_set_mode(theme_selection, GTK_SELECTION_SINGLE);
 	g_signal_connect(G_OBJECT(theme_selection), "changed",
 				G_CALLBACK(cb_theme_tree_selection_changed), NULL);

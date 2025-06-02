@@ -1070,7 +1070,6 @@ static GtkTreeModel			*disk_model;
 static GtkTreeView			*treeview;
 
 static GtkTreeRowReference	*row_reference;
-static GtkTreeSelection		*selection;
 
 static GtkWidget			*launch_vbox,
 							*text_format_combo_box;
@@ -1484,7 +1483,7 @@ create_disk_tab(GtkWidget *tab_vbox)
 
 	gtk_container_add(GTK_CONTAINER(scrolled), GTK_WIDGET(treeview));
 	g_object_unref(G_OBJECT(model));
-	selection = gtk_tree_view_get_selection(treeview);
+	GtkTreeSelection* selection = gtk_tree_view_get_selection(treeview);
 	gtk_tree_selection_set_mode(selection, GTK_SELECTION_SINGLE);
 	g_signal_connect(G_OBJECT(selection), "changed",
 				G_CALLBACK(cb_tree_selection_changed), NULL);
