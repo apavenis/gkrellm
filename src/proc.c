@@ -383,15 +383,12 @@ destroy_proc_monitor(void)
 	}
 
 static void
-cb_mb_temp_alert_trigger(GkrellmAlert *alert, ProcMon *proc)
+cb_mb_temp_alert_trigger(GkrellmAlert *alert, ProcMon *monitor)
 	{
-	GkrellmAlertdecal	*ad;
-	GkrellmDecal		*d;
-
-	if (alert && proc && proc->chart)
+	if (alert && monitor && monitor->chart)
 		{
-		ad = &alert->ad;
-		d = proc->sensor_decal;
+		GkrellmAlertdecal* ad = &alert->ad;
+		GkrellmDecal* d = monitor->sensor_decal;
 		if (d)
 			{
 			ad->x = d->x - 1;
@@ -400,23 +397,19 @@ cb_mb_temp_alert_trigger(GkrellmAlert *alert, ProcMon *proc)
 			ad->h = d->h + 2;
 			gkrellm_render_default_alert_decal(alert);
 			}
-		alert->panel = proc->chart->panel;
+		alert->panel = monitor->chart->panel;
 		}
 	}
 
 static void
-cb_mb_fan_alert_trigger(GkrellmAlert *alert, ProcMon *proc)
+cb_mb_fan_alert_trigger(GkrellmAlert *alert, ProcMon *monitor)
 	{
-	GkrellmAlertdecal	*ad;
-	GkrellmDecal		*d;
-
-	if (alert && proc && proc->chart)
+	if (alert && monitor && monitor->chart)
 		{
-		ad = &alert->ad;
-		if (sensor_separate_mode)
-			d = proc->fan_decal;
-		else
-			d = proc->sensor_decal;
+		GkrellmAlertdecal* ad = &alert->ad;
+		GkrellmDecal* d = sensor_separate_mode
+			? monitor->fan_decal
+			: monitor->sensor_decal;
 		if (d)
 			{
 			ad->x = d->x - 1;
@@ -425,7 +418,7 @@ cb_mb_fan_alert_trigger(GkrellmAlert *alert, ProcMon *proc)
 			ad->h = d->h + 2;
 			gkrellm_render_default_alert_decal(alert);
 			}
-		alert->panel = proc->chart->panel;
+		alert->panel = monitor->chart->panel;
 		}
 	}
 
