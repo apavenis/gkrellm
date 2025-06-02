@@ -43,28 +43,10 @@
 
 
 static gboolean		need_locale_fix,
-					have_diskstats,
-					have_partition_stats,
 					have_sysfs,
-					have_sysfs_stats,
 					have_sysfs_sensors;
 
 static gchar		locale_decimal_point;
-
-static gint			os_major,
-					os_minor,
-					os_rev;
-
-static gboolean
-os_release(gint major, gint minor, gint rev)
-	{
-	if (   os_major > major
-		|| (os_major == major && os_minor > minor)
-		|| (os_major == major && os_minor == minor && os_rev >= rev)
-	   )
-		return TRUE;
-	return FALSE;
-	}
 
 
 void
@@ -72,13 +54,6 @@ gkrellm_sys_main_init(void)
 	{
 	FILE	*f;
 	gchar	buf[1024];
-
-	if ((f = fopen("/proc/sys/kernel/osrelease", "r")) != NULL)
-		{
-		if (fgets(buf, sizeof(buf), f) != NULL)
-			sscanf(buf, "%d.%d.%d", &os_major, &os_minor, &os_rev);
-		fclose(f);
-		}
 
 	/* Various stats are in sysfs since 2.5.47, but it may not be mounted.
 	*/
@@ -141,21 +116,12 @@ static void
 linux_read_proc_stat(void)
 	{
 	static FILE	*f;
-	gint		n, i, ncpu;
-	gchar		*s, buf[1024];
-	gulong		rblk[4], wblk[4];
+	gint		n, ncpu;
+	gchar		buf[1024];
 	guint64		user, nice, sys, idle, iowait;
-	static gint	data_read_tick	= -1;
-
-	n = gkrellm_get_timer_ticks();
-	if (data_read_tick == n)
-		return;		/* Just one read per tick (multiple monitors call this) */
 
 	if (!f && (f = fopen(PROC_STAT_FILE, "r")) == NULL)
 		return;
-
-	data_read_tick = n;
-	gkrellm_disk_reset_composite();
 
 	ncpu = 0;
 	while ((fgets(buf, sizeof(buf), f)) != NULL)
@@ -182,70 +148,6 @@ linux_read_proc_stat(void)
 				gkrellm_cpu_assign_data(0, user, nice, sys, idle);
 			++ncpu;
 			continue;
-			}
-		if (buf[0] != 'd')
-			continue;
-
-		if (!strncmp("disk_rblk", buf, 9))
-			{
-			s = buf + 10;
-			for (i = 0; i < 4; ++i)
-				rblk[i] = strtoul(s, &s, 0);
-			}
-		else if (!strncmp("disk_wblk", buf, 9))
-			{
-			s = buf + 10;
-			for (i = 0; i < 4; ++ i)
-				{
-				wblk[i] = strtoul(s, &s, 0);
-				gkrellm_disk_assign_data_nth(i,
-							512 * rblk[i], 512 * wblk[i], FALSE);
-				}
-			}
-		else if (!strncmp("disk_io:", buf, 8))		/* Kernel 2.4 only	*/
-			{
-			gint	major, i_disk;
-			gulong	rblk, wblk, rb1, rb2, wb1, wb2;
-
-			s = strtok(buf + 9, " \t\n");
-			while (s)
-				{
-				/* disk_io lines in 2.4.x kernels have had 2 formats */
-				n = sscanf(s, "(%d,%d):(%*d,%lu,%lu,%lu,%lu)",
-						&major, &i_disk, &rb1, &rb2, &wb1, &wb2);
-				if (n == 6)	/* patched as of 2.4.0-test1-ac9 */
-					{		/* (major,disk):(total_io,rio,rblk,wio,wblk) */
-					rblk = rb2;
-					wblk = wb2;
-					}
-				else	/* 2.3.99-pre8 to 2.4.0-testX */
-					{		/* (major,disk):(rio,rblk,wio,wblk) */
-					rblk = rb1;
-					wblk = wb1;
-					}
-				/* floppies and cdroms don't show up in /proc/partitions.
-				*/
-				if (have_partition_stats)
-					{
-					gchar	name[32];
-
-					name[0] = '\0';
-					if (major == 2)
-						sprintf(name, "fd%d", i_disk);
-					else if (major == 11)
-						sprintf(name, "scd%d", i_disk);
-					if (name[0])
-						gkrellm_disk_assign_data_by_name(name,
-								512 * rblk, 512 * wblk, FALSE);
-					}
-				else
-					{
-					gkrellm_disk_assign_data_by_device(major, i_disk,
-								512 * rblk, 512 * wblk,
-								(major == 9) ? TRUE : FALSE);
-					}
-				s = strtok(NULL, " \t\n");
-				}
 			}
 		}
 	rewind(f);
@@ -293,10 +195,9 @@ gkrellm_sys_cpu_init(void)
 /* ===================================================================== */
 /* Disk monitor interface */
 
-// http://stackoverflow.com/questions/1823743/knowing-a-device-special-file-major-and-minor-numbers-in-linux
+// https://stackoverflow.com/questions/1823743/knowing-a-device-special-file-major-and-minor-numbers-in-linux
 // https://fedoraproject.org/wiki/BlockDeviceOddities
 
-#define	PROC_PARTITIONS_FILE	"/proc/partitions"
 #define	PROC_DISKSTATS_FILE		"/proc/diskstats"
 #define	PROC_DEVICES_FILE		"/proc/devices"
 
@@ -621,12 +522,6 @@ disk_get_device_name(gint major, gint minor, gchar *disk, gchar *partition)
 	return FALSE;
 	}
 
-  /* Kernels >= 2.5.69 have /proc/diskstats which can be more efficient to
-  |  read than getting stats from sysfs.  See:
-  |      /usr/src/linux/Documentation/iostats.txt
-  |  But gkrellm calls this only for 2.6+ kernels since there were some
-  |  format incompatible /proc/diskstats patches for 2.4.
-  */
 static void
 linux_read_proc_diskstats(void)
 	{
@@ -689,124 +584,18 @@ linux_read_proc_diskstats(void)
 	rewind(f);
 	}
 
-  /* /proc/partitions can have diskstats in 2.4 kernels or in 2.5+ it's just
-  |  a list of disk names which can be used to get names to look for in sysfs.
-  |  But, with gkrellm 2.1.15 and for 2.6+kernels /proc/diskstats is
-  |  used instead of sysfs.
-  */
-static void
-linux_read_proc_partitions_or_sysfs(void)
-	{
-	FILE		*f, *sf;
-	gchar		buf[1024], part[128], disk[128], sysfspath[300];
-	gint		major, minor, n;
-	gulong		sectors, rd, wr;
-	gboolean	is_MD;
-
-	if ((f = fopen(PROC_PARTITIONS_FILE, "r")) != NULL)
-		{
-		fgets(buf, sizeof(buf), f); /* header */
-		fgets(buf, sizeof(buf), f);
-		disk[0] = '\0';
-		part[0] = '\0';
-
-		while ((fgets(buf, sizeof(buf), f)) != NULL)
-			{
-			major = 0;
-			if (have_partition_stats)
-				{
-				/* major minor  #blocks  name
-				|  rio rmerge rsect ruse wio wmerge wsect wuse running use aveq
-				*/
-				n = sscanf(buf, "%d %d %lu %127s %*d %*d %lu %*d %*d %*d %lu",
-							&major, &minor, &sectors, part, &rd, &wr);
-				if (   n < 6 || sectors <= 1 || major == LVM_BLK_MAJOR
-					|| !disk_get_device_name(major, minor, disk, part)
-				   )
-					continue;
-				}
-			if (have_sysfs_stats)
-				{
-				n = sscanf(buf, "%d %d %lu %127s",
-							&major, &minor, &sectors, part);
-				if (   n < 4 || sectors <= 1 || major == LVM_BLK_MAJOR
-					|| !disk_get_device_name(major, minor, disk, part)
-				   )
-					continue;
-				if (part[0] == '\0')
-					sprintf(sysfspath, "/sys/block/%s/stat", disk);
-				else
-					sprintf(sysfspath, "/sys/block/%s/%s/stat", disk, part);
-				if ((sf = fopen(sysfspath, "r")) != NULL)
-					{
-					fgets(buf, sizeof(buf), sf);
-					fclose(sf);
-					if (part[0] == '\0')
-						n = sscanf(buf,"%*d %*d %lu %*d %*d %*d %lu",&rd, &wr);
-					else
-						n = sscanf(buf,"%*d %lu %*d %lu", &rd, &wr);
-					if (n < 2)
-						continue;
-					}
-				}
-			is_MD = (major == MD_MAJOR);
-			if (part[0] == '\0')
-				gkrellm_disk_assign_data_by_name(disk,
-							512 * rd, 512 * wr, is_MD);
-			else
-				gkrellm_disk_subdisk_assign_data_by_name(part, disk,
-							512 * rd, 512 * wr);
-			}
-		fclose(f);
-		}
-	}
 
 void
 gkrellm_sys_disk_read_data(void)
 	{
-	/* If have_partition_stats, still need to get floppy and CDrom data
-	|  from /proc/stat
-	*/
-	if (!have_sysfs_stats && !have_diskstats)
-		linux_read_proc_stat();
-
-	if (have_diskstats)
-		linux_read_proc_diskstats();
-	else if (have_partition_stats || have_sysfs_stats)
-		linux_read_proc_partitions_or_sysfs();
+	gkrellm_disk_reset_composite();
+	linux_read_proc_diskstats();
 	}
 
 gboolean
 gkrellm_sys_disk_init(void)
 	{
-	FILE	*f = NULL;
-	gchar	buf[1024];
-
-	/* There were some incompatible /proc/diskstats patches for 2.4
-	*/
-	if (os_release(2,6,0) && (f = fopen(PROC_DISKSTATS_FILE, "r")) != NULL)
-		have_diskstats = TRUE;
-	else if ((f = fopen(PROC_PARTITIONS_FILE, "r")) != NULL)
-		{
-		if (fgets(buf, sizeof(buf), f))
-			{
-			if (strstr(buf, "rsect"))
-				have_partition_stats = TRUE;
-			else
-				{
-				if (have_sysfs)
-					have_sysfs_stats = TRUE;
-				}
-			}
-		}
-	if (f)
-		fclose(f);
 	disk_major_status_init();
-
-	gkrellm_debug(DEBUG_SYSDEP,
-		"diskstats=%d partition_stats=%d sysfs_stats=%d\n", have_diskstats,
-		have_partition_stats, have_sysfs_stats);
-
 	return TRUE;
 	}
 
