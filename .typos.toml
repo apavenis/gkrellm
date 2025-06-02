@@ -1,0 +1,32 @@
+[default]
+# ignore email addresses <name@dom.ain and <name--at--dom.ain>
+extend-ignore-re = [
+	"<[A-Za-z0-9._%+-]+(--at--|@)[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}>",
+]
+
+[default.extend-words]
+# Surname in Changelog.OLD
+Bruning = "Bruning"
+# netbsd.c sscanf format string
+connecte = "connecte"
+# Linux disk device name
+hda = "hda"
+# GKRELLM_EXTRAVERSION macro
+EXTRAVERSION = "EXTRAVERSION"
+# Linux sensor voltage label
+MCH = "MCH"
+# non-standard "parameters" abbreviation
+parms = "parms"
+# envsys_tre_data_t
+tre = "tre"
+
+[default.extend-identifiers]
+envsys_tre_data_t = "envsys_tre_data_t"
+
+[type.po]
+extend-glob = ["*.po"]
+check-file = false
+
+[type.xpm]
+extend-glob = ["*.xpm"]
+check-file = false
