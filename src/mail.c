@@ -1810,7 +1810,7 @@ static GkrellmDecal	*mail_text_decal;
 static GkrellmDecal	*mail_icon_decal;
 
 static void
-draw_mail_text_decal(gint new_mail_count, gint mail_count)
+draw_mail_text_decal(gint new_count, gint total_count)
 	{
 	GkrellmTextstyle	ts, ts_save;
 	gint				x, w;
@@ -1824,7 +1824,7 @@ draw_mail_text_decal(gint new_mail_count, gint mail_count)
 	d = mail_text_decal;
 
 	ts_save = d->text_style;
-	if (new_mail_count == MUTE_FLAG)
+	if (new_count == MUTE_FLAG)
 		{
 		snprintf(buf, sizeof(buf), _("mute"));
 		ts = *gkrellm_meter_alt_textstyle(style_id);	/* Use the alt color */
@@ -1837,21 +1837,21 @@ draw_mail_text_decal(gint new_mail_count, gint mail_count)
 			buf[0] = '\0';
 		else if (count_mode == MSG_NEW_COUNT)
 			{
-			if (new_mail_count == 0)
+			if (new_count == 0)
 				strcpy(buf, "-");
 			else
-				snprintf(buf, sizeof(buf), "%d", new_mail_count);
+				snprintf(buf, sizeof(buf), "%d", new_count);
 			}
 		else /* MSG_NEW_TOTAL_COUNT */
 			{
-			if (new_mail_count == 0)
+			if (new_count == 0)
 				strcpy(nbuf, "-");
 			else
-				snprintf(nbuf, sizeof(nbuf), "%d", new_mail_count);
-			if (mail_count == 0)
+				snprintf(nbuf, sizeof(nbuf), "%d", new_count);
+			if (total_count == 0)
 				strcpy(tbuf, "-");
 			else
-				snprintf(tbuf, sizeof(tbuf), "%d", mail_count);
+				snprintf(tbuf, sizeof(tbuf), "%d", total_count);
 			snprintf(buf, sizeof(buf), "%s/%s", nbuf, tbuf);
 			}
 		}
