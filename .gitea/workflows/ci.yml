@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     container: git.srcbox.net/stefan/${{ matrix.container }}
     env:
-      CFLAGS: "-Werror -Wno-unused-result"
+      CFLAGS: "-Werror -Wformat -Wformat-y2k -Wformat-security -Wno-unused-result -Wno-error=deprecated-declarations -Wshadow -Wundef"
       DESTDIR: "/tmp/dist"
       PREFIX: "/gkrellm"
     steps:
