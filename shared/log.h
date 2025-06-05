@@ -36,6 +36,8 @@
 
 #include <glib.h>
 
+G_BEGIN_DECLS
+
 /**
  * @brief Prints our and/or logs a debug message.
  *
@@ -44,5 +46,7 @@
  **/
 void gkrellm_debug(guint debug_level, const gchar *format, ...);
 void gkrellm_debugv(guint debug_level, const gchar *format, va_list arg);
+
+G_END_DECLS
 
 #endif

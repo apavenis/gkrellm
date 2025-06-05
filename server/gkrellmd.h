@@ -105,8 +105,11 @@
 #   define bindtextdomain(Domain,Directory) (Domain)
 #endif  /* ENABLE_NLS */
 
+
 /* -------------------------------------------------------------------
 */
+
+G_BEGIN_DECLS
 
 #define GKRELLMD_CONFIG				"gkrellmd.conf"
 #if defined(WIN32)
@@ -236,5 +239,7 @@ gint		gkrellmd_send_to_client(GkrellmdClient *client, gchar *buf);
 void		gkrellmd_add_mailbox(gchar *);
 GkrellmdTicks *gkrellmd_ticks(void);
 gint		gkrellmd_get_timer_ticks(void);
+
+G_END_DECLS
 
 #endif

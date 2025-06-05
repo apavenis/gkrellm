@@ -95,7 +95,7 @@
 #	define bindtextdomain(Domain,Directory) (Domain)
 #endif	/* ENABLE_NLS */
 
-
+G_BEGIN_DECLS
 
 
 /* -------------------------------------------------------------------
@@ -1054,6 +1054,7 @@ typedef struct _GkrellmMonitor
 	}
 	GkrellmMonitor;
 
+G_END_DECLS
 
 #include "gkrellm-public-proto.h"
 
