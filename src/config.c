@@ -1665,9 +1665,7 @@ parse_monitor_config_keyword(GkrellmMonitor *mon_only, gchar *line)
 			++line;
 		if (*line && mon->load_user_config && mon->privat->enabled)
 			{
-			gkrellm_record_state(LOAD_CONFIG, mon);
 			(*(mon->load_user_config))(line);
-			gkrellm_record_state(INTERNAL, NULL);
 			}
 		result = TRUE;
 		}
@@ -2450,9 +2448,7 @@ gkrellm_save_user_config(void)
 		mon = (GkrellmMonitor *) list->data;
 		if (mon->save_user_config && mon->privat->enabled)
 			{
-			gkrellm_record_state(SAVE_CONFIG, mon);
 			(*(mon->save_user_config))(f);
-			gkrellm_record_state(INTERNAL, NULL);
 			}
 		}
 

@@ -101,9 +101,6 @@ struct	GkrellmConfig
 	time_t		start_time;
 	time_t		time_now;
 
-	GkrellmMonitor		*active_monitor;
-	enum GkrellmState	gkrellm_state;
-
 	gint		cpu_sys_activity;
 	gint		sensor_temp_files;
 
@@ -351,7 +348,6 @@ extern gint			gkrellm_w_display,
 
 void	gkrellm_plugins_load(void);
 
-void	gkrellm_record_state(enum GkrellmState state, GkrellmMonitor *mon);
 void	gkrellm_plugins_config_create(GtkWidget *);
 void	gkrellm_plugins_config_close(void);
 void	gkrellm_menu_popup(void);

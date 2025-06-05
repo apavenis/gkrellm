@@ -101,9 +101,6 @@ gkrellmd_plugin_install(gchar *plugin_name)
 		return NULL;
 		}
 
-//	mon_tmp.name = g_strdup(plugin_name);
-//	gkrellm_record_state(INIT_MONITOR, &mon_tmp);
-
 #if defined(WIN32)
 	{
 		win32_plugin_callbacks ** plugin_cb = NULL;
@@ -120,11 +117,6 @@ gkrellmd_plugin_install(gchar *plugin_name)
 #endif
 
 	m = (*init_plugin)();
-
-//	g_free(mon_tmp.name);
-//	mon_tmp.name = NULL;
-//	gkrellm_record_state(INTERNAL, NULL);
-
 	if (m == NULL)
 		{
 		gkrellmd_plugin_log(

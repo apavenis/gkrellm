@@ -38,6 +38,9 @@
 - FreeBSD 10 or newer is now required. Support for building on older releases
   has been removed.
 - Linux 3.0 or newer is now required.
+- Removed X11-only crash handling and related state information about currently
+  active plugin. Logging and a system-wide crash handling most likely will do
+  a much better job these days.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 

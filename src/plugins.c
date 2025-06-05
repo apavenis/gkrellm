@@ -883,7 +883,6 @@ install_plugin(gchar *plugin_name)
 	GkrellmMonitor			*m, *mm;
 	GkrellmMonitor			*(*init_plugin)(void);
 	gchar					buf[256];
-	static GkrellmMonitor	mon_tmp;
 
 	if (!g_module_supported())
 		return NULL;
@@ -906,9 +905,6 @@ install_plugin(gchar *plugin_name)
 		}
 	_GK.no_messages = TRUE;		/* Enforce policy */
 
-	mon_tmp.name = g_strdup(plugin_name);
-	gkrellm_record_state(INIT_MONITOR, &mon_tmp);
-
 #if defined(WIN32)
 	{
 		win32_plugin_callbacks ** plugin_cb = NULL;
@@ -927,10 +923,6 @@ install_plugin(gchar *plugin_name)
 	m = (*init_plugin)();
 
 	_GK.no_messages = FALSE;
-
-	g_free(mon_tmp.name);
-	mon_tmp.name = NULL;
-	gkrellm_record_state(INTERNAL, NULL);
 
 	if (m == NULL)
 		{

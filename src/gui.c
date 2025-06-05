@@ -2002,9 +2002,7 @@ apply_config(void)
 			&& (mon->privat->config_created || !mon->create_config)
 		   )
 			{
-			gkrellm_record_state(APPLY_CONFIG, mon);
 			(*(mon->apply_config))();
-			gkrellm_record_state(INTERNAL, NULL);
 			}
 		}
 	gkrellm_thaw_side_frame_packing();
@@ -2050,9 +2048,7 @@ real_create_config(GkrellmMonitor *mon)
 	if (mon->privat->config_created || !mon->create_config)
 		return;
 
-	gkrellm_record_state(CREATE_CONFIG, mon);
 	(*(mon->create_config))(mon->privat->config_vbox);
-	gkrellm_record_state(INTERNAL, NULL);
 
 	gtk_widget_show_all(mon->privat->config_vbox);
 	mon->privat->config_created = TRUE;
@@ -2147,9 +2143,7 @@ cb_tree_selection_changed(GtkTreeSelection *selection, gpointer data)
 		return;
 	if (selected_monitor && selected_monitor->apply_config)
 		{
-		gkrellm_record_state(APPLY_CONFIG, selected_monitor);
 		(*(selected_monitor->apply_config))();
-		gkrellm_record_state(INTERNAL, NULL);
 		}
 	gtk_tree_model_get(tree_model, &iter,
 				MONITOR_COLUMN, &selected_monitor,
