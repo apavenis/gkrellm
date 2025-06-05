@@ -33,9 +33,6 @@
 
 #include "gkrellmd.h"
 #include "gkrellmd-private.h"
-#if defined(WIN32)
-    #include "win32-plugin.h"
-#endif
 
 #include <gmodule.h>
 
@@ -102,18 +99,14 @@ gkrellmd_plugin_install(gchar *plugin_name)
 		}
 
 #if defined(WIN32)
-	{
-		win32_plugin_callbacks ** plugin_cb = NULL;
-
-		if (!g_module_symbol(module, "cb", (gpointer) &plugin_cb))
+	// Detect old plugins and skip/warn about them
+	gpointer plugin_cb = NULL;
+	if (g_module_symbol(module, "cb", &plugin_cb))
 		{
-			snprintf(buf, sizeof(buf), _("\tError: %s\n"), g_module_error());
-			gkrellmd_plugin_log(buf, NULL);
-			g_module_close(module);
-			return NULL;
+		gkrellmd_plugin_log("\tSkipping outdated plugin\n", NULL);
+		g_module_close(module);
+		return NULL;
 		}
-		*plugin_cb = &gkrellmd_callbacks;
-	}
 #endif
 
 	m = (*init_plugin)();

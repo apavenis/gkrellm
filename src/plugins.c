@@ -37,10 +37,6 @@
 
 #include <gmodule.h>
 
-#if defined(WIN32)
-	#include "win32-plugin.h"
-#endif
-
 /* ======================================================================= */
 /* Plugin interface to GKrellM.
 */
@@ -906,18 +902,14 @@ install_plugin(gchar *plugin_name)
 	_GK.no_messages = TRUE;		/* Enforce policy */
 
 #if defined(WIN32)
-	{
-		win32_plugin_callbacks ** plugin_cb = NULL;
-
-		if (!g_module_symbol(module, "callbacks", (gpointer) &plugin_cb))
+	// Detect old plugins and skip/warn about them
+	gpointer plugin_cb = NULL;
+	if (g_module_symbol(module, "callbacks", &plugin_cb))
 		{
-			snprintf(buf, sizeof(buf), _("\tError: %s\n"), g_module_error());
-			plugin_log(buf, NULL);
-			g_module_close(module);
-			return NULL;
+		plugin_log("\tSkipping outdated plugin\n", NULL);
+		g_module_close(module);
+		return NULL;
 		}
-		*plugin_cb = &gkrellm_callbacks;
-	}
 #endif
 
 	m = (*init_plugin)();

@@ -36,11 +36,6 @@
 */
 
 #include "../inet.h" // For struct ActiveTCP
-#if defined(GKRELLM_SERVER)
-	#include "../../server/win32-plugin.h"
-#else
-	#include "../win32-plugin.h"
-#endif
 
 #include <winioctl.h> // For cdrom eject
 #include <iphlpapi.h> // For tcp connection stats
@@ -387,9 +382,6 @@ void gkrellm_sys_main_init(void)
 
 	// we don't have local mail on Windows (yet?)
 	gkrellm_mail_local_unsupported();
-
-	// initialize call back structure for plugins
-	win32_init_callbacks();
 	}
 
 

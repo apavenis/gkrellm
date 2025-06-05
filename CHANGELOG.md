@@ -42,6 +42,10 @@
   active plugin. Logging and a system-wide crash handling most likely will do
   a much better job these days.
 - Public header files are now safe to be included from C++ to make it easier to write plugins in C++.
+- Add export macro for all public gkrellm/gkrellmd API and redo Windows plugin
+  support. On Windows there is now a working import library for the executable.
+  The previous approach with a static library and manually forwarded function
+  pointers has been removed, thereby requiring a rebuild of existing plugins.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 
