@@ -295,30 +295,46 @@ IMAGES = \
 	../pixmaps/volume/spacer_bottom.xpm \
 	../pixmaps/bg_separator.xpm
 
-SYSDEPS_SRC = sysdeps/bsd-common.c sysdeps/bsd-net-open.c sysdeps/freebsd.c \
-	sysdeps/linux.c sysdeps/netbsd.c sysdeps/openbsd.c \
-	sysdeps/solaris.c sysdeps/darwin.c sysdeps/sensors-common.c \
-	sysdeps/dragonfly.c sysdeps/win32.c sysdeps/win32-sensors.c
+SYSDEPS_SRC = \
+	sysdeps/bsd-common.c \
+	sysdeps/bsd-net-open.c \
+	sysdeps/darwin.c \
+	sysdeps/dragonfly.c \
+	sysdeps/freebsd.c \
+	sysdeps/linux.c \
+	sysdeps/netbsd.c \
+	sysdeps/openbsd.c \
+	sysdeps/sensors-common.c \
+	sysdeps/solaris.c \
+	sysdeps/win32-sensors.c \
+	sysdeps/win32.c
 
-GKRELLM_H = gkrellm.h gkrellm-private.h gkrellm-version.h $(SHARED_PATH)/log.h
-GKRELLM_H_SYS = $(GKRELLM_H) gkrellm-public-proto.h gkrellm-sysdeps.h
+GKRELLM_H = \
+	$(SHARED_PATH)/log.h \
+	base64.h \
+	gkrellm-private.h \
+	gkrellm-public-proto.h \
+	gkrellm-sysdeps.h \
+	gkrellm-version.h \
+	gkrellm.h \
+	inet.h
 
 main.o:      main.c $(GKRELLM_H)
 alerts.o:    alerts.c $(GKRELLM_H)
-battery.o:   battery.c $(GKRELLM_H_SYS)
+battery.o:   battery.c $(GKRELLM_H)
 base64.o:    base64.c
-clock.o:     clock.c  $(GKRELLM_H_SYS)
-cpu.o:	     cpu.c  $(GKRELLM_H_SYS)
-disk.o:      disk.c $(GKRELLM_H_SYS)
-fs.o:        fs.c $(GKRELLM_H_SYS)
-hostname.o:  hostname.c $(GKRELLM_H_SYS)
-inet.o:      inet.c $(GKRELLM_H_SYS)
-mail.o:      mail.c $(GKRELLM_H_SYS)
-mem.o:       mem.c  $(GKRELLM_H_SYS)
-net.o:	     net.c  $(GKRELLM_H_SYS)
-proc.o:      proc.c  $(GKRELLM_H_SYS)
-sensors.o:   sensors.c $(GKRELLM_H_SYS) ../pixmaps/sensors/bg_volt.xpm
-uptime.o:    uptime.c $(GKRELLM_H_SYS)
+clock.o:     clock.c  $(GKRELLM_H)
+cpu.o:	     cpu.c  $(GKRELLM_H)
+disk.o:      disk.c $(GKRELLM_H)
+fs.o:        fs.c $(GKRELLM_H)
+hostname.o:  hostname.c $(GKRELLM_H)
+inet.o:      inet.c $(GKRELLM_H)
+mail.o:      mail.c $(GKRELLM_H)
+mem.o:       mem.c  $(GKRELLM_H)
+net.o:	     net.c  $(GKRELLM_H)
+proc.o:      proc.c  $(GKRELLM_H)
+sensors.o:   sensors.c $(GKRELLM_H) ../pixmaps/sensors/bg_volt.xpm
+uptime.o:    uptime.c $(GKRELLM_H)
 chart.o:     chart.c  $(GKRELLM_H)
 panel.o:     panel.c  $(GKRELLM_H)
 config.o:    config.c  $(GKRELLM_H) $(IMAGES)
@@ -328,7 +344,7 @@ plugins.o:   plugins.c $(GKRELLM_H)
 pixops.o:    pixops.c $(GKRELLM_H)
 client.o:    client.c $(GKRELLM_H)
 utils.o:     utils.c $(GKRELLM_H)
-sysdeps-unix.o: sysdeps-unix.c $(GKRELLM_H_SYS) $(SYSDEPS_SRC)
+sysdeps-unix.o: sysdeps-unix.c $(SYSDEPS_SRC) $(GKRELLM_H)
 log.o: $(SHARED_PATH)/log.c $(GKRELLM_H)
 deprecated.o: deprecated.c $(GKRELLM_H)
 

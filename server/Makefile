@@ -217,21 +217,35 @@ clean:
 		libgkrellmd.a \
 		win32-resource.rc
 
-SYSDEPS = ../src/sysdeps/bsd-common.c ../src/sysdeps/bsd-net-open.c \
+SYSDEPS_SRC = \
+	../src/sysdeps/bsd-common.c \
+	../src/sysdeps/bsd-net-open.c \
 	../src/sysdeps/darwin.c \
+	../src/sysdeps/dragonfly.c \
 	../src/sysdeps/freebsd.c \
-	../src/sysdeps/linux.c ../src/sysdeps/netbsd.c ../src/sysdeps/dragonfly.c \
-	../src/sysdeps/openbsd.c ../src/sysdeps/sensors-common.c \
-	../src/sysdeps/solaris.c ../src/sysdeps/win32.c
+	../src/sysdeps/linux.c \
+	../src/sysdeps/netbsd.c \
+	../src/sysdeps/openbsd.c \
+	../src/sysdeps/sensors-common.c \
+	../src/sysdeps/solaris.c \
+	../src/sysdeps/win32-sensors.c \
+	../src/sysdeps/win32.c
 
-GKRELLMD_H = gkrellmd.h gkrellmd-private.h gkrellmd-version.h $(SHARED_PATH)/log.h
+GKRELLMD_H = \
+	../src/gkrellm-sysdeps.h \
+	../src/inet.h \
+	$(SHARED_PATH)/log.h \
+	gkrellmd-private.h \
+	gkrellmd-version.h \
+	gkrellmd.h \
+	win32-plugin.h
 
 main.o:		main.c $(GKRELLMD_H)
 monitor.o:	monitor.c $(GKRELLMD_H)
 mail.o:		mail.c $(GKRELLMD_H)
 plugins.o:	plugins.c $(GKRELLMD_H)
 utils.o:	utils.c $(GKRELLMD_H)
-sysdeps-unix.o: sysdeps-unix.c ../src/gkrellm-sysdeps.h $(SYSDEPS) $(GKRELLMD_H)
+sysdeps-unix.o: sysdeps-unix.c $(SYSDEPS_SRC) $(GKRELLMD_H)
 log.o: $(SHARED_PATH)/log.c $(GKRELLMD_H)
 win32-plugin.o:	win32-plugin.c win32-plugin.h $(GKRELLMD_H)
 win32-resource.o:	win32-resource.rc
