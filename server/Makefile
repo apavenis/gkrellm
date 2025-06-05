@@ -250,6 +250,6 @@ log.o: $(SHARED_PATH)/log.c $(GKRELLMD_H)
 win32-plugin.o:	win32-plugin.c win32-plugin.h $(GKRELLMD_H)
 win32-resource.o:	win32-resource.rc
 	$(WINDRES) $< -o $@
-win32-libgkrellmd.o:	win32-libgkrellmd.c win32-plugin.h $(GKRELLMD_H)
+win32-libgkrellmd.o:	win32-libgkrellmd.c $(GKRELLMD_H)
 libgkrellmd.a:	win32-libgkrellmd.o
 	$(AR) -cr libgkrellmd.a win32-libgkrellmd.o
