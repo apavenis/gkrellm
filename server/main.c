@@ -41,6 +41,10 @@
 	#include <syslog.h>
 #endif // !WIN32
 
+#if defined(WIN32)
+typedef int sa_family_t; // WIN32 uses int for ai_family;
+#endif
+
 #if !defined(IPV6_V6ONLY) && defined(IPV6_BINDV6ONLY)
 #define	IPV6_V6ONLY	IPV6_BINDV6ONLY
 #endif

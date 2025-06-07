@@ -38,30 +38,26 @@
 #include "log.h"
 #include "gkrellm-version.h"
 
-#if !defined(WIN32)
-#include <sys/param.h>
-#endif
-
-#include <gtk/gtk.h>
+#include <ctype.h>
+#include <fcntl.h>
+#include <glib.h>
 #include <glib/gstdio.h>
-
+#include <gtk/gtk.h>
+#include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
-#include <fcntl.h>
+#include <sys/stat.h>
 #include <time.h>
 
-#if !defined(WIN32)
-#include <unistd.h>
+#if defined(WIN32)
+#include <winsock2.h>
+#include <process.h>
 #else
-    #include <winsock2.h>
-    #include <process.h>
+#include <sys/param.h>
+#include <unistd.h>
 #endif
 
-#include <sys/stat.h>
-
-#include <locale.h>
 
 #if defined(__sun) && defined(__SVR4)
 #define __solaris__

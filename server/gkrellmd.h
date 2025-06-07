@@ -36,49 +36,47 @@
 #include "log.h"
 #include "gkrellmd-version.h"
 
+#include <ctype.h>
+#include <errno.h>
+#include <fcntl.h>
 #include <glib.h>
 #include <glib/gstdio.h>
-
+#include <locale.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
-#include <fcntl.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 #include <time.h>
+
+#if defined(WIN32)
+#include <stdint.h> // defines uint32_t
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#else
+#include <arpa/inet.h>
+#include <grp.h>
+#include <netdb.h>
+#include <netinet/in.h>
+#include <pwd.h>
+#include <sys/ioctl.h>
+#include <sys/select.h>
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#include <utime.h>
+#endif
+
+#if defined(__solaris__)
+#include <sys/filio.h>
+#endif
+
 
 #if (defined(__sun) && defined(__SVR4)) || defined(SOLARIS_8)
 #define __solaris__
 #endif
-
-#if !defined(WIN32)
-	#include <unistd.h>
-	#include <utime.h>
-	#include <sys/socket.h>
-	#include <sys/time.h>
-	#include <netinet/in.h>
-	#include <arpa/inet.h>
-	#include <netdb.h>
-	#include <sys/ioctl.h>
-	#include <pwd.h>
-	#include <grp.h>
-	#if defined(__solaris__)
-		#include <sys/filio.h>
-	#endif /* defined(__solaris__) */
-	#include <sys/select.h>
-	#include <sys/wait.h>
-#else
-	#include <winsock2.h>
-	#include <ws2tcpip.h>
-	typedef int sa_family_t; // WIN32 uses int for ai_family;
-	#include <stdint.h> // defines uint32_t
-#endif /* !defined(WIN32) */
-
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <locale.h>
-#include <signal.h>
-#include <errno.h>
-
 
 #if !defined(PACKAGE_D)
 #define	PACKAGE_D	"gkrellmd"
