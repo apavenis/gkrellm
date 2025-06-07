@@ -117,9 +117,6 @@ gkrellm_config_message_dialog(gchar *title, gchar *message)
 	gtk_widget_destroy(dialog);
 	}
 
-#undef gkrellm_message_window
-#undef gkrellm_config_message_window
-
 void
 gkrellm_message_window(gchar *title, gchar *message, GtkWidget *widget)
 	{

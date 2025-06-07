@@ -366,10 +366,10 @@ gboolean	gkrellm_style_is_themed(GkrellmStyle *, gint);
 void		gkrellm_message_dialog(gchar *title, gchar *message);
 void		gkrellm_config_message_dialog(gchar *title, gchar *message);
 void		gkrellm_spacers_set_types(GkrellmMonitor *mon, gint top, gint bot);
-#define	gkrellm_message_window(title, message, widget) \
-					gkrellm_message_dialog(title, message)
-#define	gkrellm_config_message_window(title, message, widget) \
-					gkrellm_config_message_dialog(title, message)
+void gkrellm_message_window(gchar *title, gchar *message,
+						GtkWidget *widget) G_DEPRECATED_FOR(gkrellm_message_dialog);
+void gkrellm_config_message_window(gchar *title, gchar *message,
+						GtkWidget *widget) G_DEPRECATED_FOR(gkrellm_config_message_dialog);
 gchar		*gkrellm_get_hostname(void);
 
 
