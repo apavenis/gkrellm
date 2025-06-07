@@ -35,9 +35,6 @@
 #ifndef GKRELLM_H
 #define GKRELLM_H
 
-#if defined(HAVE_CONFIG_H)
-#include "config.h"
-#endif
 #include "log.h"
 #include "gkrellm-version.h"
 
