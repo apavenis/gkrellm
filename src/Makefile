@@ -40,7 +40,7 @@ DUMMY_VAR := $(shell ./configure $(CONFIGURE_ARGS))
 # pull in variables set by configure script
 include configure.mk
 
-GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h gkrellm-version.h $(SHARED_PATH)/log.h
+GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h gkrellm-version.h $(SHARED_PATH)/log.h $(SHARED_PATH)/gkrellm-visibility.h
 
 PKG_MODULES := "gtk+-2.0 >= 2.24" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
@@ -127,13 +127,13 @@ solaris: gkrellm.pc
 	$(MAKE) CFLAGS="-Wno-implicit-int" \
 		SYS_LIBS="-lkstat -lkvm -ldevinfo" gkrellm
 
-windows: GKRELLM_PC_EXTRA:=Libs: -L$${prefix}/lib -Wl,-Bstatic,-lgkrellm,-Bdynamic
-windows: libgkrellm.a gkrellm.pc
+windows: GKRELLM_PC_EXTRA:=Libs: -L$${prefix}/lib -lgkrellm
+windows: gkrellm.pc
 	$(MAKE) \
 		BINEXT=.exe \
 		CFLAGS="${CFLAGS} -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -DWIN32_LEAN_AND_MEAN -DPSAPI_VERSION=2" \
-		LINK_FLAGS="-mwindows -Wl,--dynamicbase -Wl,--nxcompat" \
-		EXTRAOBJS="${EXTRAOBJS} winops-win32.o win32-plugin.o win32-resource.o" \
+		LINK_FLAGS="-mwindows -Wl,--dynamicbase -Wl,--nxcompat -Wl,--out-implib=libgkrellm.dll.a" \
+		EXTRAOBJS="${EXTRAOBJS} winops-win32.o win32-resource.o" \
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
 		X11_LIBS= \
 		UNIXOBJS= \
@@ -224,11 +224,11 @@ install_solaris:
 install_windows:
 	$(MAKE) BINEXT=.exe install_bin install_inc install_pkgconfig
 	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
-	$(INSTALL) -c -m $(BINMODE) libgkrellm.a $(DESTDIR)$(LIBDIR)/
+	$(INSTALL) -c -m $(BINMODE) libgkrellm.dll.a $(DESTDIR)$(LIBDIR)/
 
 uninstall_windows:
 	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc uninstall_pkgconfig
-	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.a
+	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellm.dll.a
 
 clean:
 	$(RM) \
@@ -240,7 +240,7 @@ clean:
 		gkrellm-version.h \
 		gkrellm.exe \
 		gkrellm.pc \
-		libgkrellm.a \
+		libgkrellm.dll.a \
 		win32-resource.rc
 
 IMAGES = \
@@ -310,6 +310,7 @@ SYSDEPS_SRC = \
 	sysdeps/win32.c
 
 GKRELLM_H = \
+	$(SHARED_PATH)/gkrellm-visibility.h \
 	$(SHARED_PATH)/log.h \
 	base64.h \
 	gkrellm-private.h \
@@ -317,8 +318,7 @@ GKRELLM_H = \
 	gkrellm-sysdeps.h \
 	gkrellm-version.h \
 	gkrellm.h \
-	inet.h \
-	win32-plugin.h
+	inet.h
 
 main.o:      main.c $(GKRELLM_H)
 alerts.o:    alerts.c $(GKRELLM_H)
@@ -352,11 +352,5 @@ deprecated.o: deprecated.c $(GKRELLM_H)
 winops-x11.o: winops-x11.c $(GKRELLM_H)
 winops-gtk-mac.o: winops-gtk-mac.c $(GKRELLM_H)
 winops-win32.o: winops-win32.c $(GKRELLM_H)
-
-win32-plugin.o: win32-plugin.c $(GKRELLM_H)
-win32-libgkrellm.o: win32-libgkrellm.c $(GKRELLM_H)
 win32-resource.o: win32-resource.rc
 	$(WINDRES) $< -o $@
-
-libgkrellm.a: win32-libgkrellm.o
-	$(AR) -cr libgkrellm.a win32-libgkrellm.o

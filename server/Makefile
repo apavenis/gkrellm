@@ -29,7 +29,7 @@ ifeq ($(HAVE_LIBSENSORS),1)
     SENSORS_LIBS ?= -lsensors
 endif
 
-GKRELLMD_INCLUDES = gkrellmd.h gkrellmd-version.h $(SHARED_PATH)/log.h
+GKRELLMD_INCLUDES = gkrellmd.h gkrellmd-version.h $(SHARED_PATH)/log.h $(SHARED_PATH)/gkrellm-visibility.h
 
 PKG_MODULES := "glib-2.0 >= 2.32" gmodule-2.0 gthread-2.0
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
@@ -108,13 +108,13 @@ else
 		LINK_FLAGS="" gkrellmd
 endif
 
-windows: GKRELLMD_PC_EXTRA:=Libs: -L$${prefix}/lib -Wl,-Bstatic,-lgkrellmd,-Bdynamic
-windows: libgkrellmd.a gkrellmd.pc
+windows: GKRELLMD_PC_EXTRA:=Libs: -L$${prefix}/lib -lgkrellmd
+windows: gkrellmd.pc
 	$(MAKE) \
 		BINEXT=.exe \
 		CFLAGS="${CFLAGS} -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -DWIN32_LEAN_AND_MEAN -DPSAPI_VERSION=2" \
-		LINK_FLAGS="-mconsole -Wl,--dynamicbase -Wl,--nxcompat" \
-		EXTRAOBJS="${EXTRAOBJS} win32-resource.o win32-plugin.o" \
+		LINK_FLAGS="-mconsole -Wl,--dynamicbase -Wl,--nxcompat -Wl,--out-implib=libgkrellmd.dll.a" \
+		EXTRAOBJS="${EXTRAOBJS} win32-resource.o" \
 		SYS_LIBS="-lws2_32 -lwtsapi32 -lpdh -lnetapi32 -liphlpapi -lintl" \
 		gkrellmd.exe
 
@@ -198,11 +198,11 @@ install_solaris:
 install_windows:
 	$(MAKE) BINEXT=.exe install_bin install_inc install_cfg install_pkgconfig
 	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
-	$(INSTALL) -c -m $(BINMODE) libgkrellmd.a $(DESTDIR)$(LIBDIR)
+	$(INSTALL) -c -m $(BINMODE) libgkrellmd.dll.a $(DESTDIR)$(LIBDIR)
 
 uninstall_windows:
 	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc uninstall_cfg uninstall_pkgconfig
-	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.a
+	$(RM) $(DESTDIR)$(LIBDIR)/libgkrellmd.dll.a
 
 clean:
 	$(RM) \
@@ -214,7 +214,7 @@ clean:
 		gkrellmd-version.h \
 		gkrellmd.exe \
 		gkrellmd.pc \
-		libgkrellmd.a \
+		libgkrellmd.dll.a \
 		win32-resource.rc
 
 SYSDEPS_SRC = \
@@ -234,11 +234,11 @@ SYSDEPS_SRC = \
 GKRELLMD_H = \
 	../src/gkrellm-sysdeps.h \
 	../src/inet.h \
+	$(SHARED_PATH)/gkrellm-visibility.h \
 	$(SHARED_PATH)/log.h \
 	gkrellmd-private.h \
 	gkrellmd-version.h \
-	gkrellmd.h \
-	win32-plugin.h
+	gkrellmd.h
 
 main.o:		main.c $(GKRELLMD_H)
 monitor.o:	monitor.c $(GKRELLMD_H)
@@ -247,9 +247,5 @@ plugins.o:	plugins.c $(GKRELLMD_H)
 utils.o:	utils.c $(GKRELLMD_H)
 sysdeps-unix.o: sysdeps-unix.c $(SYSDEPS_SRC) $(GKRELLMD_H)
 log.o: $(SHARED_PATH)/log.c $(GKRELLMD_H)
-win32-plugin.o:	win32-plugin.c win32-plugin.h $(GKRELLMD_H)
 win32-resource.o:	win32-resource.rc
 	$(WINDRES) $< -o $@
-win32-libgkrellmd.o:	win32-libgkrellmd.c $(GKRELLMD_H)
-libgkrellmd.a:	win32-libgkrellmd.o
-	$(AR) -cr libgkrellmd.a win32-libgkrellmd.o

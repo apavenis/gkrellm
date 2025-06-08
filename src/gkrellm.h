@@ -37,6 +37,7 @@
 
 #include "log.h"
 #include "gkrellm-version.h"
+#include "gkrellm-visibility.h"
 
 #include <ctype.h>
 #include <fcntl.h>
@@ -938,7 +939,10 @@ typedef struct
 	}
 	GkrellmTicks;
 
-extern GkrellmTicks	GK;
+#if !defined(WIN32) // global GK var was never exported on win32
+GKRELLM_API
+#endif
+extern GkrellmTicks GK;
 
 
 /* ================= User Config ==================*/

@@ -35,6 +35,7 @@
 
 #include "log.h"
 #include "gkrellmd-version.h"
+#include "gkrellm-visibility.h"
 
 #include <ctype.h>
 #include <errno.h>
@@ -196,18 +197,18 @@ typedef struct _GkrellmdMonitor
 
   /* gkrellmd serve data functions used by builtins and plugins.
   */
-void		gkrellmd_plugin_serve_setup(GkrellmdMonitor *mon,
+GKRELLM_API void gkrellmd_plugin_serve_setup(GkrellmdMonitor *mon,
 						gchar *name, gchar *line);
-void		gkrellmd_need_serve(GkrellmdMonitor *mon);
-void		gkrellmd_set_serve_name(GkrellmdMonitor *mon, const gchar *name);
-void		gkrellmd_serve_data(GkrellmdMonitor *mon, gchar *line);
-void		gkrellmd_add_serveflag_done(gboolean *);
-gboolean	gkrellmd_check_client_version(GkrellmdMonitor *mon,
+GKRELLM_API void gkrellmd_need_serve(GkrellmdMonitor *mon);
+GKRELLM_API void gkrellmd_set_serve_name(GkrellmdMonitor *mon, const gchar *name);
+GKRELLM_API void gkrellmd_serve_data(GkrellmdMonitor *mon, gchar *line);
+GKRELLM_API void gkrellmd_add_serveflag_done(gboolean *);
+GKRELLM_API gboolean gkrellmd_check_client_version(GkrellmdMonitor *mon,
 						gint major, gint minor, gint rev);
 
-const gchar	*gkrellmd_config_getline(GkrellmdMonitor *mon);
+GKRELLM_API const gchar* gkrellmd_config_getline(GkrellmdMonitor *mon);
 
-void		gkrellmd_client_input_connect(GkrellmdMonitor *mon,
+GKRELLM_API void gkrellmd_client_input_connect(GkrellmdMonitor *mon,
 						void (*func)(GkrellmdClient *, gchar *));
 
 
@@ -216,27 +217,27 @@ void		gkrellmd_client_input_connect(GkrellmdMonitor *mon,
   |  common to gkrellm and gkrellmd, but for convenience, offer them in
   |  both gkrellm_ and gkrellmd_ namespaces.
   */
-void		gkrellmd_free_glist_and_data(GList **list_head);
-gboolean	gkrellmd_getline_from_gstring(GString **, gchar *, gint);
-gchar		*gkrellmd_dup_token(gchar **string, gchar *delimiters);
-gboolean	gkrellmd_dup_string(gchar **dst, gchar *src);
+GKRELLM_API void gkrellmd_free_glist_and_data(GList **list_head);
+GKRELLM_API gboolean gkrellmd_getline_from_gstring(GString **, gchar *, gint);
+GKRELLM_API gchar* gkrellmd_dup_token(gchar **string, gchar *delimiters);
+GKRELLM_API gboolean gkrellmd_dup_string(gchar **dst, gchar *src);
 
-void		gkrellm_free_glist_and_data(GList **list_head);
-gboolean	gkrellm_getline_from_gstring(GString **, gchar *, gint);
-gchar		*gkrellm_dup_token(gchar **string, gchar *delimiters);
-gboolean	gkrellm_dup_string(gchar **dst, gchar *src);
+GKRELLM_API void gkrellm_free_glist_and_data(GList **list_head);
+GKRELLM_API gboolean gkrellm_getline_from_gstring(GString **, gchar *, gint);
+GKRELLM_API gchar* gkrellm_dup_token(gchar **string, gchar *delimiters);
+GKRELLM_API gboolean gkrellm_dup_string(gchar **dst, gchar *src);
 
 
   /* Plugins should use above data serve functions instead of this.
   */
-gint		gkrellmd_send_to_client(GkrellmdClient *client, gchar *buf);
+GKRELLM_API gint gkrellmd_send_to_client(GkrellmdClient *client, gchar *buf);
 
 
   /* Misc
   */
-void		gkrellmd_add_mailbox(gchar *);
-GkrellmdTicks *gkrellmd_ticks(void);
-gint		gkrellmd_get_timer_ticks(void);
+GKRELLM_API void gkrellmd_add_mailbox(gchar *);
+GKRELLM_API GkrellmdTicks* gkrellmd_ticks(void);
+GKRELLM_API gint gkrellmd_get_timer_ticks(void);
 
 G_END_DECLS
 

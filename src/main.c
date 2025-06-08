@@ -40,7 +40,7 @@
 
 
 struct GkrellmConfig	_GK;
-GkrellmTicks			GK;
+GKRELLM_API GkrellmTicks GK;
 
 struct
 	{
