@@ -34,13 +34,22 @@
 #ifndef GKRELLM_VISIBILITY_H
 #define GKRELLM_VISIBILITY_H
 
-#include <gmodule.h>
-
-// Symbol visibility & win32 import/export macro
-#if defined(GKRELLM_CLIENT) || defined(GKRELLM_SERVER)
-#define GKRELLM_API G_MODULE_EXPORT
+#if defined(_WIN32) || defined(__CYGWIN__)
+#define GKRELLM_EXPORT __declspec(dllexport)
+#define GKRELLM_IMPORT __declspec(dllimport) extern
+#elif __GNUC__ >= 4
+#define GKRELLM_EXPORT __attribute__((visibility("default")))
+#define GKRELLM_IMPORT extern
 #else
-#define GKRELLM_API G_MODULE_IMPORT
+#define GKRELLM_EXPORT
+#define GKRELLM_IMPORT extern
+#endif
+
+// Symbol visibility & win32 import/export macro for public gkrellm API
+#if defined(GKRELLM_CLIENT) || defined(GKRELLM_SERVER)
+#define GKRELLM_API GKRELLM_EXPORT
+#else
+#define GKRELLM_API GKRELLM_IMPORT
 #endif
 
 #endif
