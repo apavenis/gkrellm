@@ -361,9 +361,9 @@ GKRELLM_API void gkrellm_message_dialog(gchar *title, gchar *message);
 GKRELLM_API void gkrellm_config_message_dialog(gchar *title, gchar *message);
 GKRELLM_API void gkrellm_spacers_set_types(GkrellmMonitor *mon, gint top, gint bot);
 GKRELLM_API void gkrellm_message_window(gchar *title, gchar *message,
-						GtkWidget *widget) G_DEPRECATED_FOR(gkrellm_message_dialog);
+						GtkWidget *widget) GKRELLM_DEPRECATED_FOR(gkrellm_message_dialog);
 GKRELLM_API void gkrellm_config_message_window(gchar *title, gchar *message,
-						GtkWidget *widget) G_DEPRECATED_FOR(gkrellm_config_message_dialog);
+						GtkWidget *widget) GKRELLM_DEPRECATED_FOR(gkrellm_config_message_dialog);
 GKRELLM_API gchar* gkrellm_get_hostname(void);
 
 
