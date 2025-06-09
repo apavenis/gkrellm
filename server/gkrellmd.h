@@ -128,6 +128,11 @@ G_BEGIN_DECLS
 	#define GKRELLMD_LOCAL_ETC	"/usr/local/etc"
 #endif // !defined(WIN32)
 
+#if defined(GKRELLM_SERVER)
+#define GKRELLM_DEPRECATED_FOR(f)
+#else
+#define GKRELLM_DEPRECATED_FOR(f) G_DEPRECATED_FOR(f)
+#endif
 
 typedef struct _GkrellmdClient
 	{
@@ -158,7 +163,7 @@ typedef struct
 	}
 	GkrellmdTicks;
 
-extern GkrellmdTicks			GK;
+extern GkrellmdTicks GK GKRELLM_DEPRECATED_FOR(gkrellmd_ticks());
 
 
 typedef struct

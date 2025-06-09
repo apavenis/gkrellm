@@ -129,6 +129,11 @@ G_BEGIN_DECLS
 
 #endif
 
+#if defined(GKRELLM_CLIENT)
+#define GKRELLM_DEPRECATED_FOR(f)
+#else
+#define GKRELLM_DEPRECATED_FOR(f) G_DEPRECATED_FOR(f)
+#endif
 
 #define	ON				1
 #define	OFF				0
@@ -939,10 +944,7 @@ typedef struct
 	}
 	GkrellmTicks;
 
-#if !defined(WIN32) // global GK var was never exported on win32
-GKRELLM_API
-#endif
-extern GkrellmTicks GK;
+extern GkrellmTicks GK GKRELLM_DEPRECATED_FOR(gkrellm_ticks());
 
 
 /* ================= User Config ==================*/
