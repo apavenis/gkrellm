@@ -26,7 +26,8 @@
   In the future this behavior will likely become the default.
 - Add support for `optimize=0` make variable value to disable the default
   optimization flags (helpful for packagers to provide a different set of flags).
-- Update Brazilian Portuguese translation (patch by Phantom X, https://git.srcbox.net/gkrellm/gkrellm/pulls/63)
+- Update Brazilian Portuguese translation (patch by Phantom X,
+  https://git.srcbox.net/gkrellm/gkrellm/pulls/63)
 - Fix shared memory value on Linux >= 2.6 always being zero
 - Build with C99 standard by default so newer compilers that default to C23 do
   not run into build issues.
@@ -41,7 +42,8 @@
 - Removed X11-only crash handling and related state information about currently
   active plugin. Logging and a system-wide crash handling most likely will do
   a much better job these days.
-- Public header files are now safe to be included from C++ to make it easier to write plugins in C++.
+- Public header files are now safe to be included from C++ to make it easier to
+  write plugins in C++.
 - Add export macro for all public gkrellm/gkrellmd API and redo Windows plugin
   support. On Windows there is now a working import library for the executable.
   The previous approach with a static library and manually forwarded function
