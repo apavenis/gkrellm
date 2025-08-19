@@ -48,6 +48,8 @@
   support. On Windows there is now a working import library for the executable.
   The previous approach with a static library and manually forwarded function
   pointers has been removed, thereby requiring a rebuild of existing plugins.
+- Remove conditional code for libsensors 3 which (according to lm-sensors.git
+  history) is from 2007 or even earlier.
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 

@@ -2323,96 +2323,7 @@ libsensors_init(void)
 	gchar			id_name[512], sensor_path[512];
 	gint			type, n_sensors_added;
 	ConfigMap		*config_map;
-#if SENSORS_API_VERSION < 0x400 /* libsensor 3 code */
-	FILE			*f;
 
-	f = fopen("/etc/sensors.conf", "r");
-	if (!f)
-		{
-		if (_GK.debug_level & DEBUG_SENSORS)
-			g_debug("libsensors: could not open /etc/sensors.conf\n");
-		return FALSE;
-		}
-
-	if (sensors_init(f) != 0)
-		{
-		if (_GK.debug_level & DEBUG_SENSORS)
-			g_debug("libsensors: init failed!\n");
-		return FALSE;
-		}
-	fclose(f);
-
-	if (_GK.debug_level & DEBUG_SENSORS)
-		g_debug("libsensors: init OK\n");
-
-	n_sensors_added = 0;
-	nr = 0;
-	while ((name = sensors_get_detected_chips(&nr)))
-		{
-		const sensors_feature_data	*feature;
-		gint nr1 = 0, nr2 = 0;
-		while ((feature = sensors_get_all_features(*name, &nr1, &nr2)))
-			{
-			if (   sensors_get_ignored(*name, feature->number)
-			    && feature->mapping == SENSORS_NO_MAPPING
-			   )
-				{
-				if (name->bus >= 0)
-					snprintf(id_name, sizeof(id_name), "%s@%d:%x/%s",
-						name->prefix, name->bus, name->addr, feature->name);
-				else
-					snprintf(id_name, sizeof(id_name), "%s@%x/%s",
-						name->prefix, name->addr, feature->name);
-				/* We need to store both the prefix and the busname, but we
-				|  only have one string, so concat them together separated by :
-				*/
-				snprintf(sensor_path, sizeof (sensor_path), "%s:%s",
-						name->prefix, name->busname ? name->busname : "NULL");
-
-				if (!strncmp(feature->name, "temp", 4))
-					type = SENSOR_TEMPERATURE;
-				else if (!strncmp(feature->name, "fan", 3))
-					type = SENSOR_FAN;
-				else if (check_voltage_name(feature->name, NULL))
-					type = SENSOR_VOLTAGE;
-				else
-					{
-					if (_GK.debug_level & DEBUG_SENSORS)
-						g_debug("libsensors: error determining type for: %s\n",
-								id_name);
-					continue;
-					}
-
-				/* failsafe tests, will bus and addr fit in 16 bits (signed)
-				*/
-				if (name->bus != ((name->bus << 16) >> 16))
-					{
-					if (_GK.debug_level & DEBUG_SENSORS)
-						g_debug("libsensors: bus bigger than 16 bits: %s\n",
-								id_name);
-					continue;
-					}
-				if (name->addr != ((name->addr << 16) >> 16))
-					{
-					if (_GK.debug_level & DEBUG_SENSORS)
-						g_debug("libsensors: addr bigger than 16 bits: %s\n",
-								id_name);
-					continue;
-					}
-
-				/* notice that we store the bus and addr both in iodev as
-				|  2 _signed 16 bit ints. */
-				iodev = (name->bus & 0xFFFF) | (name->addr << 16);
-				busname = name->busname;
-
-				if (sensors_get_label(*name, feature->number, &label) != 0)
-					{
-					if (_GK.debug_level & DEBUG_SENSORS)
-						g_debug("libsensors: error getting label for: %s\n",
-								id_name);
-					label = NULL;
-					}
-#else /* libsensors4 code */
 	if (sensors_init(NULL) != 0)
 		{
 		if (_GK.debug_level & DEBUG_SENSORS)
@@ -2522,7 +2433,6 @@ libsensors_init(void)
 			/* additional { to match "if (get_ignored(..) {"
 			   from libsensors3 code */
 				{
-#endif
 				if (label)
 				{
 				/* Strip some common post/prefixes for smaller default labels
@@ -2609,26 +2519,7 @@ libsensors_get_value(char *sensor_path, int id, int iodev, float *value)
 	*p = 0;						/* We must undo this !! (or make a copy) */
 	name.prefix = sensor_path;
 	name.addr = iodev >> 16;
-#if SENSORS_API_VERSION < 0x400 /* libsensor 3 code */
-	name.bus = (iodev << 16) >> 16;	/* sign extend the low 16 bits */
-	name.busname = p + 1;
-	if (!strcmp(name.busname, "NULL"))
-		name.busname = NULL;
 
-	result = sensors_get_feature(name, id, &val) == 0;
-
-	if (!result && (_GK.debug_level & DEBUG_SENSORS))
-		{
-		if (name.bus >= 0)
-			g_debug(
-				"libsensors: error getting value for: %s@%d:%x feature: %d\n",
-				name.prefix, name.bus, name.addr, id);
-		else
-			g_debug("libsensors: error getting value for: %s@%x feature: %d\n",
-					name.prefix, name.addr, id);
-		}
-
-#else /* libsensors4 code */
 	name.bus.type = (iodev << 24) >> 24; /* sign extend the low 8 bits */
 	name.bus.nr   = (iodev << 16) >> 24; /* sign extend the 2nd byte */
 	name.path = p + 1;
@@ -2652,7 +2543,6 @@ libsensors_get_value(char *sensor_path, int id, int iodev, float *value)
 					name.prefix, name.addr, id);
 			  }
 		}
-#endif
 
 	if (value)
 		*value = val;
