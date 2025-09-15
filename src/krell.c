@@ -34,6 +34,8 @@
 #include "gkrellm.h"
 #include "gkrellm-private.h"
 
+#include <assert.h>
+
 static GkrellmBorder	zero_border;
 static GkrellmMargin	zero_margin;
 
@@ -85,7 +87,10 @@ gkrellm_update_krell(GkrellmPanel *p, GkrellmKrell *k, gulong value)
 		}
 	if (!k->monotonic)
 		k->previous = 0;
-	k->reading = (gint) (value - k->previous) * k->full_scale_expand;
+
+	assert(value >= k->previous);
+	const unsigned long value_diff = value - k->previous;
+	k->reading = (value_diff > INT_MAX ? INT_MAX : (int)value_diff) * k->full_scale_expand;
 	if (k->reading > k->full_scale)
 		k->reading = k->full_scale;
 
@@ -94,7 +99,8 @@ gkrellm_update_krell(GkrellmPanel *p, GkrellmKrell *k, gulong value)
 		k->previous = value;
 	k->last_reading = k->reading;
 
-	xnew = k->x0 + k->ema * k->w_scale / k->full_scale;
+	const unsigned long scaled_ema = (unsigned long)k->ema * (unsigned long)k->w_scale / (unsigned long)k->full_scale;
+	xnew = k->x0 + (scaled_ema > INT_MAX ? INT_MAX : (int)scaled_ema);
 
 	if (xnew == k->x0 && k->reading)
 		{
