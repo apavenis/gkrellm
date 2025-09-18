@@ -81,27 +81,16 @@ gkrellm.pc: Makefile
 	echo 'Cflags: -I$(INCLUDEDIR)' >> $@
 	echo '$(GKRELLM_PC_EXTRA)' >> $@
 
-# Darwin target for systems that still have libkvm
+# macOS target with X11-based Gtk+
 darwin: gkrellm.pc
-	$(MAKE) \
-		EXTRAOBJS= \
-		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
-		LINK_FLAGS="-Wl,-bind_at_load" \
-		gkrellm
-
-# Mac OS X target with X11-based Gtk+
-darwin9: gkrellm.pc
 	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellm
 
-freebsd: gkrellm.pc
-	$(MAKE) EXTRAOBJS= SYS_LIBS="-ldevstat" gkrellm
-
-# Mac OS X target with Quartz-based Gtk+ (experimental)
-macosx: gkrellm.pc
+# macOS target with Quartz-based Gtk+ (experimental)
+macos macosx: gkrellm.pc
 	$(MAKE) \
 		EXTRAOBJS="winops-gtk-mac.o" \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
@@ -109,6 +98,9 @@ macosx: gkrellm.pc
 		X11_LIBS="" \
 		UNIXOBJS="" \
 		gkrellm
+
+freebsd: gkrellm.pc
+	$(MAKE) EXTRAOBJS= SYS_LIBS="-ldevstat" gkrellm
 
 netbsd1: gkrellm.pc
 	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm" \
@@ -200,7 +192,7 @@ uninstall_pkgconfig:
 
 uninstall: uninstall_bin uninstall_inc uninstall_man uninstall-data uninstall_pkgconfig
 
-install_darwin install_darwin9 install_macosx:
+install_darwin install_macos install_macosx:
 	$(MAKE) install
 
 install_freebsd:

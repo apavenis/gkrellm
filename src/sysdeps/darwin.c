@@ -33,18 +33,9 @@
 |  as that of the covered work.
 */
 
-#ifdef HAVE_KVM_H
-#include <kvm.h>
-#endif
-
 #include <mach/mach_init.h>
 #include <mach/mach_host.h>
 #include <mach/vm_map.h>
-
-#ifdef HAVE_KVM_H
-kvm_t	*kvmd = NULL;
-char	errbuf[_POSIX2_LINE_MAX];
-#endif
 
 static void gkrellm_sys_disk_cleanup(void);
 
@@ -52,17 +43,6 @@ static void gkrellm_sys_disk_cleanup(void);
 void
 gkrellm_sys_main_init(void)
 	{
-#ifdef HAVE_KVM_H
-	/* We just ignore error, here.  Even if GKrellM doesn't have
-	|  kmem privilege, it runs with available information.
-	*/
-	kvmd = kvm_openfiles(NULL, NULL, NULL, O_RDONLY, errbuf);
-	if (setgid(getgid()) != 0)
-		{
-		fprintf(stderr, "Can't drop setgid privileges.");
-		exit(1);
-		}
-#endif
 	}
 
 void
@@ -127,11 +107,6 @@ gkrellm_sys_cpu_init(void)
 
 #include <sys/sysctl.h>
 #include <sys/user.h>
-
-#ifdef HAVE_KVM_H
-#define	PID_MAX		30000
-#include <kvm.h>
-#endif
 #include <limits.h>
 #include <paths.h>
 #include <utmpx.h>
@@ -175,20 +150,9 @@ gkrellm_sys_proc_read_data(void)
 	static int	oid_proc[] = { CTL_KERN, KERN_PROC, KERN_PROC_ALL };
 	double		avenrun;
 	static u_int	n_processes, n_forks = 0;
-#ifdef HAVE_KVM_H
-	static u_int	curpid = -1;
-#endif
 	u_int		n_vforks, n_rforks;
 	gint		r_forks, r_vforks, r_rforks;
 	size_t		len;
-#ifdef HAVE_KVM_H
-	gint		nextpid, nforked;
-	static struct nlist nl[] = {
-#define N_NEXTPID	0
-		{ "_nextpid" },
-		{ "" }
-	};
-#endif
 
 	if (getloadavg(&avenrun, 1) <= 0)
 		avenrun = 0;
@@ -209,30 +173,6 @@ gkrellm_sys_proc_read_data(void)
 		if (r_forks >= 0 && r_vforks >= 0 && r_rforks >= 0)
 			n_forks = n_forks + n_vforks + n_rforks;
 		}
-#ifdef HAVE_KVM_H
-	else
-		{
-		/* workaround: Can I get total number of processes? */
-		if (kvmd != NULL)
-			{
-			if (nl[0].n_type == 0)
-				kvm_nlist(kvmd, nl);
-			if (nl[0].n_type != 0 &&
-			    kvm_read(kvmd, nl[N_NEXTPID].n_value,
-				     (char *)&nextpid,
-				     sizeof(nextpid)) == sizeof(nextpid))
-				{
-				if (curpid < 0)
-					curpid = nextpid;
-				if ((nforked = nextpid - curpid) < 0)
-					n_forks += PID_MAX - 100;
-				n_forks += nforked;
-				curpid = nextpid;
-				n_forks = n_forks;
-				}
-			}
-		}
-#endif
 
 	if (sysctl(oid_proc, 3, NULL, &len, NULL, 0) >= 0)
 		n_processes = len / sizeof(struct kinfo_proc);

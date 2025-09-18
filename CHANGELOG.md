@@ -50,6 +50,11 @@
   pointers has been removed, thereby requiring a rebuild of existing plugins.
 - Remove conditional code for libsensors 3 which (according to lm-sensors.git
   history) is from 2007 or even earlier.
+- Remove old KVM-based macOS/Darwin code (used on macOS < 10.4) and update make
+  targets. macOS users and packagers should build use either of these targets:
+  - "make darwin" & "make install_darwin" to build with X11 support
+  - "make macos" & "make install_macos" to build without X11 support (note that
+    Gtk 2.x without X11 has quite some rendering issues)
 
 ## [2.4.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.4.0) - 2025-01-19
 

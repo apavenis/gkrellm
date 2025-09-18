@@ -66,27 +66,17 @@ gkrellmd.pc: Makefile
 	echo 'Cflags: -I$(INCLUDEDIR)' >> $@
 	echo '$(GKRELLMD_PC_EXTRA)' >> $@
 
-# Darwin target for systems that still have libkvm
 darwin: gkrellmd.pc
-	$(MAKE) \
-		EXTRAOBJS= \
-		SYS_LIBS="-framework CoreFoundation -framework IOKit -lkvm" \
-		LINK_FLAGS="-Wl,-bind_at_load" \
-		gkrellmd
-
-# Darwin 9.x and newer (OS X > 10.4) do not have libkvm, build without it
-darwin9: gkrellmd.pc
 	$(MAKE) \
 		EXTRAOBJS= \
 		SYS_LIBS="-framework CoreFoundation -framework IOKit" \
 		LINK_FLAGS="-Wl,-bind_at_load" \
 		gkrellmd
 
+macos macosx: darwin
+
 freebsd: gkrellmd.pc
 	$(MAKE) EXTRAOBJS= SYS_LIBS="-ldevstat" gkrellmd
-
-# Same as darwin9
-macosx: darwin9
 
 netbsd1: gkrellmd.pc
 	$(MAKE) EXTRAOBJS= SYS_LIBS="-lkvm" gkrellmd
@@ -174,7 +164,7 @@ uninstall: uninstall_bin uninstall_inc uninstall_man uninstall_cfg uninstall-ser
 # install rules common to all unix systems
 install_unix: install_bin install_inc install_man install_cfg install_pkgconfig
 
-install_darwin install_darwin9 install_macosx:
+install_darwin install_macos install_macosx:
 	$(MAKE) install_unix
 
 install_freebsd:
