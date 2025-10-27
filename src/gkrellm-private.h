@@ -473,7 +473,7 @@ void		gkrellm_sensor_alert_connect(gpointer sr,
 						void (*fn)(), gpointer data);
 gboolean	gkrellm_sensor_reset_location(gpointer sr);
 void		gkrellm_sensors_rebuild(gboolean do_temp, gboolean do_fan,
-						gboolean do_volt);
+						gboolean do_volt, gboolean do_power);
 void		gkrellm_sensors_model_update(void);
 void		gkrellm_sensors_interface_remove(gint _interface);
 

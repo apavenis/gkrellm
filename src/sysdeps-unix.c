@@ -130,7 +130,7 @@ gkrellm_sys_sensors_mbmon_port_change(gint port)
 		gkrellm_sensors_interface_remove(MBMON_INTERFACE);
 		result = (*mbmon_check_func)(TRUE);
 		gkrellm_sensors_model_update();
-		gkrellm_sensors_rebuild(TRUE, TRUE, TRUE);
+		gkrellm_sensors_rebuild(TRUE, TRUE, TRUE, TRUE);
 		}
 #endif
 	return result;

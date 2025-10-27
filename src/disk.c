@@ -1297,7 +1297,7 @@ label_edited_cb(GtkCellRendererText *cell, gchar *path_string,
 	if (gkrellm_locale_dup_string(&s->name, new_label, &s->name_locale))
 		{
 		gkrellm_sensors_rebuild(s->type == SENSOR_TEMPERATURE,
-		                        s->type == SENSOR_FAN, s->type == SENSOR_VOLTAGE);
+		                        s->type == SENSOR_FAN, s->type == SENSOR_VOLTAGE, FALSE);
 		if (s->alert)
 			{
 			g_free(s->alert->name);

@@ -1851,6 +1851,9 @@ read_sensors(void *data)
 		else if (sensor->type == SENSOR_VOLTAGE)
 			gkrellm_sys_sensors_get_voltage(sensor->path, sensor->id,
 				sensor->iodev, sensor->inter, &sensor->raw_value);
+		else if (sensor->type == SENSOR_POWER)
+			gkrellm_sys_sensors_get_power(sensor->path, sensor->id,
+				sensor->iodev, sensor->inter, &sensor->raw_value);
 		if (sensor->raw_value != tmp)
 			{
 			sensor->changed = TRUE;

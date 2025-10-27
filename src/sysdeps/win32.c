@@ -494,6 +494,13 @@ gkrellm_sys_sensors_get_temperature(gchar *device_name, gint id,
 	}
 
 gboolean
+gkrellm_sys_sensors_get_power(gchar *path, gint id,
+			gint iodev, gint inter, gfloat *power)
+	{
+	return FALSE;
+	}
+
+gboolean
 gkrellm_sys_sensors_init(void)
 	{
 	gboolean init_ok = FALSE;

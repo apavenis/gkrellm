@@ -77,6 +77,7 @@
 #define SENSOR_TEMPERATURE  0
 #define SENSOR_FAN          1
 #define SENSOR_VOLTAGE      2
+#define SENSOR_POWER        3
 
 #define	SENSOR_GROUP_MAINBOARD	0
 #define	SENSOR_GROUP_DISK		1

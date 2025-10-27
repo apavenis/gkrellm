@@ -1245,7 +1245,7 @@ cb_show_panel_labels(GtkWidget *button, gpointer data)
 		}
 
 	if (rebuild_temps || rebuild_fans)
-		gkrellm_sensors_rebuild(rebuild_temps, rebuild_fans, FALSE);
+		gkrellm_sensors_rebuild(rebuild_temps, rebuild_fans, FALSE, FALSE);
 	}
 
 static void
@@ -1317,7 +1317,7 @@ cb_enable(GtkWidget *button, gpointer data)
 		++cpu_index;
 		}
 	if (rebuild_temps || rebuild_fans)
-		gkrellm_sensors_rebuild(rebuild_temps, rebuild_fans, FALSE);
+		gkrellm_sensors_rebuild(rebuild_temps, rebuild_fans, FALSE, FALSE);
 	if (any_cpu_enabled)
 		gkrellm_spacers_show(mon_cpu);
 	else
@@ -1568,4 +1568,3 @@ gkrellm_init_cpu_monitor(void)
 		}
 	return NULL;
 	}
-
