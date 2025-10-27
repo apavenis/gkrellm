@@ -340,6 +340,8 @@ typedef gboolean (*GkrellmSensorsGetFanFunc)(gchar *name, gint id,
 				gint iodev, gint inter, gfloat *f);
 typedef gboolean (*GkrellmSensorsGetVoltFunc)(gchar *name, gint id,
 				gint iodev, gint inter, gfloat *v);
+typedef gboolean (*GkrellmSensorsGetPowerFunc)(gchar *name, gint id,
+				gint iodev, gint inter, gfloat *p);
 typedef void (*GkrellmSensorsSysdepOptionFunc)(gboolean value);
 
 gboolean gkrellm_sys_sensors_init(void);
@@ -349,10 +351,13 @@ gboolean gkrellm_sys_sensors_get_fan(gchar *name, gint id,
 			gint iodev, gint inter, gfloat *f);
 gboolean gkrellm_sys_sensors_get_voltage(gchar *name, gint id,
 			gint iodev, gint inter, gfloat *v);
+gboolean gkrellm_sys_sensors_get_power(gchar *name, gint id,
+			gint iodev, gint inter, gfloat *p);
 
 void	gkrellm_sensors_client_divert(GkrellmSensorsGetTempFunc get_temp_func,
 				GkrellmSensorsGetFanFunc get_fan_func,
-				GkrellmSensorsGetVoltFunc get_volt_func);
+				GkrellmSensorsGetVoltFunc get_volt_func,
+				GkrellmSensorsGetPowerFunc get_power_func);
 gpointer gkrellm_sensors_add_sensor(gint type, gchar *sensor_path,
 			gchar *id_name,
         	gint id, gint iodev, gint inter,

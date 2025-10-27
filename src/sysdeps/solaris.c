@@ -893,6 +893,13 @@ gkrellm_sys_uptime_init(void) {
 /* (nonfunctional) */
 
 gboolean
+gkrellm_sys_sensors_get_power(gchar *path, gint id,
+		gint iodev, gint interface, gfloat *power)
+{
+	return FALSE;
+}
+
+gboolean
 gkrellm_sys_sensors_init(void)
 {
     return FALSE;

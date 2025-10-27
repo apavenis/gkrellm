@@ -1202,6 +1202,26 @@ get_voltage(gchar *path, gint id, gint iodev, gint inter, gfloat *value)
 	return FALSE;
 	}
 
+static gboolean
+get_power(gchar *path, gint id, gint iodev, gint inter, gfloat *value)
+	{
+	GList	*list;
+	Sensor	*s;
+
+	for (list = sensors_list; list; list = list->next)
+		{
+		s = (Sensor *) list->data;
+		if (   s->type == SENSOR_POWER && !strcmp(s->basename, path)
+			&& s->id == id && s->iodev == iodev && s->inter == inter
+		   )
+			{
+			*value = s->raw_value;
+			return TRUE;
+			}
+		}
+	return FALSE;
+	}
+
 static void
 client_sys_sensors_init(void)
 	{
@@ -1212,7 +1232,7 @@ client_sys_sensors_init(void)
 	if (!sensors_list)
 		return;
 
-	gkrellm_sensors_client_divert(get_temperature, get_fan, get_voltage);
+	gkrellm_sensors_client_divert(get_temperature, get_fan, get_voltage, get_power);
 	for (list = sensors_list; list; list = list->next)
 		{
 		s = (Sensor *) list->data;

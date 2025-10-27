@@ -373,6 +373,13 @@ gkrellm_sys_sensors_get_voltage(gchar *path, gint id,
    return FALSE;
 }
 
+gboolean
+gkrellm_sys_sensors_get_power(gchar *path, gint id,
+		gint iodev, gint interface, gfloat *power)
+{
+	return FALSE;
+}
+
 /*
  *
  * At the moment, only two chips are supported: lm78 and alike (see

@@ -2175,6 +2175,7 @@ gkrellm_sys_uptime_init(void)
 #define WINDFARM_INTERFACE			8
 #define	SYS_THERMAL_INTERFACE		9
 #define	NVIDIA_SMI_INTERFACE		10
+#define	SYS_HWMON_POWER_INTERFACE	11
 
 #define IBM_ACPI_FAN_FILE	"/proc/acpi/ibm/fan"
 #define IBM_ACPI_THERMAL	"/proc/acpi/ibm/thermal"
@@ -2377,6 +2378,14 @@ libsensors_init(void)
 				type = SENSOR_TEMPERATURE;
 				feature = sensors_get_subfeature(name,
 						main_feature, SENSORS_SUBFEATURE_TEMP_INPUT);
+				break;
+			  case SENSORS_FEATURE_POWER:
+				type = SENSOR_POWER;
+				feature = sensors_get_subfeature(name,
+						main_feature, SENSORS_SUBFEATURE_POWER_INPUT);
+				if (!feature)
+					feature = sensors_get_subfeature(name,
+							main_feature, SENSORS_SUBFEATURE_POWER_AVERAGE);
 				break;
 			  default:
 				if (_GK.debug_level & DEBUG_SENSORS)
@@ -3199,6 +3208,47 @@ gkrellm_sys_sensors_get_voltage(gchar *sensor_path, gint id,
 	return TRUE;
 	}
 
+gboolean
+gkrellm_sys_sensors_get_power(gchar *path, gint id,
+		gint iodev, gint interface, gfloat *power)
+	{
+	FILE	*f;
+	gchar	*s, buf[128];
+
+	if (!power || !path || interface == NVIDIA_SETTINGS_INTERFACE)
+		return FALSE;
+
+	if (interface == LIBSENSORS_INTERFACE)
+		{
+#ifdef HAVE_LIBSENSORS
+		if (!libsensors_get_value(path, id, iodev, power))
+			return FALSE;
+#else
+		return FALSE;
+#endif
+		}
+	else if (interface == THERMAL_INTERFACE)
+		{
+		/* Thermal interface typically doesn't have power sensors */
+		return FALSE;
+		}
+	else if (interface == SYS_HWMON_POWER_INTERFACE)
+		{
+		if ((f = fopen(path, "r")) == NULL)
+			return FALSE;
+		s = fgets(buf, sizeof(buf), f);
+		fclose(f);
+		if (!s)
+			return FALSE;
+		if (sscanf(buf, "%f", power) < 1)
+			return FALSE;
+		*power /= 1000000.0;  /* Convert from microwatts to watts */
+		return TRUE;
+		}
+
+	return TRUE;
+	}
+
 static void
 get_volt_default(gchar *chip_name, VoltDefault **vdf, gint *vdfsize)
 	{
@@ -3541,6 +3591,48 @@ sensors_nvclock_init(gboolean enable)
 		}
 	}
 
+static void
+init_sysfs_power_sensors(void)
+	{
+	GDir		*dir, *hwmon_dir;
+	const gchar	*name, *power_file;
+	gchar		*hwmon_path, *power_file_path;
+	gchar		id_name[128];
+	gint		id = 0;
+
+	if ((dir = g_dir_open(SYSFS_HWMON_DIR, 0, NULL)) != NULL)
+		{
+		while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
+			{
+			hwmon_path = g_build_filename(SYSFS_HWMON_DIR, name, NULL);
+			if ((hwmon_dir = g_dir_open(hwmon_path, 0, NULL)) != NULL)
+				{
+				while ((power_file = g_dir_read_name(hwmon_dir)) != NULL)
+					{
+					if (   (!strncmp(power_file, "power", 5) && strstr(power_file, "_input"))
+					    || (!strncmp(power_file, "power", 5) && strstr(power_file, "_average"))
+					   )
+						{
+						power_file_path = g_build_filename(hwmon_path, power_file, NULL);
+						if (g_file_test(power_file_path, G_FILE_TEST_IS_REGULAR))
+							{
+							snprintf(id_name, sizeof(id_name), "%s/%s", name, power_file);
+							gkrellm_sensors_add_sensor(SENSOR_POWER,
+										power_file_path, id_name,
+										id, 0, SYS_HWMON_POWER_INTERFACE,
+										1.0, 0.0, NULL, (gchar *)power_file);
+							}
+						g_free(power_file_path);
+						}
+					}
+				g_dir_close(hwmon_dir);
+				}
+			g_free(hwmon_path);
+			}
+		g_dir_close(dir);
+		}
+	}
+
   /* Remove embedded "-i2c-" or "-isa-" from /proc lm_sensors chip names so
   |  there can be a chance for config name /proc -> /sysfs compatibility.
   |  /proc was used in older 2.4 kerneles.
@@ -3647,6 +3739,9 @@ gkrellm_sys_sensors_init(void)
 			}
 		g_dir_close(dir);
 		}
+
+	/* Power sensors from /sys/class/hwmon */
+	init_sysfs_power_sensors();
 
 	/* Do initial daemon reads to get sensors loaded into sensors.c
 	*/

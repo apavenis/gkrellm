@@ -2,6 +2,8 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+- Add support for power sensors on Linux: power sensors can now be read from
+  sysfs or libsensors
 - Fix build on GLib < 2.68
 - Do not install systemd service file in macOS, *BSD and Solaris install targets
 - Fix `make install` building some but not all files. The install targets should
