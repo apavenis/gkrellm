@@ -1319,6 +1319,8 @@ static void service_update_status(DWORD newState)
 	SetServiceStatus(service_status_handle, &service_status);
 }
 
+void WINAPI service_control_handler(DWORD controlCode);
+
 void WINAPI service_control_handler(DWORD controlCode)
 	{
 	switch (controlCode)
@@ -1333,6 +1335,8 @@ void WINAPI service_control_handler(DWORD controlCode)
 			break;
 		}
 	}
+
+void WINAPI service_main(DWORD argc, WCHAR* argv[]);
 
 void WINAPI service_main(DWORD argc, WCHAR* argv[])
 	{
@@ -1392,7 +1396,7 @@ void WINAPI service_main(DWORD argc, WCHAR* argv[])
 		}
 	}
 
-void service_run(void)
+static void service_run(void)
 	{
 	SERVICE_TABLE_ENTRYW service_table[] =
 		{ {service_name, service_main}, { 0, 0 } };
