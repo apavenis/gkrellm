@@ -27,27 +27,27 @@ jobs:
       matrix:
         include:
           - name: alpine-openssl
-            container: gkrellm-alpine:3.21
+            container: gkrellm-alpine:3.22
             build_args: without-gnutls=1 all
             install_args: install
 
           - name: alpine-gnutls
-            container: gkrellm-alpine:3.21
+            container: gkrellm-alpine:3.22
             build_args: without-ssl=1 all
             install_args: install
 
           - name: debian-openssl
-            container: gkrellm-debian:bookworm
+            container: gkrellm-debian:trixie
             build_args: without-gnutls=1 all
             install_args: install
 
           - name: debian-gnutls
-            container: gkrellm-debian:bookworm
+            container: gkrellm-debian:trixie
             build_args: without-ssl=1 all
             install_args: install
 
           - name: debian-nossl
-            container: gkrellm-debian:bookworm
+            container: gkrellm-debian:trixie
             build_args: without-ssl=1 without-gnutls=1 all
             install_args: install
 
