@@ -29,10 +29,12 @@ jobs:
           - name: alpine-openssl
             container: gkrellm-alpine:3.21
             build_args: without-gnutls=1 all
+            install_args: install
 
           - name: alpine-gnutls
             container: gkrellm-alpine:3.21
             build_args: without-ssl=1 all
+            install_args: install
 
           - name: debian-openssl
             container: gkrellm-debian:bookworm
@@ -42,10 +44,12 @@ jobs:
           - name: debian-gnutls
             container: gkrellm-debian:bookworm
             build_args: without-ssl=1 all
+            install_args: install
 
           - name: debian-nossl
             container: gkrellm-debian:bookworm
             build_args: without-ssl=1 without-gnutls=1 all
+            install_args: install
 
           - name: windows
             container: gkrellm-mxe:latest
@@ -66,12 +70,4 @@ jobs:
         run: make -j$(nproc) ${{ matrix.build_args }}
 
       - name: Install
-        if: ${{ matrix.install_args }}
         run: make ${{ matrix.install_args }}
-
-      - name: Upload Installation
-        if: ${{ matrix.install_args }}
-        uses: christopherhx/gitea-upload-artifact@v4
-        with:
-          name: gkrellm-${{ matrix.name }}
-          path: /tmp/dist
