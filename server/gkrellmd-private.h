@@ -34,7 +34,9 @@
 #ifndef GKRELLM_PRIVATE_H
 #define GKRELLM_PRIVATE_H
 
+#ifdef HAVE_CONFIGURE_H
 #include "configure.h"
+#endif
 
 #include "../src/gkrellm-sysdeps.h"
 

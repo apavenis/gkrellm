@@ -34,7 +34,9 @@
 #ifndef GKRELLM_PRIVATE_H
 #define GKRELLM_PRIVATE_H
 
+#ifdef HAVE_CONFIGURE_H
 #include "configure.h"
+#endif
 
   /* Debugs for debug_level	*/
 #define DEBUG_SYSDEP		0x1
