@@ -1,5 +1,7 @@
-# SPDX-FileCopyrightText: 2024 Stefan Gehn
-# SPDX-License-Identifier: GPL-3.0
+# SPDX-FileCopyrightText: 2024-2025 Stefan Gehn <stefan+gkrellm@srcbox.net>
+#
+# SPDX-License-Identifier: CC0-1.0
+
 name: CI
 
 on:
