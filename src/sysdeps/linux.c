@@ -49,6 +49,30 @@ static gboolean		need_locale_fix,
 static gchar		locale_decimal_point;
 
 
+//! Rewind file @p f or log a warning (once) and close @p f on error
+//! This is a workaround for broken seeking in sysfs/procfs files on certain Linux 6.x kernels.
+//! See #78 at https://git.srcbox.net/gkrellm/gkrellm/issues/78
+static void gk_linux_rewind_or_close(const char *filename, FILE **f, gboolean *had_error)
+	{
+	if (fseek(*f, 0, SEEK_SET) == 0)
+		{
+		clearerr(*f);
+		return;
+		}
+
+	// warn at most once
+	if (!*had_error)
+		{
+		*had_error = TRUE;
+		const int err = errno;
+		g_warning("Could not rewind open file \"%s\": %s (%d)\n", filename, strerror(err), err);
+		}
+
+	fclose(*f);
+	*f = NULL;
+	}
+
+
 void
 gkrellm_sys_main_init(void)
 	{
@@ -819,7 +843,8 @@ gkrellm_sys_net_check_routes(void)
 				net->cur_up = TRUE;
 				}
 			}
-		rewind(f);
+		static gboolean route_rewind_had_error = FALSE;
+		gk_linux_rewind_or_close(PROC_NET_ROUTE_FILE, &f, &route_rewind_had_error);
 		}
 
 	if (f6 || (f6 = fopen(PROC_NET_IPV6ROUTE_FILE, "r")) != NULL)
@@ -855,7 +880,8 @@ gkrellm_sys_net_check_routes(void)
 				net->cur_up = TRUE;
 				}
 			}
-		rewind(f6);
+		static gboolean route6_rewind_had_error = FALSE;
+		gk_linux_rewind_or_close(PROC_NET_IPV6ROUTE_FILE, &f6, &route6_rewind_had_error);
 		}
 
 	for (list = net_routed_list; list; list = list->next)
@@ -949,7 +975,9 @@ gkrellm_sys_net_read_data(void)
 			}
 		gkrellm_net_assign_data(name, rx, tx);
 		}
-	rewind(f);
+
+	static gboolean net_dev_rewind_had_error = FALSE;
+	gk_linux_rewind_or_close(PROC_NET_DEV_FILE, &f, &net_dev_rewind_had_error);
 	}
 
 gboolean
