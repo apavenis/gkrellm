@@ -2,6 +2,8 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+- Add Meson build rules covering FreeBSD, Linux, macOS as well as Windows so
+  far. They are meant to replace the Make build rules in a future release.
 - Add support for power sensors on Linux: power sensors can now be read from
   sysfs or libsensors
 - Fix build on GLib < 2.68

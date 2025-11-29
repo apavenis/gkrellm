@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2025 Stefan Gehn <stefan+gkrellm@srcbox.net>
+# SPDX-License-Identifier: CC0-1.0
+
+option(
+  'build-client',
+  type: 'boolean',
+  value: true,
+  description: 'build gkrellm client/gui application.',
+)
+
+option(
+  'build-server',
+  type: 'boolean',
+  value: true,
+  description: 'build gkrellmd server application.',
+)
+
+option(
+  'lmsensors',
+  type: 'feature',
+  value: 'auto',
+  description: 'enable lmsensors-based sensor support (Linux only).',
+)
+
+option(
+  'nls',
+  type: 'feature',
+  value: 'auto',
+  description: 'enable i18n support via gettext.',
+)
+
+option(
+  'ntlm',
+  type: 'feature',
+  value: 'auto',
+  description: 'enable IMAP/POP3 NTLM authentication support.',
+)
+
+option(
+  'ssl',
+  type: 'feature',
+  value: 'auto',
+  description: 'enable IMAP/POP3 SSL connection support.',
+)
+
+option(
+  'ssl-backend',
+  type: 'combo',
+  choices: ['openssl', 'gnutls'],
+  value: 'openssl',
+  description: 'library to use for IMAP/POP3 SSL connection support.',
+)
+
+option(
+  'systemd',
+  type: 'feature',
+  value: 'auto',
+  description: 'enable gkrellmd systemd service file (Linux only).',
+)
+option(
+  'systemd-unit-dir',
+  type: 'string',
+  value: 'lib/systemd/system',
+  description: 'path to install gkrellmd systemd service file to.',
+)
+
+option(
+  'x11',
+  type: 'feature',
+  value: 'auto',
+  description: 'enable use of X11 (Unix only).',
+)

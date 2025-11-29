@@ -70,8 +70,44 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Build
+      - name: Make Build
         run: make -j$(nproc) ${{ matrix.build_args }}
 
-      - name: Install
+      - name: Make Install
         run: make ${{ matrix.install_args }}
+
+  build_meson:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: alpine
+            container: gkrellm-alpine:3.22
+
+          - name: debian
+            container: gkrellm-debian:trixie
+
+          - name: windows
+            container: gkrellm-mxe:latest
+            meson_setup_args: "--cross-file=/mxe/usr/x86_64-w64-mingw32.shared/share/meson/mxe-crossfile.meson"
+
+    runs-on: ubuntu-latest
+    container: git.srcbox.net/stefan/${{ matrix.container }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Meson Setup
+        run: |
+          meson setup \
+          --buildtype debug \
+          --fatal-meson-warnings \
+          --prefix="${HOME}/gkrellm-installed" \
+          ${{ matrix.meson_setup_args }} \
+          _build
+
+      - name: Meson Compile
+        run: meson compile -C _build
+
+      - name: Meson Install
+        run: meson install -C _build
