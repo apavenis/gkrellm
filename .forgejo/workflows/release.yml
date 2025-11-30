@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2025 Stefan Gehn <stefan+gkrellm@srcbox.net>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "gkrellm-*"
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    container: git.srcbox.net/stefan/gkrellm-debian:trixie
+    steps:
+      - name: Split branch name
+        id: split_ref_name
+        run: echo "version=${FORGEJO_REF_NAME##gkrellm-}" >> $GITHUB_OUTPUT
+
+      - name: Checkout
+        uses: https://data.forgejo.org/actions/checkout@v6
+
+      - name: Meson Setup
+        run: meson setup --buildtype release --fatal-meson-warnings build
+
+      - name: Meson Dist
+        run: meson dist --formats bztar -C build
+
+      - name: Publish Release
+        uses: https://data.forgejo.org/actions/forgejo-release@v2.7.3
+        with:
+          direction: upload
+          hide-archive-link: true
+          release-dir: build/meson-dist
+          title: ${{ steps.split_ref_name.outputs.version }}
