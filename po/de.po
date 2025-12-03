@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: GKrellM 2.3.11\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-03 20:03+0100\n"
-"PO-Revision-Date: 2024-12-27 12:50+0100\n"
+"PO-Revision-Date: 2025-12-03 21:09+0100\n"
 "Last-Translator: Stefan Gehn <stefan+gkrellm@srcbox.net>\n"
 "Language-Team: none <none>\n"
 "Language: de\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Poedit 3.8\n"
 
 #: src/alerts.c:1167
 msgid "GKrellM Set Alerts"
@@ -2682,9 +2682,8 @@ msgid "Sensor Fan RPM Limits"
 msgstr "Sensor-Lüfterdrehzahlgrenze"
 
 #: src/sensors.c:1860
-#, fuzzy
 msgid "Sensor Power Limits"
-msgstr "Sensor-Spannungsgrenze"
+msgstr "Sensor-Leistungsgrenze"
 
 #. box = gkrellm_gtk_framed_vbox(vbox, _("Temperatures"), 4, FALSE, 0, 2);
 #: src/sensors.c:2196 src/sensors.c:2981
