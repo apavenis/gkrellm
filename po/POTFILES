@@ -39,8 +39,6 @@ src/sysdeps/win32.c
 src/sysdeps/win32-sensors.c
 src/uptime.c
 src/utils.c
-src/win32-libgkrellm.c
-src/win32-plugin.c
 src/winops-gtk-mac.c
 src/winops-win32.c
 src/winops-x11.c
