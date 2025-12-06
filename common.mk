@@ -27,7 +27,6 @@ ifeq ($(PREFIX),)
 	PREFIX = /usr/local
 endif
 
-BINMODE ?= 755
 BINEXT ?=
 
 # Installation path for gkrellm binary
@@ -36,15 +35,10 @@ INSTALLDIR ?= $(PREFIX)/bin
 # Installation path for gkrellmd binary
 SINSTALLDIR ?= $(PREFIX)/bin
 
-INSTALLDIRMODE ?= 755
-
 # Installation path for gkrellm2 include dir and include files
 INCLUDEDIR ?= $(PREFIX)/include
-INCLUDEMODE ?= 644
-INCLUDEDIRMODE ?= 755
 
 LIBDIR ?= $(PREFIX)/lib
-LIBDIRMODE ?= 755
 
 LOCALEDIR ?= $(PREFIX)/share/locale
 
@@ -61,11 +55,11 @@ SMANSECTION ?= 1
 # Installation path for gkrellmd manual
 SMANDIR ?= $(PREFIX)/share/man/man$(SMANSECTION)
 
-MANMODE ?= 644
-MANDIRMODE ?= 755
-
 INSTALL ?= install
+INSTALL_DATA ?= $(INSTALL) -m 644
+INSTALL_DIRECTORY ?= $(INSTALL) -d
 INSTALL_PROGRAM ?= $(INSTALL)
+
 LINK_FLAGS ?= -Wl,-E
 
 SHARED_PATH = ../shared

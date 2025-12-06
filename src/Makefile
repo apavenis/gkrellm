@@ -137,42 +137,42 @@ install-strip:
 	$(MAKE) INSTALL_PROGRAM='$(INSTALL_PROGRAM) -s' install
 
 install_bin:
-	$(INSTALL) -d -m $(INSTALLDIRMODE) $(DESTDIR)$(INSTALLDIR)
-	$(INSTALL_PROGRAM) -m $(BINMODE) $(PACKAGE)$(BINEXT) $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)$(BINEXT)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(INSTALLDIR)
+	$(INSTALL_PROGRAM) $(PACKAGE)$(BINEXT) $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)$(BINEXT)
 
 uninstall_bin:
 	$(RM) $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)$(BINEXT)
 
 install_inc:
-	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
-	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLM_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm2/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
+	$(INSTALL_DATA) $(GKRELLM_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm2/
 
 # FIXME: may remove too many files, overlaps with uninstall_inc from server
 uninstall_inc:
 	$(RM) -r $(DESTDIR)$(INCLUDEDIR)/gkrellm2
 
 install_man:
-	$(INSTALL) -d -m $(MANDIRMODE) $(DESTDIR)$(MANDIR)
-	$(INSTALL) -c -m $(MANMODE) ../data/gkrellm.1 $(DESTDIR)$(MANDIR)/$(PACKAGE).$(MANSECTION)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(MANDIR)
+	$(INSTALL_DATA) ../data/gkrellm.1 $(DESTDIR)$(MANDIR)/$(PACKAGE).$(MANSECTION)
 
 uninstall_man:
 	$(RM) $(DESTDIR)$(MANDIR)/$(PACKAGE).$(MANSECTION)
 
 install-data:
-	$(INSTALL) -d -m 755 $(DESTDIR)$(MENUDIR)
-	$(INSTALL) -c -m 644 ../data/gkrellm.desktop $(DESTDIR)$(MENUDIR)/
-	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/16x16/apps
-	$(INSTALL) -c -m 644 ../data/icons/16/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/16x16/apps/
-	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/24x24/apps
-	$(INSTALL) -c -m 644 ../data/icons/24/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/24x24/apps/
-	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/32x32/apps
-	$(INSTALL) -c -m 644 ../data/icons/32/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/32x32/apps/
-	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/48x48/apps
-	$(INSTALL) -c -m 644 ../data/icons/48/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/48x48/apps/
-	$(INSTALL) -d -m 755 $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps
-	$(INSTALL) -c -m 644 ../data/icons/64/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps/
-	$(INSTALL) -d -m 755 $(DESTDIR)$(METAINFODIR)
-	$(INSTALL) -c -m 644 ../data/net.srcbox.gkrellm.GKrellM.metainfo.xml $(DESTDIR)$(METAINFODIR)/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(MENUDIR)
+	$(INSTALL_DATA) ../data/gkrellm.desktop $(DESTDIR)$(MENUDIR)/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(ICONDIR)/hicolor/16x16/apps
+	$(INSTALL_DATA) ../data/icons/16/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/16x16/apps/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(ICONDIR)/hicolor/24x24/apps
+	$(INSTALL_DATA) ../data/icons/24/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/24x24/apps/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(ICONDIR)/hicolor/32x32/apps
+	$(INSTALL_DATA) ../data/icons/32/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/32x32/apps/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(ICONDIR)/hicolor/48x48/apps
+	$(INSTALL_DATA) ../data/icons/48/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/48x48/apps/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps
+	$(INSTALL_DATA) ../data/icons/64/gkrellm.png $(DESTDIR)$(ICONDIR)/hicolor/64x64/apps/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(METAINFODIR)
+	$(INSTALL_DATA) ../data/net.srcbox.gkrellm.GKrellM.metainfo.xml $(DESTDIR)$(METAINFODIR)/
 
 uninstall-data:
 	$(RM) $(DESTDIR)$(MENUDIR)/gkrellm.desktop
@@ -184,8 +184,8 @@ uninstall-data:
 	$(RM) $(DESTDIR)$(METAINFODIR)/net.srcbox.gkrellm.GKrellM.metainfo.xml
 
 install_pkgconfig:
-	$(INSTALL) -d $(DESTDIR)$(PKGCONFIGDIR)
-	$(INSTALL) -m $(INCLUDEMODE) -c gkrellm.pc $(DESTDIR)$(PKGCONFIGDIR)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(PKGCONFIGDIR)
+	$(INSTALL_DATA) gkrellm.pc $(DESTDIR)$(PKGCONFIGDIR)/
 
 uninstall_pkgconfig:
 	$(RM) $(DESTDIR)$(PKGCONFIGDIR)/gkrellm.pc
@@ -215,8 +215,8 @@ install_solaris:
 
 install_windows:
 	$(MAKE) BINEXT=.exe install_bin install_inc install_pkgconfig
-	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
-	$(INSTALL) -c -m $(BINMODE) libgkrellm.dll.a $(DESTDIR)$(LIBDIR)/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(LIBDIR)
+	$(INSTALL_DATA) libgkrellm.dll.a $(DESTDIR)$(LIBDIR)/
 
 uninstall_windows:
 	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc uninstall_pkgconfig

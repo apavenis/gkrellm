@@ -5,13 +5,8 @@ VPATH = $(SHARED_PATH)
 PACKAGE_D ?= gkrellmd
 
 CFGDIR ?= $(PREFIX)/etc
-CFGDIRMODE ?= 755
-CFGMODE ?= 644
-
 SERVICE_DIR ?= $(PREFIX)/lib/systemd/system
-SERVICE_DIR_MODE ?= 755
 SERVICE_FILE = $(PACKAGE_D).service
-SERVICE_FILE_MODE ?= 644
 
 EXTRAOBJS =
 
@@ -112,15 +107,15 @@ $(SERVICE_FILE): ../data/gkrellmd.service.in
 	sed -e 's#@SINSTALLDIR@#$(SINSTALLDIR)#g' ../data/gkrellmd.service.in > $@
 
 install-service:
-	$(INSTALL) -d -m $(SERVICE_DIR_MODE) $(DESTDIR)$(SERVICE_DIR)
-	$(INSTALL) -c -m $(SERVICE_FILE_MODE) $(SERVICE_FILE) $(DESTDIR)$(SERVICE_DIR)/$(SERVICE_FILE)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(SERVICE_DIR)
+	$(INSTALL_DATA) $(SERVICE_FILE) $(DESTDIR)$(SERVICE_DIR)/
 
 uninstall-service:
 	$(RM) -f $(DESTDIR)$(SERVICE_DIR)/$(SERVICE_FILE)
 
 install_pkgconfig:
-	$(INSTALL) -d $(DESTDIR)$(PKGCONFIGDIR)
-	$(INSTALL) -m $(INCLUDEMODE) -c gkrellmd.pc $(DESTDIR)$(PKGCONFIGDIR)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(PKGCONFIGDIR)
+	$(INSTALL_DATA) gkrellmd.pc $(DESTDIR)$(PKGCONFIGDIR)/
 
 uninstall_pkgconfig:
 	$(RM) $(DESTDIR)$(PKGCONFIGDIR)/gkrellmd.pc
@@ -131,30 +126,30 @@ install-strip:
 	$(MAKE) INSTALL_PROGRAM='$(INSTALL_PROGRAM) -s' install
 
 install_bin:
-	$(INSTALL) -d -m $(INSTALLDIRMODE) $(DESTDIR)$(SINSTALLDIR)
-	$(INSTALL_PROGRAM) -m $(BINMODE) $(PACKAGE_D)$(BINEXT) $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(SINSTALLDIR)
+	$(INSTALL_PROGRAM) $(PACKAGE_D)$(BINEXT) $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
 
 uninstall_bin:
 	$(RM) $(DESTDIR)$(SINSTALLDIR)/$(PACKAGE_D)$(BINEXT)
 
 install_inc:
-	$(INSTALL) -d -m $(INCLUDEDIRMODE) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
-	$(INSTALL) -c -m $(INCLUDEMODE) $(GKRELLMD_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
+	$(INSTALL_DATA) $(GKRELLMD_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm2/
 
 # FIXME: may remove too many files, overlaps with uninstall_inc from client
 uninstall_inc:
 	$(RM) -r $(DESTDIR)$(INCLUDEDIR)/gkrellm2
 
 install_man:
-	$(INSTALL) -d -m $(MANDIRMODE) $(DESTDIR)$(SMANDIR)
-	$(INSTALL) -c -m $(MANMODE) ../data/gkrellmd.1 $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(SMANDIR)
+	$(INSTALL_DATA) ../data/gkrellmd.1 $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)
 
 uninstall_man:
 	$(RM) $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)
 
 install_cfg:
-	$(INSTALL) -d -m $(CFGDIRMODE) $(DESTDIR)$(CFGDIR)
-	$(INSTALL) -c -m $(CFGMODE) ../data/gkrellmd.conf $(DESTDIR)$(CFGDIR)/gkrellmd.conf
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(CFGDIR)
+	$(INSTALL_DATA) ../data/gkrellmd.conf $(DESTDIR)$(CFGDIR)/
 
 uninstall_cfg:
 	$(RM) $(DESTDIR)$(CFGDIR)/gkrellmd.conf
@@ -187,8 +182,8 @@ install_solaris:
 
 install_windows:
 	$(MAKE) BINEXT=.exe install_bin install_inc install_cfg install_pkgconfig
-	$(INSTALL) -d -m $(LIBDIRMODE) $(DESTDIR)$(LIBDIR)
-	$(INSTALL) -c -m $(BINMODE) libgkrellmd.dll.a $(DESTDIR)$(LIBDIR)
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(LIBDIR)
+	$(INSTALL_DATA) libgkrellmd.dll.a $(DESTDIR)$(LIBDIR)/
 
 uninstall_windows:
 	$(MAKE) BINEXT=.exe uninstall_bin uninstall_inc uninstall_cfg uninstall_pkgconfig
