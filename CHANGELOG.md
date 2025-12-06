@@ -17,6 +17,12 @@
   (i.e. binaries as well as generated configuration files) anymore. This also
   updates the INSTALL file regarding use of make variables for adjusting
   install locations.
+- `make install` now uses the command in `INSTALL_DATA` to install data files,
+  `INSTALL_PROGRAM` to install executables and `INSTALL_DIRECTORY` to create
+  installation directories. The `install-strip` target now appends the `-s`
+  argument to `INSTALL_PROGRAM` to strip executables during installation and
+  does not use `STRIP` as a variable anymore because that may conflict with
+  cross-compile setups.
 - Remove non-working make target for static builds of gkrellm and gkrellmd,
   on Linux glibc requires dynamic linking for a long time.
 - Apply patches from FreeBSD gkrellm2 port & clean up freebsd make targets
