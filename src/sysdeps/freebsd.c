@@ -1067,6 +1067,13 @@ gkrellm_sys_sensors_get_voltage(gchar *path, gint id,
 	return FALSE;
 	}
 
+gboolean
+gkrellm_sys_sensors_get_power(gchar *path, gint id,
+		gint iodev, gint interface, gfloat *power)
+	{
+	return FALSE;
+	}
+
 struct freebsd_sensor {
 	gint type;
 	gchar *id_name;
