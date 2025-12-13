@@ -1,7 +1,7 @@
 /* GKrellM
 |  Copyright (C) 1999-2021 Bill Wilson
 |
-|  Author:  Bill Wilson    billw@gkrellm.net
+|  Author:  Bill Wilson
 |  Latest versions might be found at:  https://gkrellm.srcbox.net
 |
 |
@@ -2385,7 +2385,7 @@ gk_show_about_dialog()
 		"Anthony Mallet <anthony.mallet@useless-ficus.net>",
 		"Ben Hines <bhines@alumni.ucsd.edu>",
 		"Bill Nalen <bill@nalens.com>",
-		"Bill Wilson <billw@gkrellm.net>",
+		"Bill Wilson",
 		"Daisuke Yabuki <dxy@acm.org>",
 		"Felix Janda <felix.janda@posteo.de>",
 		"Hajimu UMEMOTO <ume@mahoroba.org>",

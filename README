@@ -1,8 +1,8 @@
 GKrellM - GNU (or Gtk) Krell Monitors (or Meters)
 =======================================================================
 
-Author:	Bill Wilson
-Email:  billw--at--gkrellm.net
+Author: Bill Wilson
+Maintainer: Stefan Gehn <stefan+gkrellm@srcbox.net>
 Homepage: https://gkrellm.srcbox.net
 
 Copyright (c) 1999-2021 by Bill Wilson.  This program is free software

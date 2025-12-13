@@ -2,7 +2,7 @@
 |  Copyright (C) 1999-2021 Bill Wilson
 |                2007-2024 Stefan Gehn
 |
-|  Authors:  Bill Wilson    billw@gkrellm.net
+|  Authors:  Bill Wilson
 |            Stefan Gehn    stefan+gkrellm@srcbox.net
 |  Latest versions might be found at:  https://gkrellm.srcbox.net
 |

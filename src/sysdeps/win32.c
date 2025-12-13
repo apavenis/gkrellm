@@ -3,7 +3,7 @@
 |                2002      Bill Nalen
 |                2007-2024 Stefan Gehn
 |
-|  Authors:  Bill Wilson    billw@gkrellm.net
+|  Authors:  Bill Wilson
 |            Bill Nalen     bill@nalens.com
 |            Stefan Gehn    stefan+gkrellm@srcbox.net
 |  Latest versions might be found at:  https://gkrellm.srcbox.net
