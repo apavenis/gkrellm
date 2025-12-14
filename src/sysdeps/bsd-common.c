@@ -87,8 +87,8 @@ gkrellm_sys_net_read_data(void)
 
 
 static int	mib_net[] = { CTL_NET, PF_ROUTE, 0, 0, NET_RT_IFLIST, 0 };
-static char	*buf;
-static int	alloc;
+static char *net_iflist_buf;
+static size_t net_iflist_size;
 
 void
 gkrellm_sys_net_read_data(void)
@@ -101,21 +101,21 @@ gkrellm_sys_net_read_data(void)
 
 	if (sysctl(mib_net, 6, NULL, &needed, NULL, 0) < 0)
 		return;
-	if (alloc < needed)
+	if (net_iflist_size < needed)
 		{
-		if (buf != NULL)
-			free(buf);
-		buf = malloc(needed);
-		if (buf == NULL)
+		if (net_iflist_buf != NULL)
+			free(net_iflist_buf);
+		net_iflist_buf = malloc(needed);
+		if (net_iflist_buf == NULL)
 			return;
-		alloc = needed;
+		net_iflist_size = needed;
 		}
 
-	if (sysctl(mib_net, 6, buf, &needed, NULL, 0) < 0)
+	if (sysctl(mib_net, 6, net_iflist_buf, &needed, NULL, 0) < 0)
 		return;
-	lim = buf + needed;
+	lim = net_iflist_buf + needed;
 
-	next = buf;
+	next = net_iflist_buf;
 	while (next < lim)
 		{
 		ifm = (struct if_msghdr *)next;
