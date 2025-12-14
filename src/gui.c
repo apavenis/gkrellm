@@ -2494,7 +2494,6 @@ static const char *ui_items = "\
 <ui>\
   <popup accelerators=\"true\">\
     <menuitem name=\"Configuration\" action=\"gkrellm-configure\"/>\
-    <menuitem name=\"About\" action=\"gkrellm-about\"/>\
     <menu name=\"ThemeMenu\" action=\"theme-menu\">\
       <menuitem name=\"ReloadTheme\" action=\"theme-reload\"/>\
       <menuitem name=\"ThemeNext\" action=\"theme-next\"/>\
@@ -2505,6 +2504,7 @@ static const char *ui_items = "\
       <menuitem name=\"ScaleThemeDn\" action=\"theme-scale-down\"/>\
     </menu>\
     <separator/>\
+    <menuitem name=\"About\" action=\"gkrellm-about\"/>\
     <menuitem name=\"Quit\" action=\"gkrellm-quit\"/>\
   </popup>\
 </ui>\
