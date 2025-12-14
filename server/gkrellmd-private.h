@@ -55,12 +55,6 @@
 # include <netconfig.h>
 #endif
 
-#if defined(__APPLE__)
-# ifndef socklen_t
-#  define socklen_t int
-# endif
-#endif
-
 #ifndef	NI_WITHSCOPEID
 #define	NI_WITHSCOPEID	0
 #endif
