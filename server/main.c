@@ -1106,7 +1106,6 @@ gkrellmd_run(gint argc, gchar **argv)
 	fd_set				read_fds, test_fds;
 	struct timeval		tv;
 	GkrellmdClient		*client;
-	size_t				addr_len;
 	gint				fd, server_fd, client_fd, i;
 #if defined(WIN32)
 	gulong				nbytes;
@@ -1220,7 +1219,7 @@ gkrellmd_run(gint argc, gchar **argv)
 #endif
 		{
 		test_fds = read_fds;
-		addr_len = sizeof(client_addr.ss);
+		socklen_t addr_len = sizeof(client_addr.ss);
 		tv.tv_usec = interval;
 		tv.tv_sec = 0;
 
@@ -1258,9 +1257,7 @@ gkrellmd_run(gint argc, gchar **argv)
 			if (server_fd >= 0)
 				{
 				gkrellm_debug(DEBUG_SERVER, "Calling accept() for new client connection\n");
-				client_fd = accept(server_fd,
-						&client_addr.sa,
-						(socklen_t *) (void *)&addr_len);
+				client_fd = accept(server_fd, &client_addr.sa, &addr_len);
 				if (client_fd == -1)
 					{
 					g_warning("accept() failed: %s\n",
@@ -1270,8 +1267,7 @@ gkrellmd_run(gint argc, gchar **argv)
 					}
 				if (client_fd > max_fd)
 					max_fd = client_fd;
-				client = accept_client(client_fd,
-							&client_addr.sa, addr_len);
+				client = accept_client(client_fd, &client_addr.sa, addr_len);
 				if (!client)
 					{
 #if defined(WIN32)
