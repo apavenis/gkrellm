@@ -142,7 +142,7 @@ uninstall_inc:
 
 install_man:
 	$(INSTALL_DIRECTORY) $(DESTDIR)$(SMANDIR)
-	$(INSTALL_DATA) ../data/gkrellmd.1 $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)
+	$(INSTALL_DATA) ../docs/gkrellmd.1 $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)
 
 uninstall_man:
 	$(RM) $(DESTDIR)$(SMANDIR)/$(PACKAGE_D).$(SMANSECTION)

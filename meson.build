@@ -111,6 +111,7 @@ add_project_arguments(cc.get_supported_arguments(project_cflags_check), language
 add_project_link_arguments(project_link_args, language: 'c')
 
 subdir('data')
+subdir('docs')
 subdir('shared')
 
 if get_option('build-client')

@@ -3,8 +3,6 @@
 
 # gkrellm client data files
 if get_option('build-client') and (host_machine.system() != 'windows')
-  install_man('gkrellm.1')
-
   install_data(
     'gkrellm.desktop',
     install_dir: get_option('datadir') / 'applications',
@@ -31,10 +29,6 @@ if get_option('build-server')
     'gkrellmd.conf',
     install_dir: get_option('sysconfdir'),
   )
-
-  if host_machine.system() != 'windows'
-    install_man('gkrellmd.1')
-  endif
 
   systemd_opt = get_option('systemd').disable_auto_if(host_machine.system() != 'linux')
   if systemd_opt.allowed()
