@@ -2405,7 +2405,7 @@ gk_show_about_dialog()
 
 	static const gchar *copyright =
 		"Copyright \302\251 1999-2021 Bill Wilson\n"
-		"Copyright \302\251 2024 Stefan Gehn\n";
+		"Copyright \302\251 2024-2025 Stefan Gehn\n";
 
 	static const gchar *license =
 		"This program is free software: you can redistribute it and/or modify "
