@@ -4,7 +4,7 @@
 project(
   'gkrellm',
   'c',
-  version: '2.4.1',
+  version: '2.5.0',
   license: 'GPL-3.0-or-later',
   meson_version: '>= 1.1.0',
   default_options: [

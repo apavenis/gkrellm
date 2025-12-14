@@ -1,6 +1,6 @@
 # GKrellM Changelog
 
-## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
+## [2.5.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.5.0) - 2025-12-14
 
 - Add Meson build rules covering FreeBSD, Linux, macOS as well as Windows so
   far. They are meant to replace the Make build rules in a future release.
