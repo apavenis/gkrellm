@@ -37,8 +37,7 @@
 
 #if !(defined(__FreeBSD__) && __FreeBSD_version < 410000) && \
     !(defined(__NetBSD__) && __NetBSD_version < 105000000) && \
-    !(defined(__OpenBSD__) && OpenBSD < 200006) && \
-    !defined(__APPLE__)
+    !(defined(__OpenBSD__) && OpenBSD < 200006)
 #define HAVE_GETIFADDRS	1
 #endif
 
