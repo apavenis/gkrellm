@@ -768,13 +768,13 @@ read_config(void)
 		}
 #endif
 
-	_GK.homedir = (gchar *) g_get_home_dir();
-	if (_GK.homedir == NULL)
-		_GK.homedir = ".";  // FIXME: doesn't look right to me
-
-	path = g_build_filename(_GK.homedir, GKRELLMD_USER_CONFIG, NULL);
-	load_config(path);
-	g_free(path);
+	const char *homedir = g_get_home_dir();
+	if (homedir)
+		{
+		path = g_build_filename(homedir, GKRELLMD_USER_CONFIG, NULL);
+		load_config(path);
+		g_free(path);
+		}
 	}
 
 static void

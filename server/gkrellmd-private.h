@@ -107,7 +107,6 @@ struct GkrellmdConfig
 	gchar		*command_line_plugin;
 
 	gchar		*pidfile;
-	gchar		*homedir;
 
 	gchar		*net_timer;
 	};

@@ -264,9 +264,13 @@ gkrellmd_plugins_load(void)
 		gkrellmd_plugin_log("\n", NULL);
 		}
 
-	path = g_build_filename(_GK.homedir, GKRELLMD_PLUGINS_DIR, NULL);
-	gkrellmd_plugin_scan(path);
-	g_free(path);
+	const char *homedir = g_get_home_dir();
+	if (homedir)
+		{
+		path = g_build_filename(homedir, GKRELLMD_PLUGINS_DIR, NULL);
+		gkrellmd_plugin_scan(path);
+		g_free(path);
+		}
 
 #if defined(WIN32)
 	gchar *install_path;
