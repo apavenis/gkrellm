@@ -51,17 +51,11 @@ static void scan_for_sensors();
 void
 gkrellm_sys_main_init(void)
 	{
-	/* We just ignore error, here.  Even if GKrellM doesn't have
-	|  kmem privilege, it runs with available information.
-	*/
-	if (setgid(getgid()) != 0)
-		{
-		fprintf(stderr, "Can't drop setgid privileges.");
-		exit(1);
-		}
 #if defined(__i386__) || defined(__amd64__)
 	scan_for_sensors();
 #endif
+	// FIXME: find out what dropping setuid is/was needed for
+	// gkrellm(d) was only installed setgid kmem in the past
 	if (setuid(getuid()) != 0)
 		{
 		fprintf(stderr, "Can't drop setuid privileges.");

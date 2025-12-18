@@ -2,6 +2,9 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+### Changed
+
+- FreeBSD: Drop unnneded setgid kmem during installation as well as in code
 
 ## [2.5.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.5.0) - 2025-12-14
 

@@ -197,8 +197,6 @@ install_darwin install_macos install_macosx:
 
 install_freebsd:
 	$(MAKE) install
-	chgrp kmem $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
-	chmod g+s $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)
 
 install_netbsd:
 	$(MAKE) MANDIR="$(PREFIX)/man/man1" install
