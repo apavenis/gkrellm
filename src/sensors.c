@@ -1349,11 +1349,7 @@ draw_power_sensors(gboolean draw_name_decal)
 			{
 			gfloat p;
 			sensor_read_power(sensor, &p);
-
-			char buf[32];
-			snprintf(buf, sizeof(buf), "%.1fW", p);
-
-			gkrellm_draw_decal_text(pPower, smon->sensor_decal, buf, -1);
+			sensors_draw_decal_float_with_unit(pPower, smon->sensor_decal, p, 'W');
 			}
 		}
 	gkrellm_draw_panel_layers(pPower);

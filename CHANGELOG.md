@@ -2,6 +2,11 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+### Fixed
+
+- Fix text alignment for power sensors. The text was not properly right-aligned
+  like other floating point sensor values.
+
 ### Changed
 
 - DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix
