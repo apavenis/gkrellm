@@ -65,7 +65,6 @@
 #define DEBUG_NET			0x20
 #define DEBUG_TIMER			0x40
 #define DEBUG_SENSORS		0x80
-#define DEBUG_NO_LIBSENSORS	0x100
 #define DEBUG_INET          0x800
 #define	DEBUG_BATTERY		0x8000
 
