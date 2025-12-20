@@ -355,6 +355,31 @@ gkrellm_sensors_create_decals(GkrellmPanel *p, gint style_id,
 	*dfan = df;
 	}
 
+
+static void
+sensors_draw_decal_float_with_unit(GkrellmPanel *panel, GkrellmDecal *decal, gfloat value, char unit_suffix)
+{
+	g_assert(panel);
+	g_assert(decal);
+
+	char buf[8];
+	snprintf(buf, sizeof(buf), "%.1f%c", value, unit_suffix);
+
+	int w = gkrellm_gdk_string_width(decal->text_style.font, buf) + decal->text_style.effect;
+	if (w > decal->w + 1)
+		{ // not enough width -> retry with less precision
+		snprintf(buf, sizeof(buf), "%.0f%c", value, unit_suffix);
+		w = gkrellm_gdk_string_width(decal->text_style.font, buf) + decal->text_style.effect;
+		}
+
+	decal->x_off = decal->w - w;
+	if (decal->x_off < 0)
+		decal->x_off = 0;
+
+	gkrellm_draw_decal_text(panel, decal, buf, -1);
+}
+
+
 void
 gkrellm_sensor_draw_fan_decal(GkrellmPanel *p, GkrellmDecal *d, gfloat f)
 	{
@@ -376,27 +401,9 @@ void
 gkrellm_sensor_draw_temperature_decal(GkrellmPanel *p, GkrellmDecal *d,
 				gfloat t, gchar units)
 	{
-	gchar	*s, buf[8];
-	gint	w;
-
 	if (!p || !d)
 		return;
-	snprintf(buf, sizeof(buf), "%.1f%c", t, units);
-	if ((s = strchr(buf, '.')) == NULL)
-		s = strchr(buf, ',');			/* Locale may use commas */
-	w = gkrellm_gdk_string_width(d->text_style.font, buf)
-				+ d->text_style.effect;
-	if (w > d->w + 1)
-		{
-		snprintf(buf, sizeof(buf), "%.0f%c", t, units);
-		w = gkrellm_gdk_string_width(d->text_style.font, buf)
-				+ d->text_style.effect;
-		}
-
-	d->x_off = d->w - w;
-	if (d->x_off < 0)
-		d->x_off = 0;
-	gkrellm_draw_decal_text(p, d, buf, 0 /* no longer used */);
+	sensors_draw_decal_float_with_unit(p, d, t, units);
 	}
 
 static Sensor *
