@@ -882,6 +882,9 @@ install_plugin(gchar *plugin_name)
 
 	if (!g_module_supported())
 		return NULL;
+
+	gkrellm_debug(DEBUG_PLUGIN, "Loading plugin %s\n", plugin_name);
+
 	module = g_module_open(plugin_name, 0);
 	plugin_log(plugin_name, "\n", NULL);
 
@@ -1154,15 +1157,21 @@ string_suffix(gchar *string, gchar *suffix)
 static void
 scan_for_plugins(gchar *path)
 	{
-    GDir			*dir;
     gchar			*name, *filename;
 	GList			*list;
 	GkrellmMonitor	*m = NULL;
 	gchar			*s;
 	gboolean		exists;
 
-	if (!path || !*path || (dir = g_dir_open(path, 0, NULL)) == NULL)
+	if (!path || !*path)
 		return;
+
+	gkrellm_debug(DEBUG_PLUGIN, "Searching for plugins in %s\n", path);
+
+	GDir *dir = g_dir_open(path, 0, NULL);
+	if (!dir)
+		return;
+
 	while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
 		{
 		if (   !string_suffix(name, "so")

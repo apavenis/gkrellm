@@ -67,6 +67,7 @@
 #define DEBUG_SENSORS		0x80
 #define DEBUG_INET          0x800
 #define	DEBUG_BATTERY		0x8000
+#define	DEBUG_PLUGIN		0x20000
 
 
 #define SENSOR_TEMPERATURE  0

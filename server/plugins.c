@@ -80,6 +80,9 @@ gkrellmd_plugin_install(gchar *plugin_name)
 
 	if (!g_module_supported())
 		return NULL;
+
+	gkrellm_debug(DEBUG_PLUGIN, "Loading plugin %s\n", plugin_name);
+
 	module = g_module_open(plugin_name, 0);
 	gkrellmd_plugin_log(plugin_name, "\n", NULL);
 
@@ -172,18 +175,21 @@ gkrellmd_plugin_enabled(gchar *name)
 static void
 gkrellmd_plugin_scan(gchar *path)
 	{
-    GDir			*dir;
     gchar			*name, *filename;
 	GList			*list;
 	GkrellmdMonitor	*m = NULL;
 	gchar			*s;
 	gboolean		exists;
 
-	/*if (path != NULL)
-		g_print("Searching for plugins in '%s'\n", path);*/
+	if (!path || !*path)
+		return
 
-	if (!path || !*path || (dir = g_dir_open(path, 0, NULL)) == NULL)
+	gkrellm_debug(DEBUG_PLUGIN, "Searching for plugins in %s\n", path);
+
+	GDir *dir = g_dir_open(path, 0, NULL);
+	if (!dir)
 		return;
+
 	while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
 		{
 		if (!gkrellmd_string_suffix(name, G_MODULE_SUFFIX))
