@@ -1157,7 +1157,7 @@ string_suffix(gchar *string, gchar *suffix)
 static void
 scan_for_plugins(gchar *path)
 	{
-    gchar			*name, *filename;
+	gchar			*name;
 	GList			*list;
 	GkrellmMonitor	*m = NULL;
 	gchar			*s;
@@ -1175,25 +1175,10 @@ scan_for_plugins(gchar *path)
 	while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
 		{
 		if (   !string_suffix(name, "so")
-			&& !string_suffix(name, "la")
 			&& !string_suffix(name, "dll")
 		   )
 			continue;
 
-		/* If there's a libtool .la archive, won't want to load this .so
-		*/
-		if (   !string_suffix(name, "la")
-			&& (s = strrchr(name, '.')) != NULL
-		   )
-			{
-			s = g_strndup(name, s - name);
-			filename = g_strconcat(path, G_DIR_SEPARATOR_S, s, ".la", NULL);
-			exists = g_file_test(filename, G_FILE_TEST_EXISTS);
-			g_free(s);
-			g_free(filename);
-			if (exists)
-				continue;
-			}
 		for (list = plugins_list; list; list = list->next)
 			{
 			m = (GkrellmMonitor *) list->data;

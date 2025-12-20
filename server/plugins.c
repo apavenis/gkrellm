@@ -175,7 +175,7 @@ gkrellmd_plugin_enabled(gchar *name)
 static void
 gkrellmd_plugin_scan(gchar *path)
 	{
-    gchar			*name, *filename;
+	gchar			*name;
 	GList			*list;
 	GkrellmdMonitor	*m = NULL;
 	gchar			*s;
@@ -195,20 +195,6 @@ gkrellmd_plugin_scan(gchar *path)
 		if (!gkrellmd_string_suffix(name, G_MODULE_SUFFIX))
 			continue;
 
-		/* If there's a libtool .la archive, won't want to load this .so
-		*/
-		if (   !gkrellmd_string_suffix(name, "la")
-			&& (s = strrchr(name, '.')) != NULL
-		   )
-			{
-			s = g_strndup(name, s - name);
-			filename = g_strconcat(path, G_DIR_SEPARATOR_S, s, ".la", NULL);
-			exists = g_file_test(filename, G_FILE_TEST_EXISTS);
-			g_free(s);
-			g_free(filename);
-			if (exists)
-				continue;
-			}
 		if (_GK.list_plugins)
 			{
 			// TODO: list plugins support on win32
