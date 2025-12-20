@@ -1201,141 +1201,151 @@ name_text_fit(Sensor *s, GkrellmDecal *dn, GkrellmDecal *ds)
 	return string;
 	}
 
-
+/**
+ * Draw all temperature sensors in temperature panel
+ * If @p draw_name_decals is TRUE also render the name decal (only needed once)
+ */
 static void
-draw_temperatures(gboolean draw_name)
+draw_temperatures(gboolean draw_name_decals)
 	{
-	GList		*list;
-	SensorMon	*smon;
-	Sensor		*sensor;
-	gfloat		t;
-	gchar		*name, units;
-
 	if (!pTemp)
 		return;
-	for (list = temperature_list; list; list = list->next)
-		{
-		smon = (SensorMon *) list->data;
-		sensor = smon->sensor;
 
-		if (draw_name && smon->name_decal)
+	for (GList *list = temperature_list; list; list = list->next)
+		{
+		SensorMon *smon = (SensorMon *)list->data;
+		Sensor *sensor = smon->sensor;
+
+		if (draw_name_decals && smon->name_decal)
 			{
-			name = name_text_fit(sensor, smon->name_decal, smon->sensor_decal);
+			gchar *name = name_text_fit(sensor, smon->name_decal, smon->sensor_decal);
 			gkrellm_draw_decal_markup(pTemp, smon->name_decal, name);
 			g_free(name);
 			}
+
 		if (smon->sensor_decal)
 			{
+			gfloat t;
+			gchar units;
 			sensor_read_temperature(sensor, &t, &units);
-			gkrellm_sensor_draw_temperature_decal(pTemp, smon->sensor_decal,
-					t, units);
+			gkrellm_sensor_draw_temperature_decal(pTemp, smon->sensor_decal, t, units);
 			}
 		}
+
 	gkrellm_draw_panel_layers(pTemp);
 	}
 
+/**
+ * Draw all fan sensors in fan panel
+ * If @p draw_name_decals is TRUE also render the name decal (only needed once)
+ */
 static void
-draw_fans(gboolean draw_name)
+draw_fans(gboolean draw_name_decals)
 	{
-	GList		*list;
-	SensorMon	*smon;
-	Sensor		*sensor;
-	gchar		*name;
-	gfloat		f;
-
 	if (!pFan)
 		return;
-	for (list = fan_list; list; list = list->next)
-		{
-		smon = (SensorMon *) list->data;
-		sensor = smon->sensor;
 
-		if (draw_name && smon->name_decal)
+	for (GList *list = fan_list; list; list = list->next)
+		{
+		SensorMon *smon = (SensorMon *)list->data;
+		Sensor *sensor = smon->sensor;
+
+		if (draw_name_decals && smon->name_decal)
 			{
-			name = name_text_fit(sensor, smon->name_decal, smon->sensor_decal);
+			gchar *name = name_text_fit(sensor, smon->name_decal, smon->sensor_decal);
 			gkrellm_draw_decal_markup(pFan, smon->name_decal, name);
 			g_free(name);
 			}
+
 		if (smon->sensor_decal)
 			{
+			gfloat f;
 			sensor_read_fan(sensor, &f);
 			gkrellm_sensor_draw_fan_decal(pFan, smon->sensor_decal, f);
 			}
 		}
+
 	gkrellm_draw_panel_layers(pFan);
 	}
 
-  /* If s is NULL, draw 'em all
-  */
+/**
+ * Draw voltage sensors in voltage panel
+ * if @p is not NULL only that sensor will be redrawn, otherwise redraw all sensors
+ * If @p draw_name_decals is TRUE also render the name decal (only needed once)
+ */
 static void
-draw_voltages(Sensor *s, gint do_names)
+draw_voltages(Sensor *s, gboolean draw_name_decals)
 	{
-	GList			*list;
-	SensorMon		*volt;
-	Sensor			*sensor;
-	GkrellmDecal	*ds, *dn;
-	gchar			*name, *fmt, buf[32];
-	gfloat			v;
-
 	if (!pVolt)
 		return;
-	for (list = volt_list; list; list = list->next)
+
+	for (GList *list = volt_list; list; list = list->next)
 		{
-		volt = (SensorMon *) list->data;
-		sensor = volt->sensor;
+		SensorMon *volt = (SensorMon *) list->data;
+		Sensor *sensor = volt->sensor;
 		if (s && s != sensor)
 			continue;
 		sensor->value_valid = FALSE;	/* In case vref monitoring stops */
-		dn = volt->name_decal;
-		ds = volt->sensor_decal;
-		if (do_names && dn)
+
+		if (draw_name_decals && volt->name_decal)
 			{
-			name = name_text_fit(sensor, dn, ds);
-			gkrellm_draw_decal_markup(pVolt, dn, name);
+			gchar *name = name_text_fit(sensor, volt->name_decal, volt->sensor_decal);
+			gkrellm_draw_decal_markup(pVolt, volt->name_decal, name);
 			g_free(name);
 			}
-		if (ds)
+
+		if (volt->sensor_decal)
 			{
 			if (sensor->vref && !sensor->vref->value_valid)
 				sensor_read_voltage(sensor->vref, NULL);
+
+			gfloat v;
 			sensor_read_voltage(sensor, &v);
 			sensor->value_valid = TRUE;
+
+			char buf[32];
 			if ((v < 10.0 && v > 0.0) || (v > -10.0 && v < 0.0))
-				fmt = "%.2f";
+				snprintf(buf, sizeof(buf), "%.2f", v);
 			else
-				fmt = "%.1f";
-			snprintf(buf, sizeof(buf), fmt, v);
-			ds->x_off = (v < 0.0) ? 0 : minus_width;
-			gkrellm_draw_decal_text(pVolt, ds, buf, -1);
+				snprintf(buf, sizeof(buf), "%.1f", v);
+
+			volt->sensor_decal->x_off = (v < 0.0) ? 0 : minus_width;
+			gkrellm_draw_decal_text(pVolt, volt->sensor_decal, buf, -1);
 			}
 		}
 	gkrellm_draw_panel_layers(pVolt);
 	}
 
+/**
+ * Draw power sensors in power panel
+ * If @p draw_name_decals is TRUE also render the name decal (only needed once)
+ */
 static void
-draw_power_sensors(Sensor *sensor, gboolean force_draw)
+draw_power_sensors(gboolean draw_name_decal)
 	{
-	GList		*list;
-	SensorMon	*smon;
-	gchar		*name, buf[32];
-	gfloat		p;
-
 	if (!pPower)
 		return;
-	for (list = power_list; list; list = list->next)
+
+	for (GList *list = power_list; list; list = list->next)
 		{
-		smon = (SensorMon *) list->data;
-		sensor = smon->sensor;
-		if (smon->name_decal)
+		SensorMon *smon = (SensorMon *) list->data;
+		Sensor *sensor = smon->sensor;
+
+		if (draw_name_decal && smon->name_decal)
 			{
-			name = name_text_fit(sensor, smon->name_decal, smon->sensor_decal);
+			gchar *name = name_text_fit(sensor, smon->name_decal, smon->sensor_decal);
 			gkrellm_draw_decal_markup(pPower, smon->name_decal, name);
 			g_free(name);
 			}
+
 		if (smon->sensor_decal)
 			{
+			gfloat p;
 			sensor_read_power(sensor, &p);
+
+			char buf[32];
 			snprintf(buf, sizeof(buf), "%.1fW", p);
+
 			gkrellm_draw_decal_text(pPower, smon->sensor_decal, buf, -1);
 			}
 		}
@@ -1362,7 +1372,7 @@ update_sensors(void)
 	draw_temperatures(FALSE);
 	draw_fans(FALSE);
 	draw_voltages(NULL, FALSE);
-	draw_power_sensors(NULL, FALSE);
+	draw_power_sensors(FALSE);
 	update_disk_temperatures();
 	first_time_done = TRUE;
 	}
@@ -1644,7 +1654,7 @@ make_power_panel(GtkWidget *vbox, gboolean first_create)
 		g_signal_connect(G_OBJECT(pPower->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pPower);
 		}
-	draw_power_sensors(NULL, TRUE);
+	draw_power_sensors(TRUE);
 	}
 
 static void
