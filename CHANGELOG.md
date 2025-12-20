@@ -4,6 +4,8 @@
 
 ### Changed
 
+- DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix
+  counting of logged-in users and extend hardware sensor support.
 - FreeBSD: Drop unnneded setgid kmem during installation as well as in code
 
 ## [2.5.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.5.0) - 2025-12-14
