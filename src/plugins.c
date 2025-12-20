@@ -1143,16 +1143,11 @@ save_plugins_enable_file(void)
 	g_free(path);
 	}
 
-static gchar *
-string_suffix(gchar *string, gchar *suffix)
-	{
-	gchar	*dot;
-
-	dot = strrchr(string, '.');
-	if (dot && !strcmp(dot + 1, suffix))
-		return dot + 1;
-	return NULL;
-	}
+#if defined(WIN32)
+static const char *plugin_suffix = ".dll";
+#else // macOS/Darwin also uses .so for historic reasons
+static const char *plugin_suffix = ".so";
+#endif
 
 static void
 scan_for_plugins(gchar *path)
@@ -1174,9 +1169,7 @@ scan_for_plugins(gchar *path)
 
 	while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
 		{
-		if (   !string_suffix(name, "so")
-			&& !string_suffix(name, "dll")
-		   )
+		if (!g_str_has_suffix(name, plugin_suffix))
 			continue;
 
 		for (list = plugins_list; list; list = list->next)

@@ -137,19 +137,12 @@ gkrellmd_plugin_install(gchar *plugin_name)
 	return m;
 	}
 
+#if defined(WIN32)
+static const char *plugin_suffix = ".dll";
+#else // macOS/Darwin also uses .so for historic reasons
+static const char *plugin_suffix = ".so";
+#endif
 
-static gchar *
-gkrellmd_string_suffix(gchar *string, gchar *suffix)
-	{
-	gchar	*dot;
-
-	if (string == NULL || suffix == NULL)
-		return NULL;
-	dot = strrchr(string, '.');
-	if (dot && !strcmp(dot + 1, suffix))
-		return dot + 1;
-	return NULL;
-	}
 
 static gboolean
 gkrellmd_plugin_enabled(gchar *name)
@@ -165,7 +158,7 @@ gkrellmd_plugin_enabled(gchar *name)
 		len = strlen(check);
 		if (   s
 			&& s == name
-			&& (*(name + len) == '\0' || !strcmp(name + len, ".so"))
+			&& (*(name + len) == '\0' || !strcmp(name + len, plugin_suffix))
 		   )
 			return TRUE;
 		}
@@ -192,7 +185,7 @@ gkrellmd_plugin_scan(gchar *path)
 
 	while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
 		{
-		if (!gkrellmd_string_suffix(name, G_MODULE_SUFFIX))
+		if (!g_str_has_suffix(name, plugin_suffix))
 			continue;
 
 		if (_GK.list_plugins)
