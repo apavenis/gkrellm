@@ -599,6 +599,19 @@ gkrellm_sys_inet_init(void)
  * If you need this functionality, feel free to modify my code.
  */
 
+
+static gboolean
+kstat_is_net(const kstat_t *ksp) {
+    if (ksp->ks_type != KSTAT_TYPE_NAMED)
+        return FALSE;
+    if (strcmp(ksp->ks_class, "net"))
+        return FALSE;
+    if (strcmp(ksp->ks_module, "link"))
+        return FALSE;
+    return TRUE;
+}
+
+
 void
 gkrellm_sys_net_read_data(void)
 {
@@ -613,23 +626,24 @@ gkrellm_sys_net_read_data(void)
     }
 
     for (ksp = kc->kc_chain; ksp; ksp = ksp->ks_next) {
-        if (!strcmp(ksp->ks_class, "net") && !strcmp(ksp->ks_name, "link")) {
-            kstat_read(kc, ksp, NULL);
+        if (!kstat_is_net(ksp))
+            continue;
 
-            knp = kstat_data_lookup(ksp, "rbytes");
-            if (knp == NULL)
-                continue;
+        kstat_read(kc, ksp, NULL);
 
-            rx = knp->value.ui32;
+        knp = kstat_data_lookup(ksp, "rbytes");
+        if (knp == NULL)
+            continue;
 
-            knp = kstat_data_lookup(ksp, "obytes");
-            if (knp == NULL)
-                continue;
+        rx = knp->value.ui32;
 
-            tx = knp->value.ui32;
+        knp = kstat_data_lookup(ksp, "obytes");
+        if (knp == NULL)
+            continue;
 
-            gkrellm_net_assign_data(ksp->ks_name, rx, tx);
-        }
+        tx = knp->value.ui32;
+
+        gkrellm_net_assign_data(ksp->ks_name, rx, tx);
     }
 
 }

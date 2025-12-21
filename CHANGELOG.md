@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Solaris: Fix network statistics (was broken since 2.4.0, tested on OpenIndiana)
 - Solaris: Fix gkrellmd build (tested on OpenIndiana)
 - Fix text alignment for power sensors. The text was not properly right-aligned
   like other floating point sensor values.
