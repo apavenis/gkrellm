@@ -84,6 +84,14 @@ elif host_machine.system() == 'freebsd'
   common_deps += [
     cc.find_library('devstat'),
   ]
+elif host_machine.system() == 'sunos'
+  common_deps += [
+    cc.find_library('devinfo'),
+    cc.find_library('kstat'),
+    cc.find_library('kvm'),
+    cc.find_library('nsl'),
+    cc.find_library('socket'),
+  ]
 elif host_machine.system() == 'windows'
   project_cflags += [
     '-DPSAPI_VERSION=2',

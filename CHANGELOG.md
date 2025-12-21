@@ -9,6 +9,7 @@
 
 ### Changed
 
+- Solaris: Support build with Meson build rules
 - DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix
   counting of logged-in users and extend hardware sensor support.
 - FreeBSD: Drop unnneded setgid kmem during installation as well as in code
