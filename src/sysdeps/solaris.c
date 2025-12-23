@@ -193,7 +193,10 @@ gkrellm_sys_main_init(void)
      * from kernel variable called mpid. Even if kvm_open() fails,
      * we proceed without it.
      */
-    if ((kd = kvm_open(NULL, NULL, NULL, O_RDONLY, NULL)) != NULL) {
+    kd = kvm_open(NULL, NULL, NULL, O_RDONLY, NULL);
+    if (kd == NULL) {
+        gkrellm_debug(DEBUG_SYSDEP, "Could not open kvm, no process fork statistics.\n");
+    } else {
         kvm_nlist(kd, nl);
     }
 
@@ -212,6 +215,9 @@ gkrellm_sys_main_init(void)
 void
 gkrellm_sys_main_cleanup(void)
 {
+    if (kd != NULL) {
+        kvm_close(kd);
+    }
     cleanup_disk_name_list();
 }
 
