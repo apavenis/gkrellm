@@ -70,13 +70,12 @@
 #include <utime.h>
 #endif
 
-#if defined(__solaris__)
-#include <sys/filio.h>
-#endif
-
-
 #if (defined(__sun) && defined(__SVR4)) || defined(SOLARIS_8)
 #define __solaris__
+#endif
+
+#if defined(__solaris__)
+#include <sys/filio.h>
 #endif
 
 #if !defined(PACKAGE_D)
