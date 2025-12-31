@@ -28,7 +28,10 @@ gkrellm_version_config = {
 }
 
 # shared compiler flags
-project_cflags = []
+project_cflags = [
+  '-DGSEAL_ENABLED',
+  '-DGTK_DISABLE_DEPRECATED',
+]
 
 glib_dep = dependency('glib-2.0', version: '>= 2.32')
 gmodule_dep = dependency('gmodule-2.0', version: '>= 2.32')
