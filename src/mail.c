@@ -3578,6 +3578,7 @@ mailbox_enter_cb(void)
 		gtk_list_store_append(GTK_LIST_STORE(model), &iter);
 		path = gtk_tree_model_get_path(model, &iter);
 		gtk_tree_view_scroll_to_cell(treeview, path, NULL, TRUE, 0.5, 0.5);
+		gtk_tree_path_free(path);
 		}
 	set_list_store_model_data(GTK_LIST_STORE(model), &iter, new_account);
 

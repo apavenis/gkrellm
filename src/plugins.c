@@ -1624,6 +1624,7 @@ cb_tree_selection_changed(GtkTreeSelection *selection, gpointer data)
 		}
 	path = gtk_tree_model_get_path(model, &iter);
 	row_reference = gtk_tree_row_reference_new(model, path);
+	gtk_tree_path_free(path);
 	gtk_tree_model_get(model, &iter, MON_COLUMN, &mon, -1);
 	place_button_sensitivity(mon, mon->privat->enabled);
 	}

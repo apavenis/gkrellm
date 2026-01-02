@@ -2273,6 +2273,7 @@ get_referenced_sensor(void)
 	gtk_tree_model_get_iter(model, &iter, path);
 	gtk_tree_model_get(model, &iter,
 			SENSOR_COLUMN, &s, -1);
+	gtk_tree_path_free(path);
 	return s;
 	}
 
