@@ -31,12 +31,12 @@ jobs:
       matrix:
         include:
           - name: alpine-openssl
-            container: gkrellm-alpine:3.22
+            container: gkrellm-alpine:3.23
             build_args: without-gnutls=1 all
             install_args: install
 
           - name: alpine-gnutls
-            container: gkrellm-alpine:3.22
+            container: gkrellm-alpine:3.23
             build_args: without-ssl=1 all
             install_args: install
 
@@ -82,7 +82,7 @@ jobs:
       matrix:
         include:
           - name: alpine
-            container: gkrellm-alpine:3.22
+            container: gkrellm-alpine:3.23
 
           - name: debian
             container: gkrellm-debian:trixie
