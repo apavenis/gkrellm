@@ -8,14 +8,12 @@
 - Solaris: Rework disk enumeration to fix a buffer overflow with longer disk names. Also fix a possible file descriptor leak.
 - Solaris: Fix network statistics (was broken since 2.4.0, tested on OpenIndiana)
 - Solaris: Fix gkrellmd build (tested on OpenIndiana)
-- Fix text alignment for power sensors. The text was not properly right-aligned
-  like other floating point sensor values.
+- Fix text alignment for power sensors. The text was not properly right-aligned like other floating point sensor values.
 
 ### Changed
 
 - Solaris: Support build with Meson build rules
-- DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix
-  counting of logged-in users and extend hardware sensor support.
+- DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix counting of logged-in users and extend hardware sensor support.
 - FreeBSD: Drop unnneded setgid kmem during installation as well as in code
 
 ## [2.5.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.5.0) - 2025-12-14
