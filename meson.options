@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 Stefan Gehn <stefan+gkrellm@srcbox.net>
+# SPDX-FileCopyrightText: 2025-2026 Stefan Gehn <stefan+gkrellm@srcbox.net>
 # SPDX-License-Identifier: CC0-1.0
 
 option(
@@ -55,8 +55,9 @@ option(
   'systemd',
   type: 'feature',
   value: 'auto',
-  description: 'enable gkrellmd systemd service file (Linux only).',
+  description: 'enable gkrellmd systemd service file and logind user count (Linux only).',
 )
+
 option(
   'systemd-unit-dir',
   type: 'string',

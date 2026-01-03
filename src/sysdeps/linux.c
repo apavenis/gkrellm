@@ -41,6 +41,9 @@
 
 #include <inttypes.h>
 
+#if defined(HAVE_LIBSYSTEMD)
+#include <systemd/sd-login.h>
+#endif
 
 static gboolean		need_locale_fix,
 					have_sysfs,
@@ -664,6 +667,33 @@ gkrellm_sys_proc_read_data(void)
 void
 gkrellm_sys_proc_read_users(void)
 	{
+#if defined(HAVE_LIBSYSTEMD)
+	char **sessions = NULL;
+	const int sessions_count = sd_get_sessions(&sessions);
+	if (sessions_count < 0) {
+		return;
+	}
+
+	int users_count = 0;
+	for (int i = 0; i < sessions_count; ++i)
+		{
+		char *session_class = NULL;
+		if (sd_session_get_class(sessions[i], &session_class) < 0)
+			continue;
+
+		// only count actual users, not login managers or others
+		if (strcmp(session_class, "user") == 0)
+			++users_count;
+
+		free(session_class);
+		}
+
+	for (int i = 0; i < sessions_count; ++i)
+		free(sessions[i]);
+	free(sessions);
+
+	gkrellm_proc_assign_users(users_count);
+#else // read from utmp
 	struct utmp		*ut;
 	struct stat		s;
 	static time_t	utmp_mtime;
@@ -679,6 +709,7 @@ gkrellm_sys_proc_read_users(void)
 		utmp_mtime = s.st_mtime;
 		gkrellm_proc_assign_users(n_users);
 		}
+#endif
 	}
 
 gboolean

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2025 Stefan Gehn <stefan+gkrellm@srcbox.net>
+# SPDX-FileCopyrightText: 2025-2026 Stefan Gehn <stefan+gkrellm@srcbox.net>
 # SPDX-License-Identifier: CC0-1.0
 
 project(
@@ -54,6 +54,12 @@ if intl_dep.found()
   project_cflags += '-DENABLE_NLS'
 endif
 
+systemd_opt = get_option('systemd').disable_auto_if(host_machine.system() != 'linux')
+libsystemd_dep = dependency('libsystemd', required: systemd_opt)
+if libsystemd_dep.found()
+  project_cflags += '-DHAVE_LIBSYSTEMD'
+endif
+
 project_cflags_check = [
   '-Wformat-security',
   '-Wformat-y2k',
@@ -73,6 +79,7 @@ common_deps = [
   gthread_dep,
   intl_dep,
   lmsensors_dep,
+  libsystemd_dep,
 ]
 
 # linker args shared between gkrellmd and gkrellm
