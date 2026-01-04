@@ -3,6 +3,8 @@
 
 gkrellm_c_args = [
   '-DGKRELLM_CLIENT',
+  '-DGSEAL_ENABLE',
+  '-DGTK_DISABLE_DEPRECATED',
 ]
 
 math_dep = cc.find_library('m', required: false)
