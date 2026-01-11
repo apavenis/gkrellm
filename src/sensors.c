@@ -2984,14 +2984,10 @@ create_sensors_tab(GtkWidget *tab_vbox)
 	gtk_container_add(GTK_CONTAINER(alert_button), box);
 	gtk_box_pack_end(GTK_BOX(vbox1), alert_button, FALSE, FALSE, 4);
 
-//	gkrellm_gtk_button_connected(vbox1, &alert_button, FALSE, FALSE, -5,
-//				cb_set_alert, NULL, "Alerts");
-
 	set_sensor_widget_states(NULL);
 
 /* -- Options tab */
 	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Options"));
-//	box = gkrellm_gtk_framed_vbox(vbox, _("Temperatures"), 4, FALSE, 0, 2);
 	box = gkrellm_gtk_category_vbox(vbox, _("Temperatures"), 4, 0, TRUE);
 	gkrellm_gtk_check_button_connected(box, &button,
 				units_fahrenheit, FALSE, FALSE, 0,
@@ -3004,7 +3000,6 @@ create_sensors_tab(GtkWidget *tab_vbox)
 	if (!sensor_list)
 		gtk_widget_set_sensitive(button, FALSE);
 
-//	box = gkrellm_gtk_framed_vbox(vbox, _("Voltages"), 6, FALSE, 0, 2);
 	box = gkrellm_gtk_category_vbox(vbox, _("Voltages"), 4, 0, TRUE);
 	button = gtk_radio_button_new_with_label(NULL,
 				_("Normal with labels"));

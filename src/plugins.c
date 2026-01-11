@@ -1566,7 +1566,6 @@ cb_place_button(GtkWidget *widget, gpointer data)
 		}
 	else
 		gtk_window_present(GTK_WINDOW(place_plugin_window));
-//		gdk_window_raise(place_plugin_window->window);
 
 	if (row_reference)
 		{

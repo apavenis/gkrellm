@@ -2286,7 +2286,6 @@ create_fs_panels_page(GtkWidget *vbox)
 	gtk_table_attach(GTK_TABLE(table), label, 0, 1, 0, 1,
 				GTK_SHRINK, GTK_SHRINK, 2, 1);
 	label_entry = gtk_entry_new();
-//	gtk_entry_set_max_length(GTK_ENTRY(label_entry), 16);
 	gtk_widget_set_size_request(label_entry, 100, -1);
 	gtk_table_attach_defaults(GTK_TABLE(table), label_entry, 1, 2, 0, 1);
 
@@ -2402,7 +2401,6 @@ create_fs_panels_page(GtkWidget *vbox)
 				G_CALLBACK(cb_drag_end), NULL);
 
 	renderer = gtk_cell_renderer_text_new();
-//	g_object_set(G_OBJECT(renderer), "xalign", 0.0, NULL);
 	gtk_tree_view_insert_column_with_attributes(treeview, -1, _("Label"),
 				renderer,
 				"text", NAME_COLUMN, NULL);
@@ -2410,7 +2408,6 @@ create_fs_panels_page(GtkWidget *vbox)
 	gtk_tree_view_insert_column_with_attributes(treeview, -1, _("Mount Point"),
 				renderer,
 				"text", MOUNT_POINT_COLUMN,
-//				"visible", VISIBLE_COLUMN,
 				NULL);
 
 	renderer = gtk_cell_renderer_pixbuf_new();
@@ -2525,12 +2522,6 @@ fs_tab_create(GtkWidget *tab_vbox)
 
 	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Panels"));
 	create_fs_panels_page(vbox);
-
-//	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Primary"));
-//	fill_fs_tab(vbox, &primary_widgets);
-
-//	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Secondary"));
-//	fill_fs_tab(vbox, &secondary_widgets);
 
 /* --Setup tab */
 	vbox = gkrellm_gtk_framed_notebook_page(tabs, _("Setup"));
