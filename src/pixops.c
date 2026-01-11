@@ -639,32 +639,27 @@ gkrellm_clone_piximage(GkrellmPiximage *src_piximage)
 	return piximage;
 	}
 
-GkrellmPiximage *
-gkrellm_piximage_new_from_xpm_data(gchar **data)
+// TODO: make public API?
+static GkrellmPiximage *
+piximage_new_from_pixbuf(GdkPixbuf *pixbuf)
 	{
-	GkrellmPiximage	*piximage;
-	GdkPixbuf		*pixbuf;
-
-	pixbuf = gdk_pixbuf_new_from_xpm_data((const char **) data);
 	if (!pixbuf)
 		return NULL;
-	piximage = g_new0(GkrellmPiximage, 1);
+	GkrellmPiximage *piximage = g_new0(GkrellmPiximage, 1);
 	piximage->pixbuf = pixbuf;
 	return piximage;
 	}
 
 GkrellmPiximage *
+gkrellm_piximage_new_from_xpm_data(gchar **data)
+	{
+	return piximage_new_from_pixbuf(gdk_pixbuf_new_from_xpm_data((const char **) data));
+	}
+
+GkrellmPiximage *
 gkrellm_piximage_new_from_file(gchar *fname)
 	{
-	GkrellmPiximage	*piximage;
-	GdkPixbuf		*pixbuf;
-
-	pixbuf = gdk_pixbuf_new_from_file(fname, NULL);
-	if (!pixbuf)
-		return NULL;
-	piximage = g_new0(GkrellmPiximage, 1);
-	piximage->pixbuf = pixbuf;
-	return piximage;
+	return piximage_new_from_pixbuf(gdk_pixbuf_new_from_file(fname, NULL));
 	}
 
 static guint
@@ -699,11 +694,5 @@ gk_gdk_pixbuf_new_from_data(const guint8 *data)
 GkrellmPiximage *
 gkrellm_piximage_new_from_inline(const guint8 *data, gboolean copy_pixels)
 	{
-	GdkPixbuf *pixbuf = gk_gdk_pixbuf_new_from_data(data);
-	if (!pixbuf)
-		return NULL;
-
-	GkrellmPiximage	*piximage = g_new0(GkrellmPiximage, 1);
-	piximage->pixbuf = pixbuf;
-	return piximage;
+	return piximage_new_from_pixbuf(gk_gdk_pixbuf_new_from_data(data));
 	}
