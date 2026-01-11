@@ -668,7 +668,8 @@ big_endian_uint(const guint8 *b)
 	return ((b[0] << 24) | (b[1] << 16) | (b[2] << 8) | b[3]);
 	}
 
-static void gk_gdk_pixbuf_free_data(guchar *pixels, G_GNUC_UNUSED gpointer data)
+static void
+gk_gdk_pixbuf_free_data(guchar *pixels, G_GNUC_UNUSED gpointer data)
 {
 	g_free(pixels);
 }
