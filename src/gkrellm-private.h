@@ -95,7 +95,6 @@ struct	GkrellmConfig
 	gint		test;
 	gboolean	nolock;
 	gboolean	without_libsensors;		/* transition override */
-	gboolean	use_acpi_battery;		/* transition override */
 	gboolean	config_clean;
 
 	gint		up_minutes;

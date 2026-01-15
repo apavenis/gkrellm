@@ -82,7 +82,7 @@ gkrellm_sys_main_init(void)
 	FILE	*f;
 	gchar	buf[1024];
 
-	/* Various stats are in sysfs since 2.5.47, but it may not be mounted.
+	/* Various stats are available via sysfs, but it may not be mounted.
 	*/
 	if ((f = fopen("/proc/mounts", "r")) != NULL)
 		{
@@ -159,7 +159,7 @@ linux_read_proc_stat(void)
 				"%*s %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64,
 						&user, &nice, &sys, &idle, &iowait);
 
-			if (n == 5)			/* iowait is new in kernel 2.5	*/
+			if (n == 5)			/* Include iowait in idle time */
 				idle += iowait;
 
 			if (n_cpus > 1)
@@ -926,8 +926,7 @@ gkrellm_sys_net_check_routes(void)
 		}
 	}
 
-  /* I read both the bytes (kernel 2.2.x) and packets (all kernels).  Some
-  |  net drivers for 2.2.x do not update the bytes counters.
+  /* Read both bytes and packets network statistics.
   */
 void
 gkrellm_sys_net_read_data(void)
@@ -1439,295 +1438,6 @@ gkrellm_sys_fs_init(void)
 /* ===================================================================== */
 /* Battery monitor interface	*/
 
-/* ---------------------- */
-/* ACPI battery interface */
-
-#define	ACPI_BATTERY_DIR			"/proc/acpi/battery/"
-#define	ACPI_AC_ADAPTOR_DIR			"/proc/acpi/ac_adapter/"
-
-
-typedef struct
-	{
-	gint		id;
-	gchar		*info,
-				*state;
-	gint		full_cap;
-	gboolean	got_full_cap,
-				full_cap_bug;
-	}
-	BatteryFile;
-
-static gchar	*acpi_ac_state_file;
-static GList	*acpi_battery_list;
-
-#if !defined(F_OK)
-#define	F_OK	0
-#endif
-
-static gchar *
-get_acpi_battery_file(gchar *dir, gchar *subdir, gchar *name)
-	{
-	gchar 	*path;
-
-	/* dir is expected to have trailing '/'
-	*/
-	path = g_strconcat(dir, subdir, "/", name, NULL);
-	if (!access(path, F_OK))
-		return path;
-	g_free(path);
-	return NULL;
-	}
-
-static gboolean
-setup_acpi_battery(gchar *bat)
-	{
-	BatteryFile	*bf;
-	gchar		*info;
-	static gint	id;
-
-	info = g_strconcat(ACPI_BATTERY_DIR, bat, "/info", NULL);
-	if (_GK.debug_level & DEBUG_BATTERY)
-		g_debug("setup_acpi_battery: %s\n", info);
-	if (!access(info, F_OK))
-		{
-		bf = g_new0(BatteryFile, 1);
-		bf->id = id++;
-		bf->info = info;
-		bf->state = get_acpi_battery_file(ACPI_BATTERY_DIR, bat, "state");
-		if (!bf->state)
-			bf->state = get_acpi_battery_file(ACPI_BATTERY_DIR, bat, "status");
-		acpi_battery_list = g_list_append(acpi_battery_list, bf);
-		if (_GK.debug_level & DEBUG_BATTERY)
-			g_debug("setup_acpi_battery: %s\n",
-						bf->state ? bf->state : "no state");
-		return TRUE;
-		}
-	g_free(info);
-	return FALSE;
-	}
-
-static gboolean
-setup_ac_adapter(gchar **state, gchar *ac)
-	{
-	gchar	*path;
-
-	path = get_acpi_battery_file(ACPI_AC_ADAPTOR_DIR, ac, "state");
-	if (!path)
-		path = get_acpi_battery_file(ACPI_AC_ADAPTOR_DIR, ac, "status");
-	*state = path;
-	if (_GK.debug_level & DEBUG_BATTERY)
-		g_debug("setup_ac_adaptor: %s\n", path ? path : "no state");
-
-	return path ? TRUE : FALSE;
-	}
-
-static void
-acpi_setup(void)
-	{
-	DIR				*d;
-	struct dirent	*de;
-
-	if ((d = opendir(ACPI_BATTERY_DIR)) == NULL)
-		return;
-
-	while ((de = readdir(d)) != NULL)
-		{
-		if (   strcmp(de->d_name, ".")
-			&& strcmp(de->d_name, "..")
-		   )
-			setup_acpi_battery(de->d_name);
-		}
-	closedir(d);
-
-	if (!acpi_battery_list)
-		return;
-
-	if ((d = opendir(ACPI_AC_ADAPTOR_DIR)) != NULL)
-		{
-		while ((de = readdir(d)) != NULL)
-			{
-			if (   strcmp(de->d_name, ".")
-				&& strcmp(de->d_name, "..")
-				&& setup_ac_adapter(&acpi_ac_state_file, de->d_name)
-			   )
-				break;
-			}
-		closedir(d);
-		}
-	}
-
-
-static gboolean
-fgets_lower_case(gchar *buf, gint len, FILE *f)
-	{
-	guchar	*s;
-
-	if (!fgets(buf, len, f))
-		return FALSE;
-	s = (guchar *) buf;
-	if (isupper(*s))
-		while (*s)
-			{
-			if (isupper(*s))
-				*s = tolower(*s);
-			++s;
-			}
-	return TRUE;
-	}
-
-static gboolean
-acpi_battery_data(BatteryFile *bf)
-	{
-	FILE			*f;
-	gchar			buf[128], s1[32];
-	gboolean		on_line, charging, available, have_charging_state;
-	gint			percent = 0, time_left = -1;
-	gint			cur_cap = 0, cur_rate = 0;
-
-	if (!bf->got_full_cap)	/* get battery capacity */
-		{
-		if (_GK.debug_level & DEBUG_BATTERY)
-			g_debug("getting full capacity: %s\n", bf->info);
-		if ((f = fopen(bf->info, "r")) == NULL)
-			return FALSE;
-		bf->got_full_cap = TRUE;
-		while (fgets_lower_case(buf, sizeof(buf), f))
-			{
-			/* present:					{yes|no}
-			|  design capacity:			53280 mWh
-			|  last full capacity:		51282 mWh
-			|  battery technology:		rechargeable
-			|  design voltage:			14800 mV
-			|  design capacity warning:	5120 mWh
-			|  design capacity low:		0 mWh
-			|  capacity granularity 1:	1480 mWh
-			|  capacity granularity 2:	1480 mWh
-			|  model number:			6000
-			|  serial number:			1
-			|  battery type:			4
-			|  OEM info:				XXXX
-			*/
-			if (sscanf(buf, "design capacity: %d", &bf->full_cap) == 1)
-				if (_GK.debug_level & DEBUG_BATTERY)
-					g_debug("%s: %d <- %s", bf->info, bf->full_cap, buf);
-			if (sscanf(buf, "last full capacity: %d", &bf->full_cap) == 1)
-				if (_GK.debug_level & DEBUG_BATTERY)
-					g_debug("%s: %d <- %s", bf->info, bf->full_cap, buf);
-			}
-		fclose(f);
-		}
-	if (bf->full_cap == 0)
-		{
-		bf->full_cap = gkrellm_battery_full_cap_fallback();
-		bf->full_cap_bug = TRUE;
-		}
-
-	on_line = FALSE;
-
-	if (   acpi_ac_state_file
-		&& (f = fopen(acpi_ac_state_file, "r")) != NULL
-	   )
-		{
-		while (fgets_lower_case(buf, sizeof(buf), f))
-			{
-			/*	state: {on-line|off-line}
-			*/
-			if (   (   sscanf (buf, "state: %31s", s1) == 1
-					|| sscanf (buf, "status: %31s", s1) == 1
-				   )
-				&& !strcmp(s1, "on-line")
-			   )
-				on_line = TRUE;
-			}
-		fclose(f);
-		}
-
-	if ((f = fopen(bf->state, "r")) == NULL)
-		return FALSE;
-	charging = FALSE;
-	available = FALSE;
-	have_charging_state = FALSE;
-	while (fgets_lower_case(buf, sizeof(buf), f))
-		{
-		/*	present:			{yes|no}
-		|	capacity state:		ok
-		|	charging state:		{charged|charging|discharging|unknown}
-		|	present rate:		15000 mW
-		|	remaining capacity:	31282 mWh
-		|	present voltage:	16652 mV
-		*/
-		if (sscanf(buf, "charging state: %31s", s1) == 1)
-			{
-			have_charging_state = TRUE;
-			if (   (!strcmp(s1, "unknown") && on_line)
-				|| !strcmp(s1, "charging")
-				|| !strcmp(s1, "charged")
-			   )
-				charging = TRUE;
-			continue;
-			}
-		if (sscanf(buf, "remaining capacity: %d", &cur_cap) == 1)
-			{
-			if (_GK.debug_level & DEBUG_BATTERY)
-				g_debug("%s: %d <- %s", bf->state, cur_cap, buf);
-			continue;
-			}
-		if (sscanf(buf, "present rate: %d", &cur_rate) == 1)
-			continue;
-		if (   sscanf(buf, "present: %31s", s1) == 1
-			&& !strcmp(s1, "yes")
-		   )
-			available = TRUE;
-		}
-	fclose(f);
-
-	if (_GK.debug_level & DEBUG_BATTERY)
-		g_debug(
-			"Battery: on_line=%d charging=%d have_charging=%d state_file=%d\n",
-			on_line, charging, have_charging_state,
-			acpi_ac_state_file ? TRUE : FALSE);
-
-	if (!acpi_ac_state_file && charging)	/* Assumption for buggy ACPI */
-		on_line = TRUE;
-
-	if (!have_charging_state && on_line)	/* Another buggy ACPI */
-		charging = TRUE;
-
-	if (charging)
-		bf->got_full_cap = FALSE;			/* reread full_cap */
-
-	percent = cur_cap * 100 / bf->full_cap;
-	if (percent > 100)
-		{
-		percent = 100;
-		if (bf->full_cap_bug)
-			bf->full_cap = cur_cap;
-		else
-			bf->got_full_cap = FALSE;			/* reread full_cap */
-		}
-
-	if (cur_rate > 0)
-		{
-		if (charging)
-			time_left = 60 * (bf->full_cap - cur_cap) / cur_rate;
-		else
-			time_left = 60 * cur_cap / cur_rate;
-		}
-
-	if (_GK.debug_level & DEBUG_BATTERY)
-		{
-		g_debug("Battery %d: percent=%d time_left=%d cur_cap=%d full_cap=%d\n",
-				bf->id, percent, time_left, cur_cap, bf->full_cap);
-		g_debug("            available=%d on_line=%d charging=%d fc_bug=%d\n",
-			available, on_line, charging, bf->full_cap_bug);
-		}
-	gkrellm_battery_assign_data(bf->id, available, on_line, charging,
-				percent, time_left);
-	return TRUE;
-	}
-
-
-/* ---------------------------- */
 /* sysfs power interface		*/
 #define	SYSFS_POWER_SUPPLIES		"/sys/class/power_supply/"
 #define	SYSFS_TYPE_BATTERY			"battery"
@@ -2009,172 +1719,19 @@ sysfs_power_setup (void)
 	}
 
 
-/* ---------------------------- */
-/* APM battery interface		*/
-
-#define	PROC_APM_FILE				"/proc/apm"
-
-/* From: arch/i386/kernel/apm.c
-|
-| 0) Linux driver version (this will change if format changes)
-| 1) APM BIOS Version.  Usually 1.0, 1.1 or 1.2.
-| 2) APM flags from APM Installation Check (0x00):
-|	bit 0: APM_16_BIT_SUPPORT
-|	bit 1: APM_32_BIT_SUPPORT
-|	bit 2: APM_IDLE_SLOWS_CLOCK
-|	bit 3: APM_BIOS_DISABLED
-|	bit 4: APM_BIOS_DISENGAGED
-| 3) AC line status
-|	0x00: Off-line
-|	0x01: On-line
-|	0x02: On backup power (BIOS >= 1.1 only)
-|	0xff: Unknown
-| 4) Battery status
-|	0x00: High
-|	0x01: Low
-|	0x02: Critical
-|	0x03: Charging
-|	0x04: Selected battery not present (BIOS >= 1.2 only)
-|	0xff: Unknown
-| 5) Battery flag
-|	bit 0: High
-|	bit 1: Low
-|	bit 2: Critical
-|	bit 3: Charging
-|	bit 7: No system battery
-|	0xff: Unknown
-| 6) Remaining battery life (percentage of charge):
-|	0-100: valid
-|	-1: Unknown
-| 7) Remaining battery life (time units):
-|	Number of remaining minutes or seconds
-|	-1: Unknown
-| 8) min = minutes; sec = seconds
-*/
-
-#define APM_BIOS_VERSION(major, minor)	\
-			(   bios_major > (major)	\
-			 || (bios_major == (major) && bios_minor >= (minor))	\
-			)
-
-  /* AC line status values */
-#define	APM_ON_LINE		1
-
-  /* Battery status values */
-#define	APM_CHARGING	3
-#define	APM_NOT_PRESENT	4
-
-  /* Battery flag bits	*/
-#define	APM_NO_BATTERY	0x80
-
-#define APM_UNKNOWN		0xFF
-
-
-static void
-apm_battery_assign(gint id, gint bios_major, gint bios_minor,
-			gint ac_line_status, gint battery_status, gint battery_flag,
-			gint percent, gint time_left, gchar *units)
-	{
-	gboolean	available, on_line, charging;
-
-	if (   (battery_flag != APM_UNKNOWN && (battery_flag & APM_NO_BATTERY))
-		|| (battery_status == APM_UNKNOWN && ac_line_status == APM_UNKNOWN)
-		|| (battery_status == APM_NOT_PRESENT && APM_BIOS_VERSION(1,2))
-	   )
-		available = FALSE;
-	else
-		available = TRUE;
-
-	if (ac_line_status != APM_UNKNOWN)
-		on_line = (ac_line_status == APM_ON_LINE) ? TRUE : FALSE;
-	else
-		on_line = (battery_status == APM_CHARGING) ? FALSE : TRUE;
-
-	if (battery_status != APM_UNKNOWN)
-		charging= (battery_status == APM_CHARGING) ? TRUE : FALSE;
-	else
-		charging = (ac_line_status == APM_ON_LINE) ? TRUE : FALSE;
-
-	if (!strcmp(units, "sec") && time_left > 0)
-		time_left /= 60;
-
-	gkrellm_battery_assign_data(id, available, on_line, charging,
-				percent, time_left);
-	}
-
-static gboolean
-apm_battery_data(void)
-	{
-	FILE		*f;
-	gchar		buf[128], units[32];
-	gint		percent = 0, time_left = 0;
-	gint		ac_line_status, battery_status, battery_flag;
-	gint		bios_major, bios_minor;
-	gint		id, n_batteries = 1;
-
-	if ((f = fopen(PROC_APM_FILE, "r")) == NULL)
-		return FALSE;
-	fgets(buf, sizeof(buf), f);
-
-	sscanf(buf, "%*s %d.%d %*x %x %x %x %d%% %d %31s\n",
-				&bios_major, &bios_minor,
-				&ac_line_status, &battery_status, &battery_flag,
-				&percent, &time_left, units);
-
-	/* If have APM dual battery patch, next line will be number of batteries.
-	*/
-	if (fgets(buf, sizeof(buf), f))
-		sscanf(buf, "%d\n", &n_batteries);
-
-	if (n_batteries < 2)
-		apm_battery_assign(0, bios_major, bios_minor, ac_line_status,
-					battery_status, battery_flag, percent, time_left, units);
-	else
-		{
-		apm_battery_assign(GKRELLM_BATTERY_COMPOSITE_ID,
-					bios_major, bios_minor, ac_line_status,
-					battery_status, battery_flag, percent, time_left, units);
-		while (n_batteries-- > 0 && fgets(buf, sizeof(buf), f))
-			{
-			sscanf(buf, "%d %x %x %d%% %d %31s\n", &id,
-					&battery_status, &battery_flag,
-					&percent, &time_left, units);
-			apm_battery_assign(id - 1, bios_major, bios_minor, ac_line_status,
-					battery_status, battery_flag, percent, time_left, units);
-			}
-		}
-
-	fclose(f);
-	return TRUE;
-	}
-
 void
 gkrellm_sys_battery_read_data(void)
 	{
 	GList	*list;
 
-	if (g_sysfs_power_list)
-		{
-		for (list = g_sysfs_power_list;  list;  list = list->next)
-			sysfs_power_data ((syspower *) (list->data));
-		}
-	else if (acpi_battery_list)
-		{
-		for (list = acpi_battery_list;  list;  list = list->next)
-			acpi_battery_data((BatteryFile *)(list->data));
-		}
-	else
-		apm_battery_data();
+	for (list = g_sysfs_power_list;  list;  list = list->next)
+		sysfs_power_data ((syspower *) (list->data));
 	}
 
 gboolean
 gkrellm_sys_battery_init(void)
 	{
-	/*  Prefer sysfs power data to /proc/acpi (which is deprecated).
-	|  But temporarily allow command line override in case transition trouble
-	*/
-	if (_GK.use_acpi_battery || !sysfs_power_setup ())
-		acpi_setup();
+	sysfs_power_setup ();
 	return TRUE;
 	}
 
@@ -2213,8 +1770,6 @@ gkrellm_sys_uptime_init(void)
 /* ------- Linux ------------------------------------------------------- */
 
 
-#define	THERMAL_ZONE_DIR	"/proc/acpi/thermal_zone"
-#define	THERMAL_DIR			"/proc/acpi/thermal"
 #define	SYS_THERMAL_DIR		"/sys/class/thermal"
 #define	SENSORS_DIR			"/proc/sys/dev/sensors"
 #define SYSFS_I2C_DIR		"/sys/bus/i2c/devices"
@@ -2225,28 +1780,13 @@ gkrellm_sys_uptime_init(void)
   /* mbmon and hddtemp sensor interfaces are handled in sensors-common.c
   */
 #define	LIBSENSORS_INTERFACE		1
-#define	THERMAL_INTERFACE			2
-#define	THERMAL_ZONE_INTERFACE		3
 #define	NVIDIA_SETTINGS_INTERFACE	4
 #define	NVCLOCK_INTERFACE			5
-#define IBM_ACPI_INTERFACE			6
 #define UNINORTH_INTERFACE			7
 #define WINDFARM_INTERFACE			8
 #define	SYS_THERMAL_INTERFACE		9
 #define	NVIDIA_SMI_INTERFACE		10
 #define	SYS_HWMON_POWER_INTERFACE	11
-
-#define IBM_ACPI_FAN_FILE	"/proc/acpi/ibm/fan"
-#define IBM_ACPI_THERMAL	"/proc/acpi/ibm/thermal"
-#define IBM_ACPI_CPU_TEMP        0
-#define IBM_ACPI_PCI_TEMP        1
-#define IBM_ACPI_HDD_TEMP        2
-#define IBM_ACPI_GPU_TEMP        3
-#define IBM_ACPI_BAT1_TEMP       4
-#define IBM_ACPI_NA1_TEMP        5
-#define IBM_ACPI_BAT2_TEMP       6
-#define IBM_ACPI_NA2_TEMP        7
-#define IBM_ACPI_FAN			 8
 
 #define	SENSOR_NAMES_I2C			0
 #define	SENSOR_NAMES_HWMON			1
@@ -2944,9 +2484,9 @@ gkrellm_sys_sensors_get_temperature(gchar *sensor_path, gint id,
 		gint iodev, gint interface, gfloat *temp)
 	{
 	FILE		*f;
-	gchar		buf[128], units[32];
+	gchar		buf[128];
 	gint		n;
-	gfloat		T, t[5],ibm_acpi_temp[8];
+	gfloat		T, t[5];
 	gboolean	result = FALSE;
 
 	if (   interface == SYS_THERMAL_INTERFACE)
@@ -2964,53 +2504,6 @@ gkrellm_sys_sensors_get_temperature(gchar *sensor_path, gint id,
 					result = TRUE;
 					}
 				}
-			fclose(f);
-			}
-		return result;
-		}
-
-	if (   interface == THERMAL_INTERFACE
-	    || interface == THERMAL_ZONE_INTERFACE
-	   )
-		{
-		f = fopen(sensor_path, "r");
-		if (f)
-			{
-			while (fgets(buf, sizeof(buf), f) != NULL)
-				{
-				if (need_locale_fix)
-					locale_fix(buf);
-				if ((n = sscanf(buf, "temperature: %f %31s", &T, units)) > 0)
-					{
-					if (n == 2 && !strcmp(units, "dK"))
-						T = T / 10.0 - 273.0;
-					*temp = T;
-					result = TRUE;
-					}
-				}
-			fclose(f);
-			}
-		return result;
-		}
-
-	if (interface == IBM_ACPI_INTERFACE)
-		{
-		f = fopen(sensor_path, "r");
-		if (f)
-			{
-			fgets(buf, sizeof(buf), f);
-			sscanf(buf, "temperatures: %f %f %f %f %f %f %f %f",
-						&ibm_acpi_temp[IBM_ACPI_CPU_TEMP],
-						&ibm_acpi_temp[IBM_ACPI_PCI_TEMP],
-						&ibm_acpi_temp[IBM_ACPI_HDD_TEMP],
-						&ibm_acpi_temp[IBM_ACPI_GPU_TEMP],
-						&ibm_acpi_temp[IBM_ACPI_BAT1_TEMP],
-						&ibm_acpi_temp[IBM_ACPI_NA1_TEMP],
-						&ibm_acpi_temp[IBM_ACPI_BAT2_TEMP],
-						&ibm_acpi_temp[IBM_ACPI_NA2_TEMP]);
-
-			*temp = ibm_acpi_temp[iodev];
-			result = TRUE;
 			fclose(f);
 			}
 		return result;
@@ -3154,23 +2647,8 @@ gkrellm_sys_sensors_get_fan(gchar *sensor_path, gint id,
 	FILE		*f;
 	gchar		buf[64];
 	gint		n;
-	gfloat		t[4], T;
+	gfloat		t[4];
 	gboolean	result = FALSE;
-
-	if (interface == IBM_ACPI_INTERFACE)
-		{
-		f = fopen(sensor_path, "r");
-		if (f)
-			{
-			fgets(buf, sizeof(buf), f);
-			fgets(buf, sizeof(buf), f);
-			sscanf(buf, "speed: %f", &T);
-			fclose(f);
-			*fan = T;
-			result = TRUE;
-			}
-		return result;
-		}
 
 	if (interface == MBMON_INTERFACE)
 		{
@@ -3286,11 +2764,6 @@ gkrellm_sys_sensors_get_power(gchar *path, gint id,
 		return FALSE;
 #endif
 		}
-	else if (interface == THERMAL_INTERFACE)
-		{
-		/* Thermal interface typically doesn't have power sensors */
-		return FALSE;
-		}
 	else if (interface == SYS_HWMON_POWER_INTERFACE)
 		{
 		if ((f = fopen(path, "r")) == NULL)
@@ -3404,8 +2877,8 @@ sysfs_get_chip_name(gchar *dir)
 	if (buf[0] == '\0')
 		return NULL;
 
-	if ((p = strchr(buf, ' ')) != NULL)		/* Remove when 2.6.0 is out */
-		{									/* "w83627hf chip" -> "w83627hf" */
+	if ((p = strchr(buf, ' ')) != NULL)		/* "w83627hf chip" -> "w83627hf" */
+		{
 		*p++ = '\0';
 		if (strcmp(p, "chip") && strcmp(p, "subclient"))
 			return NULL;
@@ -3438,7 +2911,7 @@ sysfs_sensors_init(void)
 
 	if ((dir = g_dir_open(SYSFS_HWMON_DIR, 0, NULL)) == NULL)
 		{
-		/* try again with the sysfs i2c dir for older 2.6 kernels */
+		/* Fallback to the sysfs i2c dir (legacy) */
 		if ((dir = g_dir_open(SYSFS_I2C_DIR, 0, NULL)) == NULL)
  			return;
 		using_i2c_dir = TRUE;
@@ -3694,7 +3167,6 @@ init_sysfs_power_sensors(void)
 
   /* Remove embedded "-i2c-" or "-isa-" from /proc lm_sensors chip names so
   |  there can be a chance for config name /proc -> /sysfs compatibility.
-  |  /proc was used in older 2.4 kerneles.
   |  Munge names like w83627hf-isa-0290 to w83627hf-0-0290
   |                or w83627hf-i2c-0-0290 to w83627hf-0-0290
   |  lm_sensor i2c bus address may not be 4 digits, eg: w83782d-i2c-0-2d
@@ -3729,7 +3201,6 @@ sensors_proc_name_fix(gchar *id_name)
 gboolean
 gkrellm_sys_sensors_init(void)
 	{
-	FILE			*f;
 	GDir			*dir, *chip_dir;
 	VoltDefault		*voltdefault;
 	gint			id = 0;
@@ -3743,43 +3214,6 @@ gkrellm_sys_sensors_init(void)
 	locale_decimal_point = *lc->decimal_point;
 	if (locale_decimal_point != '.')
 		need_locale_fix = TRUE;
-
-	if ((dir = g_dir_open(THERMAL_ZONE_DIR, 0, NULL)) != NULL)
-		{
-		while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
-			{
-			path = g_build_filename(THERMAL_ZONE_DIR, name,
-						"temperature", NULL);
-			if (g_file_test(path, G_FILE_TEST_IS_REGULAR))
-				{
-				snprintf(id_name, sizeof(id_name), "thermal_zone/%s", name);
-				gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-							path, id_name,
-							id, 0, THERMAL_ZONE_INTERFACE,
-							1.0, 0.0, NULL, name);
-				}
-			g_free(path);
-			}
-		g_dir_close(dir);
-		}
-
-	if ((dir = g_dir_open(THERMAL_DIR, 0, NULL)) != NULL)
-		{
-		while ((name = (gchar *) g_dir_read_name(dir)) != NULL)
-			{
-			path = g_build_filename(THERMAL_DIR, name, "status", NULL);
-			if (g_file_test(path, G_FILE_TEST_IS_REGULAR))
-				{
-				snprintf(id_name, sizeof(id_name), "thermal/%s", name);
-				gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-							path, id_name,
-							id, 0, THERMAL_INTERFACE,
-							1.0, 0.0, NULL, name);
-				}
-			g_free(path);
-			}
-		g_dir_close(dir);
-		}
 
 	if ((dir = g_dir_open(SYS_THERMAL_DIR, 0, NULL)) != NULL)
 		{
@@ -3806,54 +3240,6 @@ gkrellm_sys_sensors_init(void)
 	*/
 	gkrellm_sys_sensors_hddtemp_check();
 	gkrellm_sys_sensors_mbmon_check(TRUE);
-
-	/*
-	 * IBM ACPI Temperature Sensors
-	 */
-	if ((f = fopen(IBM_ACPI_THERMAL, "r")) != NULL)
-		{
-		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-				IBM_ACPI_THERMAL, "IBM ACPI CPU",
-				id, IBM_ACPI_CPU_TEMP, IBM_ACPI_INTERFACE,
-				1.0, 0.0, NULL, "CPU");
-
-		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-				IBM_ACPI_THERMAL, "IBM ACPI Mini PCI Module",
-				id, IBM_ACPI_PCI_TEMP, IBM_ACPI_INTERFACE,
-				1.0, 0.0, NULL, "PCI");
-
-		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-				IBM_ACPI_THERMAL, "IBM ACPI HDD",
-				id, IBM_ACPI_HDD_TEMP, IBM_ACPI_INTERFACE,
-				1.0, 0.0, NULL, "HDD");
-
-		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-				IBM_ACPI_THERMAL, "IBM ACPI GPU",
-				id, IBM_ACPI_GPU_TEMP, IBM_ACPI_INTERFACE,
-				1.0, 0.0, NULL, "GPU");
-
-		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-				IBM_ACPI_THERMAL, "IBM ACPI Battery 1",
-				id, IBM_ACPI_BAT1_TEMP, IBM_ACPI_INTERFACE,
-				1.0, 0.0, NULL, "BAT1");
-
-		gkrellm_sensors_add_sensor(SENSOR_TEMPERATURE,
-				IBM_ACPI_THERMAL, "IBM ACPI Battery 2",
-				id, IBM_ACPI_BAT2_TEMP, IBM_ACPI_INTERFACE,
-				1.0, 0.0, NULL, "BAT2");
-		fclose(f);
-		}
-
-	/* IBM ACPI Cooling Fan Sensor
-	*/
-	if ((f = fopen(IBM_ACPI_FAN_FILE, "r")) != NULL)
-		{
-		gkrellm_sensors_add_sensor(SENSOR_FAN,
-				IBM_ACPI_FAN_FILE, "IBM ACPI Fan Sensor",
-				id, IBM_ACPI_FAN, IBM_ACPI_INTERFACE,
-				1.0, 0.0, NULL, "Fan");
-		fclose(f);
-		}
 
 	sensors_nvidia_smi_read(TRUE);
 

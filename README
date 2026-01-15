@@ -468,9 +468,9 @@ and you would need to set in the gkrellm Sensors->Option config the
 mbmon port to be "411" to match the default in the /etc/default/mbmon
 file.
 
-Sensor temperatures can also be read from /proc/acpi/thermal_zone,
-/proc/acpi/thermal, /proc/acpi/ibm. the PowerMac Windfarm /sysfs
-interface, and PowerMac PMU /sysfs based sensors.
+Sensor temperatures can also be read from /sys/class/thermal,
+the PowerMac Windfarm /sysfs interface, and PowerMac PMU /sysfs based
+sensors.
 
 When using lm_sensors, libsensors will be used if available, but if
 libsensors is not linked into the program, the sensor data will be
