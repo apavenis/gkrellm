@@ -12,10 +12,16 @@ math_dep = cc.find_library('m', required: false)
 # Uses -isystem to avoid deprecation warnings for glib types referenced in gtk2 headers
 gtk2_dep = dependency('gtk+-2.0', version: '>= 2.24', include_type: 'system')
 
+gkrellm_deps = [
+  gtk2_dep,
+  math_dep,
+]
+
 # ntlm option (used in pop3/imap mail code)
 ntlm_dep = dependency('libntlm', required: get_option('ntlm'))
 if ntlm_dep.found()
   gkrellm_c_args += '-DHAVE_NTLM'
+  gkrellm_deps += ntlm_dep
 endif
 
 # ssl option (used in pop3/imap mail code)
@@ -26,13 +32,8 @@ if ssl_dep.found()
   if get_option('ssl-backend') == 'gnutls'
     gkrellm_c_args += '-DHAVE_GNUTLS'
   endif
+  gkrellm_deps += ssl_dep
 endif
-
-# x11 option
-x11_opt = get_option('x11').disable_auto_if(host_machine.system() == 'windows')
-x11_dep = dependency('x11', required: x11_opt)
-x11_ice_dep = dependency('ice', required: x11_opt)
-x11_sm_dep = dependency('sm', required: x11_opt)
 
 gkrellm_sources = [
   '../shared/log.c',
@@ -76,10 +77,22 @@ if host_machine.system() == 'windows'
     win32_resource_file,
     include_directories: include_directories('.'),
   )
-elif not x11_opt.disabled()
-  gkrellm_sources += 'winops-x11.c'
-elif host_machine.system() == 'darwin'
-  gkrellm_sources += 'winops-gtk-mac.c'
+else
+  # Use X11 on Unix, on macOS it is optional (GTK may use either Quartz or X11)
+  x11_opt = get_option('x11').enable_if(host_machine.system() != 'darwin')
+  x11_dep = dependency('x11', required: x11_opt)
+  ice_dep = dependency('ice', required: x11_opt)
+  sm_dep = dependency('sm', required: x11_opt)
+  if x11_dep.found()
+    gkrellm_sources += 'winops-x11.c'
+    gkrellm_deps += [
+      ice_dep,
+      sm_dep,
+      x11_dep,
+    ]
+  else
+    gkrellm_sources += 'winops-gtk-mac.c'
+  endif
 endif
 
 gkrellm_version_file = configure_file(
@@ -87,17 +100,7 @@ gkrellm_version_file = configure_file(
   input: 'gkrellm-version.h.in',
   output: 'gkrellm-version.h',
 )
-
-gkrellm_deps = [
-  declare_dependency(sources: gkrellm_version_file),
-  gtk2_dep,
-  math_dep,
-  ntlm_dep,
-  ssl_dep,
-  x11_dep,
-  x11_ice_dep,
-  x11_sm_dep,
-]
+gkrellm_deps += declare_dependency(sources: gkrellm_version_file)
 
 executable(
   'gkrellm',

@@ -69,5 +69,5 @@ option(
   'x11',
   type: 'feature',
   value: 'auto',
-  description: 'enable use of X11 (Unix only).',
+  description: 'Enable use of X11 (macOS only).',
 )
