@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Fix locale handling on Windows by always finding translations relative to the installation prefix.
+- Meson: Add missing handling for custom localedir
 - Fix X11 dependency handling in Meson build rules. The `x11` option is now always enabled on Unix platforms other than macOS. On macOS use `-Dx11=enabled` when GTK was built with X11 and `-Dx11=disabled` when it was built with Quartz.
 - Linux: Fix user count on Linux distros that have disabled utmp writing but use systemd/logind. Only supported when building with Meson.
 - Solaris: Rework disk enumeration to fix a buffer overflow with longer disk names. Also fix a possible file descriptor leak.
