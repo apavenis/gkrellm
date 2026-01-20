@@ -15,7 +15,6 @@ project(
 )
 
 cc = meson.get_compiler('c')
-i18n = import('i18n')
 pkg = import('pkgconfig')
 windows = import('windows')
 
@@ -134,7 +133,9 @@ subdir('docs')
 subdir('shared')
 
 if get_option('build-client')
-  subdir('po')
+  if find_program('msgfmt', required: get_option('nls')).found()
+    subdir('po')
+  endif
   subdir('src')
 endif
 

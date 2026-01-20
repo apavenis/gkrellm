@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Meson: Skip translations when the `nls` option is disabled
 - Fix locale handling on Windows by always finding translations relative to the installation prefix.
 - Meson: Add missing handling for custom localedir
 - Fix X11 dependency handling in Meson build rules. The `x11` option is now always enabled on Unix platforms other than macOS. On macOS use `-Dx11=enabled` when GTK was built with X11 and `-Dx11=disabled` when it was built with Quartz.
