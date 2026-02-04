@@ -800,12 +800,6 @@ ssl_negotiate(ConnInfo *conn, Mailbox *mbox)
 		}
 #else // OpenSSL
 	const SSL_METHOD *ssl_method = TLS_client_method();
-	if (_GK.debug_level & DEBUG_MAIL)
-		{
-		gchar	buf[128];
-		format_remote_mbox_name(mbox, buf, sizeof(buf));
-		g_debug("ssl_negotiate( %s ): will use TLS client method\n", buf);
-		}
 	if (ssl_method == NULL)
 		return tcp_shutdown(conn, mbox,
 				    N_("Cannot initialize SSL method."),
