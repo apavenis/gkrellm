@@ -47,6 +47,7 @@
 #elif defined(HAVE_SSL)
 #include <openssl/ssl.h>
 #include <openssl/err.h>
+#include <openssl/x509v3.h>
 #endif
 
 #if defined(HAVE_NTLM)
@@ -816,14 +817,29 @@ ssl_negotiate(ConnInfo *conn, Mailbox *mbox)
 		{
 		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL server certificate handler."), TRUE);
 		}
+	// Configure OpenSSL CA paths to verify server certificates with
+#if defined(WIN32)
+	const int load_certs_res = SSL_CTX_load_verify_store(conn->ssl_ctx, "org.openssl.winstore://");
+#else
+	const int load_certs_res = SSL_CTX_set_default_verify_paths(conn->ssl_ctx);
+#endif
+	if (load_certs_res != 1)
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL certificate verification paths."), TRUE);
+		}
 	SSL_CTX_set_options(conn->ssl_ctx, SSL_OP_ALL);
-	SSL_CTX_set_verify(conn->ssl_ctx, SSL_VERIFY_NONE, NULL);
+	SSL_CTX_set_verify(conn->ssl_ctx, SSL_VERIFY_PEER, NULL); // Enable peer certificate verification
 	conn->ssl = SSL_new(conn->ssl_ctx);
 	if (conn->ssl == NULL)
 		{
 		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL handler."), TRUE);
 		}
 	SSL_clear(conn->ssl);
+	SSL_set_hostflags(conn->ssl, X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS);
+	if (!SSL_set1_host(conn->ssl, mbox->account->server)) // Set hostname to verify during connect
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot set hostname for SSL certificate verification."), TRUE);
+		}
 	SSL_set_fd(conn->ssl, conn->fd);
 	SSL_set_connect_state(conn->ssl);
 	if (SSL_connect(conn->ssl) != 1)
