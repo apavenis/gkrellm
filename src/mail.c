@@ -46,6 +46,7 @@
 #include <gnutls/gnutls.h>
 #elif defined(HAVE_SSL)
 #include <openssl/ssl.h>
+#include <openssl/err.h>
 #endif
 
 #if defined(HAVE_NTLM)
@@ -763,65 +764,73 @@ ssl_negotiate(ConnInfo *conn, Mailbox *mbox)
 	gkrellm_debug(DEBUG_MAIL, "Starting TLS negotiation\n");
 
 #if defined(HAVE_GNUTLS)
+	int res = 0;
+
 	g_assert(conn->session == NULL);
-	if (gnutls_init(&(conn->session), GNUTLS_CLIENT) != GNUTLS_E_SUCCESS)
+	res = gnutls_init(&(conn->session), GNUTLS_CLIENT);
+	if (res != GNUTLS_E_SUCCESS)
 		{
-		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL handler."), FALSE);
+		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
 		}
 
-	if (gnutls_set_default_priority(conn->session) != GNUTLS_E_SUCCESS)
+	res = gnutls_set_default_priority(conn->session);
+	if (res != GNUTLS_E_SUCCESS)
 		{
-		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL method."), FALSE);
+		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
 		}
 
 	g_assert(conn->credentials == NULL);
-	if (gnutls_certificate_allocate_credentials(&(conn->credentials)) != GNUTLS_E_SUCCESS)
+	res = gnutls_certificate_allocate_credentials(&(conn->credentials));
+	if (res != GNUTLS_E_SUCCESS)
 		{
-		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL server certificate handler."), FALSE);
+		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
 		}
 
-	if (gnutls_credentials_set(conn->session, GNUTLS_CRD_CERTIFICATE, conn->credentials) != GNUTLS_E_SUCCESS)
+	res = gnutls_credentials_set(conn->session, GNUTLS_CRD_CERTIFICATE, conn->credentials);
+	if (res != GNUTLS_E_SUCCESS)
 		{
-		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL server certificate handler."), FALSE);
+		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
 		}
 
 	gnutls_transport_set_int2(conn->session, conn->fd, conn->fd);
 	gnutls_handshake_set_timeout(conn->session, GNUTLS_DEFAULT_HANDSHAKE_TIMEOUT);
 
-	int handshake_result = 0;
 	do
 		{
-		handshake_result = gnutls_handshake(conn->session);
+		res = gnutls_handshake(conn->session);
 		}
-	while (handshake_result < 0 && gnutls_error_is_fatal(handshake_result) == 0);
+	while (res < 0 && gnutls_error_is_fatal(res) == 0);
 
-	if (handshake_result < 0)
+	if (res < 0)
 		{
-		// TODO: forward gnutls error message?
-		return tcp_shutdown(conn, mbox, tcp_error_message[0], FALSE); // unable to connect
+		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
 		}
 #else // OpenSSL
 	const SSL_METHOD *ssl_method = TLS_client_method();
 	if (ssl_method == NULL)
-		return tcp_shutdown(conn, mbox,
-				    N_("Cannot initialize SSL method."),
-				    FALSE);
-	if ((conn->ssl_ctx = SSL_CTX_new(ssl_method)) == NULL)
-		return tcp_shutdown(conn, mbox,
-				    N_("Cannot initialize SSL server certificate handler."),
-				    FALSE);
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL method."), TRUE);
+		}
+	conn->ssl_ctx = SSL_CTX_new(ssl_method);
+	if (conn->ssl_ctx == NULL)
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL server certificate handler."), TRUE);
+		}
 	SSL_CTX_set_options(conn->ssl_ctx, SSL_OP_ALL);
 	SSL_CTX_set_verify(conn->ssl_ctx, SSL_VERIFY_NONE, NULL);
-	if ((conn->ssl = SSL_new(conn->ssl_ctx)) == NULL)
-		return tcp_shutdown(conn, mbox,
-				    N_("Cannot initialize SSL handler."),
-				    FALSE);
-
+	conn->ssl = SSL_new(conn->ssl_ctx);
+	if (conn->ssl == NULL)
+		{
+		return tcp_shutdown(conn, mbox, N_("Cannot initialize SSL handler."), TRUE);
+		}
 	SSL_clear(conn->ssl);
 	SSL_set_fd(conn->ssl, conn->fd);
 	SSL_set_connect_state(conn->ssl);
-	if (SSL_connect(conn->ssl) < 0)
-		return tcp_shutdown(conn, mbox, tcp_error_message[0], FALSE);
+	if (SSL_connect(conn->ssl) != 1)
+		{
+		const char *reason = ERR_reason_error_string(ERR_get_error());
+		return tcp_shutdown(conn, mbox, reason ? reason : tcp_error_message[0] , TRUE);
+		}
 #endif
 
 	return TRUE;
@@ -842,7 +851,10 @@ tcp_connect(ConnInfo *conn, Mailbox *mbox)
 		}
 	conn->fd = gkrellm_connect_to(account->server, account->port);
 	if (conn->fd < 0)
-		return tcp_warn(mbox, tcp_error_message[0], FALSE);
+		{
+		// TODO: forward connect() error message to user
+		return tcp_warn(mbox, tcp_error_message[0], TRUE);
+		}
 #ifdef HAVE_SSL
 	if (account->use_ssl == SSL_TRANSPORT && !ssl_negotiate(conn, mbox))
 		return FALSE;
