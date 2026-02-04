@@ -728,7 +728,7 @@ tcp_close(ConnInfo *conn)
 }
 
 static gboolean
-tcp_warn(Mailbox *mbox, gchar *message, gboolean warn)
+tcp_warn(Mailbox *mbox, const char *message, gboolean warn)
 	{
 	gchar	buf[128];
 
@@ -741,14 +741,16 @@ tcp_warn(Mailbox *mbox, gchar *message, gboolean warn)
 		{
 		g_free(mbox->warn_msg);
 		format_remote_mbox_name(mbox, buf, sizeof(buf));
+		// tcp input string may be null on connect error
+		const char *tcp_str = mbox->tcp_in ? mbox->tcp_in->str : "";
 		mbox->warn_msg = g_strdup_printf("%s\n%s\n%s\n", buf,
-				_(message), mbox->tcp_in->str);
+				_(message), tcp_str);
 		}
 	return FALSE;
 	}
 
 static gboolean
-tcp_shutdown(ConnInfo *conn, Mailbox *mbox, gchar *message, gboolean warn)
+tcp_shutdown(ConnInfo *conn, Mailbox *mbox, const char *message, gboolean warn)
 	{
 	tcp_close(conn);
 	return tcp_warn(mbox, message, warn);
