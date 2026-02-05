@@ -16,6 +16,7 @@
 
 ### Changed
 
+- The IMAP/POP3 mail check now shows error dialogs when connecting failed. Previously only (some) errors while fetching mail on the established connection were shown.
 - Solaris: Support build with Meson build rules
 - DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix counting of logged-in users and extend hardware sensor support.
 - FreeBSD: Drop unnneded setgid kmem during installation as well as in code
