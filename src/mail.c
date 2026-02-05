@@ -787,11 +787,20 @@ ssl_negotiate(ConnInfo *conn, Mailbox *mbox)
 		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
 		}
 
+	res = gnutls_certificate_set_x509_system_trust(conn->credentials);
+	if (res < 0)
+		{
+		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
+		}
+
 	res = gnutls_credentials_set(conn->session, GNUTLS_CRD_CERTIFICATE, conn->credentials);
 	if (res != GNUTLS_E_SUCCESS)
 		{
 		return tcp_shutdown(conn, mbox, gnutls_strerror(res), TRUE);
 		}
+
+	// Set hostname to verify during connect
+	gnutls_session_set_verify_cert(conn->session, mbox->account->server, 0);
 
 	gnutls_transport_set_int2(conn->session, conn->fd, conn->fd);
 	gnutls_handshake_set_timeout(conn->session, GNUTLS_DEFAULT_HANDSHAKE_TIMEOUT);
