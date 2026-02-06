@@ -392,7 +392,7 @@ void gkrellm_sys_main_cleanup(void)
 
 	gkrellm_debug(DEBUG_SYSDEP, "Waiting for mail checking thread to end.\n");
 	i = 0;
-	while (gkrellm_mail_get_active_thread() != NULL && (i++ < 120))
+	while (gkrellm_mail_get_active_thread() != NULL && (i++ < 15))
 		{
 		// wait here till it finishes
 		// in case we are trying to get mail info

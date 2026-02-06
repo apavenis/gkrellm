@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Fix GKrellM freezing on exit on Windows when remote mail check (which uses a thread) ran at least once.
 - Meson: Skip translations when the `nls` option is disabled
 - Fix locale handling on Windows by always finding translations relative to the installation prefix.
 - Meson: Add missing handling for custom localedir

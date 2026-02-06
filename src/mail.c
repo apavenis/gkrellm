@@ -2332,8 +2332,10 @@ mail_check_thread(void *data)
 				gkrellm_get_current_time()->tm_min,
 				gkrellm_get_current_time()->tm_sec);
 
+	g_thread_unref(mbox->thread); // the thread itself still keeps a ref so this is safe
+	mbox->thread = NULL;
 	mbox->busy = FALSE;
-//	mbox->thread = NULL;
+
 	return NULL;
 	}
 
@@ -2403,11 +2405,9 @@ update_mail(void)
 				case MBOX_CHECK_THREADED:
 					if (remote_check && !mbox->busy && mbox->check_func)
 						{
-						if (mbox->thread)
-							g_thread_unref(mbox->thread);
 						mbox->busy = TRUE;
-						mbox->thread = g_thread_new("mail_check",
-								mail_check_thread, mbox);
+						g_assert_null(mbox->thread);
+						mbox->thread = g_thread_new("mail_check", mail_check_thread, mbox);
 						}
 					else if (   (_GK.debug_level & DEBUG_MAIL)
 							 && remote_check && mbox->busy
