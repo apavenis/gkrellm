@@ -17,6 +17,7 @@
 
 ### Changed
 
+- Meson: Merge the `ssl-backend` option into a combined `ssl` choice/feature. The special values `auto` and `none` try to behave like feature options (and they honor the `auto_features` option as well). For packagers it is recommended to pass either `-Dssl=openssl` or `-Dssl=gnutls` depending on the SSL library the package should depend on.
 - The IMAP/POP3 mail check now verifies SSL/TLS server certificate. Users that connect to servers whose certificate is not trusted may need to add it to the trusted certificate list of their system now.
 - The IMAP/POP3 mail check now shows error dialogs when connecting failed. Previously only (some) errors while fetching mail on the established connection were shown.
 - Solaris: Support build with Meson build rules

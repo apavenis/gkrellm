@@ -38,17 +38,10 @@ option(
 
 option(
   'ssl',
-  type: 'feature',
-  value: 'auto',
-  description: 'enable IMAP/POP3 SSL connection support.',
-)
-
-option(
-  'ssl-backend',
   type: 'combo',
-  choices: ['openssl', 'gnutls'],
-  value: 'openssl',
-  description: 'library to use for IMAP/POP3 SSL connection support.',
+  choices: ['auto', 'openssl', 'gnutls', 'none'],
+  value: 'auto',
+  description: 'Enable IMAP/POP3 SSL connection support.',
 )
 
 option(

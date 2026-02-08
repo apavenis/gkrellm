@@ -24,15 +24,32 @@ if ntlm_dep.found()
   gkrellm_deps += ntlm_dep
 endif
 
-# ssl option (used in pop3/imap mail code)
-ssl_dep = dependency(get_option('ssl-backend'), required: get_option('ssl'))
-if ssl_dep.found()
-  # TODO: make SSL defines an either-or
-  gkrellm_c_args += '-DHAVE_SSL'
-  if get_option('ssl-backend') == 'gnutls'
-    gkrellm_c_args += '-DHAVE_GNUTLS'
+auto_features_opt = get_option('auto_features')
+ssl_opt = get_option('ssl')
+if ssl_opt == 'auto' and auto_features_opt.disabled()
+  ssl_opt = 'none'
+endif
+
+ssl_dep = dependency('', required: false)
+if ssl_opt in ['auto', 'openssl']
+  ssl_dep = dependency('openssl', version: '>= 1.1', required: ssl_opt == 'openssl')
+  if ssl_dep.found()
+    gkrellm_c_args += '-DHAVE_SSL'
+    gkrellm_deps += ssl_dep
   endif
-  gkrellm_deps += ssl_dep
+endif
+
+if not ssl_dep.found() and ssl_opt in ['auto', 'gnutls']
+  ssl_dep = dependency('gnutls', version: '>= 3.6', required: ssl_opt == 'gnutls')
+  if ssl_dep.found()
+    gkrellm_c_args += '-DHAVE_SSL'
+    gkrellm_c_args += '-DHAVE_GNUTLS'
+    gkrellm_deps += ssl_dep
+  endif
+endif
+
+if ssl_opt == 'auto' and auto_features_opt.enabled() and not ssl_dep.found()
+  error('No SSL library (OpenSSL/GnuTLS) found')
 endif
 
 gkrellm_sources = [
