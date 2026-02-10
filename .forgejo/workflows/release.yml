@@ -28,7 +28,7 @@ jobs:
         run: meson dist --formats bztar -C build
 
       - name: Publish Release
-        uses: https://data.forgejo.org/actions/forgejo-release@v2.7.3
+        uses: https://data.forgejo.org/actions/forgejo-release@v2.10.0
         with:
           direction: upload
           hide-archive-link: true
