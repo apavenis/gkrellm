@@ -2,6 +2,10 @@
 
 ## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
 
+### Added
+
+- Solaris: Support build with Meson build rules
+
 ### Fixed
 
 - Fix GKrellM freezing on exit on Windows when remote mail check (which uses a thread) ran at least once.
@@ -13,6 +17,8 @@
 - Solaris: Rework disk enumeration to fix a buffer overflow with longer disk names. Also fix a possible file descriptor leak.
 - Solaris: Fix network statistics (was broken since 2.4.0, tested on OpenIndiana)
 - Solaris: Fix gkrellmd build (tested on OpenIndiana)
+- DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix counting of logged-in users and extend hardware sensor support.
+- FreeBSD: Drop unnneded setgid kmem during installation as well as in code
 - Fix text alignment for power sensors. The text was not properly right-aligned like other floating point sensor values.
 
 ### Changed
@@ -20,9 +26,6 @@
 - Meson: Merge the `ssl-backend` option into a combined `ssl` choice/feature. The special values `auto` and `none` try to behave like feature options (and they honor the `auto_features` option as well). For packagers it is recommended to pass either `-Dssl=openssl` or `-Dssl=gnutls` depending on the SSL library the package should depend on.
 - The IMAP/POP3 mail check now verifies SSL/TLS server certificate. Users that connect to servers whose certificate is not trusted may need to add it to the trusted certificate list of their system now.
 - The IMAP/POP3 mail check now shows error dialogs when connecting failed. Previously only (some) errors while fetching mail on the established connection were shown.
-- Solaris: Support build with Meson build rules
-- DragonFlyBSD: Apply patch from DragonFlyBSD DeltaPorts to fix build, fix counting of logged-in users and extend hardware sensor support.
-- FreeBSD: Drop unnneded setgid kmem during installation as well as in code
 
 ## [2.5.0](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.5.0) - 2025-12-14
 
