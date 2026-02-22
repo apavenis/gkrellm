@@ -726,9 +726,8 @@ mbmon port to be "411" to match the default in the /etc/default/mbmon
 file.
 .PP
 Sensor temperatures can also be read from
-/proc/acpi/thermal_zone, /proc/acpi/thermal, /proc/acpi/ibm, the
-PowerMac Windfarm /sysfs interface, and PowerMac PMU /sysfs based
-sensors.
+/sys/class/thermal, the PowerMac Windfarm /sysfs interface, and
+PowerMac PMU /sysfs based sensors.
 .PP
 When using lm_sensors, libsensors will be used if available, but if
 libsensors is not linked into the program, the sensor data will be

@@ -2079,8 +2079,6 @@ main(gint argc, gchar **argv)
 			_GK.nolock = TRUE;
 		else if (!strcmp(s, "without-libsensors"))		/* temporary */
 			_GK.without_libsensors = TRUE;
-		else if (!strcmp(s, "use-acpi-battery"))		/* temporary */
-			_GK.use_acpi_battery = TRUE;
 		else if (!strcmp(s, "config-clean"))
 			{
 			_GK.config_clean = TRUE;
