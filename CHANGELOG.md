@@ -1,6 +1,6 @@
 # GKrellM Changelog
 
-## [Unreleased](https://git.srcbox.net/gkrellm/gkrellm/src/branch/HEAD)
+## [2.5.1](https://git.srcbox.net/gkrellm/gkrellm/releases/tag/gkrellm-2.5.1) - 2026-02-22
 
 ### Added
 
