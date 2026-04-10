@@ -132,12 +132,19 @@ static gulong	swapin,
   |  Whoever calls it first will read the data for everyone.
   |
   | /proc/stat has cpu entries like:
-  |		cpu		total_user	total_nice	total_sys	total_idle
-  |		cpu0	cpu0_user	cpu0_nice	cpu0_sys	cpu0_idle
-  |			...
-  |		cpuN	cpuN_user	cpuN_nice	cpuN_sys	cpuN_idle
+  |		cpu  user nice sys idle iowait irq softirq steal guest guest_nice
+  |		cpu0 ...
+  |		cpuN ...
   |  where ticks for cpu are jiffies * smp_num_cpus
   |  and ticks for cpu[i] are jiffies (1/CLK_TCK)
+  |
+  |  Fields beyond idle were added in later kernels:
+  |    iowait  (2.5.41) - time waiting for I/O; not truly idle, folded into sys
+  |    irq     (2.6.0)  - hard IRQ servicing time; folded into sys
+  |    softirq (2.6.0)  - soft IRQ servicing time; folded into sys
+  |    steal   (2.6.11) - time stolen by hypervisor; folded into sys
+  |    guest   (2.6.24) - already included in user, not counted again
+  |    guest_nice (2.6.33) - already included in nice, not counted again
   */
 static void
 linux_read_proc_stat(void)
@@ -145,7 +152,7 @@ linux_read_proc_stat(void)
 	static FILE	*f;
 	gint		n, ncpu;
 	gchar		buf[1024];
-	guint64		user, nice, sys, idle, iowait;
+	guint64		user, nice, sys, idle, iowait, irq, softirq, steal;
 
 	if (!f && (f = fopen(PROC_STAT_FILE, "r")) == NULL)
 		return;
@@ -155,12 +162,15 @@ linux_read_proc_stat(void)
 		{
 		if (buf[0] == 'c' && buf[1] == 'p')
 			{
+			iowait = irq = softirq = steal = 0;
 			n = sscanf(buf,
-				"%*s %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64,
-						&user, &nice, &sys, &idle, &iowait);
+				"%*s %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64
+				" %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64,
+						&user, &nice, &sys, &idle,
+						&iowait, &irq, &softirq, &steal);
 
-			if (n == 5)			/* Include iowait in idle time */
-				idle += iowait;
+			if (n >= 5)			/* Fold non-idle non-user time into sys */
+				sys += iowait + irq + softirq + steal;
 
 			if (n_cpus > 1)
 				{
