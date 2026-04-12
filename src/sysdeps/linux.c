@@ -162,15 +162,20 @@ linux_read_proc_stat(void)
 		{
 		if (buf[0] == 'c' && buf[1] == 'p')
 			{
-			iowait = irq = softirq = steal = 0;
 			n = sscanf(buf,
 				"%*s %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64
 				" %" PRIu64 " %" PRIu64 " %" PRIu64 " %" PRIu64,
 						&user, &nice, &sys, &idle,
 						&iowait, &irq, &softirq, &steal);
 
-			if (n >= 5)			/* Fold non-idle non-user time into sys */
-				sys += iowait + irq + softirq + steal;
+			if (n >= 5)			/* Fold iowait time into sys */
+				sys += iowait;
+			if (n >= 6)			/* Fold irq time into sys */
+			 sys += irq;
+			if (n >= 7)			/* Fold softirq time into sys */
+			 sys += softirq;
+			if (n >= 8)			/* Fold steal time into sys */
+			 sys += steal;
 
 			if (n_cpus > 1)
 				{
