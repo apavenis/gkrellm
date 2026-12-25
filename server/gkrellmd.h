@@ -117,16 +117,27 @@ G_BEGIN_DECLS
 	#define GKRELLMD_USER_CONFIG	".gkrellmd.conf"
 #endif
 
-#define GKRELLMD_PLUGINS_DIR		".gkrellm2/plugins-gkrellmd"
+#define GKRELLMD_PLUGINS_DIR		".gkrellm3/plugins-gkrellmd"
+
+/* The server plugin API is the same as in GKrellM 2, so also use old plugins */
+#define GKRELLMD2_PLUGINS_DIR		".gkrellm2/plugins-gkrellmd"
 
 #if !defined(WIN32)
 
 #if !defined(GKRELLMD_LOCAL_PLUGINS_DIR)
-#define GKRELLMD_LOCAL_PLUGINS_DIR "/usr/local/lib/gkrellm2/plugins-gkrellmd"
+#define GKRELLMD_LOCAL_PLUGINS_DIR "/usr/local/lib/gkrellm3/plugins-gkrellmd"
 #endif
 
 #if !defined(GKRELLMD_SYSTEM_PLUGINS_DIR)
-#define GKRELLMD_SYSTEM_PLUGINS_DIR "/usr/lib/gkrellm2/plugins-gkrellmd"
+#define GKRELLMD_SYSTEM_PLUGINS_DIR "/usr/lib/gkrellm3/plugins-gkrellmd"
+#endif
+
+#if !defined(GKRELLMD2_LOCAL_PLUGINS_DIR)
+#define GKRELLMD2_LOCAL_PLUGINS_DIR "/usr/local/lib/gkrellm2/plugins-gkrellmd"
+#endif
+
+#if !defined(GKRELLMD2_SYSTEM_PLUGINS_DIR)
+#define GKRELLMD2_SYSTEM_PLUGINS_DIR "/usr/lib/gkrellm2/plugins-gkrellmd"
 #endif
 
 #if !defined(GKRELLMD_SYS_ETC)

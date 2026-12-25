@@ -438,7 +438,7 @@ then you can configure an alternative with:
 .PP
 .RS
 .nf
-ln  \-s  /var/lock/LCK..ttySx   ~/.gkrellm2/LCK..modem
+ln  \-s  /var/lock/LCK..ttySx   ~/.gkrellm3/LCK..modem
 .fi
 .RE
 .IP
@@ -1135,11 +1135,14 @@ several locations:
 .PP
 .RS
 .nf
-~/.gkrellm2/themes
-/usr/local/share/gkrellm2/themes
-/usr/share/gkrellm2/themes
+~/.gkrellm3/themes
+/usr/local/share/gkrellm3/themes
+/usr/share/gkrellm3/themes
 .fi
 .RE
+.PP
+Themes for GKrellM 2 still work, so the corresponding gkrellm2 directories
+are searched as well.
 .PP
 For compatibility with Gtk themes, a
 .B gkrellm
@@ -1172,11 +1175,11 @@ and there you will find a Theme making reference.
 .B gkrellm
 tries to load all plugins (shared object files ending in .so)
 it finds in your plugin directory
-.IR ~/.gkrellm2/plugins.
+.IR ~/.gkrellm3/plugins.
 The directories
-.IR /usr/local/lib/gkrellm2/plugins
+.IR /usr/local/lib/gkrellm3/plugins
 and
-.IR /usr/lib/gkrellm2/plugins
+.IR /usr/lib/gkrellm3/plugins
 are also searched for plugins to install.
 .PP
 Some plugins may be available only as source files and they will
@@ -1205,29 +1208,32 @@ on the local machine.
 
 .SH "FILES"
 .TP
-.I ~/.gkrellm2
+.I ~/.gkrellm3
 User gkrellm directory where are located configuration files, user's plugins
-and user's themes.
+and user's themes. If it does not exist, then configuration files are copied
+from
+.I ~/.gkrellm2
+at first start.
 .TP
-.I ~/.gkrellm2/plugins
+.I ~/.gkrellm3/plugins
 User plugin directory.
 .TP
-.I /usr/lib/gkrellm2/plugins
+.I /usr/lib/gkrellm3/plugins
 System wide plugin directory.
 .TP
-.I /usr/local/lib/gkrellm2/plugins
+.I /usr/local/lib/gkrellm3/plugins
 Local plugin directory.
 .TP
-.I ~/.gkrellm2/themes
+.I ~/.gkrellm3/themes
 User theme directory.
 .TP
 .I ~/.themes/THEME_NAME/gkrellm2
 User theme packaged as part of a user Gtk theme.
 .TP
-.I /usr/share/gkrellm2/themes
+.I /usr/share/gkrellm3/themes
 System wide theme directory.
 .TP
-.I /usr/local/share/gkrellm2/themes
+.I /usr/local/share/gkrellm3/themes
 Local theme directory.
 .TP
 .I /usr/share/themes/THEME_NAME/gkrellm2

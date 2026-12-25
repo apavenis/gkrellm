@@ -140,7 +140,7 @@ install_headers(
   'gkrellm.h',
   'gkrellm-public-proto.h',
   gkrellm_version_file,
-  subdir: 'gkrellm2',
+  subdir: 'gkrellm3',
 )
 
 # FIXME: dependency won't work as a submodule on windows, link_args only work in pkg-config files

@@ -2978,8 +2978,8 @@ msgstr ""
 # src/net.c:2171
 # src/net.c:2172
 #: src/net.c:3028
-msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"
-msgstr "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"
+msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm3/LCK..modem\n"
+msgstr "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm3/LCK..modem\n"
 
 # src/net.c:2172
 # src/net.c:2173

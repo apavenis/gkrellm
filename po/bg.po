@@ -2286,8 +2286,8 @@ msgstr ""
 "\t/dev/modem, Вие можете да настроите алтернативен вариант:\n"
 
 #: src/net.c:3028
-msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"
-msgstr "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"
+msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm3/LCK..modem\n"
+msgstr "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm3/LCK..modem\n"
 
 #: src/net.c:3029
 msgid ""

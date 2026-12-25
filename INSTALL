@@ -105,7 +105,7 @@ install tree:
 /usr/local                         installation root
           /bin/                    both gkrellm and gkrellmd
           /etc/                    gkrellmd default configuration
-          /include/gkrellm2/       development include files
+          /include/gkrellm3/       development include files
           /lib/pkgconfig/          gkrellm.pc
           /lib/systemd/system/     gkrellmd systemd service unit
           /share/applications/     gkrellm.desktop

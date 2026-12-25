@@ -1214,7 +1214,7 @@ gkrellm_plugins_load(void)
 	install_path = g_win32_get_package_installation_directory_of_module(NULL);
 	if (install_path != NULL)
 		{
-		path = g_build_filename(install_path, "lib", "gkrellm2", "plugins", NULL);
+		path = g_build_filename(install_path, "lib", "gkrellm3", "plugins", NULL);
 		scan_for_plugins(path);
 		g_free(path);
 		g_free(install_path);

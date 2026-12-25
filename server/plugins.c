@@ -255,6 +255,9 @@ gkrellmd_plugins_load(void)
 		path = g_build_filename(homedir, GKRELLMD_PLUGINS_DIR, NULL);
 		gkrellmd_plugin_scan(path);
 		g_free(path);
+		path = g_build_filename(homedir, GKRELLMD2_PLUGINS_DIR, NULL);
+		gkrellmd_plugin_scan(path);
+		g_free(path);
 		}
 
 #if defined(WIN32)
@@ -262,7 +265,7 @@ gkrellmd_plugins_load(void)
 	install_path = g_win32_get_package_installation_directory_of_module(NULL);
 	if (install_path != NULL)
 		{
-		path = g_build_filename(install_path, "lib", "gkrellm2", "plugins-gkrellmd", NULL);
+		path = g_build_filename(install_path, "lib", "gkrellm3", "plugins-gkrellmd", NULL);
 		gkrellmd_plugin_scan(path);
 		g_free(path);
 		g_free(install_path);
@@ -275,6 +278,14 @@ gkrellmd_plugins_load(void)
 
 #if defined(GKRELLMD_SYSTEM_PLUGINS_DIR)
 	gkrellmd_plugin_scan(GKRELLMD_SYSTEM_PLUGINS_DIR);
+#endif
+
+#if defined(GKRELLMD2_LOCAL_PLUGINS_DIR)
+	gkrellmd_plugin_scan(GKRELLMD2_LOCAL_PLUGINS_DIR);
+#endif
+
+#if defined(GKRELLMD2_SYSTEM_PLUGINS_DIR)
+	gkrellmd_plugin_scan(GKRELLMD2_SYSTEM_PLUGINS_DIR);
 #endif
 
 	return plugin_list;

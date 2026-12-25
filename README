@@ -244,7 +244,7 @@ ppp: Standby state is while the modem phone line is locked while
     lock file /var/lock/LCK..modem which assumes pppd is using
     /dev/modem.  However, if your pppd setup does not
     use /dev/modem, then you can configure an alternative with:
-         ln  -s  /var/lock/LCK..ttySx   ~/.gkrellm2/LCK..modem
+         ln  -s  /var/lock/LCK..ttySx   ~/.gkrellm3/LCK..modem
     where ttySx is the tty device your modem does use.  The ppp on
     state is detected by the existence of /var/run/pppX.pid and
     the time stamp of this file is the base for the on line time.
@@ -790,9 +790,12 @@ A theme is a directory containing image files and a gkrellmrc
 configuration file.  The theme directory may be installed in
 several locations:
 
-	~/.gkrellm2/themes
-	/usr/local/share/gkrellm2/themes
-	/usr/share/gkrellm2/themes
+	~/.gkrellm3/themes
+	/usr/local/share/gkrellm3/themes
+	/usr/share/gkrellm3/themes
+
+Themes for GKrellM 2 still work, so the corresponding gkrellm2 directories
+are searched as well.
 
 For compatibility with Gtk themes, a GKrellM theme may also be installed
 as:
@@ -812,9 +815,10 @@ Plugins
 =======
 
 GKrellM tries to load all plugins (shared object files ending in .so)
-it finds in your plugin directory ~/.gkrellm2/plugins.  The directories
-/usr/local/lib/gkrellm2/plugins and /usr/lib/gkrellm2/plugins are
-also searched for plugins to install.
+it finds in your plugin directory ~/.gkrellm3/plugins.  The directories
+/usr/local/lib/gkrellm3/plugins and /usr/lib/gkrellm3/plugins are
+also searched for plugins to install.  Plugins for GKrellM 2 don't work,
+they must be ported to GTK 3.
 
 Some plugins may be available only as source files and they will
 have to be compiled before installation.  There should be instructions

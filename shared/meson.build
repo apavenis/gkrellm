@@ -4,5 +4,5 @@
 install_headers(
   'log.h',
   'gkrellm-visibility.h',
-  subdir: 'gkrellm2',
+  subdir: 'gkrellm3',
 )

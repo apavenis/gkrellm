@@ -95,42 +95,58 @@ G_BEGIN_DECLS
 /* -------------------------------------------------------------------
 */
 
-#define	GKRELLM_DIR				".gkrellm2"
-#define	GKRELLM_USER_CONFIG		".gkrellm2/user-config"
-#define	GKRELLM_2_1_14_CONFIG	".gkrellm2/user_config"
-#define	GKRELLM_THEME_CONFIG	".gkrellm2/theme_config"
-#define GKRELLM_THEMES_DIR		".gkrellm2/themes"
-#define	GKRELLM_DATA_DIR		".gkrellm2/data"
-#define	GKRELLM_PLUGINS_DIR		".gkrellm2/plugins"
-#define	GKRELLM_LOCK_FILE		".gkrellm2/lock"
+#define	GKRELLM_DIR				".gkrellm3"
+#define	GKRELLM_USER_CONFIG		".gkrellm3/user-config"
+#define	GKRELLM_2_1_14_CONFIG	".gkrellm3/user_config"
+#define	GKRELLM_THEME_CONFIG	".gkrellm3/theme_config"
+#define GKRELLM_THEMES_DIR		".gkrellm3/themes"
+#define	GKRELLM_DATA_DIR		".gkrellm3/data"
+#define	GKRELLM_PLUGINS_DIR		".gkrellm3/plugins"
+#define	GKRELLM_LOCK_FILE		".gkrellm3/lock"
 #define GKRELLMRC				"gkrellmrc"
 
-#define	PLUGIN_ENABLE_FILE		".gkrellm2/plugin_enable"
-#define	PLUGIN_PLACEMENT_FILE	".gkrellm2/plugin_placement"
+/* GKrellM 2 used these. Config files are imported from there at first start.
+|  Themes did not change, so they are used from the old directories as well.
+*/
+#define	GKRELLM2_DIR			".gkrellm2"
+#define	GKRELLM2_THEMES_DIR		".gkrellm2/themes"
+
+#define	PLUGIN_ENABLE_FILE		".gkrellm3/plugin_enable"
+#define	PLUGIN_PLACEMENT_FILE	".gkrellm3/plugin_placement"
 
 
 #if !defined(WIN32)
 
 #if !defined(LOCAL_THEMES_DIR)
-#define LOCAL_THEMES_DIR "/usr/local/share/gkrellm2/themes"
+#define LOCAL_THEMES_DIR "/usr/local/share/gkrellm3/themes"
 #endif
 
 #if !defined(SYSTEM_THEMES_DIR)
-#define SYSTEM_THEMES_DIR "/usr/share/gkrellm2/themes"
+#define SYSTEM_THEMES_DIR "/usr/share/gkrellm3/themes"
+#endif
+
+#if !defined(LOCAL_GKRELLM2_THEMES_DIR)
+#define LOCAL_GKRELLM2_THEMES_DIR "/usr/local/share/gkrellm2/themes"
+#endif
+
+#if !defined(SYSTEM_GKRELLM2_THEMES_DIR)
+#define SYSTEM_GKRELLM2_THEMES_DIR "/usr/share/gkrellm2/themes"
 #endif
 
 #if !defined(LOCAL_PLUGINS_DIR)
-#define LOCAL_PLUGINS_DIR "/usr/local/lib/gkrellm2/plugins"
+#define LOCAL_PLUGINS_DIR "/usr/local/lib/gkrellm3/plugins"
 #endif
 
 #if !defined(SYSTEM_PLUGINS_DIR)
-#define SYSTEM_PLUGINS_DIR "/usr/lib/gkrellm2/plugins"
+#define SYSTEM_PLUGINS_DIR "/usr/lib/gkrellm3/plugins"
 #endif
 
 #else
 
 #undef      LOCAL_THEMES_DIR
 #undef      SYSTEM_THEMES_DIR
+#undef      LOCAL_GKRELLM2_THEMES_DIR
+#undef      SYSTEM_GKRELLM2_THEMES_DIR
 #undef      LOCAL_PLUGINS_DIR
 #undef      SYSTEM_PLUGINS_DIR
 

@@ -1503,6 +1503,10 @@ gkrellm_make_themes_list(void)
 	add_themes_to_list(theme_dir, FALSE);
 	g_free(theme_dir);
 
+	theme_dir = g_build_filename(gkrellm_homedir(), GKRELLM2_THEMES_DIR, NULL);
+	add_themes_to_list(theme_dir, FALSE);
+	g_free(theme_dir);
+
 	theme_dir = g_build_filename(gkrellm_homedir(), ".themes", NULL);
 	add_themes_to_list(theme_dir, TRUE);
 	g_free(theme_dir);
@@ -1515,7 +1519,7 @@ gkrellm_make_themes_list(void)
 	install_path = g_win32_get_package_installation_directory_of_module(NULL);
 	if (install_path != NULL)
 		{
-		theme_dir = g_build_filename(install_path, "share", "gkrellm2", "themes", NULL);
+		theme_dir = g_build_filename(install_path, "share", "gkrellm3", "themes", NULL);
 		add_themes_to_list(theme_dir, FALSE);
 		g_free(theme_dir);
 		g_free(install_path);
@@ -1527,6 +1531,12 @@ gkrellm_make_themes_list(void)
 #endif
 #if defined(SYSTEM_THEMES_DIR)
 	add_themes_to_list(SYSTEM_THEMES_DIR, FALSE);
+#endif
+#if defined(LOCAL_GKRELLM2_THEMES_DIR)
+	add_themes_to_list(LOCAL_GKRELLM2_THEMES_DIR, FALSE);
+#endif
+#if defined(SYSTEM_GKRELLM2_THEMES_DIR)
+	add_themes_to_list(SYSTEM_GKRELLM2_THEMES_DIR, FALSE);
 #endif
 
 	themes_list = g_list_sort(themes_list, (GCompareFunc) theme_compare);
@@ -1692,7 +1702,14 @@ gkrellm_load_theme_config(void)
 				if (*s == '/' || s[1] == ':')
 					_GK.theme_path = g_strdup(s);
 				else
+					{
 					_GK.theme_path = g_strdup_printf("%s/%s/%s", gkrellm_homedir(), GKRELLM_THEMES_DIR, s);
+					if (!g_file_test(_GK.theme_path, G_FILE_TEST_IS_DIR))
+						{
+						g_free(_GK.theme_path);
+						_GK.theme_path = g_strdup_printf("%s/%s/%s", gkrellm_homedir(), GKRELLM2_THEMES_DIR, s);
+						}
+					}
 				}
 			for (i = 0; fgets(buf, sizeof(buf), f); ++i)
 				{

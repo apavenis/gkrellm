@@ -1613,13 +1613,76 @@ gkrellm_save_all(void)
 	gkrellm_save_theme_config();
 	}
 
+  /* Copy a config directory. Existing files are not overwritten and symbolic
+  |  links are copied as links. The top level excludes what should not be shared
+  |  with GKrellM 2: plugins don't work, themes are used from the old directory
+  |  and lock files belong to a running gkrellm.
+  */
+static void
+copy_config_directory(const gchar *src, const gchar *dest, gboolean top_level)
+	{
+	GDir		*dir;
+	GFile		*f_src, *f_dest;
+	GError		*error = NULL;
+	const gchar	*name;
+	gchar		*path_src, *path_dest;
+	gboolean	is_link;
+
+	if ((dir = g_dir_open(src, 0, NULL)) == NULL)
+		return;
+	while ((name = g_dir_read_name(dir)) != NULL)
+		{
+		if (   top_level
+			&& (   g_str_has_prefix(name, "plugins")
+				|| !strcmp(name, "themes")
+				|| g_str_has_prefix(name, "lock")
+			   )
+		   )
+			continue;
+		path_src = g_build_filename(src, name, NULL);
+		path_dest = g_build_filename(dest, name, NULL);
+		is_link = g_file_test(path_src, G_FILE_TEST_IS_SYMLINK);
+		if (!is_link && g_file_test(path_src, G_FILE_TEST_IS_DIR))
+			{
+			if (g_mkdir(path_dest, 0755) == 0)
+				copy_config_directory(path_src, path_dest, FALSE);
+			else
+				g_warning(_("Cannot create directory: %s\n"), path_dest);
+			}
+		else if (is_link || g_file_test(path_src, G_FILE_TEST_IS_REGULAR))
+			{
+			f_src = g_file_new_for_path(path_src);
+			f_dest = g_file_new_for_path(path_dest);
+			if (!g_file_copy(f_src, f_dest, G_FILE_COPY_NOFOLLOW_SYMLINKS,
+						NULL, NULL, NULL, &error))
+				{
+				g_warning("Cannot copy %s: %s\n", path_src, error->message);
+				g_clear_error(&error);
+				}
+			g_object_unref(f_src);
+			g_object_unref(f_dest);
+			}
+		g_free(path_src);
+		g_free(path_dest);
+		}
+	g_dir_close(dir);
+	}
+
 static void
 check_gkrellm_directories(void)
 	{
 	gchar	*t, *u;
 
-	if (gkrellm_make_home_subdir(GKRELLM_DIR, NULL))
-		do_intro = TRUE;	/* Defer it until main window realizes */
+	if (gkrellm_make_home_subdir(GKRELLM_DIR, &t))
+		{
+		u = g_build_filename(gkrellm_homedir(), GKRELLM2_DIR, NULL);
+		if (g_file_test(u, G_FILE_TEST_IS_DIR))
+			copy_config_directory(u, t, TRUE);
+		else
+			do_intro = TRUE;	/* Defer it until main window realizes */
+		g_free(u);
+		}
+	g_free(t);
 
 	gkrellm_make_home_subdir(GKRELLM_PLUGINS_DIR, NULL);
 	gkrellm_make_home_subdir(GKRELLM_THEMES_DIR, NULL);

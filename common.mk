@@ -35,7 +35,7 @@ INSTALLDIR ?= $(PREFIX)/bin
 # Installation path for gkrellmd binary
 SINSTALLDIR ?= $(PREFIX)/bin
 
-# Installation path for gkrellm2 include dir and include files
+# Installation path for gkrellm3 include dir and include files
 INCLUDEDIR ?= $(PREFIX)/include
 
 LIBDIR ?= $(PREFIX)/lib

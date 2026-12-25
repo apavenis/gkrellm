@@ -6,6 +6,7 @@
 
 - Port the client from GTK 2 to GTK 3 (>= 3.22). On Wayland it runs through XWayland. The Windows and native macOS (Quartz) code has not been ported yet.
 - Plugin API: `GdkPixmap` and `GdkBitmap` are replaced by `cairo_surface_t`, all plugins must be ported and rebuilt. New functions are `gkrellm_pixmap_new()`, `gkrellm_bitmap_new()`, `gkrellm_pixmap_get_size()` and `gkrellm_cairo_draw_pixmap()`. Plugins must handle the `draw` signal instead of `expose-event`.
+- Rename the `gkrellm2` directories to `gkrellm3`: `~/.gkrellm3` for the configuration, `lib/gkrellm3/plugins` and `lib/gkrellm3/plugins-gkrellmd` for plugins, `share/gkrellm3/themes` for themes and `include/gkrellm3` for header files. Existing configuration is copied from `~/.gkrellm2` at first start. Themes and gkrellmd plugins are still found in the `gkrellm2` directories.
 
 ### Removed
 

@@ -839,7 +839,7 @@ get_connect_state(void)
 				else
 					{
 					/* If lock file is ttySx, then user can make a link:
-					|  ln -s ~/.gkrellm2/LCK..modem lock_directory/LCK..ttySx
+					|  ln -s ~/.gkrellm3/LCK..modem lock_directory/LCK..ttySx
 					*/
 					snprintf(buf, sizeof(buf), "%s/%s/%s",
 								gkrellm_homedir(), GKRELLM_DIR, PPP_LOCK_FILE);
@@ -3022,7 +3022,7 @@ N_("Standby state is while the modem phone line is locked while\n"
 	"\tThe phone line lock is determined by the existence of the modem\n"
 	"\tlock file /var/lock/LCK..modem.  If your pppd setup does not\n"
 	"\tuse /dev/modem, then you can configure an alternative with:\n"),
-N_("<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"),
+N_("<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm3/LCK..modem\n"),
 N_("\twhere ttySx is the tty device your modem uses.  The ppp on\n"
 	"\tstate is detected by the existence of /var/run/pppX.pid and\n"
 	"\tthe time stamp of this file is the base for the on line time.\n"),

@@ -144,12 +144,12 @@ uninstall_bin:
 	$(RM) $(DESTDIR)$(INSTALLDIR)/$(PACKAGE)$(BINEXT)
 
 install_inc:
-	$(INSTALL_DIRECTORY) $(DESTDIR)$(INCLUDEDIR)/gkrellm2
-	$(INSTALL_DATA) $(GKRELLM_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm2/
+	$(INSTALL_DIRECTORY) $(DESTDIR)$(INCLUDEDIR)/gkrellm3
+	$(INSTALL_DATA) $(GKRELLM_INCLUDES) $(DESTDIR)$(INCLUDEDIR)/gkrellm3/
 
 # FIXME: may remove too many files, overlaps with uninstall_inc from server
 uninstall_inc:
-	$(RM) -r $(DESTDIR)$(INCLUDEDIR)/gkrellm2
+	$(RM) -r $(DESTDIR)$(INCLUDEDIR)/gkrellm3
 
 install_man:
 	$(INSTALL_DIRECTORY) $(DESTDIR)$(MANDIR)

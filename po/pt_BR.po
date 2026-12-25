@@ -2379,7 +2379,7 @@ msgstr ""
 "\tusa /dev/modem, então você poderá configurar um alternativo com:\n"
 
 #: src/net.c:3028
-msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm2/LCK..modem\n"
+msgid "<i>\t\tln -s /var/lock/LCK..ttySx ~/.gkrellm3/LCK..modem\n"
 msgstr ""
 
 #: src/net.c:3029
