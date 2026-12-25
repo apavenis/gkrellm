@@ -99,7 +99,7 @@ static GList		*active_tcp_list,
 static GkrellmInetReadFunc read_tcp_data;
 
 static GtkWidget	*inet_vbox;
-static GdkImage		*grid;
+static GdkPixbuf	*grid;
 
 static gchar		*inet_data_dir;
 static gchar		*text_format,
@@ -351,6 +351,30 @@ draw_inet_extra(InetMon *in)
 	gkrellm_draw_chart_text(in->chart, style_id, buf);
 	}
 
+static void
+draw_vertical_line(GdkPixmap *pixmap, const GdkColor *color,
+			gint x, gint y1, gint y2)
+	{
+	gkrellm_fill_rectangle(pixmap, color, x, MIN(y1, y2), 1, ABS(y2 - y1) + 1);
+	}
+
+  /* Get the color of a pixel in the chart grid image.
+  */
+static void
+get_grid_color(gint x, gint y, GdkColor *color)
+	{
+	const guchar	*p;
+
+	x = CLAMP(x, 0, gdk_pixbuf_get_width(grid) - 1);
+	y = CLAMP(y, 0, gdk_pixbuf_get_height(grid) - 1);
+	p = gdk_pixbuf_get_pixels(grid) + y * gdk_pixbuf_get_rowstride(grid)
+				+ x * gdk_pixbuf_get_n_channels(grid);
+	color->pixel = 0;
+	color->red   = p[0] * 0x101;
+	color->green = p[1] * 0x101;
+	color->blue  = p[2] * 0x101;
+	}
+
   /* Use the reserved area below the main chart to draw marks if any
   |  hits in second intervals.
   */
@@ -358,7 +382,6 @@ static void
 draw_inet_mark_data(InetMon *in, gint minute_mark)
 	{
 	GkrellmChart	*cp;
-	GdkGC			*gc1, *gc2, *gc3;
 	gint			hits, x, y, n;
 
 	cp = in->chart;
@@ -372,26 +395,19 @@ draw_inet_mark_data(InetMon *in, gint minute_mark)
 	in->mark_data[in->mark_position] = hits - in->mark_prev_hits;
 	in->mark_prev_hits = hits;
 
-	gc1 = gkrellm_draw_GC(1);
-	gc2 = gkrellm_draw_GC(2);
-	gc3 = gkrellm_draw_GC(3);
-
 	/* Clear out the area and redraw the marks.
 	*/
 	y = cp->h - cp->y;
 	gkrellm_draw_drawable(cp->pixmap, cp->bg_src_pixmap, 0, y, 0, y, cp->w, cp->y);
-	gdk_gc_set_foreground(gc1, gkrellm_out_color());
-	gdk_gc_set_foreground(gc2, gkrellm_in_color());
-	gdk_gc_set_foreground(gc3, gkrellm_white_color());
 	for (n = 0; n < cp->w; ++n)
 		{
 		x = (in->mark_position + n + 1) % cp->w;
 		if (in->mark_data[x] > 0)
-			gdk_draw_line(cp->pixmap, gc1,
-						cp->x + n, cp->h - 1, cp->x + n, y);
+			draw_vertical_line(cp->pixmap, gkrellm_out_color(),
+						cp->x + n, cp->h - 1, y);
 		else if (in->mark_data[x] == -1)	/* Minute tick	*/
-			gdk_draw_line(cp->pixmap, gc3,
-						cp->x + n, cp->h - 1, cp->x + n, y);
+			draw_vertical_line(cp->pixmap, gkrellm_white_color(),
+						cp->x + n, cp->h - 1, y);
 		}
 
 	gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, y, 0, y, cp->w, cp->y);
@@ -401,12 +417,10 @@ static void
 draw_inet_chart(InetMon *in)
 	{
 	struct tm			tm;
-	GdkGC				*gc3;
 	GkrellmChart		*cp;
 	GkrellmTextstyle	*ts;
 	GdkColor			tmp_color;
 	gchar				buf[32];
-	guint32				pixel0, pixel1;
 	gint				y0, h4, w, h, n;
 
 	cp = in->chart;
@@ -416,12 +430,12 @@ draw_inet_chart(InetMon *in)
 	h4 = y0 / 4;
 	gdk_drawable_get_size(in->chart->bg_grid_pixmap, &w, &h);
 	if (grid == NULL)
-		grid = gdk_drawable_get_image(in->chart->bg_grid_pixmap, 0, 0, w, h);
+		grid = gdk_pixbuf_get_from_drawable(NULL, in->chart->bg_grid_pixmap,
+					gtk_widget_get_colormap(gkrellm_get_top_window()),
+					0, 0, 0, 0, w, h);
 	ts = gkrellm_chart_alt_textstyle(style_id);
 
 	tm = *gkrellm_get_current_time();
-	gc3 = gkrellm_draw_GC(3);
-	gdk_gc_set_foreground(gkrellm_draw_GC(3), gkrellm_white_color());
 	if (in->hour_mode)
 		{
 		for (n = cp->w - 1; n >= 0; --n)
@@ -431,18 +445,14 @@ draw_inet_chart(InetMon *in)
 			*/
 			if (tm.tm_hour == 0)	/* Draw day mark at midnight	*/
 				{
-				pixel0 = gdk_image_get_pixel(grid, cp->x + n, 0);
-				tmp_color.pixel = pixel0;
-				gdk_gc_set_foreground(gc3, &tmp_color);
-				gdk_draw_line(cp->pixmap, gc3,
-						cp->x + n - 1, y0 - 3, cp->x + n - 1, 3);
+				get_grid_color(cp->x + n, 0, &tmp_color);
+				draw_vertical_line(cp->pixmap, &tmp_color,
+						cp->x + n - 1, y0 - 3, 3);
 				if (h > 1)
 					{
-					pixel1 = gdk_image_get_pixel(grid, cp->x + n, 1);
-					tmp_color.pixel = pixel1;
-					gdk_gc_set_foreground(gc3, &tmp_color);
-					gdk_draw_line(cp->pixmap, gc3,
-							cp->x + n, y0 - 3, cp->x + n, 3);
+					get_grid_color(cp->x + n, 1, &tmp_color);
+					draw_vertical_line(cp->pixmap, &tmp_color,
+							cp->x + n, y0 - 3, 3);
 					}
 				}
 			if (in->extra_info && tm.tm_hour == 1 && n < cp->w - 5)
@@ -469,18 +479,14 @@ draw_inet_chart(InetMon *in)
 			*/
 			if (tm.tm_min == 0)		/* Draw hour mark	*/
 				{
-				pixel0 = gdk_image_get_pixel(grid, cp->x + n, 0);
-				tmp_color.pixel = pixel0;
-				gdk_gc_set_foreground(gc3, &tmp_color);
-				gdk_draw_line(cp->pixmap, gc3,
-						cp->x + n - 1, y0 - 3, cp->x + n - 1, y0 - h4);
+				get_grid_color(cp->x + n, 0, &tmp_color);
+				draw_vertical_line(cp->pixmap, &tmp_color,
+						cp->x + n - 1, y0 - 3, y0 - h4);
 				if (h > 1)
 					{
-					pixel1 = gdk_image_get_pixel(grid, cp->x + n, 1);
-					tmp_color.pixel = pixel1;
-					gdk_gc_set_foreground(gc3, &tmp_color);
-					gdk_draw_line(cp->pixmap, gc3,
-							cp->x + n, y0 - 3, cp->x + n, y0 - h4);
+					get_grid_color(cp->x + n, 1, &tmp_color);
+					draw_vertical_line(cp->pixmap, &tmp_color,
+							cp->x + n, y0 - 3, y0 - h4);
 					}
 				}
 			if (--tm.tm_min < 0)
