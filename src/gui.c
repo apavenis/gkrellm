@@ -719,23 +719,36 @@ gkrellm_gtk_category_vbox(GtkWidget *box, gchar *category_header,
 	return vbox1;
 	}
 
-/* wrap around the legacy function gdk_draw_drawable() that was used a lot.
- * window is usually a widget, pixmap the picture that is drawn to the widget,
- * then x/y coordinates of source, destination and the (sub)size of the picture.
- */
+/* Cairo replacement for an unmasked gdk_draw_drawable(): copy a width x height
+|  area at (xsrc, ysrc) in pixmap to (xdest, ydest) in window. window may also
+|  be a GdkPixmap, or a GdkBitmap if pixmap is a GdkBitmap too.
+|  pixmap and window must be different drawables, copying overlapping areas
+|  within a single drawable is undefined in cairo.
+*/
 void
-gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc, gint xdest, gint ydest, gint width, gint height)
+gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
+		gint xdest, gint ydest, gint width, gint height)
 	{
-	cairo_t *cr = gdk_cairo_create (window);
-	gdk_cairo_set_source_pixmap(cr, pixmap, xdest, ydest);
-	GdkRectangle rectangle;
-	rectangle.x = xsrc;
-	rectangle.y = ysrc;
-	rectangle.width = width;
-	rectangle.height =height ;
-	gdk_cairo_rectangle (cr, &rectangle);
+	cairo_t	*cr;
+
+	if (width <= 0 || height <= 0)
+		return;
+	cr = gdk_cairo_create(window);
+	/* Clip so nothing outside of the destination area can be touched, not even
+	|  if the source area is partially outside of pixmap.
+	*/
+	cairo_rectangle(cr, xdest, ydest, width, height);
+	cairo_clip(cr);
+	/* Position pixmap origin so (xsrc, ysrc) ends up at (xdest, ydest) */
+	gdk_cairo_set_source_pixmap(cr, pixmap, xdest - xsrc, ydest - ysrc);
+	/* Copy instead of blending, bitmaps need their 0 bits copied as well.
+	|  Fill only the area covered by pixmap, SOURCE would clear the rest.
+	*/
+	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+	gdk_drawable_get_size(pixmap, &width, &height);
+	cairo_rectangle(cr, xdest - xsrc, ydest - ysrc, width, height);
 	cairo_fill(cr);
-	cairo_destroy (cr);
+	cairo_destroy(cr);
 	}
 
 void

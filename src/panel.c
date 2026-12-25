@@ -748,8 +748,7 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 			x = d->x_off;
 			y = d->y_off;
 
-			// TODO: replacing with gkrellm_draw_drawable destroys uname text
-			gdk_draw_drawable(p->pixmap, _GK.draw1_GC, d->pixmap, -x, -y, d->x, d->y, d->w, d->h);
+			gkrellm_draw_drawable(p->pixmap, d->pixmap, -x, -y, d->x, d->y, d->w, d->h);
 			if (d->flags & DF_SCROLL_TEXT_H_LOOP)
 				{
 				x %= d->scroll_width;

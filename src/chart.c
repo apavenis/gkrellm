@@ -341,9 +341,7 @@ draw_layer_grid_lines(GkrellmChart *cp)
 					if (!done_once_per_split)
 						{
 						gdk_drawable_get_size(cp->bg_grid_pixmap, NULL, &h);
-						// TODO: grid lines get lost with cairo
-						gdk_draw_drawable(cp->bg_pixmap, _GK.draw1_GC,
-							cp->bg_grid_pixmap, 0, 0, cp->x, y0, cp->w, h);
+						gkrellm_draw_drawable(cp->bg_pixmap, cp->bg_grid_pixmap, 0, 0, cp->x, y0, cp->w, h);
 						}
 					}
 				}
@@ -1177,13 +1175,11 @@ gkrellm_draw_chart_text(GkrellmChart *cp, gint style_id, gchar *str)
 						text_length);
 			else /* Default text draw effect is fill solid and can use cache */
 				{
-				// TODO: cairo breaks text effect / text background
 				if (!tr->cache_valid)
 					{
 					if (_GK.debug_level & DEBUG_CHART_TEXT)
 						g_debug("pango ");
-					gdk_draw_drawable(cp->bg_text_pixmap, _GK.draw1_GC,
-							cp->bg_pixmap,
+					gkrellm_draw_drawable(cp->bg_text_pixmap, cp->bg_pixmap,
 							x - 1, y + tr->y_ink + offset - 1,
 							x - 1, y + tr->y_ink + offset - 1,
 							tr->w + shadow + 2, tr->h + shadow + 1);
@@ -1194,7 +1190,7 @@ gkrellm_draw_chart_text(GkrellmChart *cp, gint style_id, gchar *str)
 					g_debug("x=%d y=%d w=%d h=%d\n",
 							x - 1, y + tr->y_ink + offset - 1,
 							tr->w + shadow + 2, tr->h + shadow + 1);
-				gdk_draw_drawable(cp->pixmap, _GK.draw1_GC, cp->bg_text_pixmap,
+				gkrellm_draw_drawable(cp->pixmap, cp->bg_text_pixmap,
 						x - 1, y + tr->y_ink + offset - 1,
 						x - 1, y + tr->y_ink + offset - 1,
 						tr->w + shadow + 2, tr->h + shadow + 1);
