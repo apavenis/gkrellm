@@ -53,7 +53,7 @@
 
 
 static Pixmap	root_xpixmap	= None;
-static cairo_t	*trans_gc;
+static GdkGC	*trans_gc;
 
 static gchar 	*client_id;
 
@@ -539,7 +539,6 @@ gkrellm_winop_updated_background(void)
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	{
-#if 0
 	Window			child;
 	GkrellmMargin	*m;
 	gint			x, y;
@@ -564,7 +563,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	if (cp->transparency == 2 && cp->bg_mask)
 		{
 		gdk_gc_set_clip_mask(_GK.text_GC, cp->bg_mask);
-		gkrellm_draw_drawable(cp->bg_src_pixmap,
+		gdk_draw_drawable(cp->bg_src_pixmap, _GK.text_GC,
 				cp->bg_clean_pixmap, 0, 0, 0, 0, cp->w, cp->h);
 		}
 	m = &cp->style->margin;
@@ -576,7 +575,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 		if (cp->transparency == 2 && cp->top_spacer.mask)
 			{
 			gdk_gc_set_clip_mask(_GK.text_GC, cp->top_spacer.mask);
-			gkrellm_draw_drawable(cp->top_spacer.pixmap,
+			gdk_draw_drawable(cp->top_spacer.pixmap, _GK.text_GC,
 						cp->top_spacer.clean_pixmap, 0, 0, 0, 0,
 						cp->w, cp->style->margin.top);
 			}
@@ -593,7 +592,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 		if (cp->transparency == 2 && cp->bottom_spacer.mask)
 			{
 			gdk_gc_set_clip_mask(_GK.text_GC, cp->bottom_spacer.mask);
-			gkrellm_draw_drawable(cp->bottom_spacer.pixmap,
+			gdk_draw_drawable(cp->bottom_spacer.pixmap, _GK.text_GC,
 						cp->bottom_spacer.clean_pixmap, 0, 0, 0, 0,
 						cp->w, cp->style->margin.bottom);
 			}
@@ -603,15 +602,11 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 	cp->bg_sequence_id += 1;
 	return TRUE;
-#else
-	return FALSE;
-#endif
 	}
 
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 	{
-#if 0
 	Window	child;
 	gint	x, y;
 
@@ -634,14 +629,11 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 	if (p->transparency == 2 && p->bg_mask)
 		{
         gdk_gc_set_clip_mask(_GK.text_GC, p->bg_mask);
-        gkrellm_draw_drawable(p->bg_pixmap, p->bg_clean_pixmap,
+        gdk_draw_drawable(p->bg_pixmap, _GK.text_GC, p->bg_clean_pixmap,
                     0, 0, 0, 0, p->w, p->h);
         gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 		}
 	return TRUE;
-#else
-	return FALSE;
-#endif
 	}
 
 static void
@@ -662,7 +654,7 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 		if (mp->top_spacer.mask)
 			{
 			gdk_gc_set_clip_mask(_GK.text_GC, mp->top_spacer.mask);
-			gkrellm_draw_drawable(mp->top_spacer.pixmap,
+			gdk_draw_drawable(mp->top_spacer.pixmap, _GK.text_GC,
 						mp->top_spacer.clean_pixmap, 0, 0, 0, 0,
 						_GK.chart_width, mp->top_spacer.height);
 			}
@@ -681,7 +673,7 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 		if (mp->bottom_spacer.mask)
 			{
 			gdk_gc_set_clip_mask(_GK.text_GC, mp->bottom_spacer.mask);
-			gkrellm_draw_drawable(mp->bottom_spacer.pixmap,
+			gdk_draw_drawable(mp->bottom_spacer.pixmap, _GK.text_GC,
 						mp->bottom_spacer.clean_pixmap, 0, 0, 0, 0,
 						_GK.chart_width, mp->bottom_spacer.height);
 			}
@@ -693,7 +685,6 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 void
 gkrellm_winop_apply_rootpixmap_transparency(void)
 	{
-#if 0
 	Window			child;
 	GtkWidget		*top_window = gkrellm_get_top_window();
 	Atom			prop,
@@ -772,5 +763,4 @@ gkrellm_winop_apply_rootpixmap_transparency(void)
 		draw_rootpixmap_onto_transparent_spacers(mon, x_root, y_root);
 		}
 	gdk_gc_set_clip_mask(_GK.text_GC, NULL);
-#endif
 	}

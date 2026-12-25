@@ -476,8 +476,8 @@ GKRELLM_API GdkBitmap* gkrellm_decal_misc_mask(void);
 
   /* Accessing other data from the GK struct
   */
-GKRELLM_API cairo_t* gkrellm_draw_GC(gint);
-GKRELLM_API cairo_t* gkrellm_bit_GC(gint);
+GKRELLM_API GdkGC* gkrellm_draw_GC(gint);
+GKRELLM_API GdkGC* gkrellm_bit_GC(gint);
 GKRELLM_API PangoFontDescription *gkrellm_default_font(gint);
 GKRELLM_API GdkColor* gkrellm_white_color(void);
 GKRELLM_API GdkColor* gkrellm_black_color(void);
@@ -625,18 +625,20 @@ GKRELLM_API gint gkrellm_gdk_text_markup_width(PangoFontDescription *font_desc,
 					const gchar *string, gint len);
 GKRELLM_API void gkrellm_gdk_draw_string(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					cairo_t *gc, gint x, gint y, gchar *string);
+					GdkGC *gc, gint x, gint y, gchar *string);
 GKRELLM_API void gkrellm_gdk_draw_string_markup(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					cairo_t *gc, gint x, gint y, gchar *string);
+					GdkGC *gc, gint x, gint y, gchar *string);
 GKRELLM_API void gkrellm_gdk_draw_text(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					cairo_t *gc, gint x, gint y, gchar *string, gint len);
+					GdkGC *gc, gint x, gint y, gchar *string, gint len);
 GKRELLM_API void gkrellm_gdk_draw_text_markup(GdkDrawable *drawable,
 					PangoFontDescription *font,
-					cairo_t *gc, gint x, gint y, gchar *string, gint len);
-GKRELLM_API void gkrellm_pango_cairo_show_layout_textstyle(cairo_t *cr, PangoLayout *layout, const GkrellmTextstyle *ts, int x, int y);
-GKRELLM_API void gkrellm_pango_cairo_show_string_textstyle(cairo_t *cr, const char *string, const GkrellmTextstyle *ts, int x, int y);
+					GdkGC *gc, gint x, gint y, gchar *string, gint len);
+GKRELLM_API void gkrellm_pango_cairo_show_layout_textstyle(cairo_t *cr, PangoLayout *layout,
+					const GkrellmTextstyle *ts, int x, int y);
+GKRELLM_API void gkrellm_pango_cairo_show_string_textstyle(cairo_t *cr, const char *string,
+					const GkrellmTextstyle *ts, int x, int y);
 
 G_END_DECLS
 

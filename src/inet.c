@@ -358,7 +358,7 @@ static void
 draw_inet_mark_data(InetMon *in, gint minute_mark)
 	{
 	GkrellmChart	*cp;
-	cairo_t			*gc1, *gc2, *gc3;
+	GdkGC			*gc1, *gc2, *gc3;
 	gint			hits, x, y, n;
 
 	cp = in->chart;
@@ -401,7 +401,7 @@ static void
 draw_inet_chart(InetMon *in)
 	{
 	struct tm			tm;
-	cairo_t				*gc3;
+	GdkGC				*gc3;
 	GkrellmChart		*cp;
 	GkrellmTextstyle	*ts;
 	GdkColor			tmp_color;
