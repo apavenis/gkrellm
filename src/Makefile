@@ -62,7 +62,7 @@ endif
 OBJS =	main.o alerts.o battery.o base64.o clock.o cpu.o disk.o fs.o \
 	hostname.o inet.o mail.o mem.o net.o proc.o sensors.o uptime.o \
 	chart.o panel.o config.o gui.o krell.o plugins.o pixops.o \
-	client.o utils.o sysdeps-unix.o deprecated.o log.o
+	client.o utils.o sysdeps-unix.o log.o
 
 UNIXOBJS = winops-x11.o
 
@@ -337,7 +337,6 @@ client.o:    client.c $(GKRELLM_H)
 utils.o:     utils.c $(GKRELLM_H)
 sysdeps-unix.o: sysdeps-unix.c $(SYSDEPS_SRC) $(GKRELLM_H)
 log.o: $(SHARED_PATH)/log.c $(GKRELLM_H)
-deprecated.o: deprecated.c $(GKRELLM_H)
 
 winops-x11.o: winops-x11.c $(GKRELLM_H)
 winops-gtk-mac.o: winops-gtk-mac.c $(GKRELLM_H)

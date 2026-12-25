@@ -65,7 +65,6 @@ gkrellm_sources = [
   'clock.c',
   'config.c',
   'cpu.c',
-  'deprecated.c',
   'disk.c',
   'fs.c',
   'gui.c',
