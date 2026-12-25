@@ -119,15 +119,63 @@ _render_to_drawable(GdkPixbuf *pixbuf, GdkDrawable *drawable,
 	cairo_destroy(cr);
 	}
 
+  /* Set bits in the bitmap where pixbuf is at least half opaque, clear others.
+  */
+static void
+_render_alpha_to_bitmap(GdkPixbuf *pixbuf, GdkBitmap *bitmap,
+		gint x_src, gint y_src, gint x_dst, gint y_dst, gint w, gint h)
+	{
+	cairo_surface_t	*surface;
+	cairo_t			*cr;
+	const guchar	*pixels, *src;
+	guchar			*data, *dst;
+	gint			x, y, stride, rowstride, n_channels;
+
+	if (!gdk_pixbuf_get_has_alpha(pixbuf))
+		{
+		gkrellm_fill_bitmap(bitmap, TRUE, x_dst, y_dst, w, h);
+		return;
+		}
+	w = MIN(w, gdk_pixbuf_get_width(pixbuf) - x_src);
+	h = MIN(h, gdk_pixbuf_get_height(pixbuf) - y_src);
+	if (w <= 0 || h <= 0)
+		return;
+	surface = cairo_image_surface_create(CAIRO_FORMAT_A8, w, h);
+	if (cairo_surface_status(surface) != CAIRO_STATUS_SUCCESS)
+		{
+		cairo_surface_destroy(surface);
+		return;
+		}
+	pixels = gdk_pixbuf_get_pixels(pixbuf);
+	rowstride = gdk_pixbuf_get_rowstride(pixbuf);
+	n_channels = gdk_pixbuf_get_n_channels(pixbuf);
+	data = cairo_image_surface_get_data(surface);
+	stride = cairo_image_surface_get_stride(surface);
+	for (y = 0; y < h; ++y)
+		{
+		src = pixels + (y_src + y) * rowstride + x_src * n_channels + 3;
+		dst = data + y * stride;
+		for (x = 0; x < w; ++x, src += n_channels)
+			dst[x] = (*src >= 128) ? 0xff : 0;
+		}
+	cairo_surface_mark_dirty(surface);
+
+	cr = gdk_cairo_create(bitmap);
+	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+	cairo_set_source_surface(cr, surface, x_dst, y_dst);
+	cairo_rectangle(cr, x_dst, y_dst, w, h);
+	cairo_fill(cr);
+	cairo_destroy(cr);
+	cairo_surface_destroy(surface);
+	}
+
 static void
 _render_to_pixmap(GdkPixbuf *pixbuf, GdkPixmap **pixmap, GdkBitmap **mask,
 		gint x_src, gint y_src, gint x_dst, gint y_dst, gint w, gint h)
 	{
 	_render_to_drawable(pixbuf, *pixmap, x_src, y_src, x_dst, y_dst, w, h);
 	if (mask && *mask)
-		gdk_pixbuf_render_threshold_alpha(pixbuf, *mask,
-					x_src, y_src, x_dst, y_dst,
-					w, h, 128 /* alpha threshold */);
+		_render_alpha_to_bitmap(pixbuf, *mask, x_src, y_src, x_dst, y_dst, w, h);
 	}
 
 gboolean
