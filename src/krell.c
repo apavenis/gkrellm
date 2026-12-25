@@ -217,10 +217,10 @@ gkrellm_draw_decal_on_chart(GkrellmChart *cp, GkrellmDecal *d,
 		r = &d->ink;
 		if (d->modified || d->chart_sequence_id != cp->bg_sequence_id)
 			{
-			// TODO: draw with cairo too
 			gkrellm_draw_drawable(cp->bg_text_pixmap, cp->bg_pixmap, d->x, d->y, d->x, d->y, d->w, d->h);
 			cairo_t *cr = gdk_cairo_create(cp->bg_text_pixmap);
 			cairo_rectangle(cr, d->x, d->y, d->w, d->h);
+			cairo_clip(cr);
 			layout = gtk_widget_create_pango_layout(
 						gkrellm_get_top_window(), NULL);
 			memset(r, 0, sizeof(GdkRectangle));
@@ -250,7 +250,6 @@ gkrellm_draw_decal_on_chart(GkrellmChart *cp, GkrellmDecal *d,
 				if (r->y + r->height < max)
 					r->height = max - r->y;
 				}
-			gdk_gc_set_clip_rectangle(_GK.text_GC, NULL);
 			g_object_unref(layout);
 			cairo_destroy(cr);
 

@@ -249,13 +249,13 @@ draw_panel_label(GkrellmPanel *p, gboolean to_bg)
 		xdst = gkrellm_label_x_position(lbl->position, p->w, lbl->width, m->left);
 		lbl->x_panel = xdst;
 
-		cairo_t* cr = gdk_cairo_create(p->pixmap);
+		cairo_t *cr = gdk_cairo_create(p->pixmap);
 		gkrellm_pango_cairo_show_layout_textstyle(cr, p->label_layout, ts, xdst, lbl->y_panel);
 		cairo_destroy(cr);
 
 		if (to_bg)
 			{
-			cairo_t* cr = gdk_cairo_create(p->bg_pixmap);
+			cr = gdk_cairo_create(p->bg_pixmap);
 			gkrellm_pango_cairo_show_layout_textstyle(cr, p->label_layout, ts, xdst, lbl->y_panel);
 			cairo_destroy(cr);
 			}
@@ -273,7 +273,7 @@ draw_panel(GkrellmPanel *p, gboolean to_screen)
 
 	gkrellm_draw_drawable(p->bg_text_layer_pixmap, p->bg_pixmap, 0, 0, 0, 0, p->w, p->h);
 
-	if (!to_screen)
+	if (!to_screen || !gtk_widget_get_window(p->drawing_area))
 		return;
 
 	gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap, 0, 0, 0, 0, p->w, p->h);
@@ -604,6 +604,7 @@ panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
 	// FIXME: pixmap should be a cairo_surface_t
 	cairo_t *cr = gdk_cairo_create(pixmap);
 	cairo_rectangle(cr, d->x, d->y, d->w, d->h);
+	cairo_clip(cr);
 
 	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
 
