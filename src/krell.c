@@ -155,20 +155,21 @@ gkrellm_update_krell(GkrellmPanel *p, GkrellmKrell *k, gulong value)
 	/* Clear the krell stencil bitmap and draw the mask.
 	*/
 	cairo_t *cr = gdk_cairo_create(k->stencil);
-
-	//gdk_draw_rectangle(k->stencil, _GK.bit0_GC, TRUE, 0,0,  k->w, k->h_frame);
-	cairo_set_source_rgb(cr, 0.0, 0.0, 0.0);
-	cairo_rectangle(cr, 0, 0,  k->w, k->h_frame);
+	cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
+	cairo_rectangle(cr, 0, 0, k->w, k->h_frame);
 	cairo_fill(cr);
-/*
-	if (k->mask)
-		gdk_draw_drawable(k->stencil, _GK.bit1_GC, k->mask,
-				x_src, y_src, x_dst, 0, w_overlap, k->h_frame);
-	else
-		gdk_draw_rectangle(k->stencil, _GK.bit1_GC,
-				TRUE, x_dst, 0, w_overlap, k->h_frame);
-*/
+	if (!k->mask)
+		{
+		/* Stencil is depth 1, only alpha matters */
+		cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+		cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 1.0);
+		cairo_rectangle(cr, x_dst, 0, w_overlap, k->h_frame);
+		cairo_fill(cr);
+		}
 	cairo_destroy(cr);
+	if (k->mask)
+		gkrellm_draw_drawable(k->stencil, k->mask,
+				x_src, y_src, x_dst, 0, w_overlap, k->h_frame);
 
 	if (!k->modified)		/* Preserve original old draw if there has been */
 		k->old_draw = k->draw;	/* no intervening draw_panel_layers() */
