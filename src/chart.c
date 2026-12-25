@@ -434,7 +434,7 @@ draw_chartdata_impulses(GkrellmChart *cp, GList *cd_list,
 			y0 = chartdata_ycoord(cp, cd, 0);
 			y1 = chartdata_ycoord(cp, cd, cd->maxval);
 			gdk_gc_set_clip_mask(_GK.draw1_GC, cd->data_bitmap);
-			// TODO: cairo breaks drawing background
+			// TODO: needs a masked cairo copy using cd->data_bitmap
 			if (cd->inverted)
 				gdk_draw_drawable(cp->pixmap, _GK.draw1_GC, cd->layer.pixmap,
 						0, y0,  0, y0,  cp->w, y1 - y0 + 1);
@@ -502,7 +502,7 @@ draw_chartdata_lines(GkrellmChart *cp, GkrellmChartdata *cd, gint i0)
 		y0 = chartdata_ycoord(cp, cd, 0);
 		y1 = chartdata_ycoord(cp, cd, cd->maxval);
 		gdk_gc_set_clip_mask(_GK.draw1_GC, cd->data_bitmap);
-		// TODO: cairo breaks drawing background
+		// TODO: needs a masked cairo copy using cd->data_bitmap
 		if (cd->inverted)
 			gdk_draw_drawable(cp->pixmap, _GK.draw1_GC, cd->layer.pixmap,
 					0, y0,  0, y0,  cp->w, y1 - y0 + 1);
@@ -701,7 +701,7 @@ scroll_chartdata_bitmaps(GkrellmChart *cp)
 		cd = (GkrellmChartdata *) list->data;
 		if (cd->hide)
 			continue;
-		// TODO: cairo breaks chart scrolling
+		// TODO: overlapping self copy, cairo needs a temporary surface here
 		gdk_draw_drawable(cd->data_bitmap, _GK.bit1_GC, cd->data_bitmap,
 						1, 0, 0, 0, cp->w - 1, cp->h);
 		}
