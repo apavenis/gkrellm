@@ -1381,9 +1381,9 @@ update_sensors(void)
 	}
 
 static gint
-expose_event(GtkWidget *widget, GdkEventExpose *ev, GkrellmPanel *p)
+draw_event(GtkWidget *widget, cairo_t *cr, GkrellmPanel *p)
 	{
-	gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), p->pixmap, &ev->area);
+	gkrellm_cairo_draw_pixmap(cr, p->pixmap);
 	return FALSE;
 	}
 
@@ -1504,8 +1504,8 @@ make_temperature_panel(GtkWidget *vbox, gint first_create)
 	draw_bezels(pTemp, temperature_list, 0, 0, 1);
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(pTemp->drawing_area), "expose-event",
-				G_CALLBACK(expose_event), pTemp);
+		g_signal_connect(G_OBJECT(pTemp->drawing_area), "draw",
+				G_CALLBACK(draw_event), pTemp);
 		g_signal_connect(G_OBJECT(pTemp->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pTemp);
 		}
@@ -1563,8 +1563,8 @@ make_fan_panel(GtkWidget *vbox, gint first_create)
 	draw_bezels(pFan, fan_list, 0, 0, 0);
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(pFan->drawing_area), "expose-event",
-				G_CALLBACK(expose_event), pFan);
+		g_signal_connect(G_OBJECT(pFan->drawing_area), "draw",
+				G_CALLBACK(draw_event), pFan);
 		g_signal_connect(G_OBJECT(pFan->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pFan);
 		}
@@ -1596,8 +1596,8 @@ make_volt_panel(GtkWidget *vbox, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(pVolt->drawing_area), "expose-event",
-				G_CALLBACK(expose_event), pVolt);
+		g_signal_connect(G_OBJECT(pVolt->drawing_area), "draw",
+				G_CALLBACK(draw_event), pVolt);
 		g_signal_connect(G_OBJECT(pVolt->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pVolt);
 		}
@@ -1650,8 +1650,8 @@ make_power_panel(GtkWidget *vbox, gboolean first_create)
 	draw_bezels(pPower, power_list, 0, 0, 1);
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(pPower->drawing_area), "expose-event",
-				G_CALLBACK(expose_event), pPower);
+		g_signal_connect(G_OBJECT(pPower->drawing_area), "draw",
+				G_CALLBACK(draw_event), pPower);
 		g_signal_connect(G_OBJECT(pPower->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), pPower);
 		}

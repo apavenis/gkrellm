@@ -102,11 +102,15 @@ cb_smc_shutdown_cancelled(SmcConn smc_conn, SmPointer client_data)
 	{
 	}
 
-static void
-cb_ice_connection_messages(IceConn ice_connection, gint source,
-		GdkInputCondition condition)
+static gboolean
+cb_ice_connection_messages(GIOChannel *channel, GIOCondition condition,
+		gpointer ice_connection)
 	{
-	IceProcessMessages(ice_connection, NULL, NULL);
+	/* The connection was closed by the session manager if this fails */
+	if (   IceProcessMessages((IceConn) ice_connection, NULL, NULL)
+				!= IceProcessMessagesSuccess)
+		return G_SOURCE_REMOVE;
+	return G_SOURCE_CONTINUE;
 	}
 
 static void
@@ -122,6 +126,7 @@ smc_connect(gint argc, gchar **argv)
 	SmcCallbacks	*callbacks;
 	SmcConn			smc_connection;
 	IceConn			ice_connection;
+	GIOChannel		*channel;
 	struct passwd	*pwd;
 	uid_t			uid;
 	gchar			error_string[256], pid_str[16], userid_string[256];
@@ -149,7 +154,7 @@ smc_connect(gint argc, gchar **argv)
 	if (!smc_connection)
 		return;
 
-	gdk_set_sm_client_id(client_id);
+	gdk_x11_set_sm_client_id(client_id);
 
 	/* Session manager properties - 4 are required.
 	*/
@@ -226,8 +231,10 @@ smc_connect(gint argc, gchar **argv)
 	g_free(restart.vals);
 
 	ice_connection = SmcGetIceConnection(smc_connection);
-	gdk_input_add(IceConnectionNumber(ice_connection), GDK_INPUT_READ,
-				(GdkInputFunction) cb_ice_connection_messages, ice_connection);
+	channel = g_io_channel_unix_new(IceConnectionNumber(ice_connection));
+	g_io_add_watch(channel, G_IO_IN | G_IO_HUP | G_IO_ERR,
+				cb_ice_connection_messages, ice_connection);
+	g_io_channel_unref(channel);
 	}
 
 static void
@@ -237,7 +244,7 @@ net_wm_state(gchar *hint, gboolean state)
 
 	xev.type = ClientMessage;
 	xev.xclient.type = ClientMessage;
-	xev.xclient.window = GDK_WINDOW_XWINDOW(gtk_widget_get_window(gkrellm_get_top_window()));
+	xev.xclient.window = GDK_WINDOW_XID(gtk_widget_get_window(gkrellm_get_top_window()));
 	xev.xclient.message_type = gdk_x11_get_xatom_by_name("_NET_WM_STATE");
 	xev.xclient.format = 32;
 	xev.xclient.data.l[0] = state ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMOVE;
@@ -351,7 +358,7 @@ gkrellm_winop_update_struts(void)
 		return;
 
 	display = GDK_WINDOW_XDISPLAY(gtk_widget_get_window(gkrellm_get_top_window()));
-	window  = GDK_WINDOW_XWINDOW(gtk_widget_get_window(gkrellm_get_top_window()));
+	window  = GDK_WINDOW_XID(gtk_widget_get_window(gkrellm_get_top_window()));
 
 	if (net_wm_strut_partial == None)
 		{
@@ -378,14 +385,31 @@ gkrellm_winop_update_struts(void)
 		struts[STRUT_RIGHT_END] = _GK.y_position + height;
 		}
 
-	gdk_error_trap_push();
+	gdk_x11_display_error_trap_push(gdk_display_get_default());
 	XChangeProperty (display, window, net_wm_strut,
 					XA_CARDINAL, 32, PropModeReplace,
 					(guchar *) &struts, 4);
 	XChangeProperty (display, window, net_wm_strut_partial,
 					XA_CARDINAL, 32, PropModeReplace,
 					(guchar *) &struts, 12);
-	gdk_error_trap_pop();
+	gdk_x11_display_error_trap_pop_ignored(gdk_display_get_default());
+	}
+
+  /* Other programs can make GKrellM reread its theme by sending a
+  |  _GKRELLM_READ_THEME client message.
+  */
+static GdkFilterReturn
+client_message_filter(GdkXEvent *gdk_xevent, GdkEvent *event, gpointer data)
+	{
+	XEvent	*xevent = (XEvent *) gdk_xevent;
+
+	if (   xevent->type != ClientMessage
+		|| xevent->xclient.message_type
+				!= gdk_x11_get_xatom_by_name("_GKRELLM_READ_THEME")
+	   )
+		return GDK_FILTER_CONTINUE;
+	gkrellm_read_theme_event(NULL);
+	return GDK_FILTER_REMOVE;
 	}
 
 void
@@ -406,8 +430,10 @@ gkrellm_winop_options(gint argc, gchar **argv)
 		exit(0);
 		}
 	smc_connect(argc, argv);
+	gdk_window_add_filter(gtk_widget_get_window(gkrellm_get_top_window()),
+				client_message_filter, NULL);
 	display = GDK_WINDOW_XDISPLAY(gtk_widget_get_window(gkrellm_get_top_window()));
-	window  = GDK_WINDOW_XWINDOW(gtk_widget_get_window(gkrellm_get_top_window()));
+	window  = GDK_WINDOW_XID(gtk_widget_get_window(gkrellm_get_top_window()));
 
 	/* Set window type or list of states using standard EWMH hints.
 	|  See http://www.freedesktop.org/
@@ -461,7 +487,7 @@ gkrellm_winop_withdrawn(void)
 	if (!_GK.withdrawn)
 		return;
 	display = GDK_WINDOW_XDISPLAY(gtk_widget_get_window(gkrellm_get_top_window()));
-	window  = GDK_WINDOW_XWINDOW(gtk_widget_get_window(gkrellm_get_top_window()));
+	window  = GDK_WINDOW_XID(gtk_widget_get_window(gkrellm_get_top_window()));
 
 	if (!_GK.is_dock_type)
 		{
@@ -507,7 +533,7 @@ gkrellm_winop_flush_motion_events(void)
 	{
 	XEvent			xevent;
 
-	gdk_flush();
+	XSync(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), False);
 	while (XCheckTypedEvent(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), MotionNotify, &xevent))
 		;
 	}
@@ -553,32 +579,39 @@ gkrellm_winop_updated_background(void)
   |  background and it may be freed at any time, so X errors must be expected.
   */
 static gboolean
-draw_rootpixmap(GdkPixmap *pixmap, gint x_root, gint y_root, gint w, gint h)
+draw_rootpixmap(cairo_surface_t *pixmap, gint x_root, gint y_root, gint w, gint h)
 	{
 	cairo_t			*cr;
-	cairo_surface_t	*surface;
-	cairo_matrix_t	matrix;
+	cairo_surface_t	*surface, *part;
 
 	if (root_tile.xpixmap == None)
 		return FALSE;
 
-	gdk_error_trap_push();
+	gdk_x11_display_error_trap_push(gdk_display_get_default());
 	surface = cairo_xlib_surface_create(
 				GDK_DISPLAY_XDISPLAY(gdk_display_get_default()),
 				root_tile.xpixmap, root_tile.visual, root_tile.w, root_tile.h);
-	cr = gdk_cairo_create(pixmap);
-	cairo_set_source_surface(cr, surface, 0, 0);
-	cairo_matrix_init_translate(&matrix, x_root, y_root);
-	cairo_pattern_set_matrix(cairo_get_source(cr), &matrix);
+
+	/* Cut out the needed part within the X server first. Drawing directly from
+	|  surface to an image would transfer the whole root pixmap.
+	*/
+	part = cairo_surface_create_similar(surface, CAIRO_CONTENT_COLOR, w, h);
+	cr = cairo_create(part);
+	cairo_set_source_surface(cr, surface, -x_root, -y_root);
 	cairo_pattern_set_extend(cairo_get_source(cr), CAIRO_EXTEND_REPEAT);
 	cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+	cairo_paint(cr);
+	cairo_destroy(cr);
+
+	cr = cairo_create(pixmap);
 	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+	cairo_set_source_surface(cr, part, 0, 0);
 	cairo_rectangle(cr, 0, 0, w, h);
 	cairo_fill(cr);
 	cairo_destroy(cr);
+	cairo_surface_destroy(part);
 	cairo_surface_destroy(surface);
-	gdk_flush();
-	if (gdk_error_trap_pop() != 0)
+	if (gdk_x11_display_error_trap_pop(gdk_display_get_default()) != 0)
 		{
 		/* Get gkrellm_winop_updated_background() to look for a new one */
 		root_xpixmap = None;
@@ -591,7 +624,6 @@ draw_rootpixmap(GdkPixmap *pixmap, gint x_root, gint y_root, gint w, gint h)
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	{
-	Window			child;
 	GkrellmMargin	*m;
 	gint			x, y;
 
@@ -599,10 +631,10 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 		|| !cp->drawing_area || !gtk_widget_get_window(cp->drawing_area)
 	   )
 		return FALSE;
-	XTranslateCoordinates(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()),
-			GDK_WINDOW_XWINDOW(gtk_widget_get_window(cp->drawing_area)),
-			GDK_ROOT_WINDOW(),
-			0, 0, &x, &y, &child);
+	/* Do not use GDK_WINDOW_XID() here, it would turn the drawing area window
+	|  into a native window and then nothing drawn would show up on the screen.
+	*/
+	gdk_window_get_origin(gtk_widget_get_window(cp->drawing_area), &x, &y);
 
 	/* First make the chart totally transparent
 	*/
@@ -627,8 +659,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 						cp->top_spacer.mask, 0, 0,
 						0, 0, 0, 0, cp->w, cp->style->margin.top);
 			}
-		gtk_image_set_from_pixmap(GTK_IMAGE(cp->top_spacer.image),
-					cp->top_spacer.pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(cp->top_spacer.image, cp->top_spacer.pixmap, NULL);
 		}
 
 	if (cp->bottom_spacer.pixmap)
@@ -641,8 +672,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 						cp->bottom_spacer.mask, 0, 0,
 						0, 0, 0, 0, cp->w, cp->style->margin.bottom);
 			}
-		gtk_image_set_from_pixmap(GTK_IMAGE(cp->bottom_spacer.image),
-					cp->bottom_spacer.pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(cp->bottom_spacer.image, cp->bottom_spacer.pixmap, NULL);
 		}
 	cp->bg_sequence_id += 1;
 	return TRUE;
@@ -651,17 +681,13 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 	{
-	Window	child;
 	gint	x, y;
 
 	if (   root_tile.xpixmap == None || !p->transparency
 		|| !p->drawing_area || !gtk_widget_get_window(p->drawing_area)
 	   )
 		return FALSE;
-	XTranslateCoordinates(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()),
-			GDK_WINDOW_XWINDOW(gtk_widget_get_window(p->drawing_area)),
-			GDK_ROOT_WINDOW(),
-			0, 0, &x, &y, &child);
+	gdk_window_get_origin(gtk_widget_get_window(p->drawing_area), &x, &y);
 
 	/* First make the panel totally transparent
 	*/
@@ -699,8 +725,7 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 						mp->top_spacer.mask, 0, 0,
 						0, 0, 0, 0, _GK.chart_width, mp->top_spacer.height);
 			}
-		gtk_image_set_from_pixmap(GTK_IMAGE(mp->top_spacer.image),
-				mp->top_spacer.pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(mp->top_spacer.image, mp->top_spacer.pixmap, NULL);
 		}
 	if (mp->bottom_spacer.image)
 		{
@@ -716,15 +741,13 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 						mp->bottom_spacer.mask, 0, 0,
 						0, 0, 0, 0, _GK.chart_width, mp->bottom_spacer.height);
 			}
-		gtk_image_set_from_pixmap(GTK_IMAGE(mp->bottom_spacer.image),
-				mp->bottom_spacer.pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(mp->bottom_spacer.image, mp->bottom_spacer.pixmap, NULL);
 		}
 	}
 
 void
 gkrellm_winop_apply_rootpixmap_transparency(void)
 	{
-	Window			child;
 	GtkWidget		*top_window = gkrellm_get_top_window();
 	Atom			prop,
 					ret_type	= (Atom) 0;
@@ -756,12 +779,12 @@ gkrellm_winop_apply_rootpixmap_transparency(void)
 	if (root_xpixmap == None)
 		return;
 	depth_ret = 0;
-	gdk_window_get_geometry(gtk_widget_get_window(top_window), NULL, NULL, NULL, NULL, &depth_visual);
-	gdk_error_trap_push();
+	depth_visual = gdk_visual_get_depth(gtk_widget_get_visual(top_window));
+	gdk_x11_display_error_trap_push(gdk_display_get_default());
 	if (!XGetGeometry(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), root_xpixmap, &root_return,
 				&x_ret, &y_ret, &w_ret, &h_ret, &bw_ret, &depth_ret))
 		depth_ret = 0;
-	gdk_error_trap_pop();
+	gdk_x11_display_error_trap_pop_ignored(gdk_display_get_default());
 	if ((int)depth_ret != depth_visual)
 		{
 		root_xpixmap = None;
@@ -788,10 +811,7 @@ gkrellm_winop_apply_rootpixmap_transparency(void)
 			continue;
 		gkrellm_draw_panel_label(p);
 		}
-	XTranslateCoordinates(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()),
-			GDK_WINDOW_XWINDOW(gtk_widget_get_window(top_window)),
-			GDK_ROOT_WINDOW(),
-			0, 0, &x_root, &y_root, &child);
+	gdk_window_get_origin(gtk_widget_get_window(top_window), &x_root, &y_root);
 	for (list = gkrellm_monitor_list; list; list = list->next)
 		{
 		mon = (GkrellmMonitor *) list->data;

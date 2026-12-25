@@ -138,7 +138,7 @@ destroy_alert_objects(GkrellmAlert *alert)
 	{
 	gkrellm_destroy_decal(alert->ad.decal);
 	if (alert->ad.pixmap)
-		g_object_unref(G_OBJECT(alert->ad.pixmap));
+		cairo_surface_destroy(alert->ad.pixmap);
 	alert->ad.pixmap = NULL;
 	alert->ad.mask = NULL;
 	alert->ad.decal = NULL;

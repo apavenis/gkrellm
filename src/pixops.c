@@ -35,27 +35,27 @@
 #include "gkrellm-private.h"
 
 void
-gkrellm_free_pixmap(GdkPixmap **pixmap)
+gkrellm_free_pixmap(cairo_surface_t **pixmap)
 	{
 	if (!pixmap)
 		return;
 	if (*pixmap)
-		g_object_unref(G_OBJECT(*pixmap));
+		cairo_surface_destroy(*pixmap);
 	*pixmap = NULL;
 	}
 
 void
-gkrellm_free_bitmap(GdkBitmap **bitmap)
+gkrellm_free_bitmap(cairo_surface_t **bitmap)
 	{
 	if (!bitmap)
 		return;
 	if (*bitmap)
-		g_object_unref(G_OBJECT(*bitmap));
+		cairo_surface_destroy(*bitmap);
 	*bitmap = NULL;
 	}
 
 gboolean
-gkrellm_clone_pixmap(GdkPixmap **dest, GdkPixmap **src)
+gkrellm_clone_pixmap(cairo_surface_t **dest, cairo_surface_t **src)
 	{
 	gint	w_dest = 0, h_dest = 0, w_src = 0, h_src = 0;
 
@@ -66,22 +66,21 @@ gkrellm_clone_pixmap(GdkPixmap **dest, GdkPixmap **src)
 		gkrellm_free_pixmap(dest);
 		return FALSE;
 		}
-	gdk_drawable_get_size(*src, &w_src, &h_src);
+	gkrellm_pixmap_get_size(*src, &w_src, &h_src);
 	if (*dest)
 		{
-		gdk_drawable_get_size(*dest, &w_dest, &h_dest);
+		gkrellm_pixmap_get_size(*dest, &w_dest, &h_dest);
 		if (w_dest != w_src || h_dest != h_src)
 			gkrellm_free_pixmap(dest);
 		}
 	if (!*dest)
-		*dest = gdk_pixmap_new(gtk_widget_get_window(gkrellm_get_top_window()),
-					w_src, h_src, -1);
+		*dest = gkrellm_pixmap_new(w_src, h_src);
 	gkrellm_draw_drawable(*dest, *src, 0, 0, 0, 0, w_src, h_src);
 	return TRUE;
 	}
 
 gboolean
-gkrellm_clone_bitmap(GdkBitmap **dest, GdkBitmap **src)
+gkrellm_clone_bitmap(cairo_surface_t **dest, cairo_surface_t **src)
 	{
 	gint	w_dest = 0, h_dest = 0, w_src = 0, h_src = 0;
 
@@ -92,27 +91,26 @@ gkrellm_clone_bitmap(GdkBitmap **dest, GdkBitmap **src)
 		gkrellm_free_bitmap(dest);
 		return FALSE;
 		}
-	gdk_drawable_get_size(*src, &w_src, &h_src);
+	gkrellm_pixmap_get_size(*src, &w_src, &h_src);
 	if (*dest)
 		{
-		gdk_drawable_get_size(*dest, &w_dest, &h_dest);
+		gkrellm_pixmap_get_size(*dest, &w_dest, &h_dest);
 		if (w_dest != w_src || h_dest != h_src)
 			gkrellm_free_bitmap(dest);
 		}
 	if (!*dest)
-		*dest = gdk_pixmap_new(gtk_widget_get_window(gkrellm_get_top_window()),
-					w_src, h_src, 1);
+		*dest = gkrellm_bitmap_new(w_src, h_src);
 	gkrellm_draw_drawable(*dest, *src, 0, 0, 0, 0, w_src, h_src);
 	return TRUE;
 	}
 
 static void
-_render_to_drawable(GdkPixbuf *pixbuf, GdkDrawable *drawable,
+_render_to_drawable(GdkPixbuf *pixbuf, cairo_surface_t *drawable,
 		gint x_src, gint y_src, gint x_dst, gint y_dst, gint w, gint h)
 	{
 	cairo_t	*cr;
 
-	cr = gdk_cairo_create(drawable);
+	cr = cairo_create(drawable);
 	gdk_cairo_set_source_pixbuf(cr, pixbuf, x_dst - x_src, y_dst - y_src);
 	cairo_rectangle(cr, x_dst, y_dst, w, h);
 	cairo_fill(cr);
@@ -122,7 +120,7 @@ _render_to_drawable(GdkPixbuf *pixbuf, GdkDrawable *drawable,
   /* Set bits in the bitmap where pixbuf is at least half opaque, clear others.
   */
 static void
-_render_alpha_to_bitmap(GdkPixbuf *pixbuf, GdkBitmap *bitmap,
+_render_alpha_to_bitmap(GdkPixbuf *pixbuf, cairo_surface_t *bitmap,
 		gint x_src, gint y_src, gint x_dst, gint y_dst, gint w, gint h)
 	{
 	cairo_surface_t	*surface;
@@ -160,7 +158,7 @@ _render_alpha_to_bitmap(GdkPixbuf *pixbuf, GdkBitmap *bitmap,
 		}
 	cairo_surface_mark_dirty(surface);
 
-	cr = gdk_cairo_create(bitmap);
+	cr = cairo_create(bitmap);
 	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
 	cairo_set_source_surface(cr, surface, x_dst, y_dst);
 	cairo_rectangle(cr, x_dst, y_dst, w, h);
@@ -170,7 +168,7 @@ _render_alpha_to_bitmap(GdkPixbuf *pixbuf, GdkBitmap *bitmap,
 	}
 
 static void
-_render_to_pixmap(GdkPixbuf *pixbuf, GdkPixmap **pixmap, GdkBitmap **mask,
+_render_to_pixmap(GdkPixbuf *pixbuf, cairo_surface_t **pixmap, cairo_surface_t **mask,
 		gint x_src, gint y_src, gint x_dst, gint y_dst, gint w, gint h)
 	{
 	_render_to_drawable(pixbuf, *pixmap, x_src, y_src, x_dst, y_dst, w, h);
@@ -179,10 +177,9 @@ _render_to_pixmap(GdkPixbuf *pixbuf, GdkPixmap **pixmap, GdkBitmap **mask,
 	}
 
 gboolean
-gkrellm_scale_pixbuf_to_pixmap(GdkPixbuf *src_pixbuf, GdkPixmap **pixmap,
-			GdkBitmap **mask, gint w_dst, gint h_dst)
+gkrellm_scale_pixbuf_to_pixmap(GdkPixbuf *src_pixbuf, cairo_surface_t **pixmap,
+			cairo_surface_t **mask, gint w_dst, gint h_dst)
 	{
-	GdkWindow		*window = gtk_widget_get_window(gkrellm_get_top_window());
 	GdkPixbuf		*dst_pixbuf;
 	gint			w_src, h_src;
 	gboolean		has_alpha;
@@ -208,9 +205,9 @@ gkrellm_scale_pixbuf_to_pixmap(GdkPixbuf *src_pixbuf, GdkPixmap **pixmap,
 	else if (h_dst < 0 && (h_dst = h_src * _GK.theme_scale / 100) <= 0)
 		h_dst = 1;
 
-	*pixmap = gdk_pixmap_new(window, w_dst, h_dst, -1);
+	*pixmap = gkrellm_pixmap_new(w_dst, h_dst);
 	if (mask && has_alpha)
-		*mask = gdk_pixmap_new(window, w_dst, h_dst, 1);
+		*mask = gkrellm_bitmap_new(w_dst, h_dst);
 
 	if (w_dst == w_src && h_dst == h_src)
 		{
@@ -387,10 +384,9 @@ gkrellm_scale_piximage_to_pixbuf(GkrellmPiximage *piximage,
 	}
 
 gboolean
-gkrellm_scale_piximage_to_pixmap(GkrellmPiximage *piximage, GdkPixmap **pixmap,
-			GdkBitmap **mask, gint w_dst, gint h_dst)
+gkrellm_scale_piximage_to_pixmap(GkrellmPiximage *piximage, cairo_surface_t **pixmap,
+			cairo_surface_t **mask, gint w_dst, gint h_dst)
 	{
-	GdkWindow		*window = gtk_widget_get_window(gkrellm_get_top_window());
 	GdkPixbuf		*src_pixbuf, *dst_pixbuf;
 	gint			w_src, h_src;
 	gboolean		has_alpha;
@@ -419,9 +415,9 @@ gkrellm_scale_piximage_to_pixmap(GkrellmPiximage *piximage, GdkPixmap **pixmap,
 	else if (h_dst < 0 && (h_dst = h_src * _GK.theme_scale / 100) <= 0)
 		h_dst = 1;
 
-	*pixmap = gdk_pixmap_new(window, w_dst, h_dst, -1);
+	*pixmap = gkrellm_pixmap_new(w_dst, h_dst);
 	if (mask && has_alpha)
-		*mask = gdk_pixmap_new(window, w_dst, h_dst, 1);
+		*mask = gkrellm_bitmap_new(w_dst, h_dst);
 
 	if (w_dst == w_src && h_dst == h_src)
 		{
@@ -437,7 +433,7 @@ gkrellm_scale_piximage_to_pixmap(GkrellmPiximage *piximage, GdkPixmap **pixmap,
 	}
 
 void
-gkrellm_paste_piximage(GkrellmPiximage *src_piximage, GdkDrawable *drawable,
+gkrellm_paste_piximage(GkrellmPiximage *src_piximage, cairo_surface_t *drawable,
 		gint x_dst, gint y_dst, gint w_dst, gint h_dst)
 	{
 	GdkPixbuf	*dst_pixbuf;
@@ -465,7 +461,7 @@ gkrellm_paste_piximage(GkrellmPiximage *src_piximage, GdkDrawable *drawable,
 	}
 
 void
-gkrellm_paste_pixbuf(GdkPixbuf *src_pixbuf, GdkDrawable *drawable,
+gkrellm_paste_pixbuf(GdkPixbuf *src_pixbuf, cairo_surface_t *drawable,
 		gint x_dst, gint y_dst, gint w_dst, gint h_dst)
 	{
 	GdkPixbuf		*dst_pixbuf;
@@ -488,10 +484,9 @@ gkrellm_paste_pixbuf(GdkPixbuf *src_pixbuf, GdkDrawable *drawable,
 	}
 
 gboolean
-gkrellm_scale_theme_background(GkrellmPiximage *piximage, GdkPixmap **pixmap,
-			GdkBitmap **mask, gint w_dst, gint h_dst)
+gkrellm_scale_theme_background(GkrellmPiximage *piximage, cairo_surface_t **pixmap,
+			cairo_surface_t **mask, gint w_dst, gint h_dst)
 	{
-	GdkWindow		*window = gtk_widget_get_window(gkrellm_get_top_window());
 	GdkPixbuf		*src_pixbuf, *sub_pixbuf, *pixbuf;
 	GdkInterpType	interp_type;
 	GkrellmBorder	bdr;
@@ -523,9 +518,9 @@ gkrellm_scale_theme_background(GkrellmPiximage *piximage, GdkPixmap **pixmap,
 	if (h_dst == 0)
 		h_dst = h_src;
 
-	*pixmap = gdk_pixmap_new(window, w_dst, h_dst, -1);
+	*pixmap = gkrellm_pixmap_new(w_dst, h_dst);
 	if (mask && has_alpha)
-		*mask = gdk_pixmap_new(window, w_dst, h_dst, 1);
+		*mask = gkrellm_bitmap_new(w_dst, h_dst);
 
 	bdr = piximage->border;
 	if (bdr.left + bdr.right >= w_src)

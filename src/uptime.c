@@ -74,9 +74,9 @@ gkrellm_uptime_set_base_uptime(time_t base)
 	}
 
 static gint
-uptime_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+uptime_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
-	gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), uptime->pixmap, &ev->area);
+	gkrellm_cairo_draw_pixmap(cr, uptime->pixmap);
 	return FALSE;
 	}
 
@@ -188,8 +188,8 @@ create_uptime(GtkWidget *vbox, gint first_create)
 		gkrellm_spacers_show(mon_uptime);
 
 	if (first_create)
-		g_signal_connect(G_OBJECT(uptime->drawing_area), "expose-event",
-				G_CALLBACK(uptime_expose_event), NULL);
+		g_signal_connect(G_OBJECT(uptime->drawing_area), "draw",
+				G_CALLBACK(uptime_draw_event), NULL);
 	gkrellm_setup_launcher(uptime, &launch, METER_PANEL_TYPE, 0);
 
 	_GK.up_minutes = -1;

@@ -651,11 +651,11 @@ update_disk(void)
 
 
 static gint
-disk_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+disk_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
 	GList			*list;
 	GkrellmChart	*cp;
-	GdkPixmap		*pixmap	= NULL;
+	cairo_surface_t	*pixmap	= NULL;
 
 	for (list = disk_mon_list; list; list = list->next)
 		{
@@ -667,7 +667,7 @@ disk_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 			pixmap = cp->panel->pixmap;
 		if (pixmap)
 			{
-			gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
+			gkrellm_cairo_draw_pixmap(cr, pixmap);
 			break;
 			}
 		}
@@ -805,10 +805,10 @@ create_disk_monitor(DiskMon *disk, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(cp->drawing_area), "expose-event",
-				G_CALLBACK(disk_expose_event), NULL);
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
-				G_CALLBACK(disk_expose_event), NULL);
+		g_signal_connect(G_OBJECT(cp->drawing_area), "draw",
+				G_CALLBACK(disk_draw_event), NULL);
+		g_signal_connect(G_OBJECT (p->drawing_area), "draw",
+				G_CALLBACK(disk_draw_event), NULL);
 
 		g_signal_connect(G_OBJECT(cp->drawing_area), "button-press-event",
 				G_CALLBACK(cb_disk_extra), NULL);

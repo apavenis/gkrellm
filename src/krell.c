@@ -208,7 +208,7 @@ gkrellm_draw_decal_on_chart(GkrellmChart *cp, GkrellmDecal *d,
 		if (d->modified || d->chart_sequence_id != cp->bg_sequence_id)
 			{
 			gkrellm_draw_drawable(cp->bg_text_pixmap, cp->bg_pixmap, d->x, d->y, d->x, d->y, d->w, d->h);
-			cairo_t *cr = gdk_cairo_create(cp->bg_text_pixmap);
+			cairo_t *cr = cairo_create(cp->bg_text_pixmap);
 			cairo_rectangle(cr, d->x, d->y, d->w, d->h);
 			cairo_clip(cr);
 			layout = gtk_widget_create_pango_layout(
@@ -660,7 +660,6 @@ static void
 gkrellm_decal_scroll_text_set_internal(GkrellmPanel *p, GkrellmDecal *d,
 			gchar *text)
 	{
-	GtkWidget			*top_win = gkrellm_get_top_window();
 	PangoLayout			*layout;
 	GdkPixbuf			*pixbuf;
 	GList				*list;
@@ -723,10 +722,11 @@ gkrellm_decal_scroll_text_set_internal(GkrellmPanel *p, GkrellmDecal *d,
 
 	layout = decal_scroll_text_layout(d, text, &y_ink);
 	gkrellm_free_pixmap(&d->pixmap);
-	d->pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), d->scroll_width, d->scroll_height, -1);
+	d->pixmap = gkrellm_pixmap_new(d->scroll_width, d->scroll_height);
 
-	if (!d->pixmap)		/* too wide maybe? */
-		{
+	if (cairo_surface_status(d->pixmap) != CAIRO_STATUS_SUCCESS)
+		{		/* too wide maybe? */
+		gkrellm_free_pixmap(&d->pixmap);
 		d->flags |= (DF_TEXT_OVERLAPS | DF_SCROLL_TEXT_DIVERTED);
 		g_object_unref(G_OBJECT(layout));
 		gkrellm_draw_decal_text(p, d, text, -1);
@@ -737,17 +737,17 @@ gkrellm_decal_scroll_text_set_internal(GkrellmPanel *p, GkrellmDecal *d,
 	dx = d->w - d->scroll_width;
 
 	if (dx >= 0)
-		pixbuf = gdk_pixbuf_get_from_drawable(NULL, p->bg_pixmap, NULL,
+		pixbuf = gdk_pixbuf_get_from_surface(p->bg_pixmap,
 				d->x + ((d->flags & DF_TEXT_CENTER) ? dx / 2 : 0), d->y,
-				0, 0, d->scroll_width, d->h);
+				d->scroll_width, d->h);
 	else
 		{
 		gint	xfudge, yfudge;	/* Many themes have sloppy margins XXX */
 
 		xfudge = d->w > 20 ? d->w / 6 : 0;	/* and gradient compensate a bit */
 		yfudge = d->h > 5 ? d->h / 5 : 0;
-		pixbuf = gdk_pixbuf_get_from_drawable(NULL, p->bg_pixmap, NULL,
-				d->x + xfudge, d->y + yfudge, 0, 0,
+		pixbuf = gdk_pixbuf_get_from_surface(p->bg_pixmap,
+				d->x + xfudge, d->y + yfudge,
 				d->w - 2 * xfudge, d->h - 2 * yfudge);
 		}
 
@@ -768,7 +768,7 @@ gkrellm_decal_scroll_text_set_internal(GkrellmPanel *p, GkrellmDecal *d,
 
 	ts = &d->text_style;
 
-	cairo_t *cr = gdk_cairo_create(d->pixmap);
+	cairo_t *cr = cairo_create(d->pixmap);
 	gkrellm_pango_cairo_show_layout_textstyle(cr, layout, ts, 0, -y_ink);
 	cairo_destroy(cr);
 
@@ -841,9 +841,7 @@ gkrellm_remove_krell(GkrellmPanel *p, GkrellmKrell *k)
 		{
 		gkrellm_draw_drawable(p->pixmap, p->bg_pixmap, dr->x_dst, dr->y_dst, dr->x_dst, dr->y_dst, dr->w, dr->h);
 		if (p->drawing_area && gtk_widget_get_window(p->drawing_area))
-			{
-			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->bg_pixmap, dr->x_dst, dr->y_dst, dr->x_dst, dr->y_dst, dr->w, dr->h);
-			}
+			gtk_widget_queue_draw(p->drawing_area);
 		gkrellm_draw_panel_layers_force(p);
 		}
 	}
@@ -921,7 +919,6 @@ gkrellm_set_krell_full_scale(GkrellmKrell *k, gint full_scale, gint expand)
 GkrellmKrell *
 gkrellm_create_krell(GkrellmPanel *p, GkrellmPiximage *im, GkrellmStyle *style)
 	{
-	GtkWidget		*top_win = gkrellm_get_top_window();
 	GkrellmKrell	*k;
 	gint			w, h, h_render, w_render;
 
@@ -1025,7 +1022,7 @@ gkrellm_create_krell(GkrellmPanel *p, GkrellmPiximage *im, GkrellmStyle *style)
 	k->h = h_render;
 	k->w = w_render;
 
-	k->stencil = gdk_pixmap_new(gtk_widget_get_window(top_win), _GK.chart_width, k->h_frame, 1);
+	k->stencil = gkrellm_bitmap_new(_GK.chart_width, k->h_frame);
 	k->period = style->krell_ema_period;
 	if (k->period >= 4 * _GK.update_HZ)
 		k->period = 4 * _GK.update_HZ;
@@ -1104,9 +1101,9 @@ _destroy_decal(GkrellmDecal *d)
 	if (!d)
 		return;
 	if ((d->flags & DF_LOCAL_PIXMAPS) && d->pixmap)
-		g_object_unref(G_OBJECT(d->pixmap));
+		cairo_surface_destroy(d->pixmap);
 	if (d->stencil)
-		g_object_unref(G_OBJECT(d->stencil));
+		cairo_surface_destroy(d->stencil);
 	if (d->text_list)
 		decal_text_list_free(&d->text_list);
 	if (d->scroll_text)
@@ -1129,9 +1126,7 @@ _remove_decal(GkrellmPanel *p, GkrellmDecal *d)
 		{
 		gkrellm_draw_drawable(p->pixmap, p->bg_pixmap, d->x, d->y,  d->x, d->y, d->w, d->h);
 		if (p->drawing_area && gtk_widget_get_window(p->drawing_area))
-			{
-			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->bg_pixmap, d->x, d->y, d->x, d->y, d->w, d->h);
-			}
+			gtk_widget_queue_draw(p->drawing_area);
 		gkrellm_draw_panel_layers_force(p);
 		}
 	}
@@ -1211,16 +1206,14 @@ gkrellm_destroy_decal_list(GkrellmPanel *p)
 
 GkrellmDecal *
 gkrellm_create_decal_pixmap(GkrellmPanel *p,
-				GdkPixmap *pixmap, GdkBitmap *mask,
+				cairo_surface_t *pixmap, cairo_surface_t *mask,
 				gint depth, GkrellmStyle *style, gint x, gint y)
 	{
-	GtkWidget		*top_win;
 	GkrellmMargin	*m;
 	GkrellmDecal	*d;
 
 	if (!pixmap)
 		return NULL;
-	top_win = gkrellm_get_top_window();
 	d = (GkrellmDecal *) g_new0(GkrellmDecal, 1);
 	if (p)
 		{
@@ -1229,7 +1222,7 @@ gkrellm_create_decal_pixmap(GkrellmPanel *p,
 		}
 	d->panel = (gpointer) p;
 
-	gdk_drawable_get_size(pixmap, &d->w, &d->h);
+	gkrellm_pixmap_get_size(pixmap, &d->w, &d->h);
 	if (depth > 0)
 		d->h /= depth;
 	if (d->h == 0)
@@ -1252,7 +1245,7 @@ gkrellm_create_decal_pixmap(GkrellmPanel *p,
 
 	d->pixmap = pixmap;
 	d->mask   = mask;
-	d->stencil = gdk_pixmap_new(gtk_widget_get_window(top_win), d->w, d->h, 1);
+	d->stencil = gkrellm_bitmap_new(d->w, d->h);
 
 	d->value = -1;		/* Force initial draw */
 	d->flags = 0;
@@ -1265,13 +1258,11 @@ _create_decal_text(GkrellmPanel *p, gchar *string,
 				GkrellmTextstyle *ts, GkrellmStyle *style,
 				gint x, gint y, gint w, gint h, gint y_ink, gboolean markup)
 	{
-	GtkWidget		*top_win;
 	GkrellmMargin	*m;
 	GkrellmDecal	*d;
 	GkrellmText		*tx;
 	gint			width, height, baseline;
 
-	top_win = gkrellm_get_top_window();
 	d = (GkrellmDecal *) g_new0(GkrellmDecal, 1);
 	if (p)
 		{
@@ -1339,9 +1330,9 @@ _create_decal_text(GkrellmPanel *p, gchar *string,
 		}
 	if (d->w == 0)
 		d->w = 1;
-	d->pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), d->w, d->h, -1);;
+	d->pixmap = gkrellm_pixmap_new(d->w, d->h);;
 	d->mask   = NULL;
-	d->stencil = gdk_pixmap_new(gtk_widget_get_window(top_win), d->w, d->h, 1);
+	d->stencil = gkrellm_bitmap_new(d->w, d->h);
 
 	d->value = -1;		/* Force initial draw */
 	d->flags = DF_LOCAL_PIXMAPS;
@@ -1707,15 +1698,13 @@ gkrellm_make_overlay_button(GkrellmPanel *p, void (*func)(), void *data,
 				GkrellmPiximage *normal_piximage,
 				GkrellmPiximage *pressed_piximage)
 	{
-	GtkWidget			*top_win;
 	GkrellmDecalbutton	*b;
 	GkrellmDecal		*d;
-	GdkPixmap			*pm = NULL, *pixmap;
-	GdkBitmap			*m = NULL, *mask;
+	cairo_surface_t	*pm = NULL, *pixmap;
+	cairo_surface_t	*m = NULL, *mask;
 
 	if (!p)
 		return NULL;
-	top_win = gkrellm_get_top_window();
 	if (x < 0)
 		{
 		w -= x;
@@ -1735,8 +1724,8 @@ gkrellm_make_overlay_button(GkrellmPanel *p, void (*func)(), void *data,
 	if (w < 4)
 		w = 4;
 
-	pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), w, 2 * h, -1);
-	mask = gdk_pixmap_new(gtk_widget_get_window(top_win), w, 2 * h, 1);
+	pixmap = gkrellm_pixmap_new(w, 2 * h);
+	mask = gkrellm_bitmap_new(w, 2 * h);
 
 	if (normal_piximage && pressed_piximage)
 		{
@@ -1920,12 +1909,11 @@ gkrellm_make_scaled_button(GkrellmPanel *p, GkrellmPiximage *im,
 			gint depth, gint cur_index, gint pressed_index,
 			gint x, gint y, gint w, gint h)
 	{
-	GtkWidget			*top_win;
 	GkrellmDecalbutton	*b;
 	GkrellmDecal		*d;
 	GkrellmBorder		*bdr;
-	GdkPixmap			*pixmap;
-	GdkBitmap			*mask;
+	cairo_surface_t	*pixmap;
+	cairo_surface_t	*mask;
 
 	if (!p)
 		return NULL;
@@ -1958,9 +1946,8 @@ gkrellm_make_scaled_button(GkrellmPanel *p, GkrellmPiximage *im,
 			h = 2;
 		}
 
-	top_win = gkrellm_get_top_window();
-	pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), w, depth * h, -1);
-	mask = gdk_pixmap_new(gtk_widget_get_window(top_win), w, depth * h, 1);
+	pixmap = gkrellm_pixmap_new(w, depth * h);
+	mask = gkrellm_bitmap_new(w, depth * h);
 	if (set_default_border)
 		{
 		bdr = &im->border;
@@ -1984,15 +1971,13 @@ gkrellm_make_scaled_decal_pixmap(GkrellmPanel *p, GkrellmPiximage *im,
 			GkrellmStyle *style, gint depth,
 			gint x, gint y, gint w, gint h)
 	{
-	GtkWidget		*top_win;
-	GdkPixmap		*pixmap;
-	GdkBitmap		*mask;
+	cairo_surface_t	*pixmap;
+	cairo_surface_t	*mask;
 	GkrellmMargin	*m;
 	GkrellmDecal	*d;
 
 	if (!im)
 		return NULL;
-	top_win = gkrellm_get_top_window();
 	d = (GkrellmDecal *) g_new0(GkrellmDecal, 1);
 	if (p)
 		{
@@ -2017,8 +2002,8 @@ gkrellm_make_scaled_decal_pixmap(GkrellmPanel *p, GkrellmPiximage *im,
 		h = 1;
 	d->h = h;
 
-	pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), d->w, d->h * depth, -1);
-	mask = gdk_pixmap_new(gtk_widget_get_window(top_win), d->w, d->h * depth, 1);
+	pixmap = gkrellm_pixmap_new(d->w, d->h * depth);
+	mask = gkrellm_bitmap_new(d->w, d->h * depth);
 	gkrellm_scale_piximage_to_pixmap(im, &pixmap, &mask, d->w, d->h * depth);
 
 	d->x = x;
@@ -2038,7 +2023,7 @@ gkrellm_make_scaled_decal_pixmap(GkrellmPanel *p, GkrellmPiximage *im,
 
 	d->pixmap = pixmap;
 	d->mask   = mask;
-	d->stencil = gdk_pixmap_new(gtk_widget_get_window(top_win), d->w, d->h, 1);
+	d->stencil = gkrellm_bitmap_new(d->w, d->h);
 
 	d->value = -1;		/* Force initial draw */
 	d->flags = DF_LOCAL_PIXMAPS;

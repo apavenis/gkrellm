@@ -293,10 +293,10 @@ update_proc(void)
 
 
 static gint
-proc_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+proc_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
 	GkrellmChart	*cp		= proc.chart;
-	GdkPixmap		*pixmap	= NULL;
+	cairo_surface_t	*pixmap	= NULL;
 
 	if (cp)
 		{
@@ -306,7 +306,7 @@ proc_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 			pixmap = cp->panel->pixmap;
 		}
 	if (pixmap)
-		gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
+		gkrellm_cairo_draw_pixmap(cr, pixmap);
 	return FALSE;
 	}
 
@@ -573,10 +573,10 @@ create_proc_monitor(GtkWidget *vbox, gint first_create)
 	new_text_format = TRUE;
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(cp->drawing_area), "expose-event",
-				G_CALLBACK(proc_expose_event), NULL);
-		g_signal_connect(G_OBJECT(p->drawing_area), "expose-event",
-				G_CALLBACK(proc_expose_event), NULL);
+		g_signal_connect(G_OBJECT(cp->drawing_area), "draw",
+				G_CALLBACK(proc_draw_event), NULL);
+		g_signal_connect(G_OBJECT(p->drawing_area), "draw",
+				G_CALLBACK(proc_draw_event), NULL);
 		g_signal_connect(G_OBJECT(cp->drawing_area),"button-press-event",
 				G_CALLBACK(cb_proc_extra), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",

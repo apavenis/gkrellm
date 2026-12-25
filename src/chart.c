@@ -130,13 +130,13 @@ gkrellm_clean_bg_src_pixmap(GkrellmChart *cp)
 	}
 
 void
-gkrellm_draw_chart_grid_line(GkrellmChart *cp, GdkPixmap *pixmap, gint y)
+gkrellm_draw_chart_grid_line(GkrellmChart *cp, cairo_surface_t *pixmap, gint y)
 	{
 	gint	h;
 
 	if (!cp)
 		return;
-	gdk_drawable_get_size(cp->bg_grid_pixmap, NULL, &h);
+	gkrellm_pixmap_get_size(cp->bg_grid_pixmap, NULL, &h);
 	gkrellm_draw_drawable(pixmap, cp->bg_grid_pixmap, 0, 0, cp->x, y, cp->w, h);
 	}
 
@@ -146,7 +146,7 @@ gkrellm_draw_chart_to_screen(GkrellmChart *cp)
 	/* Draw the expose pixmap onto the screen.
 	*/
 	if (cp && gtk_widget_get_window(cp->drawing_area))
-		gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, 0, 0, 0, cp->w, cp->h);
+		gtk_widget_queue_draw(cp->drawing_area);
 	}
 
 static void
@@ -254,7 +254,7 @@ gkrellm_set_chartdata_flags(GkrellmChartdata *cd, gint flags)
 	}
 
 static void
-set_vertical_bits(GdkBitmap *bitmap, gint x, gint y1, gint y2)
+set_vertical_bits(cairo_surface_t *bitmap, gint x, gint y1, gint y2)
 	{
 	gkrellm_fill_bitmap(bitmap, TRUE, x, MIN(y1, y2), 1, ABS(y2 - y1) + 1);
 	}
@@ -332,12 +332,12 @@ draw_layer_grid_lines(GkrellmChart *cp)
 					cd->inverted = FALSE; /* else, may not line up by 1 pixel*/
 					y0 = chartdata_ycoord(cp, cd, y);
 					cd->inverted = tmp;
-					gdk_drawable_get_size(cd->layer.grid_pixmap, NULL, &h);
+					gkrellm_pixmap_get_size(cd->layer.grid_pixmap, NULL, &h);
 					gkrellm_draw_drawable(cd->layer.pixmap, cd->layer.grid_pixmap, 0, 0, cp->x, y0, cp->w, h);
 
 					if (!done_once_per_split)
 						{
-						gdk_drawable_get_size(cp->bg_grid_pixmap, NULL, &h);
+						gkrellm_pixmap_get_size(cp->bg_grid_pixmap, NULL, &h);
 						gkrellm_draw_drawable(cp->bg_pixmap, cp->bg_grid_pixmap, 0, 0, cp->x, y0, cp->w, h);
 						}
 					}
@@ -699,11 +699,11 @@ scroll_chartdata_bitmaps(GkrellmChart *cp)
 		if (cd->hide)
 			continue;
 		/* Source and destination overlap, so go through a temporary group */
-		cr = gdk_cairo_create(cd->data_bitmap);
+		cr = cairo_create(cd->data_bitmap);
 		cairo_rectangle(cr, 0, 0, cp->w - 1, cp->h);
 		cairo_clip(cr);
 		cairo_push_group_with_content(cr, CAIRO_CONTENT_ALPHA);
-		gdk_cairo_set_source_pixmap(cr, cd->data_bitmap, -1, 0);
+		cairo_set_source_surface(cr, cd->data_bitmap, -1, 0);
 		cairo_paint(cr);
 		cairo_pop_group_to_source(cr);
 		cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
@@ -1221,7 +1221,7 @@ gkrellm_draw_chart_label(GkrellmChart *cp, GkrellmTextstyle *ts,
 
 	gkrellm_draw_drawable(cp->pixmap, cp->bg_pixmap, x, y, x, y, w + ts->effect, h + ts->effect);
 
-	cairo_t *cr = gdk_cairo_create(cp->pixmap);
+	cairo_t *cr = cairo_create(cp->pixmap);
 	gkrellm_pango_cairo_show_string_textstyle(cr, s, ts, x, y - y_ink);
 	cairo_destroy(cr);
 
@@ -1244,9 +1244,9 @@ gkrellm_destroy_chartdata_list(GList **cd_list_head)
 		if (cd->data)
 			g_free(cd->data);
 		if (cd->data_bitmap)
-			g_object_unref(G_OBJECT(cd->data_bitmap));
+			cairo_surface_destroy(cd->data_bitmap);
 		if (cd->layer.pixmap)
-			g_object_unref(G_OBJECT(cd->layer.pixmap));
+			cairo_surface_destroy(cd->layer.pixmap);
 		/* cd->layer.src_pixmap & cd->layer.grid_pixmap must be handled by
 		|  creating monitor.
 		*/
@@ -1422,7 +1422,7 @@ set_chartdata_split_heights(GkrellmChart *cp)
 GkrellmChartdata *
 gkrellm_add_default_chartdata(GkrellmChart *cp, gchar *label)
 	{
-	GdkPixmap	**src_pixmap, *grid_pixmap;
+	cairo_surface_t	**src_pixmap, *grid_pixmap;
 
 	if (!cp)
 		return NULL;
@@ -1439,14 +1439,13 @@ gkrellm_add_default_chartdata(GkrellmChart *cp, gchar *label)
 	return gkrellm_add_chartdata(cp, src_pixmap, grid_pixmap, label);
 	}
 
-  /* Need a GdkPixmap ** because the src pixmap can change (re-rendered at
+  /* Need a cairo_surface_t ** because the src pixmap can change (re-rendered at
   |  size or theme changes).
   */
 GkrellmChartdata *
-gkrellm_add_chartdata(GkrellmChart *cp, GdkPixmap **src_pixmap,
-			GdkPixmap *grid_pixmap, gchar *label)
+gkrellm_add_chartdata(GkrellmChart *cp, cairo_surface_t **src_pixmap,
+			cairo_surface_t *grid_pixmap, gchar *label)
 	{
-	GtkWidget		*top_win	= gkrellm_get_top_window();
 	GList			*list;
 	GkrellmChartdata *cd;
 
@@ -1469,8 +1468,8 @@ gkrellm_add_chartdata(GkrellmChart *cp, GdkPixmap **src_pixmap,
 	cd->chart = cp;
 	gkrellm_dup_string(&cd->label, label);
 	cd->monotonic = TRUE;
-	cd->data_bitmap = gdk_pixmap_new(gtk_widget_get_window(top_win), cp->w, cp->h, 1);
-	cd->layer.pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), cp->w, cp->h, -1);
+	cd->data_bitmap = gkrellm_bitmap_new(cp->w, cp->h);
+	cd->layer.pixmap = gkrellm_pixmap_new(cp->w, cp->h);
 	cd->layer.src_pixmap = src_pixmap;
 	cd->layer.grid_pixmap = grid_pixmap;
 
@@ -1479,15 +1478,14 @@ gkrellm_add_chartdata(GkrellmChart *cp, GdkPixmap **src_pixmap,
 	}
 
 void
-gkrellm_render_data_grid_pixmap(GkrellmPiximage *im, GdkPixmap **pixmap,
+gkrellm_render_data_grid_pixmap(GkrellmPiximage *im, cairo_surface_t **pixmap,
 			GdkColor *color)
 	{
-	GtkWidget   *top_win = gkrellm_get_top_window();
 	gint		w, w_pixmap = 0, h = 0;
 
 	w = gkrellm_chart_width();
 	if (*pixmap)
-		gdk_drawable_get_size(*pixmap, &w_pixmap, NULL);
+		gkrellm_pixmap_get_size(*pixmap, &w_pixmap, NULL);
 	if (!*pixmap || w != w_pixmap)
 		{
 		if (im)
@@ -1499,7 +1497,7 @@ gkrellm_render_data_grid_pixmap(GkrellmPiximage *im, GdkPixmap **pixmap,
 		else
 			{
 			gkrellm_free_pixmap(pixmap);
-			*pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), w, 1, -1);
+			*pixmap = gkrellm_pixmap_new(w, 1);
 			gkrellm_fill_rectangle(*pixmap, color ? color : &_GK.in_color_grid,
 						0, 0, w, 1);
 			}
@@ -1507,21 +1505,20 @@ gkrellm_render_data_grid_pixmap(GkrellmPiximage *im, GdkPixmap **pixmap,
 	}
 
 void
-gkrellm_render_data_pixmap(GkrellmPiximage *im, GdkPixmap **pixmap,
+gkrellm_render_data_pixmap(GkrellmPiximage *im, cairo_surface_t **pixmap,
 			GdkColor *color, gint h)
 	{
-	GtkWidget   *top_win = gkrellm_get_top_window();
 	gint		w, w_pixmap = 0, h_pixmap = 0;
 
 	w = gkrellm_chart_width();
 	if (*pixmap)
-		gdk_drawable_get_size(*pixmap, &w_pixmap, &h_pixmap);
+		gkrellm_pixmap_get_size(*pixmap, &w_pixmap, &h_pixmap);
 
 	if (!*pixmap || w != w_pixmap || h != h_pixmap)
 		{
 		if (!gkrellm_scale_piximage_to_pixmap(im, pixmap, NULL, w, h))
 			{
-			*pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), w, h, -1);
+			*pixmap = gkrellm_pixmap_new(w, h);
 			gkrellm_fill_rectangle(*pixmap, color ? color : &_GK.in_color_grid,
 						0, 0, w, h);
 			}
@@ -1532,7 +1529,7 @@ static void
 render_default_data_pixmaps(GkrellmChart *cp)
 	{
 	GList		*list;
-	GdkPixmap	*pixmap;
+	cairo_surface_t	*pixmap;
 	gint		w, h, w_pixmap = 0;
 
 	gkrellm_render_data_grid_pixmap(_GK.data_in_grid_piximage,
@@ -1543,7 +1540,7 @@ render_default_data_pixmaps(GkrellmChart *cp)
 	w = gkrellm_chart_width();
 	pixmap = _GK.bg_separator_pixmap;
 	if (pixmap)
-		gdk_drawable_get_size(pixmap, &w_pixmap, NULL);
+		gkrellm_pixmap_get_size(pixmap, &w_pixmap, NULL);
 	if (!pixmap || w_pixmap != w)
 		{
 		if ((h = _GK.bg_separator_height) < 1 || h > 5)
@@ -2205,7 +2202,6 @@ gkrellm_chartconfig_height_connect(GkrellmChartconfig *cf,
 void
 gkrellm_set_chart_height(GkrellmChart *cp, gint h)
 	{
-	GtkWidget			*top_win = gkrellm_get_top_window();
 	GtkSpinButton		*spin;
 	GList				*list;
 	GkrellmChartdata	*cd;
@@ -2221,10 +2217,10 @@ gkrellm_set_chart_height(GkrellmChart *cp, gint h)
 	for (list = cp->cd_list; list; list = list->next)
 		{
 		cd = (GkrellmChartdata *) list->data;
-		g_object_unref(G_OBJECT(cd->data_bitmap));
-		g_object_unref(G_OBJECT(cd->layer.pixmap));
-		cd->data_bitmap = gdk_pixmap_new(gtk_widget_get_window(top_win), cp->w, cp->h, 1);
-		cd->layer.pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), cp->w, cp->h, -1);
+		cairo_surface_destroy(cd->data_bitmap);
+		cairo_surface_destroy(cd->layer.pixmap);
+		cd->data_bitmap = gkrellm_bitmap_new(cp->w, cp->h);
+		cd->layer.pixmap = gkrellm_pixmap_new(cp->w, cp->h);
 		}
 	cp->bg_sequence_id += 1;
 	render_chart_pixmaps(cp);

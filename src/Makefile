@@ -42,14 +42,14 @@ include configure.mk
 
 GKRELLM_INCLUDES = gkrellm.h gkrellm-public-proto.h gkrellm-version.h $(SHARED_PATH)/log.h $(SHARED_PATH)/gkrellm-visibility.h
 
-PKG_MODULES := "gtk+-2.0 >= 2.24" "cairo" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
+PKG_MODULES := "gtk+-3.0 >= 3.22" "cairo" "glib-2.0 >= 2.32" "gmodule-2.0" "gthread-2.0"
 PKG_INCLUDE := $(shell $(PKG_CONFIG) --cflags $(PKG_MODULES))
 ifndef PKG_INCLUDE
     $(error One or more package requirements not met)
 endif
 PKG_LIB := $(shell $(PKG_CONFIG) --libs $(PKG_MODULES))
 
-FLAGS += -DHAVE_CONFIGURE_H -DGKRELLM_CLIENT -DGSEAL_ENABLE -DGTK_DISABLE_DEPRECATED
+FLAGS += -DHAVE_CONFIGURE_H -DGKRELLM_CLIENT -DGDK_DISABLE_DEPRECATION_WARNINGS
 FLAGS += $(PKG_INCLUDE) $(PTHREAD_INC) ${SSL_INCLUDE} ${NTLM_INCLUDE}
 
 LIBS = $(PKG_LIB) $(X11_LIBS) $(SYS_LIBS) $(SSL_LIBS) $(SENSORS_LIBS)\
@@ -77,7 +77,7 @@ gkrellm.pc: Makefile
 	echo 'Name: GKrellM' >> $@
 	echo 'Description: Extensible system monitoring application' >> $@
 	echo 'Version: $(GKRELLM_VERSION)' >> $@
-	echo 'Requires: gtk+-2.0 >= 2.24' >> $@
+	echo 'Requires: gtk+-3.0 >= 3.22' >> $@
 	echo 'Cflags: -I$(INCLUDEDIR)' >> $@
 	echo '$(GKRELLM_PC_EXTRA)' >> $@
 

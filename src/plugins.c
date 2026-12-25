@@ -346,37 +346,37 @@ gkrellm_monitor_height_adjust(gint h)
 	_GK.monitor_height += h;
 	}
 
-GdkPixmap *
+cairo_surface_t *
 gkrellm_decal_misc_pixmap(void)
 	{
 	return _GK.decal_misc_pixmap;
 	}
 
-GdkBitmap *
+cairo_surface_t *
 gkrellm_decal_misc_mask(void)
 	{
 	return _GK.decal_misc_mask;
 	}
 
-GdkPixmap **
+cairo_surface_t **
 gkrellm_data_in_pixmap(void)
 	{
 	return &_GK.data_in_pixmap;
 	}
 
-GdkPixmap *
+cairo_surface_t *
 gkrellm_data_in_grid_pixmap(void)
 	{
 	return _GK.data_in_grid_pixmap;
 	}
 
-GdkPixmap **
+cairo_surface_t **
 gkrellm_data_out_pixmap(void)
 	{
 	return &_GK.data_out_pixmap;
 	}
 
-GdkPixmap *
+cairo_surface_t *
 gkrellm_data_out_grid_pixmap(void)
 	{
 	return _GK.data_out_grid_pixmap;
@@ -404,31 +404,6 @@ GkrellmStyle *
 gkrellm_krell_mini_style(void)
 	{
 	return _GK.krell_mini_style;
-	}
-
-GdkGC *
-gkrellm_draw_GC(gint n)
-	{
-	GdkGC	*gc;
-
-	if (n == 0)
-		return _GK.draw_stencil_GC;
-	else if (n == 1)
-		gc = _GK.draw1_GC;
-	else if (n == 2)
-		gc = _GK.draw2_GC;
-	else
-		gc = _GK.draw3_GC;
-	return gc;
-	}
-
-GdkGC *
-gkrellm_bit_GC(gint n)
-	{
-	if (n == 0)
-		return _GK.bit0_GC;
-	else
-		return _GK.bit1_GC;
 	}
 
 GkrellmTextstyle *

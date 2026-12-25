@@ -523,11 +523,11 @@ update_cpu(void)
 
 
 static gint
-cpu_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+cpu_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
 	GList			*list;
 	GkrellmChart	*cp;
-	GdkPixmap		*pixmap	= NULL;
+	cairo_surface_t	*pixmap	= NULL;
 
 	for (list = cpu_mon_list; list; list = list->next)
 		{
@@ -538,7 +538,7 @@ cpu_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 			pixmap = cp->panel->pixmap;
 		if (pixmap)
 			{
-			gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
+			gkrellm_cairo_draw_pixmap(cr, pixmap);
 			break;
 			}
 		}
@@ -731,7 +731,7 @@ cb_panel_press(GtkWidget *widget, GdkEventButton *ev)
 
 static GkrellmPiximage	*nice_data_piximage,
 						*nice_data_grid_piximage;
-static GdkPixmap		*nice_data_pixmap,
+static cairo_surface_t	*nice_data_pixmap,
 						*nice_data_grid_pixmap;
 static GdkColor			nice_color,
 						nice_grid_color;
@@ -900,10 +900,10 @@ create_cpu(GtkWidget *vbox, gint first_create)
 
 		if (first_create)
 			{
-			g_signal_connect(G_OBJECT (cp->drawing_area), "expose-event",
-					G_CALLBACK(cpu_expose_event), NULL);
-			g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
-					G_CALLBACK(cpu_expose_event), NULL);
+			g_signal_connect(G_OBJECT (cp->drawing_area), "draw",
+					G_CALLBACK(cpu_draw_event), NULL);
+			g_signal_connect(G_OBJECT (p->drawing_area), "draw",
+					G_CALLBACK(cpu_draw_event), NULL);
 
 			g_signal_connect(G_OBJECT(cp->drawing_area), "button-press-event",
 					G_CALLBACK(cb_cpu_extra), NULL);

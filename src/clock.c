@@ -219,16 +219,16 @@ strftime_format(gchar *format, gchar *alt_color)
 	}
 
 static gint
-expose_event(GtkWidget *widget, GdkEventExpose *ev)
+draw_event(GtkWidget *widget, cairo_t *cr)
 	{
-	GdkPixmap	*pixmap = NULL;
+	cairo_surface_t	*pixmap = NULL;
 
 	if (widget == pcal->drawing_area)
 		pixmap = pcal->pixmap;
 	else if (widget == pclock->drawing_area)
 		pixmap = pclock->pixmap;
 	if (pixmap)
-		gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
+		gkrellm_cairo_draw_pixmap(cr, pixmap);
 	return FALSE;
 	}
 
@@ -288,8 +288,8 @@ create_calendar_panel(GtkWidget *vbox, gint first_create)
 		g_signal_connect(G_OBJECT(pcal->drawing_area), "motion-notify-event",
 				G_CALLBACK(gkrellm_motion), NULL);
 
-		g_signal_connect(G_OBJECT (pcal->drawing_area), "expose-event",
-				G_CALLBACK(expose_event), NULL);
+		g_signal_connect(G_OBJECT (pcal->drawing_area), "draw",
+				G_CALLBACK(draw_event), NULL);
 		g_signal_connect(G_OBJECT(pcal->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 		}
@@ -389,8 +389,8 @@ create_clock_panel(GtkWidget *vbox, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (pclock->drawing_area), "expose-event",
-				G_CALLBACK(expose_event), NULL);
+		g_signal_connect(G_OBJECT (pclock->drawing_area), "draw",
+				G_CALLBACK(draw_event), NULL);
 		g_signal_connect(G_OBJECT(pclock->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 		}

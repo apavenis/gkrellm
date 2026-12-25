@@ -352,7 +352,7 @@ draw_inet_extra(InetMon *in)
 	}
 
 static void
-draw_vertical_line(GdkPixmap *pixmap, const GdkColor *color,
+draw_vertical_line(cairo_surface_t *pixmap, const GdkColor *color,
 			gint x, gint y1, gint y2)
 	{
 	gkrellm_fill_rectangle(pixmap, color, x, MIN(y1, y2), 1, ABS(y2 - y1) + 1);
@@ -410,7 +410,7 @@ draw_inet_mark_data(InetMon *in, gint minute_mark)
 						cp->x + n, cp->h - 1, y);
 		}
 
-	gkrellm_draw_drawable(gtk_widget_get_window(cp->drawing_area), cp->pixmap, 0, y, 0, y, cp->w, cp->y);
+	gtk_widget_queue_draw_area(cp->drawing_area, 0, y, cp->w, cp->y);
 	}
 
 static void
@@ -428,11 +428,9 @@ draw_inet_chart(InetMon *in)
 
 	y0 = cp->h - cp->y;
 	h4 = y0 / 4;
-	gdk_drawable_get_size(in->chart->bg_grid_pixmap, &w, &h);
+	gkrellm_pixmap_get_size(in->chart->bg_grid_pixmap, &w, &h);
 	if (grid == NULL)
-		grid = gdk_pixbuf_get_from_drawable(NULL, in->chart->bg_grid_pixmap,
-					gtk_widget_get_colormap(gkrellm_get_top_window()),
-					0, 0, 0, 0, w, h);
+		grid = gdk_pixbuf_get_from_surface(in->chart->bg_grid_pixmap, 0, 0, w, h);
 	ts = gkrellm_chart_alt_textstyle(style_id);
 
 	tm = *gkrellm_get_current_time();
@@ -760,11 +758,11 @@ cb_list_button(GkrellmDecalbutton *button)
 	}
 
 static gint
-inet_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+inet_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
 	InetMon		*in;
 	GList		*list;
-	GdkPixmap	*pixmap = NULL;
+	cairo_surface_t	*pixmap = NULL;
 
 	for (list = inet_mon_list; list; list = list->next)
 		{
@@ -777,7 +775,7 @@ inet_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 			pixmap = in->chart_hour->pixmap;
 		if (pixmap)
 			{
-			gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
+			gkrellm_cairo_draw_pixmap(cr, pixmap);
 			break;
 			}
 		}
@@ -878,7 +876,7 @@ chart_create(InetMon *in, GkrellmChart *cp, GkrellmChartconfig **cfp,
 	{
 	GkrellmChartconfig	*cf;
 	GkrellmChartdata	*cd;
-	GdkPixmap			**src_pixmap, *grid_pixmap;
+	cairo_surface_t	**src_pixmap, *grid_pixmap;
 
 	cp->y = 3;
 	gkrellm_chart_create(in->vbox, mon_inet, cp, cfp);
@@ -921,8 +919,8 @@ chart_create(InetMon *in, GkrellmChart *cp, GkrellmChartconfig **cfp,
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (cp->drawing_area), "expose-event",
-				G_CALLBACK(inet_expose_event), NULL);
+		g_signal_connect(G_OBJECT (cp->drawing_area), "draw",
+				G_CALLBACK(inet_draw_event), NULL);
 		g_signal_connect(G_OBJECT(cp->drawing_area),"button-press-event",
 				G_CALLBACK(cb_inet_extra), NULL);
 		}
@@ -996,8 +994,8 @@ create_inet_monitor(GtkWidget *vbox1, InetMon *in, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(p->drawing_area),"expose-event",
-				G_CALLBACK(inet_expose_event), NULL);
+		g_signal_connect(G_OBJECT(p->drawing_area),"draw",
+				G_CALLBACK(inet_draw_event), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 

@@ -3,20 +3,19 @@
 
 gkrellm_c_args = [
   '-DGKRELLM_CLIENT',
-  '-DGSEAL_ENABLE',
-  '-DGTK_DISABLE_DEPRECATED',
+  '-DGDK_DISABLE_DEPRECATION_WARNINGS', # TODO: port deprecated widgets
 ]
 
 math_dep = cc.find_library('m', required: false)
 
-# Uses -isystem to avoid deprecation warnings for glib types referenced in gtk2 headers
-gtk2_dep = dependency('gtk+-2.0', version: '>= 2.24', include_type: 'system')
+# Uses -isystem to avoid deprecation warnings for glib types referenced in gtk3 headers
+gtk3_dep = dependency('gtk+-3.0', version: '>= 3.22', include_type: 'system')
 
 cairo_dep = dependency('cairo')
 
 gkrellm_deps = [
   cairo_dep,
-  gtk2_dep,
+  gtk3_dep,
   math_dep,
 ]
 
@@ -154,5 +153,5 @@ pkg.generate(
   description: 'Extensible system monitoring application',
   name: 'gkrellm',
   libraries: gkrellm_dep,
-  requires: gtk2_dep,
+  requires: gtk3_dep,
 )

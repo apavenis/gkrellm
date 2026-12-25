@@ -1814,7 +1814,7 @@ gkrellm_client_mode_disconnect(void)
 	{
 	if (client_input_id != 0)
 		{
-		gdk_input_remove(client_input_id);
+		g_source_remove(client_input_id);
 		client_input_id = 0;
 		}
 	if (client_fd >= 0)
@@ -1827,20 +1827,21 @@ gkrellm_client_mode_disconnect(void)
 	server_alive = FALSE;
 	}
 
-static void
-read_server_input(gpointer data, gint fd, GdkInputCondition condition)
+static gboolean
+read_server_input(GIOChannel *channel, GIOCondition condition, gpointer data)
 	{
 	gchar	*line, *eol;
 	gint	count, n;
 
 	n = sizeof(server_buf) - buf_index - 1;
-	count = recv(fd, server_buf + buf_index, n, 0);
+	count = recv(client_fd, server_buf + buf_index, n, 0);
 	if (count <= 0)
 		{
 		gkrellm_debug(DEBUG_CLIENT, "read_server_input(); recv() " \
 			"returned error, disconnecting from server\n", count);
+		client_input_id = 0;	/* Source is removed by the return value */
 		gkrellm_client_mode_disconnect();
-		return;
+		return G_SOURCE_REMOVE;
 		}
 	if (_GK.time_now > 0)
 		_GK.client_server_read_time = _GK.time_now;
@@ -1868,6 +1869,7 @@ read_server_input(gpointer data, gint fd, GdkInputCondition condition)
 		}
 
 	server_buf[buf_index] = '\0';
+	return G_SOURCE_CONTINUE;
 	}
 
 
@@ -1914,6 +1916,7 @@ gkrellm_connect_to(gchar *server, gint server_port)
 enum GkrellmConnectResult
 gkrellm_client_mode_connect(void)
 	{
+	GIOChannel	*channel;
 	gchar	buf[128];
 
 	if (_GK.server_port == 0)
@@ -1945,8 +1948,14 @@ gkrellm_client_mode_connect(void)
 #ifndef WIN32
 	fcntl(client_fd, F_SETFL, O_NONBLOCK);
 #endif
-	client_input_id = gdk_input_add(client_fd, GDK_INPUT_READ,
-					(GdkInputFunction) read_server_input, NULL);
+#ifdef WIN32
+	channel = g_io_channel_win32_new_socket(client_fd);
+#else
+	channel = g_io_channel_unix_new(client_fd);
+#endif
+	client_input_id = g_io_add_watch(channel, G_IO_IN | G_IO_HUP | G_IO_ERR,
+					read_server_input, NULL);
+	g_io_channel_unref(channel);
 
 	server_alive = TRUE;
 

@@ -501,11 +501,11 @@ static GkrellmPiximage *bg_timer_piximage,
 
 static GkrellmStyle	*bg_timer_style;
 
-static GdkPixmap	*decal_net_led_pixmap;
-static GdkBitmap	*decal_net_led_mask;
+static cairo_surface_t	*decal_net_led_pixmap;
+static cairo_surface_t	*decal_net_led_mask;
 
-static GdkPixmap	*decal_timer_button_pixmap;
-static GdkBitmap	*decal_timer_button_mask;
+static cairo_surface_t	*decal_timer_button_pixmap;
+static cairo_surface_t	*decal_timer_button_mask;
 
 static GkrellmDecal	*time_decal,
 					*seconds_decal,
@@ -1105,11 +1105,11 @@ timed_net_visibility(void)
 
 
 static gint
-net_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+net_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
 	GList		*list;
 	NetMon		*net;
-	GdkPixmap	*pixmap	= NULL;
+	cairo_surface_t	*pixmap	= NULL;
 
 	if (timer_panel->drawing_area == widget)
 		pixmap = timer_panel->pixmap;
@@ -1127,7 +1127,7 @@ net_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 				break;
 			}
 	if (pixmap)
-		gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
+		gkrellm_cairo_draw_pixmap(cr, pixmap);
 	return FALSE;
 	}
 
@@ -1611,8 +1611,8 @@ create_net_monitor(GtkWidget *vbox, NetMon *net, gint first_create)
 	net->new_text_format = TRUE;
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (cp->drawing_area), "expose-event",
-					G_CALLBACK(net_expose_event), NULL);
+		g_signal_connect(G_OBJECT (cp->drawing_area), "draw",
+					G_CALLBACK(net_draw_event), NULL);
 		g_signal_connect(G_OBJECT(cp->drawing_area), "button-press-event",
 					G_CALLBACK(cb_chart_press), net);
 		g_signal_connect(G_OBJECT(cp->drawing_area), "button-release-event",
@@ -1622,8 +1622,8 @@ create_net_monitor(GtkWidget *vbox, NetMon *net, gint first_create)
 		g_signal_connect(G_OBJECT(cp->drawing_area), "leave-notify-event",
 					G_CALLBACK(cb_chart_leave), net);
 
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
-					G_CALLBACK(net_expose_event), NULL);
+		g_signal_connect(G_OBJECT (p->drawing_area), "draw",
+					G_CALLBACK(net_draw_event), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 					G_CALLBACK(cb_panel_press), NULL);
 
@@ -2080,8 +2080,8 @@ create_net_timer(GtkWidget *vbox, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
-					G_CALLBACK(net_expose_event), NULL);
+		g_signal_connect(G_OBJECT (p->drawing_area), "draw",
+					G_CALLBACK(net_draw_event), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area), "button-release-event",
 					G_CALLBACK(cb_timer_button_release), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area), "leave-notify-event",

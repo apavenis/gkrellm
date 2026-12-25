@@ -64,17 +64,17 @@ struct
 
 	GtkWidget	*bottom_vbox;	/* Bottom frame	*/
 
-	GdkPixmap	*frame_left_pixmap;
-	GdkBitmap	*frame_left_mask;
-	GdkPixmap	*frame_right_pixmap;
-	GdkBitmap	*frame_right_mask;
+	cairo_surface_t	*frame_left_pixmap;
+	cairo_surface_t	*frame_left_mask;
+	cairo_surface_t	*frame_right_pixmap;
+	cairo_surface_t	*frame_right_mask;
 
-	GdkPixmap	*frame_top_pixmap;
-	GdkBitmap	*frame_top_mask;
-	GdkPixmap	*frame_bottom_pixmap;
-	GdkBitmap	*frame_bottom_mask;
+	cairo_surface_t	*frame_top_pixmap;
+	cairo_surface_t	*frame_top_mask;
+	cairo_surface_t	*frame_bottom_pixmap;
+	cairo_surface_t	*frame_bottom_mask;
 
-	GdkPixmap	*window_transparency_mask;
+	cairo_surface_t	*window_transparency_mask;
 	}
 	gtree;
 
@@ -145,23 +145,14 @@ setup_fonts(void)
 void
 gkrellm_map_color_string(gchar *color_string, GdkColor *color)
 	{
-	static GdkColormap	*colormap;
-
-	if (colormap == NULL)
-		colormap = gtk_widget_get_colormap(top_window);
-	if (color->red || color->green || color->blue)
-		gdk_colormap_free_colors(colormap, color, 1);
 	if (!color_string)
 		color_string = "black";
 	gdk_color_parse(color_string, color);
-	gdk_colormap_alloc_color(colormap, color, FALSE, TRUE);
 	}
 
 static void
 setup_colors(void)
 	{
-	GtkWidget	*win	= top_window;
-
 	gkrellm_map_color_string(_GK.chart_in_color, &_GK.in_color);
 	gkrellm_map_color_string(_GK.chart_in_color_grid, &_GK.in_color_grid);
 
@@ -170,50 +161,6 @@ setup_colors(void)
 
 	gkrellm_map_color_string("#000000", &_GK.background_color);
 	gkrellm_map_color_string("#FFFFFF", &_GK.white_color);
-
-	if (_GK.draw1_GC == NULL)
-		{
-		_GK.draw1_GC = gdk_gc_new( gtk_widget_get_window(win) );
-		gdk_gc_copy( _GK.draw1_GC, gtk_widget_get_style(win)->white_gc );
-		}
-	if (_GK.draw2_GC == NULL)
-		{
-		_GK.draw2_GC = gdk_gc_new( gtk_widget_get_window(win) );
-		gdk_gc_copy( _GK.draw2_GC, gtk_widget_get_style(win)->white_gc );
-		}
-	if (_GK.draw3_GC == NULL)
-		{
-		_GK.draw3_GC = gdk_gc_new( gtk_widget_get_window(win) );
-		gdk_gc_copy( _GK.draw3_GC, gtk_widget_get_style(win)->white_gc );
-		}
-	if (_GK.draw_stencil_GC == NULL)
-		{
-		_GK.draw_stencil_GC = gdk_gc_new( gtk_widget_get_window(win) );
-		gdk_gc_copy(_GK.draw_stencil_GC, gtk_widget_get_style(win)->white_gc );
-		}
-	if (_GK.text_GC == NULL)
-		{
-		_GK.text_GC = gdk_gc_new( gtk_widget_get_window(win) );
-		gdk_gc_copy( _GK.text_GC, gtk_widget_get_style(win)->white_gc );
-		}
-
-	/* Set up the depth 1 GCs
-	*/
-	/* g_print("white pixel = %ld\n", _GK.white_color.pixel); */
-	if (_GK.bit1_GC == NULL)
-		{
-		GdkBitmap	*dummy_bitmap;
-		GdkColor	bit_color;
-
-		dummy_bitmap = gdk_pixmap_new(gtk_widget_get_window(top_window), 16, 16, 1);
-		_GK.bit1_GC = gdk_gc_new(dummy_bitmap);
-		_GK.bit0_GC = gdk_gc_new(dummy_bitmap);
-		bit_color.pixel = 1;
-		gdk_gc_set_foreground(_GK.bit1_GC, &bit_color);
-		bit_color.pixel = 0;
-		gdk_gc_set_foreground(_GK.bit0_GC, &bit_color);
-		g_object_unref(G_OBJECT(dummy_bitmap));
-		}
 	}
 
 
@@ -459,20 +406,20 @@ gkrellm_set_style_margins(GkrellmStyle *style, GkrellmMargin *margin)
 	}
 
 void
-gkrellm_draw_string(GdkDrawable *drawable, GkrellmTextstyle *ts,
+gkrellm_draw_string(cairo_surface_t *drawable, GkrellmTextstyle *ts,
 			gint x, gint y, gchar *s)
 	{
 	cairo_t	*cr;
 
 	if (!drawable || !ts || !s)
 		return;
-	cr = gdk_cairo_create(drawable);
+	cr = cairo_create(drawable);
 	gkrellm_pango_cairo_show_string_textstyle(cr, s, ts, x, y);
 	cairo_destroy(cr);
 	}
 
 void
-gkrellm_draw_text(GdkDrawable *drawable, GkrellmTextstyle *ts, gint x, gint y,
+gkrellm_draw_text(cairo_surface_t *drawable, GkrellmTextstyle *ts, gint x, gint y,
 			gchar *s, gint len)
 	{
 	PangoLayout	*layout;
@@ -485,7 +432,7 @@ gkrellm_draw_text(GdkDrawable *drawable, GkrellmTextstyle *ts, gint x, gint y,
 	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
 	pango_layout_set_font_description(layout, ts->font);
 	pango_layout_set_text(layout, s, len);
-	cr = gdk_cairo_create(drawable);
+	cr = cairo_create(drawable);
 	gkrellm_pango_cairo_show_layout_textstyle(cr, layout, ts, x, y);
 	cairo_destroy(cr);
 	g_object_unref(layout);
@@ -530,7 +477,10 @@ gkrellm_motion(GtkWidget *widget, GdkEventMotion *ev, gpointer data)
 		/* Catch up to the pointer so GKrellM does not lag the pointer motion.
 		*/
 		gkrellm_winop_flush_motion_events();
-		gdk_window_get_pointer(NULL, &x_pointer, &y_pointer, &m);
+		gdk_window_get_device_position(gdk_get_default_root_window(),
+				gdk_seat_get_pointer(
+					gdk_display_get_default_seat(gdk_display_get_default())),
+				&x_pointer, &y_pointer, &m);
 
 		/* Subtract press event coordinates to account for pointer offset
 		|  into top_window.  Have edge resistance to the move.
@@ -582,11 +532,8 @@ top_frame_button_release(GtkWidget *widget, GdkEventButton *ev, gpointer data)
 static gboolean
 top_frame_button_press(GtkWidget *widget, GdkEventButton *ev, gpointer data)
 	{
-	gint			x_pointer, y_pointer;
-	GdkModifierType	m;
 	time_t			time_check;
 
-	gdk_window_get_pointer(NULL, &x_pointer, &y_pointer, &m);
 	_GK.w_display = gdk_screen_get_width(gdk_screen_get_default());
 	_GK.h_display = gdk_screen_get_height(gdk_screen_get_default());
 	gkrellm_width = _GK.chart_width
@@ -641,21 +588,20 @@ top_frame_button_press(GtkWidget *widget, GdkEventButton *ev, gpointer data)
 static void
 apply_frame_transparency(gboolean force)
 	{
-	GtkWidget			*win;
+	cairo_region_t		*region;
 	gint				w, h;
 	static gint			w_prev, h_prev;
 
 	if (decorated)
 		return;
 
-	win = gtree.window;
 	w = _GK.chart_width + _GK.frame_left_width + _GK.frame_right_width;
 	h = _GK.monitor_height + _GK.total_frame_height;
 	if (!gtree.window_transparency_mask || w != w_prev || h != h_prev)
 		{
 		if (gtree.window_transparency_mask)
-			g_object_unref(G_OBJECT(gtree.window_transparency_mask));
-		gtree.window_transparency_mask = gdk_pixmap_new(gtk_widget_get_window(win), w, h, 1);
+			cairo_surface_destroy(gtree.window_transparency_mask);
+		gtree.window_transparency_mask = gkrellm_bitmap_new(w, h);
 		w_prev = w;
 		h_prev = h;
 		}
@@ -704,8 +650,9 @@ apply_frame_transparency(gboolean force)
 				_GK.frame_right_width, _GK.monitor_height);
 		}
 
-	gtk_widget_shape_combine_mask(gtree.window,
-						gtree.window_transparency_mask, 0, 0);
+	region = gdk_cairo_region_create_from_surface(gtree.window_transparency_mask);
+	gtk_widget_shape_combine_region(gtree.window, region);
+	cairo_region_destroy(region);
 	mask_monitors_visible = monitors_visible;
 	}
 
@@ -751,7 +698,7 @@ side_frame_button_press(GtkWidget *widget, GdkEventButton *ev, gpointer data)
 				gdk_window_move(gtk_widget_get_window(gtree.window),
 								x_gkrell + _GK.chart_width, y_gkrell);
 			}
-		gdk_flush();  /* Avoid double click race */
+		gdk_display_flush(gdk_display_get_default());  /* Avoid double click race */
 		}
 	return FALSE;
 	}
@@ -786,13 +733,12 @@ create_frame_top(GtkWidget *vbox)
 		gtk_container_add(GTK_CONTAINER(vbox), ft_vbox);
 		gtk_widget_show(ft_vbox);
 
-		ft_image = gtk_image_new_from_pixmap(gtree.frame_top_pixmap, NULL);
+		ft_image = gtk_image_new_from_surface(gtree.frame_top_pixmap);
 		gtk_box_pack_start(GTK_BOX(ft_vbox), ft_image, FALSE, FALSE, 0);
 		gtk_widget_show(ft_image);
 		}
 	else
-		gtk_image_set_from_pixmap(GTK_IMAGE(ft_image),
-				gtree.frame_top_pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(ft_image, gtree.frame_top_pixmap, NULL);
 	}
 
 static void
@@ -823,13 +769,12 @@ create_frame_bottom(GtkWidget *vbox)
 		gtk_container_add(GTK_CONTAINER(vbox), fb_vbox);
 		gtk_widget_show(fb_vbox);
 
-		fb_image = gtk_image_new_from_pixmap(gtree.frame_bottom_pixmap, NULL);
+		fb_image = gtk_image_new_from_surface(gtree.frame_bottom_pixmap);
 		gtk_box_pack_start(GTK_BOX(fb_vbox), fb_image, FALSE, FALSE, 0);
 		gtk_widget_show(fb_image);
 		}
 	else
-		gtk_image_set_from_pixmap(GTK_IMAGE(fb_image),
-				gtree.frame_bottom_pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(fb_image, gtree.frame_bottom_pixmap, NULL);
 	}
 
 static void
@@ -849,9 +794,9 @@ static void
 draw_cap(GkrellmPiximage *piximage, gint y_mon, gint h_mon, gint h_spacer,
 		gboolean top, gboolean left)
 	{
-	GdkPixmap	*pixmap = NULL;
-	GdkBitmap	*mask = NULL;
-	GdkBitmap	*frame_mask;
+	cairo_surface_t	*pixmap = NULL;
+	cairo_surface_t	*mask = NULL;
+	cairo_surface_t	*frame_mask;
 	gint		y, x_dst, h_pix, w_pix, h_cap;
 
 	if (!piximage || !piximage->pixbuf)
@@ -939,8 +884,8 @@ draw_left_frame_overlap(GdkPixbuf *pixbuf, GkrellmBorder *border,
 			gint y_frame, gint overlap, gint height)
 	{
 	GkrellmPiximage		piximage;
-	GdkPixmap			*pixmap = NULL;
-	GdkBitmap			*mask = NULL;
+	cairo_surface_t	*pixmap = NULL;
+	cairo_surface_t	*mask = NULL;
 	gint				h_pixbuf;
 
 	if (overlap <= 0)
@@ -968,8 +913,8 @@ draw_right_frame_overlap(GdkPixbuf *pixbuf, GkrellmBorder *border,
 			gint y_frame, gint overlap, gint height)
 	{
 	GkrellmPiximage		piximage;
-	GdkPixmap			*pixmap = NULL;
-	GdkBitmap			*mask = NULL;
+	cairo_surface_t	*pixmap = NULL;
+	cairo_surface_t	*mask = NULL;
 	gint				w_pixbuf, h_pixbuf;
 
 	if (overlap <= 0)
@@ -1105,7 +1050,7 @@ gkrellm_pack_side_frames(void)
 	{
 	static GtkWidget	*lf_image, *rf_image;
 	gint				x_gkrell, y_gkrell, y_bottom;
-	gint				w, h;
+	gint				h;
 	gboolean			was_on_bottom;
 
 	if (   ! _GK.initialized
@@ -1124,7 +1069,7 @@ gkrellm_pack_side_frames(void)
 		}
 
 	gdk_window_get_origin(gtk_widget_get_window(gtree.window), &x_gkrell, &y_gkrell);
-	gdk_drawable_get_size(gtk_widget_get_window(gtree.window), &w, &h);
+	h = gdk_window_get_height(gtk_widget_get_window(gtree.window));
 	was_on_bottom = (y_gkrell + h >= _GK.h_display) ? TRUE : FALSE;
 
 	gkrellm_scale_piximage_to_pixmap(_GK.frame_left_piximage,
@@ -1137,25 +1082,23 @@ gkrellm_pack_side_frames(void)
 
 	if (!lf_image)
 		{
-		lf_image = gtk_image_new_from_pixmap(gtree.frame_left_pixmap, NULL);
+		lf_image = gtk_image_new_from_surface(gtree.frame_left_pixmap);
 		gtk_box_pack_start(GTK_BOX(gtree.left_vbox), lf_image,
 					FALSE, FALSE, 0);
 		gtk_widget_show(lf_image);
 		}
 	else
-		gtk_image_set_from_pixmap(GTK_IMAGE(lf_image),
-					gtree.frame_left_pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(lf_image, gtree.frame_left_pixmap, NULL);
 
 	if (!rf_image)
 		{
-		rf_image = gtk_image_new_from_pixmap(gtree.frame_right_pixmap, NULL);
+		rf_image = gtk_image_new_from_surface(gtree.frame_right_pixmap);
 		gtk_box_pack_start(GTK_BOX(gtree.right_vbox), rf_image,
 					FALSE, FALSE, 0);
 		gtk_widget_show(rf_image);
 		}
 	else
-		gtk_image_set_from_pixmap(GTK_IMAGE(rf_image),
-					gtree.frame_right_pixmap, NULL);
+		gkrellm_gtk_image_set_pixmap(rf_image, gtree.frame_right_pixmap, NULL);
 
 	/* If height changed so that all of GKrellM would be visible if at last
 	|  user set _GK.y_position, then make sure we are really at the user set
@@ -1222,7 +1165,8 @@ edge_record(void)
 	gint	x, y, w, h;
 
 	gdk_window_get_origin(gtk_widget_get_window(gtree.window), &x, &y);
-	gdk_drawable_get_size(gtk_widget_get_window(gtree.window), &w, &h);
+	w = gdk_window_get_width(gtk_widget_get_window(gtree.window));
+	h = gdk_window_get_height(gtk_widget_get_window(gtree.window));
 	on_edge[0] = (x <= 0) ? TRUE : FALSE;
 	on_edge[1] = (x + w >= _GK.w_display) ? TRUE : FALSE;
 	on_edge[2] = (y <= 0) ? TRUE : FALSE;
@@ -1303,7 +1247,8 @@ gkrellm_render_spacer(GkrellmSpacer *spacer, gint y_src, gint h_src,
 				&spacer->mask, _GK.chart_width, spacer->height);
 	g_object_unref(G_OBJECT(piximage.pixbuf));
 	gkrellm_clone_pixmap(&spacer->pixmap, &spacer->clean_pixmap);
-	spacer->image = gtk_image_new_from_pixmap(spacer->pixmap, spacer->mask);
+	spacer->image = gtk_image_new();
+	gkrellm_gtk_image_set_pixmap(spacer->image, spacer->pixmap, spacer->mask);
 	gtk_container_add(GTK_CONTAINER(spacer->vbox), spacer->image);
 	gtk_widget_show_all(spacer->vbox);
 	return TRUE;
@@ -1531,19 +1476,6 @@ create_widget_tree(void)
 	}
 
 
-static gint
-cb_client_event(GtkWidget  *widget, GdkEventClient *event, gpointer data)
-	{
-	static GdkAtom	atom_gkrellm_read_theme = GDK_NONE;
-
-	if (!atom_gkrellm_read_theme)
-		atom_gkrellm_read_theme = gdk_atom_intern("_GKRELLM_READ_THEME",FALSE);
-
-	if (event->message_type == atom_gkrellm_read_theme)
-		gkrellm_read_theme_event(NULL);
-	return FALSE;
-	}
-
   /* Callback called when configure_event is received.  This can
   |  be for window raise, lower, resize, move & maybe others
   */
@@ -1594,7 +1526,8 @@ cb_configure_notify(GtkWidget *widget, GdkEventConfigure *ev, gpointer data)
 	y = ev->y;
 #endif
 
-	gdk_drawable_get_size(gtk_widget_get_window(gtree.window), &w, &h);
+	w = gdk_window_get_width(gtk_widget_get_window(gtree.window));
+	h = gdk_window_get_height(gtk_widget_get_window(gtree.window));
 
 	w_gkrellm = _GK.chart_width + _GK.frame_left_width + _GK.frame_right_width;
 	h_gkrellm = _GK.monitor_height + _GK.total_frame_height;
@@ -1983,9 +1916,14 @@ main(gint argc, gchar **argv)
 
 	gkrellm_sys_main_init();
 
+#if defined(GDK_WINDOWING_X11)
+	/* Positioning, window hints and transparency are all done with X11 calls,
+	|  so on Wayland this has to run with XWayland.
+	*/
+	gdk_set_allowed_backends("x11");
+#endif
 	gtk_init(&argc, &argv);		/* Will call gdk_init() */
 	gkrellm_log_init();
-	gtk_widget_push_colormap(gdk_rgb_get_colormap());
 
 #ifdef ENABLE_NLS
 #if defined(WIN32)
@@ -2181,8 +2119,6 @@ main(gint argc, gchar **argv)
 				G_CALLBACK(cb_map_event), NULL);
 	g_signal_connect(G_OBJECT(gtree.window), "size-allocate",
 				G_CALLBACK(cb_size_allocate), NULL);
-	g_signal_connect(G_OBJECT(gtree.window), "client-event",
-				G_CALLBACK(cb_client_event), NULL);
 
 	g_signal_connect(G_OBJECT(gtree.top0_event_box), "button-press-event",
 				G_CALLBACK(top_frame_button_press), NULL );

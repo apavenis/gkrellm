@@ -269,9 +269,9 @@ typedef struct
   */
 typedef struct
 	{
-	GdkPixmap	*pixmap;
-	GdkBitmap	*mask;
-	GdkBitmap	*stencil;
+	cairo_surface_t	*pixmap;
+	cairo_surface_t	*mask;
+	cairo_surface_t	*stencil;
 	gint		y_src;		/* Offset into pixmap if a vertical stack	*/
 	gint		w, h;		/* Size of the decal						*/
 	gint		x, y;		/* Position of decal in a drawable			*/
@@ -434,13 +434,13 @@ typedef struct
 
 typedef struct
 	{
-	GdkPixmap	*pixmap;
-	GdkBitmap	*mask;
+	cairo_surface_t	*pixmap;
+	cairo_surface_t	*mask;
 	gint		w, h;	/* Of the full Krell - all the frames included */
 	gint		depth;	/* How many vertical frames in the krell image */
 	gint		flags;
 
-	GdkBitmap	*stencil;
+	cairo_surface_t	*stencil;
 	gint		spare0;
 	gint		reading;
 	gint		last_reading;
@@ -477,12 +477,12 @@ typedef struct
 typedef struct
 	{
 	GtkWidget	*hbox;			/* Container box this area is packed into */
-	GdkPixmap	*bg_text_layer_pixmap;  /* A bg_pixmap with text decals */
+	cairo_surface_t	*bg_text_layer_pixmap;  /* A bg_pixmap with text decals */
 	GtkWidget	*drawing_area;
-	GdkPixmap	*pixmap;		/* Expose pixmap */
-	GdkBitmap	*bg_mask;
-	GdkPixmap	*bg_pixmap;		/* Bg of panel, may be dirtied with label */
-	GdkPixmap	*bg_clean_pixmap;	/* A no label bg_pixmap				*/
+	cairo_surface_t	*pixmap;		/* Expose pixmap */
+	cairo_surface_t	*bg_mask;
+	cairo_surface_t	*bg_pixmap;		/* Bg of panel, may be dirtied with label */
+	cairo_surface_t	*bg_clean_pixmap;	/* A no label bg_pixmap				*/
 	GkrellmPiximage *bg_piximage;
 
 	GkrellmLabel *label;
@@ -585,9 +585,9 @@ struct GkrellmChartconfig
   */
 typedef struct
 	{
-	GdkPixmap	*pixmap;			/* Working layer pixmap with grid lines	*/
-	GdkPixmap	**src_pixmap;		/* The layer source image/color		*/
-	GdkPixmap	*grid_pixmap;		/* The grid pixmap to draw on src 	*/
+	cairo_surface_t	*pixmap;			/* Working layer pixmap with grid lines	*/
+	cairo_surface_t	**src_pixmap;		/* The layer source image/color		*/
+	cairo_surface_t	*grid_pixmap;		/* The grid pixmap to draw on src 	*/
 	}
 	GkrellmChartlayer;
 
@@ -597,9 +597,9 @@ typedef struct
 	GtkWidget		*vbox,
 					*image;
 	GkrellmPiximage	*piximage;
-	GdkPixmap		*pixmap,
+	cairo_surface_t	*pixmap,
 					*clean_pixmap;
-	GdkBitmap		*mask;
+	cairo_surface_t	*mask;
 	gint			height;			/* Width is _GK.chart_width */
 	}
 	GkrellmSpacer;
@@ -649,17 +649,17 @@ typedef struct
 
 	gint		style_id;
 
-	GdkPixmap	*pixmap;			/* The expose pixmap.			*/
+	cairo_surface_t	*pixmap;			/* The expose pixmap.			*/
 
 	GkrellmPiximage
 				*bg_piximage,
 				*bg_grid_piximage;
-	GdkPixmap	*bg_pixmap,			/* Working bg with grid lines	*/
+	cairo_surface_t	*bg_pixmap,			/* Working bg with grid lines	*/
 				*bg_src_pixmap,		/* bg with no grid lines		*/
 				*bg_grid_pixmap,	/* This + bg_src_pixmap builds bg_pixmap*/
 				*bg_clean_pixmap,	/* This + trans builds bg_src_pixmap */
 				*bg_text_pixmap;	/* Pango rendered chart text layer */
-	GdkBitmap	*bg_mask;
+	cairo_surface_t	*bg_mask;
 	gint		transparency;
 	gboolean	bg_piximage_override;
 	guint		bg_sequence_id;
@@ -709,7 +709,7 @@ typedef struct
 				discard;
 	gboolean	monotonic;
 	GkrellmChartlayer layer;	/* The image + grid for this data layer */
-	GdkBitmap	*data_bitmap;	/* Draw data here, use as clipmask for layer*/
+	cairo_surface_t	*data_bitmap;	/* Draw data here, use as clipmask for layer*/
 	gulong		*data;
 
 	gint		draw_style;
@@ -815,8 +815,8 @@ typedef struct
 	{
 	GkrellmDecal *decal;
 	gint		x, y, w, h;
-	GdkPixmap	*pixmap;
-	GdkBitmap	*mask;
+	cairo_surface_t	*pixmap;
+	cairo_surface_t	*mask;
 	gint		frame,
 				nframes,
 				dir;

@@ -425,61 +425,6 @@ gkrellm_text_markup_extents(PangoFontDescription *font_desc, gchar *text,
 		*y_ink = ink.y - logical.y;
 	}
 
-void
-gkrellm_gdk_draw_string(GdkDrawable *drawable, PangoFontDescription *font_desc,
-			GdkGC *gc, gint x, gint y, gchar *string)
-	{
-	PangoLayout	*layout;
-
-	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
-	pango_layout_set_font_description(layout, font_desc);
-	pango_layout_set_text(layout, string, strlen(string));
-	gdk_draw_layout(drawable, gc, x, y, layout);
-	g_object_unref(layout);
-	}
-
-void
-gkrellm_gdk_draw_string_markup(GdkDrawable *drawable,
-			PangoFontDescription *font_desc,
-			GdkGC *gc, gint x, gint y, gchar *string)
-	{
-	PangoLayout	*layout;
-
-	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
-	pango_layout_set_font_description(layout, font_desc);
-	pango_layout_set_markup(layout, string, strlen(string));
-	gdk_draw_layout(drawable, gc, x, y, layout);
-	g_object_unref(layout);
-	}
-
-void
-gkrellm_gdk_draw_text(GdkDrawable *drawable, PangoFontDescription *font_desc,
-			GdkGC *gc, gint x, gint y, gchar *string, gint len)
-	{
-	PangoLayout	*layout;
-
-	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
-	pango_layout_set_font_description(layout, font_desc);
-	if (g_utf8_validate(string, -1, NULL))
-		pango_layout_set_text(layout, string, len);
-	gdk_draw_layout(drawable, gc, x, y, layout);
-	g_object_unref(layout);
-	}
-
-void
-gkrellm_gdk_draw_text_markup(GdkDrawable *drawable,
-			PangoFontDescription *font_desc,
-			GdkGC *gc, gint x, gint y, gchar *string, gint len)
-	{
-	PangoLayout	*layout;
-
-	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
-	pango_layout_set_font_description(layout, font_desc);
-	pango_layout_set_markup(layout, string, len);
-	gdk_draw_layout(drawable, gc, x, y, layout);
-	g_object_unref(layout);
-	}
-
   /* Gtk config widgets work with utf8, so as long as I'm using gdk_draw
   |  functions, both utf8 and current locale versions of strings drawn on
   |  GKrellM must be maintained.  If src is not utf8, *dst is converted

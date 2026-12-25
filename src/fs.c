@@ -912,7 +912,7 @@ fs_update(void)
 	}
 
 static gint
-fs_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+fs_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
 	FSmon	*fs;
 	GList	*list;
@@ -922,7 +922,7 @@ fs_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 		fs = (FSmon *) list->data;
 		if (widget == fs->panel->drawing_area)
 			{
-			gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), fs->panel->pixmap, &ev->area);
+			gkrellm_cairo_draw_pixmap(cr, fs->panel->pixmap);
 			break;
 			}
 		}
@@ -1221,8 +1221,8 @@ fs_monitor_create(GtkWidget *vbox, FSmon *fs, gint index, gint first_create)
 		}
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(p->drawing_area), "expose-event",
-				G_CALLBACK(fs_expose_event), NULL);
+		g_signal_connect(G_OBJECT(p->drawing_area), "draw",
+				G_CALLBACK(fs_draw_event), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area),"button-press-event",
 				G_CALLBACK(cb_panel_press), fs);
 		g_signal_connect(G_OBJECT(p->drawing_area),"button-release-event",

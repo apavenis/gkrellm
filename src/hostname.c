@@ -87,9 +87,9 @@ gkrellm_hostname_can_shorten(void)
 	}
 
 static gint
-host_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+host_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
-	gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), host->pixmap, &ev->area);
+	gkrellm_cairo_draw_pixmap(cr, host->pixmap);
 	return FALSE;
 	}
 
@@ -452,8 +452,8 @@ create_hostname(GtkWidget *vbox, gint first_create)
 	gkrellm_panel_create(vbox, mon_host, host);
 
 	if (first_create)
-		g_signal_connect(G_OBJECT(host->drawing_area), "expose-event",
-				G_CALLBACK(host_expose_event), NULL);
+		g_signal_connect(G_OBJECT(host->drawing_area), "draw",
+				G_CALLBACK(host_draw_event), NULL);
 
 	hostname_visible = _GK.enable_hostname;
 	hostname_short = _GK.hostname_short;

@@ -250,8 +250,8 @@ struct	GkrellmConfig
 
 	GkrellmPiximage
 				*decal_misc_piximage;
-	GdkPixmap	*decal_misc_pixmap;
-	GdkBitmap	*decal_misc_mask;
+	cairo_surface_t	*decal_misc_pixmap;
+	cairo_surface_t	*decal_misc_mask;
 
 	GkrellmPiximage
 				*decal_button_piximage;
@@ -262,15 +262,6 @@ struct	GkrellmConfig
 	gint		decal_mail_frames,
 				decal_mail_delay;
 
-
-	GdkGC		*draw1_GC,
-				*draw2_GC,
-				*draw3_GC,
-				*draw_stencil_GC,
-				*text_GC;
-
-	GdkGC		*bit1_GC,		/* Depth 1 GCs		*/
-				*bit0_GC;
 
 	PangoFontDescription
 				*large_font,
@@ -289,17 +280,17 @@ struct	GkrellmConfig
 				decal_warn_frames;
 
 	GkrellmPiximage *bg_separator_piximage;
-	GdkPixmap	*bg_separator_pixmap;
+	cairo_surface_t	*bg_separator_pixmap;
 	gint		bg_separator_height;
 
 	GkrellmPiximage *data_in_piximage,		/* Default data layers 0,2, ... */
 				*data_in_grid_piximage;
-	GdkPixmap	*data_in_pixmap,
+	cairo_surface_t	*data_in_pixmap,
 				*data_out_pixmap;
 
 	GkrellmPiximage *data_out_piximage,		/* Default data layers 1,3, ... */
 				*data_out_grid_piximage;
-	GdkPixmap	*data_in_grid_pixmap,
+	cairo_surface_t	*data_in_grid_pixmap,
 				*data_out_grid_pixmap;
 
 	gchar		*chart_in_color,
@@ -347,13 +338,15 @@ extern gint			gkrellm_w_display,
 					gkrellm_h_display,
 					gkrellm_y_position;
 
-void	gkrellm_draw_drawable_masked(GdkDrawable *dest, GdkPixmap *src,
-				GdkBitmap *mask, gint xmask, gint ymask,
+void	gkrellm_draw_drawable_masked(cairo_surface_t *dest, cairo_surface_t *src,
+				cairo_surface_t *mask, gint xmask, gint ymask,
 				gint xsrc, gint ysrc, gint xdest, gint ydest,
 				gint width, gint height);
-void	gkrellm_fill_rectangle(GdkDrawable *dest, const GdkColor *color,
+void	gkrellm_gtk_image_set_pixmap(GtkWidget *image, cairo_surface_t *pixmap,
+				cairo_surface_t *mask);
+void	gkrellm_fill_rectangle(cairo_surface_t *dest, const GdkColor *color,
 				gint x, gint y, gint width, gint height);
-void	gkrellm_fill_bitmap(GdkBitmap *dest, gboolean bit,
+void	gkrellm_fill_bitmap(cairo_surface_t *dest, gboolean bit,
 				gint x, gint y, gint width, gint height);
 
 void	gkrellm_plugins_load(void);

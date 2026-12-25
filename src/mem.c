@@ -575,9 +575,9 @@ update_meminfo(void)
 	}
 
 static gint
-meminfo_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+meminfo_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
-	GdkPixmap	*pixmap	= NULL;
+	cairo_surface_t	*pixmap	= NULL;
 
 	if (widget == mem.panel->drawing_area)
 		pixmap = mem.panel->pixmap;
@@ -586,7 +586,7 @@ meminfo_expose_event(GtkWidget *widget, GdkEventExpose *ev)
 	else if (swap_chart.chart && widget == swap_chart.chart->drawing_area)
 		pixmap = swap_chart.chart->pixmap;
 	if (pixmap)
-		gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), pixmap, &ev->area);
+		gkrellm_cairo_draw_pixmap(cr, pixmap);
 	return FALSE;
 	}
 
@@ -764,8 +764,8 @@ create_chart(MeminfoChart *mc, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(cp->drawing_area), "expose-event",
-					G_CALLBACK(meminfo_expose_event), NULL);
+		g_signal_connect(G_OBJECT(cp->drawing_area), "draw",
+					G_CALLBACK(meminfo_draw_event), NULL);
 		g_signal_connect(G_OBJECT(cp->drawing_area), "button-press-event",
 					G_CALLBACK(cb_extra), mc);
 		gtk_widget_show(mc->vbox);
@@ -779,8 +779,8 @@ create_chart(MeminfoChart *mc, gint first_create)
 static void
 connect_panel_signals(GkrellmPanel *p, MeminfoMeter *mm)
 		{
-		g_signal_connect(G_OBJECT (p->drawing_area), "expose-event",
-					G_CALLBACK(meminfo_expose_event), NULL);
+		g_signal_connect(G_OBJECT (p->drawing_area), "draw",
+					G_CALLBACK(meminfo_draw_event), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 					G_CALLBACK(cb_panel_press), mm);
 		g_signal_connect(G_OBJECT(p->drawing_area), "button-release-event",

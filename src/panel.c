@@ -249,13 +249,13 @@ draw_panel_label(GkrellmPanel *p, gboolean to_bg)
 		xdst = gkrellm_label_x_position(lbl->position, p->w, lbl->width, m->left);
 		lbl->x_panel = xdst;
 
-		cairo_t *cr = gdk_cairo_create(p->pixmap);
+		cairo_t *cr = cairo_create(p->pixmap);
 		gkrellm_pango_cairo_show_layout_textstyle(cr, p->label_layout, ts, xdst, lbl->y_panel);
 		cairo_destroy(cr);
 
 		if (to_bg)
 			{
-			cr = gdk_cairo_create(p->bg_pixmap);
+			cr = cairo_create(p->bg_pixmap);
 			gkrellm_pango_cairo_show_layout_textstyle(cr, p->label_layout, ts, xdst, lbl->y_panel);
 			cairo_destroy(cr);
 			}
@@ -276,7 +276,7 @@ draw_panel(GkrellmPanel *p, gboolean to_screen)
 	if (!to_screen || !gtk_widget_get_window(p->drawing_area))
 		return;
 
-	gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap, 0, 0, 0, 0, p->w, p->h);
+	gtk_widget_queue_draw(p->drawing_area);
 	gkrellm_draw_panel_layers_force(p);
 	}
 
@@ -321,15 +321,15 @@ gkrellm_panel_destroy(GkrellmPanel *p)
 	if (p->textstyle && p->textstyle->internal)
 		g_free(p->textstyle);
 	if (p->pixmap)
-		g_object_unref(G_OBJECT(p->pixmap));
+		cairo_surface_destroy(p->pixmap);
 	if (p->bg_pixmap)
-		g_object_unref(G_OBJECT(p->bg_pixmap));
+		cairo_surface_destroy(p->bg_pixmap);
 	if (p->bg_text_layer_pixmap)
-		g_object_unref(G_OBJECT(p->bg_text_layer_pixmap));
+		cairo_surface_destroy(p->bg_text_layer_pixmap);
 	if (p->bg_clean_pixmap)
-		g_object_unref(G_OBJECT(p->bg_clean_pixmap));
+		cairo_surface_destroy(p->bg_clean_pixmap);
 	if (p->bg_mask)
-		g_object_unref(G_OBJECT(p->bg_mask));
+		cairo_surface_destroy(p->bg_mask);
 
 	if (p->hbox)
 		gtk_widget_destroy(p->hbox);
@@ -442,14 +442,14 @@ gkrellm_panel_create(GtkWidget *vbox, GkrellmMonitor *mon, GkrellmPanel *p)
 			&p->bg_mask, p->w, p->h);
 
 	if (p->bg_text_layer_pixmap)
-		g_object_unref(G_OBJECT(p->bg_text_layer_pixmap));
-	p->bg_text_layer_pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), p->w, p->h, -1);
+		cairo_surface_destroy(p->bg_text_layer_pixmap);
+	p->bg_text_layer_pixmap = gkrellm_pixmap_new(p->w, p->h);
 	if (p->bg_pixmap)
-		g_object_unref(G_OBJECT(p->bg_pixmap));
-	p->bg_pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), p->w, p->h, -1);
+		cairo_surface_destroy(p->bg_pixmap);
+	p->bg_pixmap = gkrellm_pixmap_new(p->w, p->h);
 	if (p->pixmap)
-		g_object_unref(G_OBJECT(p->pixmap));
-	p->pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), p->w, p->h, -1);
+		cairo_surface_destroy(p->pixmap);
+	p->pixmap = gkrellm_pixmap_new(p->w, p->h);
 
 	if (p->shown)
 		{
@@ -592,7 +592,7 @@ panel_decal_check_text_overlap(GkrellmDecal *d, GList *decal_list)
   |  instead of gkrellm as was done in pre 2.2.0.
   */
 static void
-panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
+panel_draw_decal_text_list(cairo_surface_t *pixmap, GkrellmDecal *d)
 	{
 	PangoLayout			*layout;
 	GList				*list;
@@ -601,8 +601,7 @@ panel_draw_decal_text_list(GdkPixmap *pixmap, GkrellmDecal *d)
 	gchar				*s;
 	gint				x, y;
 
-	// FIXME: pixmap should be a cairo_surface_t
-	cairo_t *cr = gdk_cairo_create(pixmap);
+	cairo_t *cr = cairo_create(pixmap);
 	cairo_rectangle(cr, d->x, d->y, d->w, d->h);
 	cairo_clip(cr);
 
@@ -866,9 +865,7 @@ gkrellm_draw_panel_layers(GkrellmPanel *p)
 			push_decal_pixmaps(p, TRUE);
 
 		if (gtk_widget_get_window(p->drawing_area))
-			{
-			gkrellm_draw_drawable(gtk_widget_get_window(p->drawing_area), p->pixmap, 0, 0, 0, 0, p->w, p->h);
-			}
+			gtk_widget_queue_draw(p->drawing_area);
 		}
 	p->modified = FALSE;
 	}

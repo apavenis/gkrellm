@@ -75,19 +75,19 @@ GKRELLM_API void gkrellm_rescale_chart(GkrellmChart *);
 GKRELLM_API void gkrellm_clear_chart(GkrellmChart *);
 GKRELLM_API void gkrellm_clear_chart_pixmap(GkrellmChart *);
 GKRELLM_API void gkrellm_clean_bg_src_pixmap(GkrellmChart *);
-GKRELLM_API void gkrellm_draw_chart_grid_line(GkrellmChart *, GdkPixmap *, gint);
+GKRELLM_API void gkrellm_draw_chart_grid_line(GkrellmChart *, cairo_surface_t *, gint);
 GKRELLM_API void gkrellm_chart_bg_piximage_override(GkrellmChart *, GkrellmPiximage *, GkrellmPiximage *);
 GKRELLM_API gint gkrellm_chart_width(void);
 GKRELLM_API void gkrellm_set_chart_height_default(GkrellmChart *, gint);
 GKRELLM_API void gkrellm_set_chart_height(GkrellmChart *, gint);
 GKRELLM_API gint gkrellm_get_chart_scalemax(GkrellmChart *);
-GKRELLM_API void gkrellm_render_data_pixmap(GkrellmPiximage *, GdkPixmap **, GdkColor *, gint);
-GKRELLM_API void gkrellm_render_data_grid_pixmap(GkrellmPiximage *, GdkPixmap **, GdkColor *);
+GKRELLM_API void gkrellm_render_data_pixmap(GkrellmPiximage *, cairo_surface_t **, GdkColor *, gint);
+GKRELLM_API void gkrellm_render_data_grid_pixmap(GkrellmPiximage *, cairo_surface_t **, GdkColor *);
 
 
   /* ChartData functions
   */
-GKRELLM_API GkrellmChartdata *gkrellm_add_chartdata(GkrellmChart *, GdkPixmap **, GdkPixmap *, gchar *);
+GKRELLM_API GkrellmChartdata *gkrellm_add_chartdata(GkrellmChart *, cairo_surface_t **, cairo_surface_t *, gchar *);
 GKRELLM_API GkrellmChartdata *gkrellm_add_default_chartdata(GkrellmChart *, gchar *);
 GKRELLM_API void gkrellm_alloc_chartdata(GkrellmChart *);
 GKRELLM_API void gkrellm_store_chartdata(GkrellmChart *, gulong, ...);
@@ -200,8 +200,8 @@ GKRELLM_API GkrellmDecal* gkrellm_create_decal_text_markup(GkrellmPanel *p, gcha
 GKRELLM_API GkrellmDecal* gkrellm_create_decal_text_with_height(GkrellmPanel *p,
 						GkrellmTextstyle *ts, GkrellmStyle *style,
 						gint x, gint y, gint w, gint h, gint y_pad);
-GKRELLM_API GkrellmDecal* gkrellm_create_decal_pixmap(GkrellmPanel *, GdkPixmap *,
-						GdkBitmap *, gint, GkrellmStyle *, gint, gint);
+GKRELLM_API GkrellmDecal* gkrellm_create_decal_pixmap(GkrellmPanel *, cairo_surface_t *,
+						cairo_surface_t *, gint, GkrellmStyle *, gint, gint);
 GKRELLM_API GkrellmDecal* gkrellm_make_scaled_decal_pixmap(GkrellmPanel *p,
 						GkrellmPiximage *im, GkrellmStyle *style, gint depth,
 						gint x, gint y, gint w, gint h);
@@ -297,26 +297,33 @@ GKRELLM_API GkrellmPiximage* gkrellm_piximage_new_from_xpm_data(gchar **data);
 GKRELLM_API void gkrellm_set_piximage_border(GkrellmPiximage *piximage,
 						GkrellmBorder *border);
 GKRELLM_API gboolean gkrellm_scale_pixbuf_to_pixmap(GdkPixbuf *src_pixbuf,
-						GdkPixmap **pixmap, GdkBitmap **mask,
+						cairo_surface_t **pixmap, cairo_surface_t **mask,
 						gint w_dst, gint h_dst);
 GKRELLM_API GdkPixbuf* gkrellm_scale_piximage_to_pixbuf(GkrellmPiximage *piximage,
 						gint w_dst, gint h_dst);
-GKRELLM_API gboolean gkrellm_scale_piximage_to_pixmap(GkrellmPiximage *, GdkPixmap **,
-						GdkBitmap **, gint, gint);
+GKRELLM_API gboolean gkrellm_scale_piximage_to_pixmap(GkrellmPiximage *, cairo_surface_t **,
+						cairo_surface_t **, gint, gint);
 GKRELLM_API void gkrellm_paste_piximage(GkrellmPiximage *src_piximage,
-						GdkDrawable *drawable,
+						cairo_surface_t *drawable,
 						gint x_dst, gint y_dst, gint w_dst, gint h_dst);
-GKRELLM_API void gkrellm_paste_pixbuf(GdkPixbuf *src_pixbuf, GdkDrawable *drawable,
+GKRELLM_API void gkrellm_paste_pixbuf(GdkPixbuf *src_pixbuf, cairo_surface_t *drawable,
 						gint x_dst, gint y_dst, gint w_dst, gint h_dst);
 GKRELLM_API gboolean gkrellm_scale_theme_background(GkrellmPiximage *piximage,
-						GdkPixmap **pixmap, GdkBitmap **mask,
+						cairo_surface_t **pixmap, cairo_surface_t **mask,
 						gint w_dst, gint h_dst);
 GKRELLM_API void gkrellm_destroy_piximage(GkrellmPiximage *piximage);
 GKRELLM_API GkrellmPiximage* gkrellm_clone_piximage(GkrellmPiximage *src_piximage);
-GKRELLM_API gboolean gkrellm_clone_pixmap(GdkPixmap **, GdkPixmap **);
-GKRELLM_API gboolean gkrellm_clone_bitmap(GdkBitmap **, GdkBitmap **);
-GKRELLM_API void gkrellm_free_pixmap(GdkPixmap **);
-GKRELLM_API void gkrellm_free_bitmap(GdkBitmap **);
+GKRELLM_API cairo_surface_t* gkrellm_pixmap_new(gint width, gint height);
+GKRELLM_API cairo_surface_t* gkrellm_bitmap_new(gint width, gint height);
+GKRELLM_API void gkrellm_pixmap_get_size(cairo_surface_t *pixmap, gint *width, gint *height);
+GKRELLM_API void gkrellm_draw_drawable(cairo_surface_t *dest, cairo_surface_t *src,
+						gint xsrc, gint ysrc, gint xdest, gint ydest,
+						gint width, gint height);
+GKRELLM_API void gkrellm_cairo_draw_pixmap(cairo_t *cr, cairo_surface_t *pixmap);
+GKRELLM_API gboolean gkrellm_clone_pixmap(cairo_surface_t **, cairo_surface_t **);
+GKRELLM_API gboolean gkrellm_clone_bitmap(cairo_surface_t **, cairo_surface_t **);
+GKRELLM_API void gkrellm_free_pixmap(cairo_surface_t **);
+GKRELLM_API void gkrellm_free_bitmap(cairo_surface_t **);
 
 
   /* Misc support functions
@@ -331,9 +338,9 @@ GKRELLM_API gboolean gkrellm_get_gkrellmrc_piximage_border(gchar *image_name,
 GKRELLM_API void gkrellm_freeze_side_frame_packing(void);
 GKRELLM_API void gkrellm_thaw_side_frame_packing(void);
 GKRELLM_API void gkrellm_pack_side_frames(void);
-GKRELLM_API void gkrellm_draw_string(GdkDrawable *, GkrellmTextstyle *, gint, gint,
+GKRELLM_API void gkrellm_draw_string(cairo_surface_t *, GkrellmTextstyle *, gint, gint,
 						gchar *);
-GKRELLM_API void gkrellm_draw_text(GdkDrawable *, GkrellmTextstyle *, gint, gint,
+GKRELLM_API void gkrellm_draw_text(cairo_surface_t *, GkrellmTextstyle *, gint, gint,
 						gchar *, gint);
 GKRELLM_API void gkrellm_apply_launcher(GtkWidget **, GtkWidget **, GkrellmPanel *,
 						GkrellmLauncher *, void (*func)());
@@ -466,18 +473,16 @@ GKRELLM_API GkrellmPiximage* gkrellm_krell_slider_piximage(void);
 GKRELLM_API GkrellmPiximage* gkrellm_krell_mini_piximage(void);
 GKRELLM_API void gkrellm_get_decal_alarm_piximage(GkrellmPiximage **, gint *);
 GKRELLM_API void gkrellm_get_decal_warn_piximage(GkrellmPiximage **, gint *);
-GKRELLM_API GdkPixmap** gkrellm_data_in_pixmap(void);
-GKRELLM_API GdkPixmap* gkrellm_data_in_grid_pixmap(void);
-GKRELLM_API GdkPixmap** gkrellm_data_out_pixmap(void);
-GKRELLM_API GdkPixmap* gkrellm_data_out_grid_pixmap(void);
-GKRELLM_API GdkPixmap* gkrellm_decal_misc_pixmap(void);
-GKRELLM_API GdkBitmap* gkrellm_decal_misc_mask(void);
+GKRELLM_API cairo_surface_t** gkrellm_data_in_pixmap(void);
+GKRELLM_API cairo_surface_t* gkrellm_data_in_grid_pixmap(void);
+GKRELLM_API cairo_surface_t** gkrellm_data_out_pixmap(void);
+GKRELLM_API cairo_surface_t* gkrellm_data_out_grid_pixmap(void);
+GKRELLM_API cairo_surface_t* gkrellm_decal_misc_pixmap(void);
+GKRELLM_API cairo_surface_t* gkrellm_decal_misc_mask(void);
 
 
   /* Accessing other data from the GK struct
   */
-GKRELLM_API GdkGC* gkrellm_draw_GC(gint);
-GKRELLM_API GdkGC* gkrellm_bit_GC(gint);
 GKRELLM_API PangoFontDescription *gkrellm_default_font(gint);
 GKRELLM_API GdkColor* gkrellm_white_color(void);
 GKRELLM_API GdkColor* gkrellm_black_color(void);
@@ -504,10 +509,6 @@ GKRELLM_API gchar* gkrellm_plugin_get_exported_label(GkrellmMonitor *mon,
   /* Wrappers around gtk widget functions to provide a convenience higher level
   |  interface for creating the config pages.
   */
-GKRELLM_API void gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
-						gint xdest, gint ydest, gint width, gint height);
-GKRELLM_API void gkrellm_window_draw_pixmap(GdkWindow *window, GdkPixmap *pixmap,
-						const GdkRectangle *clip_area);
 GKRELLM_API GtkWidget* gkrellm_gtk_notebook_page(GtkWidget *, gchar *);
 GKRELLM_API GtkWidget* gkrellm_gtk_framed_notebook_page(GtkWidget *, char *);
 GKRELLM_API GtkWidget* gkrellm_gtk_launcher_table_new(GtkWidget *, gint);
@@ -623,18 +624,6 @@ GKRELLM_API gint gkrellm_gdk_text_width(PangoFontDescription *font_desc,
 					const gchar *string, gint len);
 GKRELLM_API gint gkrellm_gdk_text_markup_width(PangoFontDescription *font_desc,
 					const gchar *string, gint len);
-GKRELLM_API void gkrellm_gdk_draw_string(GdkDrawable *drawable,
-					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string);
-GKRELLM_API void gkrellm_gdk_draw_string_markup(GdkDrawable *drawable,
-					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string);
-GKRELLM_API void gkrellm_gdk_draw_text(GdkDrawable *drawable,
-					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string, gint len);
-GKRELLM_API void gkrellm_gdk_draw_text_markup(GdkDrawable *drawable,
-					PangoFontDescription *font,
-					GdkGC *gc, gint x, gint y, gchar *string, gint len);
 GKRELLM_API void gkrellm_pango_cairo_show_layout_textstyle(cairo_t *cr, PangoLayout *layout,
 					const GkrellmTextstyle *ts, int x, int y);
 GKRELLM_API void gkrellm_pango_cairo_show_string_textstyle(cairo_t *cr, const char *string,

@@ -533,9 +533,9 @@ update_battery(void)
 	}
 
 static gboolean
-cb_expose_event(GtkWidget *widget, GdkEventExpose *ev, GkrellmPanel *p)
+cb_draw_event(GtkWidget *widget, cairo_t *cr, GkrellmPanel *p)
 	{
-	gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), p->pixmap, &ev->area);
+	gkrellm_cairo_draw_pixmap(cr, p->pixmap);
 	return FALSE;
 	}
 
@@ -633,8 +633,8 @@ create_battery_panel(Battery *bat, gboolean first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(p->drawing_area), "expose-event",
-				G_CALLBACK(cb_expose_event), p);
+		g_signal_connect(G_OBJECT(p->drawing_area), "draw",
+				G_CALLBACK(cb_draw_event), p);
 		g_signal_connect(G_OBJECT(p->drawing_area), "button-press-event",
 				G_CALLBACK(cb_panel_press), bat);
 		g_signal_connect(G_OBJECT(p->drawing_area), "enter-notify-event",

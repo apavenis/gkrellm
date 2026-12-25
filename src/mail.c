@@ -2540,10 +2540,10 @@ update_mail(void)
 
 
 static gint
-mail_expose_event(GtkWidget *widget, GdkEventExpose *ev)
+mail_draw_event(GtkWidget *widget, cairo_t *cr)
 	{
 	g_assert(widget == mail->drawing_area);
-	gkrellm_window_draw_pixmap(gtk_widget_get_window(widget), mail->pixmap, &ev->area);
+	gkrellm_cairo_draw_pixmap(cr, mail->pixmap);
 	return FALSE;
 	}
 
@@ -2930,8 +2930,8 @@ create_mail(GtkWidget *vbox, gint first_create)
 
 	if (first_create)
 		{
-		g_signal_connect(G_OBJECT(p->drawing_area), "expose-event",
-				G_CALLBACK(mail_expose_event), NULL);
+		g_signal_connect(G_OBJECT(p->drawing_area), "draw",
+				G_CALLBACK(mail_draw_event), NULL);
 		g_signal_connect(G_OBJECT(p->drawing_area),"button-press-event",
 				G_CALLBACK(cb_panel_press), NULL);
 		}

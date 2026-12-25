@@ -719,49 +719,77 @@ gkrellm_gtk_category_vbox(GtkWidget *box, gchar *category_header,
 	return vbox1;
 	}
 
-/* Cairo replacement for an unmasked gdk_draw_drawable(): copy a width x height
-|  area at (xsrc, ysrc) in pixmap to (xdest, ydest) in window. window may also
-|  be a GdkPixmap, or a GdkBitmap if pixmap is a GdkBitmap too.
-|  pixmap and window must be different drawables, copying overlapping areas
-|  within a single drawable is undefined in cairo.
+/* Create an off-screen pixmap to draw on. It starts out black.
+|  These replace gdk_pixmap_new(), free them with gkrellm_free_pixmap() and
+|  gkrellm_free_bitmap() or with cairo_surface_destroy().
+*/
+cairo_surface_t *
+gkrellm_pixmap_new(gint width, gint height)
+	{
+	return cairo_image_surface_create(CAIRO_FORMAT_RGB24,
+				MAX(width, 1), MAX(height, 1));
+	}
+
+/* Create a mask, only its alpha channel is used. It starts out cleared.
+*/
+cairo_surface_t *
+gkrellm_bitmap_new(gint width, gint height)
+	{
+	return cairo_image_surface_create(CAIRO_FORMAT_A8,
+				MAX(width, 1), MAX(height, 1));
+	}
+
+/* Get the size of a pixmap or bitmap, width or height may be NULL.
 */
 void
-gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc,
+gkrellm_pixmap_get_size(cairo_surface_t *pixmap, gint *width, gint *height)
+	{
+	if (width)
+		*width = cairo_image_surface_get_width(pixmap);
+	if (height)
+		*height = cairo_image_surface_get_height(pixmap);
+	}
+
+/* Copy a width x height area at (xsrc, ysrc) in src to (xdest, ydest) in dest.
+|  Both must be pixmaps or both must be bitmaps, and they must not be the same
+|  surface. Copying overlapping areas within a surface is undefined in cairo.
+*/
+void
+gkrellm_draw_drawable(cairo_surface_t *dest, cairo_surface_t *src, gint xsrc, gint ysrc,
 		gint xdest, gint ydest, gint width, gint height)
 	{
 	cairo_t	*cr;
 
 	if (width <= 0 || height <= 0)
 		return;
-	cr = gdk_cairo_create(window);
+	cr = cairo_create(dest);
 	/* Clip so nothing outside of the destination area can be touched, not even
-	|  if the source area is partially outside of pixmap.
+	|  if the source area is partially outside of src.
 	*/
 	cairo_rectangle(cr, xdest, ydest, width, height);
 	cairo_clip(cr);
-	/* Position pixmap origin so (xsrc, ysrc) ends up at (xdest, ydest) */
-	gdk_cairo_set_source_pixmap(cr, pixmap, xdest - xsrc, ydest - ysrc);
+	/* Position src origin so (xsrc, ysrc) ends up at (xdest, ydest) */
+	cairo_set_source_surface(cr, src, xdest - xsrc, ydest - ysrc);
 	/* Copy instead of blending, bitmaps need their 0 bits copied as well.
-	|  Fill only the area covered by pixmap, SOURCE would clear the rest.
+	|  Fill only the area covered by src, SOURCE would clear the rest.
 	*/
 	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
-	gdk_drawable_get_size(pixmap, &width, &height);
+	gkrellm_pixmap_get_size(src, &width, &height);
 	cairo_rectangle(cr, xdest - xsrc, ydest - ysrc, width, height);
 	cairo_fill(cr);
 	cairo_destroy(cr);
 	}
 
 /* Like gkrellm_draw_drawable(), but only draw where bits in mask are set.
-|  The mask origin is placed at (xmask, ymask) in dest, which is the same as
-|  setting a clip mask and clip origin on a GdkGC. A NULL mask draws everything.
+|  The mask origin is placed at (xmask, ymask) in dest.
+|  A NULL mask draws everything.
 */
 void
-gkrellm_draw_drawable_masked(GdkDrawable *dest, GdkPixmap *src,
-		GdkBitmap *mask, gint xmask, gint ymask,
+gkrellm_draw_drawable_masked(cairo_surface_t *dest, cairo_surface_t *src,
+		cairo_surface_t *mask, gint xmask, gint ymask,
 		gint xsrc, gint ysrc, gint xdest, gint ydest, gint width, gint height)
 	{
-	cairo_t			*cr;
-	cairo_pattern_t	*pattern;
+	cairo_t	*cr;
 
 	if (!mask)
 		{
@@ -770,44 +798,40 @@ gkrellm_draw_drawable_masked(GdkDrawable *dest, GdkPixmap *src,
 		}
 	if (width <= 0 || height <= 0)
 		return;
-	cr = gdk_cairo_create(dest);
+	cr = cairo_create(dest);
 	cairo_rectangle(cr, xdest, ydest, width, height);
 	cairo_clip(cr);
-	/* GDK can only create a pattern from a bitmap by making it the source */
-	gdk_cairo_set_source_pixmap(cr, mask, xmask, ymask);
-	pattern = cairo_pattern_reference(cairo_get_source(cr));
-	gdk_cairo_set_source_pixmap(cr, src, xdest - xsrc, ydest - ysrc);
-	cairo_mask(cr, pattern);
-	cairo_pattern_destroy(pattern);
+	cairo_set_source_surface(cr, src, xdest - xsrc, ydest - ysrc);
+	cairo_mask_surface(cr, mask, xmask, ymask);
 	cairo_destroy(cr);
 	}
 
 void
-gkrellm_fill_rectangle(GdkDrawable *dest, const GdkColor *color,
+gkrellm_fill_rectangle(cairo_surface_t *dest, const GdkColor *color,
 		gint x, gint y, gint width, gint height)
 	{
 	cairo_t	*cr;
 
 	if (width <= 0 || height <= 0)
 		return;
-	cr = gdk_cairo_create(dest);
+	cr = cairo_create(dest);
 	gdk_cairo_set_source_color(cr, color);
 	cairo_rectangle(cr, x, y, width, height);
 	cairo_fill(cr);
 	cairo_destroy(cr);
 	}
 
-/* Set or clear bits in a depth 1 bitmap, for these only alpha matters.
+/* Set or clear bits in a bitmap, for these only alpha matters.
 */
 void
-gkrellm_fill_bitmap(GdkBitmap *dest, gboolean bit,
+gkrellm_fill_bitmap(cairo_surface_t *dest, gboolean bit,
 		gint x, gint y, gint width, gint height)
 	{
 	cairo_t	*cr;
 
 	if (width <= 0 || height <= 0)
 		return;
-	cr = gdk_cairo_create(dest);
+	cr = cairo_create(dest);
 	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
 	cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, bit ? 1.0 : 0.0);
 	cairo_rectangle(cr, x, y, width, height);
@@ -815,20 +839,40 @@ gkrellm_fill_bitmap(GdkBitmap *dest, gboolean bit,
 	cairo_destroy(cr);
 	}
 
+/* Draw an expose pixmap to the screen, to be called from "draw" signal handlers.
+*/
 void
-gkrellm_window_draw_pixmap(GdkWindow *window, GdkPixmap *pixmap, const GdkRectangle *clip_area)
+gkrellm_cairo_draw_pixmap(cairo_t *cr, cairo_surface_t *pixmap)
 	{
-	cairo_t *cr = gdk_cairo_create(window);
-	// apply clipping
-	gdk_cairo_rectangle(cr, clip_area);
-	cairo_clip(cr);
-	// set source
-	gdk_cairo_set_source_pixmap(cr, pixmap, 0, 0);
-	// paint clipped source to window
+	cairo_set_source_surface(cr, pixmap, 0, 0);
 	cairo_paint(cr);
-	cairo_destroy(cr);
 	}
 
+/* Show a pixmap in a GtkImage. If there is a mask, then the image will be
+|  transparent where mask bits are not set. The image shows a copy in that case.
+*/
+void
+gkrellm_gtk_image_set_pixmap(GtkWidget *image, cairo_surface_t *pixmap,
+			cairo_surface_t *mask)
+	{
+	cairo_surface_t	*surface;
+	cairo_t			*cr;
+	gint			w, h;
+
+	if (!mask)
+		{
+		gtk_image_set_from_surface(GTK_IMAGE(image), pixmap);
+		return;
+		}
+	gkrellm_pixmap_get_size(pixmap, &w, &h);
+	surface = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, w, h);
+	cr = cairo_create(surface);
+	cairo_set_source_surface(cr, pixmap, 0, 0);
+	cairo_mask_surface(cr, mask, 0, 0);
+	cairo_destroy(cr);
+	gtk_image_set_from_surface(GTK_IMAGE(image), surface);
+	cairo_surface_destroy(surface);
+	}
 
 GtkWidget *
 gkrellm_gtk_notebook_page(GtkWidget *tabs, char *name)
