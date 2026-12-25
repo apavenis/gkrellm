@@ -46,6 +46,7 @@
 #include <X11/Xmd.h>
 #include <X11/SM/SMlib.h>
 #include <X11/Xatom.h>
+#include <cairo-xlib.h>
 
 #define	_NET_WM_STATE_REMOVE	0
 #define	_NET_WM_STATE_ADD		1
@@ -53,7 +54,17 @@
 
 
 static Pixmap	root_xpixmap	= None;
-static GdkGC	*trans_gc;
+
+  /* What charts, panels and spacers are filled with. Only updated together with
+  |  redrawing all of them, root_xpixmap may be ahead of this.
+  */
+static struct
+	{
+	Pixmap	xpixmap;
+	Visual	*visual;
+	gint	w, h;
+	}
+	root_tile;
 
 static gchar 	*client_id;
 
@@ -62,6 +73,7 @@ void
 gkrellm_winop_reset(void)
 	{
 	root_xpixmap = None;
+	root_tile.xpixmap = None;
 	}
 
 
@@ -536,6 +548,46 @@ gkrellm_winop_updated_background(void)
 	return FALSE;
 	}
 
+  /* Fill a pixmap with the part of the root pixmap that starts at (x_root, y_root)
+  |  on the root window. The root pixmap belongs to whatever program sets the
+  |  background and it may be freed at any time, so X errors must be expected.
+  */
+static gboolean
+draw_rootpixmap(GdkPixmap *pixmap, gint x_root, gint y_root, gint w, gint h)
+	{
+	cairo_t			*cr;
+	cairo_surface_t	*surface;
+	cairo_matrix_t	matrix;
+
+	if (root_tile.xpixmap == None)
+		return FALSE;
+
+	gdk_error_trap_push();
+	surface = cairo_xlib_surface_create(
+				GDK_DISPLAY_XDISPLAY(gdk_display_get_default()),
+				root_tile.xpixmap, root_tile.visual, root_tile.w, root_tile.h);
+	cr = gdk_cairo_create(pixmap);
+	cairo_set_source_surface(cr, surface, 0, 0);
+	cairo_matrix_init_translate(&matrix, x_root, y_root);
+	cairo_pattern_set_matrix(cairo_get_source(cr), &matrix);
+	cairo_pattern_set_extend(cairo_get_source(cr), CAIRO_EXTEND_REPEAT);
+	cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_NEAREST);
+	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+	cairo_rectangle(cr, 0, 0, w, h);
+	cairo_fill(cr);
+	cairo_destroy(cr);
+	cairo_surface_destroy(surface);
+	gdk_flush();
+	if (gdk_error_trap_pop() != 0)
+		{
+		/* Get gkrellm_winop_updated_background() to look for a new one */
+		root_xpixmap = None;
+		root_tile.xpixmap = None;
+		return FALSE;
+		}
+	return TRUE;
+	}
+
 gboolean
 gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	{
@@ -543,7 +595,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	GkrellmMargin	*m;
 	gint			x, y;
 
-	if (   root_xpixmap == None || trans_gc == NULL || !cp->transparency
+	if (   root_tile.xpixmap == None || !cp->transparency
 		|| !cp->drawing_area || !gtk_widget_get_window(cp->drawing_area)
 	   )
 		return FALSE;
@@ -551,12 +603,11 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 			GDK_WINDOW_XWINDOW(gtk_widget_get_window(cp->drawing_area)),
 			GDK_ROOT_WINDOW(),
 			0, 0, &x, &y, &child);
-	XSetTSOrigin(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc), -x, -y);
 
 	/* First make the chart totally transparent
 	*/
-	gdk_draw_rectangle(cp->bg_src_pixmap, trans_gc,
-					TRUE, 0, 0, cp->w, cp->h);
+	if (!draw_rootpixmap(cp->bg_src_pixmap, x, y, cp->w, cp->h))
+		return FALSE;
 
 	/* If mode permits, stencil on non transparent parts of bg_clean_pixmap.
 	*/
@@ -569,9 +620,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	m = &cp->style->margin;
 	if (cp->top_spacer.pixmap)
 		{
-		XSetTSOrigin(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc), -x, -(y - m->top));
-		gdk_draw_rectangle(cp->top_spacer.pixmap, trans_gc,
-					TRUE, 0, 0, cp->w, cp->style->margin.top);
+		draw_rootpixmap(cp->top_spacer.pixmap, x, y - m->top, cp->w, m->top);
 		if (cp->transparency == 2 && cp->top_spacer.mask)
 			{
 			gkrellm_draw_drawable_masked(cp->top_spacer.pixmap, cp->top_spacer.clean_pixmap,
@@ -584,10 +633,8 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 
 	if (cp->bottom_spacer.pixmap)
 		{
-		XSetTSOrigin(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc),
-					-x, -(y + cp->h - m->bottom));
-		gdk_draw_rectangle(cp->bottom_spacer.pixmap, trans_gc,
-					TRUE, 0, 0, cp->w, cp->style->margin.bottom);
+		draw_rootpixmap(cp->bottom_spacer.pixmap, x, y + cp->h - m->bottom,
+					cp->w, m->bottom);
 		if (cp->transparency == 2 && cp->bottom_spacer.mask)
 			{
 			gkrellm_draw_drawable_masked(cp->bottom_spacer.pixmap, cp->bottom_spacer.clean_pixmap,
@@ -607,7 +654,7 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 	Window	child;
 	gint	x, y;
 
-	if (   root_xpixmap == None || trans_gc == NULL || !p->transparency
+	if (   root_tile.xpixmap == None || !p->transparency
 		|| !p->drawing_area || !gtk_widget_get_window(p->drawing_area)
 	   )
 		return FALSE;
@@ -615,11 +662,11 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 			GDK_WINDOW_XWINDOW(gtk_widget_get_window(p->drawing_area)),
 			GDK_ROOT_WINDOW(),
 			0, 0, &x, &y, &child);
-	XSetTSOrigin(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc), -x, -y);
 
 	/* First make the panel totally transparent
 	*/
-	gdk_draw_rectangle(p->bg_pixmap, trans_gc, TRUE, 0, 0, p->w, p->h);
+	if (!draw_rootpixmap(p->bg_pixmap, x, y, p->w, p->h))
+		return FALSE;
 
 	/* If mode permits, stencil on non transparent parts of bg_clean_pixmap.
 	*/
@@ -644,9 +691,8 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 		gtk_widget_get_allocation(mp->top_spacer.image, &allocation);
 		x = xr + allocation.x;
 		y = yr + allocation.y;
-		XSetTSOrigin(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc), -x, -y);
-		gdk_draw_rectangle(mp->top_spacer.pixmap, trans_gc,
-				TRUE, 0, 0, _GK.chart_width, mp->top_spacer.height);
+		draw_rootpixmap(mp->top_spacer.pixmap, x, y,
+				_GK.chart_width, mp->top_spacer.height);
 		if (mp->top_spacer.mask)
 			{
 			gkrellm_draw_drawable_masked(mp->top_spacer.pixmap, mp->top_spacer.clean_pixmap,
@@ -662,9 +708,8 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 		gtk_widget_get_allocation(mp->bottom_spacer.image, &allocation);
 		x = xr + allocation.x;
 		y = yr + allocation.y;
-		XSetTSOrigin(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc), -x, -y);
-		gdk_draw_rectangle(mp->bottom_spacer.pixmap, trans_gc,
-				TRUE, 0, 0, _GK.chart_width, mp->bottom_spacer.height);
+		draw_rootpixmap(mp->bottom_spacer.pixmap, x, y,
+				_GK.chart_width, mp->bottom_spacer.height);
 		if (mp->bottom_spacer.mask)
 			{
 			gkrellm_draw_drawable_masked(mp->bottom_spacer.pixmap, mp->bottom_spacer.clean_pixmap,
@@ -710,28 +755,24 @@ gkrellm_winop_apply_rootpixmap_transparency(void)
 		}
 	if (root_xpixmap == None)
 		return;
-	if (trans_gc == NULL)
-		{
-		trans_gc = gdk_gc_new(gtk_widget_get_window(top_window));
-		gdk_gc_copy(trans_gc, _GK.draw1_GC);
-		}
-
 	depth_ret = 0;
 	gdk_window_get_geometry(gtk_widget_get_window(top_window), NULL, NULL, NULL, NULL, &depth_visual);
-	if (   !XGetGeometry(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), root_xpixmap, &root_return,
-				&x_ret, &y_ret, &w_ret, &h_ret, &bw_ret, &depth_ret)
-		|| (int)depth_ret != depth_visual
-	   )
+	gdk_error_trap_push();
+	if (!XGetGeometry(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), root_xpixmap, &root_return,
+				&x_ret, &y_ret, &w_ret, &h_ret, &bw_ret, &depth_ret))
+		depth_ret = 0;
+	gdk_error_trap_pop();
+	if ((int)depth_ret != depth_visual)
 		{
 		root_xpixmap = None;
+		root_tile.xpixmap = None;
 		return;
 		}
+	root_tile.xpixmap = root_xpixmap;
+	root_tile.visual = GDK_VISUAL_XVISUAL(gtk_widget_get_visual(top_window));
+	root_tile.w = w_ret;
+	root_tile.h = h_ret;
 
-	/* I could use gdk_pixmap_foreign_new() and stay in the gdk domain,
-	|  but it fails (in XGetGeometry()) if I change backgrounds.
-	*/
-	XSetTile(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc), root_xpixmap);
-	XSetFillStyle(GDK_DISPLAY_XDISPLAY(gdk_display_get_default()), GDK_GC_XGC(trans_gc), FillTiled);
 	for (list = gkrellm_get_chart_list(); list; list = list->next)
 		{
 		cp = (GkrellmChart *) list->data;

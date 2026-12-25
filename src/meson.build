@@ -12,7 +12,10 @@ math_dep = cc.find_library('m', required: false)
 # Uses -isystem to avoid deprecation warnings for glib types referenced in gtk2 headers
 gtk2_dep = dependency('gtk+-2.0', version: '>= 2.24', include_type: 'system')
 
+cairo_dep = dependency('cairo')
+
 gkrellm_deps = [
+  cairo_dep,
   gtk2_dep,
   math_dep,
 ]
@@ -98,11 +101,13 @@ else
   # Use X11 on Unix, on macOS it is optional (GTK may use either Quartz or X11)
   x11_opt = get_option('x11').enable_if(host_machine.system() != 'darwin')
   x11_dep = dependency('x11', required: x11_opt)
+  cairo_xlib_dep = dependency('cairo-xlib', required: x11_opt)
   ice_dep = dependency('ice', required: x11_opt)
   sm_dep = dependency('sm', required: x11_opt)
   if x11_dep.found()
     gkrellm_sources += 'winops-x11.c'
     gkrellm_deps += [
+      cairo_xlib_dep,
       ice_dep,
       sm_dep,
       x11_dep,
