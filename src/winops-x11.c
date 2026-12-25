@@ -562,9 +562,9 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 	*/
 	if (cp->transparency == 2 && cp->bg_mask)
 		{
-		gdk_gc_set_clip_mask(_GK.text_GC, cp->bg_mask);
-		gdk_draw_drawable(cp->bg_src_pixmap, _GK.text_GC,
-				cp->bg_clean_pixmap, 0, 0, 0, 0, cp->w, cp->h);
+		gkrellm_draw_drawable_masked(cp->bg_src_pixmap, cp->bg_clean_pixmap,
+					cp->bg_mask, 0, 0,
+					0, 0, 0, 0, cp->w, cp->h);
 		}
 	m = &cp->style->margin;
 	if (cp->top_spacer.pixmap)
@@ -574,10 +574,9 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 					TRUE, 0, 0, cp->w, cp->style->margin.top);
 		if (cp->transparency == 2 && cp->top_spacer.mask)
 			{
-			gdk_gc_set_clip_mask(_GK.text_GC, cp->top_spacer.mask);
-			gdk_draw_drawable(cp->top_spacer.pixmap, _GK.text_GC,
-						cp->top_spacer.clean_pixmap, 0, 0, 0, 0,
-						cp->w, cp->style->margin.top);
+			gkrellm_draw_drawable_masked(cp->top_spacer.pixmap, cp->top_spacer.clean_pixmap,
+						cp->top_spacer.mask, 0, 0,
+						0, 0, 0, 0, cp->w, cp->style->margin.top);
 			}
 		gtk_image_set_from_pixmap(GTK_IMAGE(cp->top_spacer.image),
 					cp->top_spacer.pixmap, NULL);
@@ -591,15 +590,13 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_chart(GkrellmChart *cp)
 					TRUE, 0, 0, cp->w, cp->style->margin.bottom);
 		if (cp->transparency == 2 && cp->bottom_spacer.mask)
 			{
-			gdk_gc_set_clip_mask(_GK.text_GC, cp->bottom_spacer.mask);
-			gdk_draw_drawable(cp->bottom_spacer.pixmap, _GK.text_GC,
-						cp->bottom_spacer.clean_pixmap, 0, 0, 0, 0,
-						cp->w, cp->style->margin.bottom);
+			gkrellm_draw_drawable_masked(cp->bottom_spacer.pixmap, cp->bottom_spacer.clean_pixmap,
+						cp->bottom_spacer.mask, 0, 0,
+						0, 0, 0, 0, cp->w, cp->style->margin.bottom);
 			}
 		gtk_image_set_from_pixmap(GTK_IMAGE(cp->bottom_spacer.image),
 					cp->bottom_spacer.pixmap, NULL);
 		}
-	gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 	cp->bg_sequence_id += 1;
 	return TRUE;
 	}
@@ -628,10 +625,9 @@ gkrellm_winop_draw_rootpixmap_onto_transparent_panel(GkrellmPanel *p)
 	*/
 	if (p->transparency == 2 && p->bg_mask)
 		{
-        gdk_gc_set_clip_mask(_GK.text_GC, p->bg_mask);
-        gdk_draw_drawable(p->bg_pixmap, _GK.text_GC, p->bg_clean_pixmap,
-                    0, 0, 0, 0, p->w, p->h);
-        gdk_gc_set_clip_mask(_GK.text_GC, NULL);
+		gkrellm_draw_drawable_masked(p->bg_pixmap, p->bg_clean_pixmap,
+					p->bg_mask, 0, 0,
+					0, 0, 0, 0, p->w, p->h);
 		}
 	return TRUE;
 	}
@@ -653,10 +649,9 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 				TRUE, 0, 0, _GK.chart_width, mp->top_spacer.height);
 		if (mp->top_spacer.mask)
 			{
-			gdk_gc_set_clip_mask(_GK.text_GC, mp->top_spacer.mask);
-			gdk_draw_drawable(mp->top_spacer.pixmap, _GK.text_GC,
-						mp->top_spacer.clean_pixmap, 0, 0, 0, 0,
-						_GK.chart_width, mp->top_spacer.height);
+			gkrellm_draw_drawable_masked(mp->top_spacer.pixmap, mp->top_spacer.clean_pixmap,
+						mp->top_spacer.mask, 0, 0,
+						0, 0, 0, 0, _GK.chart_width, mp->top_spacer.height);
 			}
 		gtk_image_set_from_pixmap(GTK_IMAGE(mp->top_spacer.image),
 				mp->top_spacer.pixmap, NULL);
@@ -672,10 +667,9 @@ draw_rootpixmap_onto_transparent_spacers(GkrellmMonitor *mon, gint xr, gint yr)
 				TRUE, 0, 0, _GK.chart_width, mp->bottom_spacer.height);
 		if (mp->bottom_spacer.mask)
 			{
-			gdk_gc_set_clip_mask(_GK.text_GC, mp->bottom_spacer.mask);
-			gdk_draw_drawable(mp->bottom_spacer.pixmap, _GK.text_GC,
-						mp->bottom_spacer.clean_pixmap, 0, 0, 0, 0,
-						_GK.chart_width, mp->bottom_spacer.height);
+			gkrellm_draw_drawable_masked(mp->bottom_spacer.pixmap, mp->bottom_spacer.clean_pixmap,
+						mp->bottom_spacer.mask, 0, 0,
+						0, 0, 0, 0, _GK.chart_width, mp->bottom_spacer.height);
 			}
 		gtk_image_set_from_pixmap(GTK_IMAGE(mp->bottom_spacer.image),
 				mp->bottom_spacer.pixmap, NULL);
@@ -762,5 +756,4 @@ gkrellm_winop_apply_rootpixmap_transparency(void)
 		mon = (GkrellmMonitor *) list->data;
 		draw_rootpixmap_onto_transparent_spacers(mon, x_root, y_root);
 		}
-	gdk_gc_set_clip_mask(_GK.text_GC, NULL);
 	}

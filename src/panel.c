@@ -720,7 +720,7 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 	GkrellmDecal	*d;
 	gint			x, y, w, h;
 	gboolean		on_top, is_non_overlapping_text_decal;
-	gboolean		restore_gc = FALSE, do_top_layer = FALSE;
+	gboolean		do_top_layer = FALSE;
 
 	if (!p)
 		return FALSE;
@@ -772,18 +772,10 @@ push_decal_pixmaps(GkrellmPanel *p, gboolean top_layer)
 			}
 		else
 			{
-			gdk_gc_set_clip_mask(_GK.draw3_GC, d->stencil);
-			gdk_gc_set_clip_origin(_GK.draw3_GC, d->x, d->y);
-			// TODO: needs a masked cairo copy using d->stencil
-			gdk_draw_drawable(p->pixmap, _GK.draw3_GC, d->pixmap, 0, d->y_src, d->x, d->y, d->w, d->h);
-			restore_gc = TRUE;
+			gkrellm_draw_drawable_masked(p->pixmap, d->pixmap,
+						d->stencil, d->x, d->y,
+						0, d->y_src, d->x, d->y, d->w, d->h);
 			}
-		}
-
-	if (restore_gc)
-		{
-		gdk_gc_set_clip_mask(_GK.draw3_GC, NULL);
-		gdk_gc_set_clip_origin(_GK.draw3_GC, 0, 0);
 		}
 
 	return do_top_layer;
@@ -797,29 +789,17 @@ push_krell_pixmaps(GkrellmPanel *p)
 	GList			*list;
 	GkrellmKrell	*k;
 	GkrellmDrawrec	*dr;
-	gboolean		restore_clip_mask   = FALSE,
-					restore_clip_origin = FALSE;
 
 	if (!p)
 		return;
 	for (list = p->krell_list; list; list = list->next)
 		{
 		k = (GkrellmKrell *) list->data;
-		gdk_gc_set_clip_mask(_GK.text_GC, k->stencil);
-		restore_clip_mask = TRUE;
-		if (k->y0 != 0 || restore_clip_origin)
-			{
-			gdk_gc_set_clip_origin(_GK.text_GC, 0, k->y0);
-			restore_clip_origin = TRUE;
-			}
 		dr = &k->draw;
-		// TODO: needs a masked cairo copy using k->stencil
-		gdk_draw_drawable(p->pixmap, _GK.text_GC, k->pixmap, dr->x_src, dr->y_src, dr->x_dst, dr->y_dst, dr->w, dr->h);
+		gkrellm_draw_drawable_masked(p->pixmap, k->pixmap,
+					k->stencil, 0, k->y0,
+					dr->x_src, dr->y_src, dr->x_dst, dr->y_dst, dr->w, dr->h);
 		}
-	if (restore_clip_mask)
-		gdk_gc_set_clip_mask(_GK.text_GC, NULL);
-	if (restore_clip_origin)
-		gdk_gc_set_clip_origin(_GK.text_GC, 0, 0);
 	}
 
 void

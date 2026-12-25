@@ -347,6 +347,15 @@ extern gint			gkrellm_w_display,
 					gkrellm_h_display,
 					gkrellm_y_position;
 
+void	gkrellm_draw_drawable_masked(GdkDrawable *dest, GdkPixmap *src,
+				GdkBitmap *mask, gint xmask, gint ymask,
+				gint xsrc, gint ysrc, gint xdest, gint ydest,
+				gint width, gint height);
+void	gkrellm_fill_rectangle(GdkDrawable *dest, const GdkColor *color,
+				gint x, gint y, gint width, gint height);
+void	gkrellm_fill_bitmap(GdkBitmap *dest, gboolean bit,
+				gint x, gint y, gint width, gint height);
+
 void	gkrellm_plugins_load(void);
 
 void	gkrellm_plugins_config_create(GtkWidget *);

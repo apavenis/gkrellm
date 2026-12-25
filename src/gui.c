@@ -751,6 +751,70 @@ gkrellm_draw_drawable(GdkWindow *window, GdkPixmap *pixmap, gint xsrc, gint ysrc
 	cairo_destroy(cr);
 	}
 
+/* Like gkrellm_draw_drawable(), but only draw where bits in mask are set.
+|  The mask origin is placed at (xmask, ymask) in dest, which is the same as
+|  setting a clip mask and clip origin on a GdkGC. A NULL mask draws everything.
+*/
+void
+gkrellm_draw_drawable_masked(GdkDrawable *dest, GdkPixmap *src,
+		GdkBitmap *mask, gint xmask, gint ymask,
+		gint xsrc, gint ysrc, gint xdest, gint ydest, gint width, gint height)
+	{
+	cairo_t			*cr;
+	cairo_pattern_t	*pattern;
+
+	if (!mask)
+		{
+		gkrellm_draw_drawable(dest, src, xsrc, ysrc, xdest, ydest, width, height);
+		return;
+		}
+	if (width <= 0 || height <= 0)
+		return;
+	cr = gdk_cairo_create(dest);
+	cairo_rectangle(cr, xdest, ydest, width, height);
+	cairo_clip(cr);
+	/* GDK can only create a pattern from a bitmap by making it the source */
+	gdk_cairo_set_source_pixmap(cr, mask, xmask, ymask);
+	pattern = cairo_pattern_reference(cairo_get_source(cr));
+	gdk_cairo_set_source_pixmap(cr, src, xdest - xsrc, ydest - ysrc);
+	cairo_mask(cr, pattern);
+	cairo_pattern_destroy(pattern);
+	cairo_destroy(cr);
+	}
+
+void
+gkrellm_fill_rectangle(GdkDrawable *dest, const GdkColor *color,
+		gint x, gint y, gint width, gint height)
+	{
+	cairo_t	*cr;
+
+	if (width <= 0 || height <= 0)
+		return;
+	cr = gdk_cairo_create(dest);
+	gdk_cairo_set_source_color(cr, color);
+	cairo_rectangle(cr, x, y, width, height);
+	cairo_fill(cr);
+	cairo_destroy(cr);
+	}
+
+/* Set or clear bits in a depth 1 bitmap, for these only alpha matters.
+*/
+void
+gkrellm_fill_bitmap(GdkBitmap *dest, gboolean bit,
+		gint x, gint y, gint width, gint height)
+	{
+	cairo_t	*cr;
+
+	if (width <= 0 || height <= 0)
+		return;
+	cr = gdk_cairo_create(dest);
+	cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+	cairo_set_source_rgba(cr, 0.0, 0.0, 0.0, bit ? 1.0 : 0.0);
+	cairo_rectangle(cr, x, y, width, height);
+	cairo_fill(cr);
+	cairo_destroy(cr);
+	}
+
 void
 gkrellm_window_draw_pixmap(GdkWindow *window, GdkPixmap *pixmap, const GdkRectangle *clip_area)
 	{

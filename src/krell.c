@@ -154,22 +154,12 @@ gkrellm_update_krell(GkrellmPanel *p, GkrellmKrell *k, gulong value)
 
 	/* Clear the krell stencil bitmap and draw the mask.
 	*/
-	cairo_t *cr = gdk_cairo_create(k->stencil);
-	cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
-	cairo_rectangle(cr, 0, 0, k->w, k->h_frame);
-	cairo_fill(cr);
-	if (!k->mask)
-		{
-		/* Stencil is depth 1, only alpha matters */
-		cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
-		cairo_set_source_rgba(cr, 1.0, 1.0, 1.0, 1.0);
-		cairo_rectangle(cr, x_dst, 0, w_overlap, k->h_frame);
-		cairo_fill(cr);
-		}
-	cairo_destroy(cr);
+	gkrellm_fill_bitmap(k->stencil, FALSE, 0, 0, k->w, k->h_frame);
 	if (k->mask)
 		gkrellm_draw_drawable(k->stencil, k->mask,
 				x_src, y_src, x_dst, 0, w_overlap, k->h_frame);
+	else
+		gkrellm_fill_bitmap(k->stencil, TRUE, x_dst, 0, w_overlap, k->h_frame);
 
 	if (!k->modified)		/* Preserve original old draw if there has been */
 		k->old_draw = k->draw;	/* no intervening draw_panel_layers() */
@@ -259,15 +249,9 @@ gkrellm_draw_decal_on_chart(GkrellmChart *cp, GkrellmDecal *d,
 		gkrellm_draw_drawable(cp->pixmap, cp->bg_text_pixmap, r->x, r->y, r->x, r->y, r->width, r->height);
 		}
 	else
-		{
-		gdk_gc_set_clip_mask(_GK.text_GC, d->stencil);
-		gdk_gc_set_clip_origin(_GK.text_GC, xd, yd);
-		gdk_draw_drawable(cp->pixmap, _GK.text_GC, d->pixmap,
+		gkrellm_draw_drawable_masked(cp->pixmap, d->pixmap,
+					d->stencil, xd, yd,
 					0, d->y_src, xd, yd, d->w, d->h);
-
-		gdk_gc_set_clip_mask(_GK.text_GC, NULL);
-		gdk_gc_set_clip_origin(_GK.text_GC, 0, 0);
-		}
 	}
 
 void
@@ -284,11 +268,10 @@ gkrellm_draw_decal_pixmap(GkrellmPanel *p, GkrellmDecal *d, gint index)
 		y_src = index * d->h;
 		d->y_src = y_src;
 		if (d->mask)		/* Can be NULL if no transparency	*/
-			gdk_draw_drawable(d->stencil, _GK.bit1_GC, d->mask,
+			gkrellm_draw_drawable(d->stencil, d->mask,
 					0, y_src, 0, 0, d->w, d->h);
 		else	/* Fill decal extent with white	*/
-			gdk_draw_rectangle(d->stencil, _GK.bit1_GC,
-					TRUE, 0, 0, d->w, d->h);
+			gkrellm_fill_bitmap(d->stencil, TRUE, 0, 0, d->w, d->h);
 		d->modified = TRUE;
 		}
 	d->value = index;
@@ -1760,50 +1743,42 @@ gkrellm_make_overlay_button(GkrellmPanel *p, void (*func)(), void *data,
 		gkrellm_scale_piximage_to_pixmap(normal_piximage, &pm, &m, w, h);
 		gkrellm_draw_drawable(pixmap, pm, 0, 0, 0, 0, w, h);
 		if (m)
-			gdk_draw_drawable(mask, _GK.bit1_GC, m, 0, 0, 0, 0, w, h);
+			gkrellm_draw_drawable(mask, m, 0, 0, 0, 0, w, h);
 		else
-			gdk_draw_rectangle(mask, _GK.bit1_GC, TRUE, 0, 0, w, h);
+			gkrellm_fill_bitmap(mask, TRUE, 0, 0, w, h);
 		gkrellm_free_pixmap(&pm);
 		gkrellm_free_bitmap(&m);
 
 		gkrellm_scale_piximage_to_pixmap(pressed_piximage, &pm, &m, w, h);
 		gkrellm_draw_drawable(pixmap, pm, 0, 0, 0, h, w, h);
 		if (m)
-			gdk_draw_drawable(mask, _GK.bit1_GC, m, 0, 0, 0, h, w, h);
+			gkrellm_draw_drawable(mask, m, 0, 0, 0, h, w, h);
 		else
-			gdk_draw_rectangle(mask, _GK.bit1_GC, TRUE, 0, h, w, h);
+			gkrellm_fill_bitmap(mask, TRUE, 0, h, w, h);
 		gkrellm_free_pixmap(&pm);
 		gkrellm_free_bitmap(&m);
 		}
 	else	/* Make a default frame. */
 		{
 		GdkColor	gray0, gray1;
-		GdkColormap	*cmap;
 
-		cmap = gdk_colormap_get_system();
 		gdk_color_parse("gray65", &gray0);
 		gdk_color_parse("gray100", &gray1);
-		gdk_colormap_alloc_color(cmap, &gray0, FALSE, TRUE);
-		gdk_colormap_alloc_color(cmap, &gray1, FALSE, TRUE);
 
-		gdk_gc_set_foreground(_GK.draw1_GC, &gray1);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 0, w - 1, 0);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 0, 0, h - 1);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, 2 * h - 1, w - 1, 2 * h - 1);
-		gdk_draw_line(pixmap, _GK.draw1_GC, w - 1, 2 * h - 1, w - 1, h);
+		/* Normal frame is light at top/left, pressed at bottom/right */
+		gkrellm_fill_rectangle(pixmap, &gray1, 0, 0, w, 1);
+		gkrellm_fill_rectangle(pixmap, &gray1, 0, 0, 1, h);
+		gkrellm_fill_rectangle(pixmap, &gray1, 0, 2 * h - 1, w, 1);
+		gkrellm_fill_rectangle(pixmap, &gray1, w - 1, h, 1, h);
 
-		gdk_gc_set_foreground(_GK.draw1_GC, &gray0);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h - 1, w - 1, h - 1);
-		gdk_draw_line(pixmap, _GK.draw1_GC, w - 1, h - 1, w - 1, 0);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h, w - 1, h);
-		gdk_draw_line(pixmap, _GK.draw1_GC, 0, h, 0, 2 * h - 1);
+		gkrellm_fill_rectangle(pixmap, &gray0, 0, h - 1, w, 1);
+		gkrellm_fill_rectangle(pixmap, &gray0, w - 1, 0, 1, h);
+		gkrellm_fill_rectangle(pixmap, &gray0, 0, h, w, 1);
+		gkrellm_fill_rectangle(pixmap, &gray0, 0, h, 1, h);
 
-		gdk_draw_rectangle(mask, _GK.bit1_GC, TRUE, 0, 0, w, 2 * h);
-		gdk_draw_rectangle(mask, _GK.bit0_GC, TRUE, 1, 1, w - 2, h - 2);
-		gdk_draw_rectangle(mask, _GK.bit0_GC, TRUE, 1, h + 1, w - 2, h - 2);
-
-		gdk_colormap_free_colors(cmap, &gray0, 1);
-		gdk_colormap_free_colors(cmap, &gray1, 1);
+		gkrellm_fill_bitmap(mask, TRUE, 0, 0, w, 2 * h);
+		gkrellm_fill_bitmap(mask, FALSE, 1, 1, w - 2, h - 2);
+		gkrellm_fill_bitmap(mask, FALSE, 1, h + 1, w - 2, h - 2);
 		}
 
 	d = gkrellm_create_decal_pixmap(p, pixmap, mask, 2, NULL, x, y);

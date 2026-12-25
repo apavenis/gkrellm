@@ -663,8 +663,7 @@ apply_frame_transparency(gboolean force)
 
 	/* Set entire shape mask to 1, then write in the frame masks.
 	*/
-	gdk_draw_rectangle(gtree.window_transparency_mask, _GK.bit1_GC, TRUE,
-				0, 0, w, h);
+	gkrellm_fill_bitmap(gtree.window_transparency_mask, TRUE, 0, 0, w, h);
 
 	if (monitors_visible)
 		{

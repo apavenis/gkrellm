@@ -254,12 +254,9 @@ gkrellm_set_chartdata_flags(GkrellmChartdata *cd, gint flags)
 	}
 
 static void
-gk_draw_vertical_line(GdkDrawable *drawable, GdkGC *gc, gint x, gint y1, gint y2)
+set_vertical_bits(GdkBitmap *bitmap, gint x, gint y1, gint y2)
 	{
-	if (y1 == y2)
-		gdk_draw_point(drawable, gc, x, y1);
-	else
-		gdk_draw_line(drawable, gc, x, y1, x, y2);
+	gkrellm_fill_bitmap(bitmap, TRUE, x, MIN(y1, y2), 1, ABS(y2 - y1) + 1);
 	}
 
 
@@ -403,7 +400,7 @@ draw_chartdata_impulses(GkrellmChart *cp, GList *cd_list,
 				yI += cd->data[x];
 				y = chartdata_ycoord(cp, cd, yI);
 				if (cd->data[x] > 0)
-					gk_draw_vertical_line(cd->data_bitmap, _GK.bit1_GC, n, y1, y);
+					set_vertical_bits(cd->data_bitmap, n, y1, y);
 				y1 = y;
 				}
 			else
@@ -413,7 +410,7 @@ draw_chartdata_impulses(GkrellmChart *cp, GList *cd_list,
 				yN += cd->data[x];
 				y = chartdata_ycoord(cp, cd, yN);
 				if (cd->data[x] > 0)
-					gk_draw_vertical_line(cd->data_bitmap, _GK.bit1_GC, n, y0, y);
+					set_vertical_bits(cd->data_bitmap, n, y0, y);
 				y0 = y;
 				}
 			}
@@ -433,13 +430,13 @@ draw_chartdata_impulses(GkrellmChart *cp, GList *cd_list,
 			{
 			y0 = chartdata_ycoord(cp, cd, 0);
 			y1 = chartdata_ycoord(cp, cd, cd->maxval);
-			gdk_gc_set_clip_mask(_GK.draw1_GC, cd->data_bitmap);
-			// TODO: needs a masked cairo copy using cd->data_bitmap
 			if (cd->inverted)
-				gdk_draw_drawable(cp->pixmap, _GK.draw1_GC, cd->layer.pixmap,
+				gkrellm_draw_drawable_masked(cp->pixmap, cd->layer.pixmap,
+						cd->data_bitmap, 0, 0,
 						0, y0,  0, y0,  cp->w, y1 - y0 + 1);
 			else
-				gdk_draw_drawable(cp->pixmap, _GK.draw1_GC, cd->layer.pixmap,
+				gkrellm_draw_drawable_masked(cp->pixmap, cd->layer.pixmap,
+						cd->data_bitmap, 0, 0,
 						0, y1,  0, y1,  cp->w, y0 - y1 + 1);
 			}
 		}
@@ -492,7 +489,7 @@ draw_chartdata_lines(GkrellmChart *cp, GkrellmChartdata *cd, gint i0)
 		cd->y_p_valid = FALSE;	/* Need a store_chartdata to make it valid */
 		if (cd->data[x] > 0 || (cd->inverted ? (y > y0) : (y < y0)))
 			{
-			gk_draw_vertical_line(cd->data_bitmap, _GK.bit1_GC, cp->x + n, y, y1);
+			set_vertical_bits(cd->data_bitmap, cp->x + n, y, y1);
 			}
 		}
 	/* Push the grided pixmap through the data bitmap onto the expose pixmap
@@ -501,13 +498,13 @@ draw_chartdata_lines(GkrellmChart *cp, GkrellmChartdata *cd, gint i0)
 		{
 		y0 = chartdata_ycoord(cp, cd, 0);
 		y1 = chartdata_ycoord(cp, cd, cd->maxval);
-		gdk_gc_set_clip_mask(_GK.draw1_GC, cd->data_bitmap);
-		// TODO: needs a masked cairo copy using cd->data_bitmap
 		if (cd->inverted)
-			gdk_draw_drawable(cp->pixmap, _GK.draw1_GC, cd->layer.pixmap,
+			gkrellm_draw_drawable_masked(cp->pixmap, cd->layer.pixmap,
+					cd->data_bitmap, 0, 0,
 					0, y0,  0, y0,  cp->w, y1 - y0 + 1);
 		else
-			gdk_draw_drawable(cp->pixmap, _GK.draw1_GC, cd->layer.pixmap,
+			gkrellm_draw_drawable_masked(cp->pixmap, cd->layer.pixmap,
+					cd->data_bitmap, 0, 0,
 					0, y1,  0, y1,  cp->w, y0 - y1 + 1);
 		}
 	}
@@ -645,7 +642,7 @@ gkrellm_draw_chartdata(GkrellmChart *cp)
 			}
 		/* Clear the area of the data bitmaps that data will be drawn into
 		*/
-		gdk_draw_rectangle(cd->data_bitmap, _GK.bit0_GC, TRUE,
+		gkrellm_fill_bitmap(cd->data_bitmap, FALSE,
 					i0, 0, cd->w - i0, cp->h);
 		}
 
@@ -659,7 +656,6 @@ gkrellm_draw_chartdata(GkrellmChart *cp)
 		if (cd->draw_style == CHARTDATA_LINE && !cd->hide)
 			draw_chartdata_lines(cp, cd, i0);
 		}
-	gdk_gc_set_clip_mask(_GK.draw1_GC, NULL);
 	}
 
 void
@@ -695,15 +691,24 @@ scroll_chartdata_bitmaps(GkrellmChart *cp)
 	{
 	GList			*list;
 	GkrellmChartdata *cd;
+	cairo_t			*cr;
 
 	for (list = cp->cd_list; list; list = list->next)
 		{
 		cd = (GkrellmChartdata *) list->data;
 		if (cd->hide)
 			continue;
-		// TODO: overlapping self copy, cairo needs a temporary surface here
-		gdk_draw_drawable(cd->data_bitmap, _GK.bit1_GC, cd->data_bitmap,
-						1, 0, 0, 0, cp->w - 1, cp->h);
+		/* Source and destination overlap, so go through a temporary group */
+		cr = gdk_cairo_create(cd->data_bitmap);
+		cairo_rectangle(cr, 0, 0, cp->w - 1, cp->h);
+		cairo_clip(cr);
+		cairo_push_group_with_content(cr, CAIRO_CONTENT_ALPHA);
+		gdk_cairo_set_source_pixmap(cr, cd->data_bitmap, -1, 0);
+		cairo_paint(cr);
+		cairo_pop_group_to_source(cr);
+		cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+		cairo_paint(cr);
+		cairo_destroy(cr);
 		}
 	}
 
@@ -1495,11 +1500,8 @@ gkrellm_render_data_grid_pixmap(GkrellmPiximage *im, GdkPixmap **pixmap,
 			{
 			gkrellm_free_pixmap(pixmap);
 			*pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), w, 1, -1);
-			if (color)
-				gdk_gc_set_foreground(_GK.draw1_GC, color);
-			else
-				gdk_gc_set_foreground(_GK.draw1_GC, &_GK.in_color_grid);
-			gdk_draw_rectangle(*pixmap, _GK.draw1_GC, TRUE, 0, 0, w, 1);
+			gkrellm_fill_rectangle(*pixmap, color ? color : &_GK.in_color_grid,
+						0, 0, w, 1);
 			}
 		}
 	}
@@ -1520,11 +1522,8 @@ gkrellm_render_data_pixmap(GkrellmPiximage *im, GdkPixmap **pixmap,
 		if (!gkrellm_scale_piximage_to_pixmap(im, pixmap, NULL, w, h))
 			{
 			*pixmap = gdk_pixmap_new(gtk_widget_get_window(top_win), w, h, -1);
-			if (color)
-				gdk_gc_set_foreground(_GK.draw1_GC, color);
-			else
-				gdk_gc_set_foreground(_GK.draw1_GC, &_GK.in_color_grid);
-			gdk_draw_rectangle(*pixmap, _GK.draw1_GC, TRUE, 0,0,w,h);
+			gkrellm_fill_rectangle(*pixmap, color ? color : &_GK.in_color_grid,
+						0, 0, w, h);
 			}
 		}
 	}
