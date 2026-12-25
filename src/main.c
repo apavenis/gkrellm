@@ -462,32 +462,33 @@ void
 gkrellm_draw_string(GdkDrawable *drawable, GkrellmTextstyle *ts,
 			gint x, gint y, gchar *s)
 	{
+	cairo_t	*cr;
+
 	if (!drawable || !ts || !s)
 		return;
-	if (ts->effect)
-		{
-		gdk_gc_set_foreground(_GK.text_GC, &ts->shadow_color);
-		gkrellm_gdk_draw_string(drawable, ts->font, _GK.text_GC,
-					x + 1, y + 1, s);
-		}
-	gdk_gc_set_foreground(_GK.text_GC, &ts->color);
-	gkrellm_gdk_draw_string(drawable, ts->font, _GK.text_GC, x, y, s);
+	cr = gdk_cairo_create(drawable);
+	gkrellm_pango_cairo_show_string_textstyle(cr, s, ts, x, y);
+	cairo_destroy(cr);
 	}
 
 void
 gkrellm_draw_text(GdkDrawable *drawable, GkrellmTextstyle *ts, gint x, gint y,
 			gchar *s, gint len)
 	{
+	PangoLayout	*layout;
+	cairo_t		*cr;
+
 	if (!drawable || !ts || !s)
 		return;
-	if (ts->effect)
-		{
-		gdk_gc_set_foreground(_GK.text_GC, &ts->shadow_color);
-		gkrellm_gdk_draw_text(drawable, ts->font, _GK.text_GC,
-					x + 1, y + 1, s, len);
-		}
-	gdk_gc_set_foreground(_GK.text_GC, &ts->color);
-	gkrellm_gdk_draw_text(drawable, ts->font, _GK.text_GC, x, y, s, len);
+	if (!g_utf8_validate(s, -1, NULL))
+		return;
+	layout = gtk_widget_create_pango_layout(gkrellm_get_top_window(), NULL);
+	pango_layout_set_font_description(layout, ts->font);
+	pango_layout_set_text(layout, s, len);
+	cr = gdk_cairo_create(drawable);
+	gkrellm_pango_cairo_show_layout_textstyle(cr, layout, ts, x, y);
+	cairo_destroy(cr);
+	g_object_unref(layout);
 	}
 
 gint

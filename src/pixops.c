@@ -107,12 +107,23 @@ gkrellm_clone_bitmap(GdkBitmap **dest, GdkBitmap **src)
 	}
 
 static void
+_render_to_drawable(GdkPixbuf *pixbuf, GdkDrawable *drawable,
+		gint x_src, gint y_src, gint x_dst, gint y_dst, gint w, gint h)
+	{
+	cairo_t	*cr;
+
+	cr = gdk_cairo_create(drawable);
+	gdk_cairo_set_source_pixbuf(cr, pixbuf, x_dst - x_src, y_dst - y_src);
+	cairo_rectangle(cr, x_dst, y_dst, w, h);
+	cairo_fill(cr);
+	cairo_destroy(cr);
+	}
+
+static void
 _render_to_pixmap(GdkPixbuf *pixbuf, GdkPixmap **pixmap, GdkBitmap **mask,
 		gint x_src, gint y_src, gint x_dst, gint y_dst, gint w, gint h)
 	{
-	gdk_pixbuf_render_to_drawable(pixbuf, *pixmap, _GK.draw1_GC,
-			x_src, y_src, x_dst, y_dst,
-			w, h, GDK_RGB_DITHER_NORMAL, 0, 0);
+	_render_to_drawable(pixbuf, *pixmap, x_src, y_src, x_dst, y_dst, w, h);
 	if (mask && *mask)
 		gdk_pixbuf_render_threshold_alpha(pixbuf, *mask,
 					x_src, y_src, x_dst, y_dst,
@@ -401,9 +412,7 @@ gkrellm_paste_piximage(GkrellmPiximage *src_piximage, GdkDrawable *drawable,
 		h_dst = 1;
 
 	dst_pixbuf = gkrellm_scale_piximage_to_pixbuf(src_piximage, w_dst, h_dst);
-	gdk_pixbuf_render_to_drawable(dst_pixbuf, drawable, _GK.draw1_GC,
-			0, 0, x_dst, y_dst,
-			w_dst, h_dst, GDK_RGB_DITHER_NORMAL, 0, 0);
+	_render_to_drawable(dst_pixbuf, drawable, 0, 0, x_dst, y_dst, w_dst, h_dst);
 	g_object_unref(G_OBJECT(dst_pixbuf));
 	}
 
@@ -426,9 +435,7 @@ gkrellm_paste_pixbuf(GdkPixbuf *src_pixbuf, GdkDrawable *drawable,
 		interp_type = GDK_INTERP_BILINEAR;
 
 	dst_pixbuf = gdk_pixbuf_scale_simple(src_pixbuf, w_dst, h_dst,interp_type);
-	gdk_pixbuf_render_to_drawable(dst_pixbuf, drawable, _GK.draw1_GC,
-			0, 0, x_dst, y_dst,
-			w_dst, h_dst, GDK_RGB_DITHER_NORMAL, 0, 0);
+	_render_to_drawable(dst_pixbuf, drawable, 0, 0, x_dst, y_dst, w_dst, h_dst);
 	g_object_unref(G_OBJECT(dst_pixbuf));
 	}
 
